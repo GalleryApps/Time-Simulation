@@ -1357,8 +1357,8 @@ export async function buildMindCompressionPdfDocument(
 
     if (ch.number === 1) {
       ctx.drawTable(
-        'Table 1.1 · Contrasting Classical Hard-Problem Framing vs. Compression-Geometry Framework',
-        ['Analytical Axis', 'Standard Hard-Problem Framing', 'Compression-Geometry Account', 'Philosophical Gain'],
+        'Table 1.1 · Classical Hard-Problem Framing vs. Eternal Conscious Space Model',
+        ['Analytical Axis', 'Standard View', 'Eternal Conscious Space', 'Philosophical Gain'],
         [32, 44, 46, 44],
         TABLE_M1_CATEGORY_COMPARISON.map((r) => [r.axis, r.standardHardProblem, r.compressionFramework, r.philosophicalGain]),
         7.5,
@@ -1366,8 +1366,8 @@ export async function buildMindCompressionPdfDocument(
       );
     } else if (ch.number === 5) {
       ctx.drawTable(
-        'Table 5.1 · Classical "Soul" Substance vs. Localized Compression Locus (Z_S)',
-        ['Property', 'Classical Immaterial Soul', 'Localized Compression Locus (Z_S)'],
+        'Table 5.1 · Brain-Generator / Isolated Ghost vs. Body-Independent Eternal "I" (Z_U)',
+        ['Dimension', 'Brain-Generator / Ghost View', 'Eternal "I" & Somatic Aperture (Z_U → Z_S)'],
         [34, 64, 68],
         TABLE_M3_SOUL_VS_LOCUS.map((r) => [r.dimension, r.classicalSoul, r.localizedLocus]),
         7.6,
@@ -1383,8 +1383,8 @@ export async function buildMindCompressionPdfDocument(
         3.9
       );
       ctx.drawTable(
-        'Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories',
-        ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Compression-Geometry Resolution'],
+        'Table 6.2 · Comparative Matrix: Eternal Conscious Space vs. Rival Consciousness Theories',
+        ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Eternal-Space Resolution'],
         [34, 44, 44, 44],
         TABLE_M5_THEORY_COMPARISON.map((r) => [r.theory, r.coreMechanism, r.keyLimitation, r.compressionResolution]),
         7.4,
@@ -1405,7 +1405,7 @@ export async function buildMindCompressionPdfDocument(
       if (!raster) continue;
       ctx.drawFullPageIllustration({
         tag: `${plate.plateNumber} · Chapter ${ch.number} (${plate.anchorSection})`,
-        shadeTag: `${plate.shadeName} (${plate.bgHex}) · Accent ${plate.accentHex}`,
+        shadeTag: plate.series,
         title: plate.title,
         caption: plate.caption,
         asset: raster,
@@ -1521,7 +1521,7 @@ export async function buildMindCompressionPdfDocument(
   // Stamp running header & Page p of N footer on EVERY page
   const totalPages = doc.getNumberOfPages();
   const runningHeader = ctx.clipMixedLine(
-    ctx.safeStr('Consciousness as a Thermodynamic Compression Artifact'),
+    ctx.safeStr('The Eternal Conscious Space: Information Geometry & Body-Independent Awareness'),
     contentW,
     false,
     7.6,
@@ -1548,5 +1548,5 @@ export async function buildMindCompressionPdfDocument(
 
 export async function generateMindCompressionPaperPdf(): Promise<void> {
   const doc = await buildMindCompressionPdfDocument();
-  doc.save('Paper_17_Consciousness_Thermodynamic_Compression.pdf');
+  doc.save('Paper_17_Eternal_Conscious_Space.pdf');
 }

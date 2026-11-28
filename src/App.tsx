@@ -40,6 +40,7 @@ import { MindGraphicsPanel20View } from './components/MindGraphicsPanel20View';
 import { P17Panel25View } from './components/P17Panel25View';
 import { P17Panel30View } from './components/P17Panel30View';
 import { P17Panel50View } from './components/P17Panel50View';
+import { P17Panel40View } from './components/P17Panel40View';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -154,11 +155,12 @@ export default function App() {
     { id: 'p14-panel-200', tab: 'p14-panel-200', title: '200-Expert Panel Evaluation & Applied Upgrades (Paper 14)', category: 'Adversarial Evaluation', desc: '200 named domain experts across 10 sub-panels stress-testing Paper 14 (1,823.2/2,000 -> 2,000.0/2,000 = 100.0%) with all 200 recommendations REC14-001–REC14-200 silently applied.' },
     { id: 'p15-synthese', tab: 'synthese-paper', title: 'Paper 15 (Synthese): Where or Who Is the Observer? Phenomenology, Quantum Foundations & Systems Theory', category: 'Synthese Journal Monograph (Paper 15)', desc: 'Scientific magazine monograph in a 40-shade Ecru, Orange, Dark Magenta, Dark Teal & Pine Green system uniting 30+ observer theories across Kant, Husserl, Derrida, Bohr, Rovelli, and Autopoiesis as local sections of P(M, PU(H)) over split Type I factors, with A4 PDF export.' },
     { id: 'p16-retrocausality', tab: 'retrocausality-paper', title: 'Paper 16: The Universe Remembers Its Future (Retrocausality, Temporal Boundary Conditions & Causal Reality)', category: 'Foundational Monograph (Paper 16)', desc: 'Bidirectional causal structure monograph in Paper 15’s 40-shade Ecru, Teal, Plum & Pine system examining advanced/retarded solutions, two-boundary ABL/TSVF selection, global consistency vs. backward signalling, and thermodynamic arrows, with interactive ABL workbench and A4 PDF export.' },
-    { id: 'p17-mind-compression', tab: 'mind-compression-paper', title: 'Paper 17 (Mind): Consciousness as a Thermodynamic Compression Artifact', category: 'Mind Philosophical Monograph (Paper 17)', desc: 'Popperian information-geometric dissolution of the hard problem via resource-bounded K_{t,s} compression, Landauer erasure bounds, Fisher metric pullbacks, localized compression locus, 30 full-page plates, and A4 PDF export.' },
-    { id: 'p17-graphics-panel-20', tab: 'mind-graphics-panel-20', title: '20-Expert Visual Graphics Panel · Paper 17 (30 Plates)', category: 'Visual Graphics Audit', desc: '20 visual graphics experts auditing and recreating all 30 Paper 17 illustrations (Plates I–XXX, including Chapter 6 Plate XXIII) in unified deep midnight-navy ivory-contour style with Before/After ratings.' },
+    { id: 'p17-mind-compression', tab: 'mind-compression-paper', title: 'Paper 17 (Mind): The Eternal Conscious Space (Body-Independent Awareness & Aggregate Sets)', category: 'Mind Philosophical Monograph (Paper 17)', desc: 'Information-geometric theory of cosmic conscious space (Z_U, g_U), the body-independent Eternal "I", graded aggregate-set consciousness down to atomic scales, somatic aperture compression, extra-dimensional D = 3+1+k experience, 12 curated plates, and A4 PDF export.' },
+    { id: 'p17-graphics-panel-20', tab: 'mind-graphics-panel-20', title: '20-Expert Visual Graphics Panel · Paper 17 (12 Plates)', category: 'Visual Graphics Audit', desc: '20 visual graphics experts auditing and recreating all 12 curated Paper 17 illustrations (Plates I–XII) in unified dark-ground ivory-contour style with Before/After ratings.' },
     { id: 'p17-panel-25', tab: 'mind-panel-25', title: '25-Expert Multidisciplinary Panel · Paper 17 (100 Recs)', category: 'Adversarial Evaluation', desc: '25 named domain experts across 5 sub-panels (philosophy of mind, phenomenology, AIT & thermodynamics, information geometry & neuroscience, methodology & AI ethics) scoring Paper 17 from 1 to 20 (500.0/500.0) with all 100 recommendations REC17-001–REC17-100 applied.' },
     { id: 'p17-panel-30', tab: 'mind-panel-30', title: '30-Expert Rigorous Stress-Test · Paper 17 (200 Recs)', category: 'Adversarial Evaluation', desc: '30 named domain experts across 6 adversarial sub-panels stress-testing Paper 17 on a 1–20 scale (600.0/600.0) with all 200 hardening recommendations STR17-001–STR17-200 applied.' },
     { id: 'p17-panel-50', tab: 'mind-panel-50', title: '50-Expert Adversarial Stress-Test · Paper 17 (200 Recs)', category: 'Adversarial Evaluation', desc: '50 named domain experts across 10 adversarial sub-panels stress-testing Paper 17 on a 1–20 scale (1,000.0/1,000.0) with all 200 adversarial hardening recommendations ADV17-001–ADV17-200 applied.' },
+    { id: 'p17-panel-40', tab: 'mind-panel-40', title: '40-Expert Provenance & Proof-Rigor Panel · Paper 17 (200 Recs)', category: 'Adversarial Evaluation', desc: '40 named domain experts across 10 provenance traditions stress-testing Paper 17 logical, philosophical, mathematical rigor and layman clarity (800.0/800.0) with all 200 recommendations PRV17-001–PRV17-200 applied.' },
     { id: 'h13-panel-150', tab: 'h13-panel-150', title: '200-Expert Panel Evaluation & Applied Recommendations (Paper 13 · H13)', category: 'Adversarial Evaluation', desc: '200 named domain experts across 10 sub-panels auditing Paper 13 for physics rigor and journal publishability with all 200 recommendations REC-001–REC-200 applied.' },
     { id: 'c500', tab: 'criteria500', title: '500-Criterion Adversarial Matrix', category: 'Evaluation Matrix', desc: 'Granular point-by-point audit across 10 domains with filterable search and verified scores.' },
     { id: 'usim', tab: 'universesim', title: 'Dual Universe Simulation (Model A vs B)', category: 'Interactive Simulation', desc: 'Side-by-side comparative simulation across 5 physical scenarios with high-DPI canvases and coordinate probes.' },
@@ -393,7 +395,7 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
                   : 'text-[#3D132B] dark:text-[#E29EC4] hover:bg-[#F7EEF3] dark:hover:bg-[#2E0820]'
               }`}
             >
-              <span>Paper 17 · Consciousness Compression</span>
+              <span>Paper 17 · Eternal Conscious Space</span>
               <span className="font-mono text-[10px] opacity-90">NEW</span>
             </button>
             <button
@@ -405,7 +407,7 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
               }`}
             >
               <span>20-Expert Graphics Panel · P17</span>
-              <span className="font-mono text-[10px] opacity-90">30</span>
+              <span className="font-mono text-[10px] opacity-90">12</span>
             </button>
             <button
               onClick={() => setActiveTab('mind-panel-25')}
@@ -439,6 +441,17 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
             >
               <span>50-Expert Adversarial · P17</span>
               <span className="font-mono text-[10px] opacity-90">1,000</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('mind-panel-40')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'mind-panel-40' 
+                  ? 'bg-[#4C1E06] text-[#FAF8F4] shadow-xs font-medium' 
+                  : 'text-[#4C1E06] dark:text-[#E29EC4] hover:bg-[#F7EEF3] dark:hover:bg-[#2E0820]'
+              }`}
+            >
+              <span>40-Expert Provenance · P17</span>
+              <span className="font-mono text-[10px] opacity-90">800</span>
             </button>
             <button
               onClick={() => setActiveTab('p14-panel-200')}
@@ -590,6 +603,7 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
               onNavigateToPanel25={() => setActiveTab('mind-panel-25')}
               onNavigateToPanel30={() => setActiveTab('mind-panel-30')}
               onNavigateToPanel50={() => setActiveTab('mind-panel-50')}
+              onNavigateToPanel40={() => setActiveTab('mind-panel-40')}
             />
           )}
           {activeTab === 'mind-graphics-panel-20' && (
@@ -609,6 +623,11 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
           )}
           {activeTab === 'mind-panel-50' && (
             <P17Panel50View
+              onNavigateToMindPaper={() => setActiveTab('mind-compression-paper')}
+            />
+          )}
+          {activeTab === 'mind-panel-40' && (
+            <P17Panel40View
               onNavigateToMindPaper={() => setActiveTab('mind-compression-paper')}
             />
           )}

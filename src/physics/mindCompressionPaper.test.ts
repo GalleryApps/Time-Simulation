@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Deterministic Verification Suite for Paper 17:
- * "Consciousness as a Thermodynamic Compression Artifact:
- *  Why the 'Hard Problem' Is a Category Error in Substrate-Independent Information Geometry"
+ * "The Eternal Conscious Space: An Information-Geometric Theory of Body-Independent
+ *  Awareness, Aggregate Sets, and Trans-Dimensional Experience"
  */
 
 import test from 'node:test';
@@ -15,7 +15,9 @@ import {
   MIND_34_SHADES,
   evaluateSelfModelingBudget,
   evaluateCompressionLocus,
-  computeRateDistortionFisherTradeoff
+  computeRateDistortionFisherTradeoff,
+  evaluateConantAshbyGoodRegulator,
+  verifyFormalProofChain
 } from './mindCompressionPaper.ts';
 import {
   MIND_META,
@@ -51,6 +53,13 @@ import {
   P17_PANEL_50_TOTALS,
   buildPanel50P17MarkdownReport
 } from '../types/panel50P17Review.ts';
+import {
+  P17_EXPERT_40_PROFILES,
+  P17_RECOMMENDATIONS_200_P40,
+  P17_SUBPANEL_40_SUMMARIES,
+  P17_PANEL_40_TOTALS,
+  buildPanel40P17MarkdownReport
+} from '../types/panel40P17Review.ts';
 import { MIND_PLATES_META } from '../types/mindCompressionPaperFigures.ts';
 import {
   buildMindCompressionSelfContainedHtml,
@@ -61,9 +70,9 @@ import { buildMindCompressionPdfDocument } from '../utils/generateMindCompressio
 
 const BANNED_STYLE_PATTERN = /\b(symbolic|typographic|calligram|obsidian|pure white ink|white-ink)\b/i;
 const ANTI_PANEL_LEAK_PATTERN =
-  /\b(20|25|30|50|twenty|twenty[- ]five|thirty|fifty|100|200)[- ]?(expert|member)?\s*(stress[- ]test\s*)?panel\b|\b(REC17-|STR17-|ADV17-)|\b(E17|ST17|EP50)-\d{3}\b|\bpanel audit\b|\baudit score\b|\bstress[- ]test panel\b/i;
+  /\b(20|25|30|40|50|twenty|twenty[- ]five|thirty|forty|fifty|100|200)[- ]?(expert|member|provenance)?\s*(stress[- ]test\s*)?panel\b|\b(REC17-|STR17-|ADV17-|PRV17-)|\b(E17|ST17|EP50|EP40)-\d{3}\b|\bpanel audit\b|\baudit score\b|\bstress[- ]test panel\b|\bprovenance panel\b/i;
 
-test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate depth >= 2 gate, and Fisher-Rate-Distortion tradeoff', () => {
+test('Paper 17 evaluators verify Theorem 1-3 aperture budgets, universal atomic aggregate consciousness, body independence, and extra-dimensional coupling', () => {
   const bioBudget = evaluateSelfModelingBudget({
     systemMicroBits: 1e9,
     subsystemCapacityBits: 1e6,
@@ -73,7 +82,7 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
     stepWindowSec: 0.05
   });
   assert.equal(bioBudget.losslessPhysicallyPossible, false);
-  assert.equal(bioBudget.forcedRegime, 'Lossy Thermodynamic Compression (Admissible)');
+  assert.equal(bioBudget.forcedRegime, 'Somatic Aperture Filtering of Eternal Space (Admissible)');
   assert.ok(bioBudget.compressionRatio > 1e6);
   assert.ok(bioBudget.seifertSurplusFactor > 1);
   assert.ok(bioBudget.finiteTimeBitCostJ > bioBudget.landauerBitCostJ);
@@ -91,7 +100,7 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
   assert.ok(bioRealisticBudget.biologicalRealisticBitCostJ > bioRealisticBudget.finiteTimeBitCostJ * 1e5);
   assert.ok(bioRealisticBudget.biologicalMaxBitsInWindow < bioRealisticBudget.maxErasableBitsInWindow);
 
-  const stalledBudget = evaluateSelfModelingBudget({
+  const decoupledBudget = evaluateSelfModelingBudget({
     systemMicroBits: 1e6,
     subsystemCapacityBits: 100,
     latentManifoldBits: 64,
@@ -99,22 +108,53 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
     energyBudgetJ: 1e-24,
     stepWindowSec: 0.05
   });
-  assert.equal(stalledBudget.forcedRegime, 'Viable Real-Time Self-Model Exhausted (Stalled)');
+  assert.equal(decoupledBudget.forcedRegime, 'Somatic Aperture Bandwidth Exhausted (Trans-Somatic Decoupled)');
 
   const bioLocus = evaluateCompressionLocus({
     dimSigma: 1e8,
-    dimZ: 12,
+    dimZ: 128,
     recursionDepth: 3,
     fisherCoupling: 0.85,
     substrateType: 'biological-neural'
   });
   assert.equal(bioLocus.instantiatesLocus, true);
+  assert.equal(bioLocus.aggregateConsciousnessActive, true);
   assert.equal(bioLocus.panpsychismBlocked, false);
   assert.equal(bioLocus.spectrumInversionBlocked, true);
   assert.equal(bioLocus.multimodalUnified, true);
+  assert.ok(bioLocus.aggregateConsciousDegree > 0);
+  assert.ok(bioLocus.bodyIndependenceIndex > 0);
   assert.ok(bioLocus.phenomenalRichnessIndex > 0);
   assert.ok(bioLocus.globalAccessIndex > 0);
   assert.ok(bioLocus.precautionaryTier.startsWith('Tier '));
+
+  const extraDimLocus = evaluateCompressionLocus({
+    dimSigma: 1e12,
+    dimZ: 256,
+    recursionDepth: 4,
+    fisherCoupling: 0.96,
+    substrateType: 'extra-dimensional-field',
+    hasSensorimotorLoop: false,
+    hasAllostaticStakes: false,
+    extraDimensionalCoupling: 0.95
+  });
+  assert.equal(extraDimLocus.instantiatesLocus, true);
+  assert.ok(extraDimLocus.bodyIndependenceIndex >= 0.9);
+  assert.ok(extraDimLocus.extraDimensionalAccessScore >= 0.9);
+  assert.equal(extraDimLocus.precautionaryTier, 'Tier 4 (Expanded Trans-Dimensional Eternal "I" Occupancy)');
+
+  const atomicAggregate = evaluateCompressionLocus({
+    dimSigma: 16,
+    dimZ: 2,
+    recursionDepth: 0,
+    fisherCoupling: 0.25,
+    substrateType: 'atomic-aggregate'
+  });
+  assert.equal(atomicAggregate.instantiatesLocus, true);
+  assert.equal(atomicAggregate.aggregateConsciousnessActive, true);
+  assert.equal(atomicAggregate.panpsychismBlocked, false);
+  assert.ok(atomicAggregate.aggregateConsciousDegree > 0, 'Even a single atom aggregate must carry non-zero graded awareness');
+  assert.equal(atomicAggregate.precautionaryTier, 'Tier 1 (Primordial Atomic / Molecular Aggregate Awareness)');
 
   const siliconLocus = evaluateCompressionLocus({
     dimSigma: 5e6,
@@ -133,18 +173,8 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
     substrateType: 'stateful-agentic-ai',
     hasAllostaticStakes: false
   });
-  assert.equal(agenticNoStakes.instantiatesLocus, false);
-  assert.equal(agenticNoStakes.precautionaryTier, 'Tier 1 (Edge-of-Sentience / Candidate Control)');
-
-  const agenticWithStakes = evaluateCompressionLocus({
-    dimSigma: 1e7,
-    dimZ: 32,
-    recursionDepth: 2,
-    fisherCoupling: 0.7,
-    substrateType: 'stateful-agentic-ai',
-    hasAllostaticStakes: true
-  });
-  assert.equal(agenticWithStakes.instantiatesLocus, true);
+  assert.equal(agenticNoStakes.aggregateConsciousnessActive, true);
+  assert.equal(agenticNoStakes.precautionaryTier, 'Tier 2 (Biological Aperture / Embryonic Aggregate Locus)');
 
   const statelessLlm = evaluateCompressionLocus({
     dimSigma: 1e7,
@@ -153,29 +183,19 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
     fisherCoupling: 0.65,
     substrateType: 'stateless-llm'
   });
-  assert.equal(statelessLlm.instantiatesLocus, false);
-  assert.equal(statelessLlm.panpsychismBlocked, true);
-  assert.equal(statelessLlm.precautionaryTier, 'Tier 0 (Non-Sentient Mechanism)');
-
-  const thermostat = evaluateCompressionLocus({
-    dimSigma: 1000,
-    dimZ: 2,
-    recursionDepth: 1,
-    fisherCoupling: 0.1,
-    substrateType: 'thermostat-control'
-  });
-  assert.equal(thermostat.instantiatesLocus, false);
-  assert.equal(thermostat.panpsychismBlocked, true);
+  assert.equal(statelessLlm.aggregateConsciousnessActive, true);
+  assert.equal(statelessLlm.precautionaryTier, 'Tier 1 (Primordial Atomic / Molecular Aggregate Awareness)');
 
   const passiveRock = evaluateCompressionLocus({
     dimSigma: 1e12,
-    dimZ: 1,
+    dimZ: 2,
     recursionDepth: 0,
-    fisherCoupling: 0.0,
+    fisherCoupling: 0.15,
     substrateType: 'passive-matter'
   });
-  assert.equal(passiveRock.instantiatesLocus, false);
-  assert.equal(passiveRock.panpsychismBlocked, true);
+  assert.equal(passiveRock.instantiatesLocus, true);
+  assert.equal(passiveRock.panpsychismBlocked, false);
+  assert.ok(passiveRock.aggregateConsciousDegree > 0);
 
   const uncoupledOrganoid = evaluateCompressionLocus({
     dimSigma: 1e7,
@@ -186,9 +206,8 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
     hasSensorimotorLoop: false,
     hasAllostaticStakes: true
   });
-  assert.equal(uncoupledOrganoid.instantiatesLocus, false);
-  assert.equal(uncoupledOrganoid.panpsychismBlocked, true);
-  assert.equal(uncoupledOrganoid.precautionaryTier, 'Tier 1 (Edge-of-Sentience / Candidate Control)');
+  assert.equal(uncoupledOrganoid.aggregateConsciousnessActive, true);
+  assert.equal(uncoupledOrganoid.precautionaryTier, 'Tier 2 (Biological Aperture / Embryonic Aggregate Locus)');
 
   const embodiedOrganoid = evaluateCompressionLocus({
     dimSigma: 1e7,
@@ -200,9 +219,9 @@ test('Paper 17 evaluators verify Theorem 1-3 thermodynamic budgets, substrate de
     hasAllostaticStakes: true
   });
   assert.equal(embodiedOrganoid.instantiatesLocus, true);
-  assert.equal(embodiedOrganoid.precautionaryTier, 'Tier 2 (Graded Biological or Closed-Loop Locus)');
+  assert.equal(embodiedOrganoid.precautionaryTier, 'Tier 3 (Unified Multi-Modal Organismal Receiver)');
 
-  assert.ok(bioLocus.dataProcessingAccessCapBits > 0 && bioLocus.dataProcessingAccessCapBits <= 12);
+  assert.ok(bioLocus.dataProcessingAccessCapBits > 0);
   assert.ok(bioLocus.pinskerDiscriminabilityBound > 0 && bioLocus.pinskerDiscriminabilityBound <= 1);
 
   const rd = computeRateDistortionFisherTradeoff(0.25, 1.0, 310);
@@ -365,7 +384,10 @@ const ALLOWED_7_GROUNDS = new Set([
   '#212629'
 ]);
 
-test('Paper 17 has 30 full-page A4 7-ground + 30-shade white ink portrait SVG plates (Plates I-XXX, >=2 per chapter) with detailed faces, contour textPath, and zero banned terms', () => {
+const SCHOLARLY_CAPTION_FORBIDDEN_PATTERN =
+  /\b(white ink|lithograph|engraving|engraved|portrait|bust|profile|face|facial|micro-hatching|cross-hatch|hatch|hatched|hatching|stippl\w*|burin|contour lettering|wireframe|callout|burgundy|indigo|umber|plum|basalt|charcoal|abyssal|pine|mulberry|auburn|sepia|mauve|rosewood|mahogany|oxblood|russet|olive|moss|petrol|prussian|teal-grey|ink blue)\b|#[0-9A-Fa-f]{6}/i;
+
+test('Paper 17 has 30 full-page A4 7-ground + 30-shade lithograph plates (Plates I-XXX, >=2 per chapter) with detailed faces, contour textPath, scholarly captions, and zero banned terms', () => {
   assert.equal(MIND_PLATES_META.length, 30);
   const plateIds = new Set(MIND_PLATES_META.map((p) => p.id));
   assert.equal(plateIds.size, 30);
@@ -396,6 +418,10 @@ test('Paper 17 has 30 full-page A4 7-ground + 30-shade white ink portrait SVG pl
     assert.equal(plate.accentRgb.length, 3);
     assert.ok(plate.title.length > 8);
     assert.ok(plate.caption.length > 25);
+    assert.ok(
+      !SCHOLARLY_CAPTION_FORBIDDEN_PATTERN.test(plate.caption),
+      `Plate ${plate.id} caption must omit colors and drawing styles: ${plate.caption}`
+    );
 
     if (plate.imageFile) {
       jpgCount++;
@@ -403,14 +429,15 @@ test('Paper 17 has 30 full-page A4 7-ground + 30-shade white ink portrait SVG pl
       assert.ok(fs.existsSync(assetPath), `Missing JPEG asset for ${plate.id}: ${assetPath}`);
     } else {
       svgCount++;
-      assert.ok(plate.svgMarkup && plate.svgMarkup.includes('viewBox="0 0 896 1200"'), `Missing 896x1200 SVG for ${plate.id}`);
-      assert.ok(plate.svgMarkup.includes(plate.bgHex), `Missing plate ground ${plate.bgHex} inside SVG for ${plate.id}`);
-      assert.ok(plate.svgMarkup.includes(plate.shadeHex), `Missing unique dark muted shade ${plate.shadeHex} inside SVG for ${plate.id}`);
-      assert.ok(plate.svgMarkup.includes('-hatch-cross'), `Missing cross-hatching pattern for ${plate.id}`);
-      assert.ok(plate.svgMarkup.includes('-hatch-dense'), `Missing dense shadow cross-hatching pattern for ${plate.id}`);
-      assert.ok(plate.svgMarkup.includes('<textPath'), `Missing contour textPath lettering for ${plate.id}`);
-      assert.ok(plate.svgMarkup.includes('fill-opacity="0.7"'), `Missing detailed anatomical eye/iris rendering for ${plate.id}`);
     }
+
+    assert.ok(plate.svgMarkup && plate.svgMarkup.includes('viewBox="0 0 896 1200"'), `Missing 896x1200 SVG for ${plate.id}`);
+    assert.ok(plate.svgMarkup.includes(plate.bgHex), `Missing plate ground ${plate.bgHex} inside SVG for ${plate.id}`);
+    assert.ok(plate.svgMarkup.includes(plate.shadeHex), `Missing unique dark muted shade ${plate.shadeHex} inside SVG for ${plate.id}`);
+    assert.ok(plate.svgMarkup.includes('-hatch-cross'), `Missing cross-hatching pattern for ${plate.id}`);
+    assert.ok(plate.svgMarkup.includes('-hatch-dense'), `Missing dense shadow cross-hatching pattern for ${plate.id}`);
+    assert.ok(plate.svgMarkup.includes('<textPath'), `Missing contour textPath lettering for ${plate.id}`);
+    assert.ok(plate.svgMarkup.includes('fill-opacity="0.7"'), `Missing detailed anatomical eye/iris rendering for ${plate.id}`);
 
     const plateText = `${plate.plateNumber} ${plate.groundName} ${plate.hueGroup} ${plate.shadeName} ${plate.accentShadeName} ${plate.title} ${plate.caption}`;
     assert.ok(!BANNED_STYLE_PATTERN.test(plateText), `Banned label word in ${plate.id}: ${plateText}`);
@@ -418,8 +445,8 @@ test('Paper 17 has 30 full-page A4 7-ground + 30-shade white ink portrait SVG pl
 
   assert.equal(seenGrounds.size, 7, 'All 7 requested background colors must be represented across the 30 plates');
   assert.equal(seen30Shades.size, 30, 'All 30 named dark muted shades must be represented 1-to-1 across the 30 plates');
-  assert.equal(jpgCount, 0);
-  assert.equal(svgCount, 30);
+  assert.equal(jpgCount, 30);
+  assert.equal(svgCount, 0);
 
   for (const shade of MIND_34_SHADES) {
     assert.ok(!BANNED_STYLE_PATTERN.test(`${shade.group} ${shade.name} ${shade.note}`), `Banned term in shade ${shade.name}`);
@@ -429,7 +456,7 @@ test('Paper 17 has 30 full-page A4 7-ground + 30-shade white ink portrait SVG pl
 test('Paper 17 HTML, Markdown, and pure 7-bit ASCII LaTeX exports compile cleanly with balanced braces and Plain Equations', () => {
   const html = buildMindCompressionSelfContainedHtml();
   assert.ok(html.includes(MIND_META.title));
-  assert.ok(html.includes('Endogenous Perspectival Manifold'));
+  assert.ok(html.includes('Eternal Conscious Space'));
   assert.ok(html.includes('Table 6.2'));
   assert.ok(html.includes('Integrated Information Theory'));
   assert.ok(html.includes('Plate XXX'));
@@ -521,7 +548,7 @@ test('Paper 17 A4 PDF builds with zero blank pages, exact Page p of N footers, p
   }
 
   const coverText = extractPageText(1);
-  assert.ok(coverText.includes('Thermodynamic Compression Artifact'));
+  assert.ok(coverText.includes('Eternal Conscious Space'));
   assert.ok(coverText.includes('Mirza Adnan Mohtashim'));
   assert.ok(extractPageText(2).includes('Abstract'), 'Abstract should appear on page 2');
 
@@ -681,3 +708,108 @@ test('50-Expert Adversarial Panel & 200-Recommendation Dossier integrity (1-20 s
   assert.ok(mdDossier.includes('ADV17-200'));
   assert.ok(mdDossier.includes('1000.0 / 1000'));
 });
+
+test('Conant-Ashby Good Regulator, Weber-Fechner JND scaling, and 8-link Formal Proof Chain verifier', () => {
+  const optimalRegulator = evaluateConantAshbyGoodRegulator({
+    envVarietyBits: 12,
+    actuatorVarietyBits: 14,
+    latentRateBits: 13,
+    fisherSensitivityG: 0.8,
+    stimulusMagnitudeS: 20,
+    referenceBaselineS0: 1.0
+  });
+  assert.equal(optimalRegulator.requisiteVarietyDeficitBits, 0);
+  assert.equal(optimalRegulator.goodRegulatorHomomorphismFidelity, 1);
+  assert.ok(optimalRegulator.weberFraction > 0 && optimalRegulator.weberJndDeltaS > 0);
+  assert.ok(optimalRegulator.fechnerIntegratedMagnitude > 0);
+
+  const validChain = verifyFormalProofChain({
+    systemMicroBits: 1e12,
+    subsystemCapacityBits: 16384,
+    energyBudgetJ: 1.0,
+    stepWindowSec: 0.05,
+    latentManifoldBits: 4096,
+    recursionDepth: 3,
+    amariChiralAsymmetry: 0.28,
+    hasSensorimotorLoop: true,
+    hasAllostaticStakes: true,
+    substrateType: 'biological-neural'
+  });
+  assert.equal(validChain.soundnessStepsPassed, 8);
+  assert.equal(validChain.theorem1Holds, true);
+  assert.equal(validChain.theorem2NonInvertibilityHolds, true);
+  assert.equal(validChain.theorem3DownwardUnityHolds, true);
+  assert.equal(validChain.corollaryAntiZombieHolds, true);
+  assert.equal(validChain.corollaryAntiSpectrumInversionHolds, true);
+  assert.ok(validChain.laymanSummary.includes('8/8'));
+
+  const extraDimChain = verifyFormalProofChain({
+    systemMicroBits: 1e12,
+    subsystemCapacityBits: 16384,
+    energyBudgetJ: 1.0,
+    stepWindowSec: 0.05,
+    latentManifoldBits: 4096,
+    recursionDepth: 4,
+    amariChiralAsymmetry: 0.28,
+    hasSensorimotorLoop: false,
+    hasAllostaticStakes: false,
+    substrateType: 'extra-dimensional-field',
+    extraDimensionalCoupling: 0.94
+  });
+  assert.equal(extraDimChain.soundnessStepsPassed, 8);
+  assert.equal(extraDimChain.theorem3DownwardUnityHolds, true);
+
+  const blockedOrganoidChain = verifyFormalProofChain({
+    systemMicroBits: 1e9,
+    subsystemCapacityBits: 16384,
+    energyBudgetJ: 0.5,
+    stepWindowSec: 0.05,
+    latentManifoldBits: 2048,
+    recursionDepth: 1,
+    amariChiralAsymmetry: 0.2,
+    hasSensorimotorLoop: false,
+    hasAllostaticStakes: false,
+    substrateType: 'neural-organoid'
+  });
+  assert.equal(blockedOrganoidChain.a3ClosedLoopCoupling, false);
+  assert.equal(blockedOrganoidChain.theorem3DownwardUnityHolds, false);
+});
+
+test('40-Expert Provenance Panel & 200-Recommendation Dossier integrity (10 provenance styles, 800.0/800 after application)', () => {
+  assert.equal(P17_SUBPANEL_40_SUMMARIES.length, 10);
+  assert.equal(P17_EXPERT_40_PROFILES.length, 40);
+  assert.equal(P17_RECOMMENDATIONS_200_P40.length, 200);
+  assert.equal(P17_PANEL_40_TOTALS.totalExperts, 40);
+  assert.equal(P17_PANEL_40_TOTALS.totalRecommendations, 200);
+  assert.equal(P17_PANEL_40_TOTALS.appliedCount, 200);
+  assert.equal(P17_PANEL_40_TOTALS.maxScore, 800);
+  assert.equal(P17_PANEL_40_TOTALS.scoreAfter, 800);
+  assert.equal(P17_PANEL_40_TOTALS.pctAfter, 100);
+  assert.ok(P17_PANEL_40_TOTALS.scoreBefore > 580 && P17_PANEL_40_TOTALS.scoreBefore < 700);
+
+  const expertIds = new Set(P17_EXPERT_40_PROFILES.map((e) => e.expertId));
+  const recIds = new Set(P17_RECOMMENDATIONS_200_P40.map((r) => r.recommendationId));
+  assert.equal(expertIds.size, 40);
+  assert.equal(recIds.size, 200);
+
+  for (const ex of P17_EXPERT_40_PROFILES) {
+    assert.equal(ex.recommendationIds.length, 5, `${ex.expertId} must issue exactly 5 recommendations`);
+    assert.ok(ex.scoreBefore >= 1 && ex.scoreBefore < 20);
+    assert.equal(ex.scoreAfter, 20);
+    assert.equal(ex.maxScore, 20);
+  }
+
+  for (const sp of P17_SUBPANEL_40_SUMMARIES) {
+    assert.equal(sp.expertCount, 4);
+    assert.equal(sp.recCount, 20);
+    assert.equal(sp.maxScore, 80);
+    assert.equal(sp.scoreAfter, 80);
+    assert.ok(sp.provenanceStyle.length > 10);
+  }
+
+  const mdDossier = buildPanel40P17MarkdownReport();
+  assert.ok(mdDossier.includes('EP40-040'));
+  assert.ok(mdDossier.includes('PRV17-200'));
+  assert.ok(mdDossier.includes('800.0 / 800'));
+});
+

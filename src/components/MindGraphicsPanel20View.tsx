@@ -595,7 +595,22 @@ export const MindGraphicsPanel20View: React.FC<MindGraphicsPanel20ViewProps> = (
 
                   {isExpanded && (
                     <div className="p-4 sm:p-5 border-t border-[#186876]/25 bg-[#FFFFFF] dark:bg-[#062429] grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                      {livePlate?.svgMarkup && (
+                      {livePlate?.imagePath ? (
+                        <div
+                          className="lg:col-span-4 mx-auto w-full max-w-[260px] aspect-[210/297] rounded-lg overflow-hidden border flex items-center justify-center"
+                          style={{
+                            backgroundColor: livePlate.bgHex,
+                            borderColor: livePlate.accentHex
+                          }}
+                        >
+                          <img
+                            src={livePlate.imagePath}
+                            alt={`${livePlate.plateNumber}: ${livePlate.title}`}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      ) : livePlate?.svgMarkup ? (
                         <div
                           className="lg:col-span-4 mx-auto w-full max-w-[260px] aspect-[210/297] rounded-lg overflow-hidden border [&>svg]:w-full [&>svg]:h-full"
                           style={{
@@ -604,7 +619,7 @@ export const MindGraphicsPanel20View: React.FC<MindGraphicsPanel20ViewProps> = (
                           }}
                           dangerouslySetInnerHTML={{ __html: formatSvgMathMarkup(livePlate.svgMarkup) }}
                         />
-                      )}
+                      ) : null}
                       <div className="lg:col-span-8 space-y-3 text-xs">
                         <div className="flex flex-wrap gap-4 text-[11px] font-mono text-[#11505C] dark:text-[#6CB2BD]">
                           <span>REVIEWER: {r.leadExpertName} ({r.leadExpertId})</span>

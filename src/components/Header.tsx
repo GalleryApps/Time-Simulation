@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
         { id: 'clock-speed-paper', name: 'Paper 14 (Clock Speed vs. Curved Space)', badge: 'P14' },
         { id: 'synthese-paper', name: 'Paper 15 (Synthese: Who Is the Observer?)', badge: 'P15' },
         { id: 'retrocausality-paper', name: 'Paper 16 (The Universe Remembers Its Future)', badge: 'P16' },
-        { id: 'mind-compression-paper', name: 'Paper 17 (Mind: Consciousness Compression)', badge: 'New' },
+        { id: 'mind-compression-paper', name: 'Paper 17 (Mind: Eternal Conscious Space)', badge: 'New' },
         { id: 'journal', name: 'Full Journal Manuscript', badge: '500-Crit.' },
         { id: 'pubdoc', name: '4-Page Publication & Verdict', badge: 'Archival' },
         { id: 'layman', name: "Layman's Guide", badge: 'Accessible' },
@@ -60,10 +60,11 @@ export const Header: React.FC<HeaderProps> = ({
     {
       label: 'Adversarial Stress-Tests',
       items: [
+        { id: 'mind-panel-40', name: '40-Expert Provenance Panel · Paper 17 (200 Recs)', badge: '800 pts' },
         { id: 'mind-panel-50', name: '50-Expert Adversarial Panel · Paper 17 (200 Recs)', badge: '1,000 pts' },
         { id: 'mind-panel-30', name: '30-Expert Stress Test · Paper 17 (200 Recs)', badge: '200 Recs' },
         { id: 'mind-panel-25', name: '25-Expert Panel · Paper 17 (100 Recs)', badge: '100 Recs' },
-        { id: 'mind-graphics-panel-20', name: '20-Expert Graphics Panel · Paper 17 (30 Plates)', badge: '30 Plates' },
+        { id: 'mind-graphics-panel-20', name: '20-Expert Graphics Panel · Paper 17 (12 Plates)', badge: '12 Plates' },
         { id: 'h11-panel-200', name: '200-Expert Panel · Paper 11 (H11)', badge: '200 Recs' },
         { id: 'h13-panel-150', name: '200-Expert Panel · Paper 13 (H13)', badge: '200 Recs' },
         { id: 'p14-panel-200', name: '200-Expert Panel · Paper 14 (Clock)', badge: '200 Recs' },

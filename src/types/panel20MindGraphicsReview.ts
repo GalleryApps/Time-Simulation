@@ -820,13 +820,13 @@ export const MIND_GRAPHICS_PANEL_TOTALS = {
 
 export function buildPanel20MindGraphicsMarkdownReport(): string {
   const lines: string[] = [];
-  lines.push('# Paper 17 · 20-Expert Visual Graphics Audit & 30-Plate Recreation Ledger');
+  lines.push('# Paper 17 · 20-Expert Visual Graphics Audit & 12-Plate Unified Recreation Ledger');
   lines.push('');
   lines.push(
-    `**Panel Scope:** ${MIND_GRAPHICS_PANEL_TOTALS.totalExperts} visual graphics experts auditing all ${MIND_GRAPHICS_PANEL_TOTALS.totalPlates} Paper 17 illustrations (Plates I–XXX)`
+    `**Panel Scope:** ${MIND_GRAPHICS_PANEL_TOTALS.totalExperts} visual graphics experts auditing all ${MIND_GRAPHICS_PANEL_TOTALS.totalPlates} Paper 17 illustrations (Plates I–XII)`
   );
   lines.push(
-    `**Visual Reference Standard:** 7 preserved dark grounds (#3D0720, #40353C, #1E1F36, #01010F, #4C1E06, #1B2118, #212629) fused 1-to-1 with all 30 unique dark muted shades, rendered in white ink (#FFFFFF / #FAF8F4) with detailed anatomical portrait faces, curved contour lettering, Paper 15/16 precision schematics, dials, and callouts`
+    `**Visual Reference Standard:** 7 preserved dark grounds (#3D0720, #40353C, #1E1F36, #01010F, #4C1E06, #1B2118, #212629) paired with 12 distinct dark muted pigment shades, rendered in white ink (#FFFFFF / #FAF8F4) with detailed anatomical portrait faces, curved contour lettering, Paper 15/16 precision schematics, dials, and callouts`
   );
   lines.push(
     `**Aggregate Plate Score:** ${MIND_GRAPHICS_PANEL_TOTALS.scoreBefore.toFixed(1)} / ${MIND_GRAPHICS_PANEL_TOTALS.maxScore} (${MIND_GRAPHICS_PANEL_TOTALS.pctBefore}%) -> ${MIND_GRAPHICS_PANEL_TOTALS.scoreAfter.toFixed(1)} / ${MIND_GRAPHICS_PANEL_TOTALS.maxScore} (${MIND_GRAPHICS_PANEL_TOTALS.pctAfter}%)`
@@ -839,7 +839,7 @@ export function buildPanel20MindGraphicsMarkdownReport(): string {
     );
   }
   lines.push('');
-  lines.push('## Plate-by-Plate Ratings & Applied Recommendations (Plates I–XXX)');
+  lines.push('## Plate-by-Plate Ratings & Applied Recommendations (Plates I–XII)');
   for (const r of MIND_PLATE_30_REVIEWS) {
     lines.push(
       `### ${r.recommendationId} · ${r.plateNumber}: ${r.plateTitle} (Ch. ${r.anchorChapter} ${r.anchorSection})`

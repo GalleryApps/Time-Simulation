@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Self-contained Scientific Magazine HTML, Markdown, and Pure-ASCII LaTeX Exporters
- * for Paper 17: "Consciousness as a Thermodynamic Compression Artifact"
+ * for Paper 17: "The Eternal Conscious Space: An Information-Geometric Theory of
+ * Body-Independent Awareness, Aggregate Sets, and Trans-Dimensional Experience"
  * Pairs formatted mathematical expressions with Plain Equation Format across HTML, Markdown, and LaTeX.
  */
 
@@ -111,17 +112,17 @@ function renderHtmlWorkedExample(wx: MindWorkedExample): string {
 function renderHtmlChapterTable(chapterNum: number): string {
   if (chapterNum === 1) {
     return `
-      <h3>Table 1.1 · Contrasting Classical Hard-Problem Framing vs. Thermodynamic Compression</h3>
+      <h3>Table 1.1 · Classical Hard-Problem Framing vs. Eternal Conscious Space Model</h3>
       <table>
-        <thead><tr><th>Analytical Axis</th><th>Standard Hard-Problem Assumption</th><th>Compression-Geometry Account</th><th>Philosophical Gain</th></tr></thead>
+        <thead><tr><th>Analytical Axis</th><th>Standard Physicalist / Dualist View</th><th>Eternal Conscious Space</th><th>Philosophical Gain</th></tr></thead>
         <tbody>${TABLE_M1_CATEGORY_COMPARISON.map((r) => `<tr><td>${escapeHtml(r.axis)}</td><td>${escapeHtml(r.standardHardProblem)}</td><td>${escapeHtml(r.compressionFramework)}</td><td>${escapeHtml(r.philosophicalGain)}</td></tr>`).join('')}</tbody>
       </table>`;
   }
   if (chapterNum === 5) {
     return `
-      <h3>Table 5.1 · Classical "Soul" Substance vs. Localized Compression Locus (Z_S)</h3>
+      <h3>Table 5.1 · Brain-Generator / Isolated Ghost vs. Body-Independent Eternal "I" (Z_U)</h3>
       <table>
-        <thead><tr><th>Property</th><th>Classical Immaterial Soul</th><th>Localized Compression Locus (Z_S)</th></tr></thead>
+        <thead><tr><th>Dimension</th><th>Brain-Generator / Ghost View</th><th>Eternal "I" &amp; Somatic Aperture (Z_U → Z_S)</th></tr></thead>
         <tbody>${TABLE_M3_SOUL_VS_LOCUS.map((r) => `<tr><td>${escapeHtml(r.dimension)}</td><td>${escapeHtml(r.classicalSoul)}</td><td>${escapeHtml(r.localizedLocus)}</td></tr>`).join('')}</tbody>
       </table>`;
   }
@@ -132,9 +133,9 @@ function renderHtmlChapterTable(chapterNum: number): string {
         <thead><tr><th>Puzzle</th><th>Classical Premise</th><th>Category Error</th><th>Dissolution Under Theorems 1–3</th></tr></thead>
         <tbody>${TABLE_M2_PUZZLE_DISSOLUTION.map((r) => `<tr><td>${escapeHtml(r.puzzle)}</td><td>${escapeHtml(r.classicalPremise)}</td><td>${escapeHtml(r.categoryError)}</td><td>${escapeHtml(r.dissolution)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories</h3>
+      <h3>Table 6.2 · Comparative Matrix: Eternal Conscious Space vs. Rival Consciousness Theories</h3>
       <table>
-        <thead><tr><th>Framework</th><th>Core Mechanism</th><th>Key Structural Limitation</th><th>Compression-Geometry Resolution</th></tr></thead>
+        <thead><tr><th>Framework</th><th>Core Mechanism</th><th>Key Structural Limitation</th><th>Eternal-Space Resolution</th></tr></thead>
         <tbody>${TABLE_M5_THEORY_COMPARISON.map((r) => `<tr><td>${escapeHtml(r.theory)}</td><td>${escapeHtml(r.coreMechanism)}</td><td>${escapeHtml(r.keyLimitation)}</td><td>${escapeHtml(r.compressionResolution)}</td></tr>`).join('')}</tbody>
       </table>`;
   }
@@ -152,10 +153,10 @@ function renderHtmlChapterTable(chapterNum: number): string {
 export function buildMindCompressionSelfContainedHtml(): string {
   const plateBlock = (p: (typeof MIND_PLATES_META)[number]) => `
     <figure class="a4-plate" style="background:${escapeHtml(p.bgHex)};border-color:${escapeHtml(p.accentHex)};">
-      <div class="plate-meta" style="border-color:${escapeHtml(p.accentHex)};">${escapeHtml(p.plateNumber)} · Chapter ${p.anchorChapter} (${escapeHtml(p.anchorSection)}) · ${escapeHtml(p.shadeName)} (${escapeHtml(p.bgHex)}) · Accent: ${escapeHtml(p.accentShadeName)} (${escapeHtml(p.accentHex)})</div>
+      <div class="plate-meta" style="border-color:${escapeHtml(p.accentHex)};">${escapeHtml(p.plateNumber)} · Chapter ${p.anchorChapter} (${escapeHtml(p.anchorSection)}) · ${escapeHtml(p.series)}</div>
       <div class="plate-title">${escapeHtml(p.title)}</div>
       ${p.svgMarkup ? `<div class="plate-svg">${formatSvgMathMarkup(p.svgMarkup)}</div>` : ''}
-      <figcaption>${escapeHtml(p.caption)}<br/><small>Layered ground shades: ${escapeHtml(p.layeredShades.join(' · '))}</small></figcaption>
+      <figcaption>${escapeHtml(p.caption)}</figcaption>
     </figure>`;
 
   const chaptersHtml = MIND_CHAPTERS.map((ch) => {
@@ -264,15 +265,15 @@ function makeMdTable(title: string, headers: string[], rows: string[][]): string
 function renderMarkdownChapterTables(chapterNum: number): string[] {
   if (chapterNum === 1) {
     return makeMdTable(
-      'Table 1.1 · Contrasting Classical Hard-Problem Framing vs. Thermodynamic Compression',
-      ['Analytical Axis', 'Standard Hard-Problem Assumption', 'Compression-Geometry Account', 'Philosophical Gain'],
+      'Table 1.1 · Classical Hard-Problem Framing vs. Eternal Conscious Space Model',
+      ['Analytical Axis', 'Standard Physicalist / Dualist View', 'Eternal Conscious Space', 'Philosophical Gain'],
       TABLE_M1_CATEGORY_COMPARISON.map((r) => [r.axis, r.standardHardProblem, r.compressionFramework, r.philosophicalGain])
     );
   }
   if (chapterNum === 5) {
     return makeMdTable(
-      'Table 5.1 · Classical "Soul" Substance vs. Localized Compression Locus (Z_S)',
-      ['Property', 'Classical Immaterial Soul', 'Localized Compression Locus (Z_S)'],
+      'Table 5.1 · Brain-Generator / Isolated Ghost vs. Body-Independent Eternal "I" (Z_U)',
+      ['Dimension', 'Brain-Generator / Ghost View', 'Eternal "I" & Somatic Aperture (Z_U -> Z_S)'],
       TABLE_M3_SOUL_VS_LOCUS.map((r) => [r.dimension, r.classicalSoul, r.localizedLocus])
     );
   }
@@ -284,8 +285,8 @@ function renderMarkdownChapterTables(chapterNum: number): string[] {
         TABLE_M2_PUZZLE_DISSOLUTION.map((r) => [r.puzzle, r.classicalPremise, r.categoryError, r.dissolution])
       ),
       ...makeMdTable(
-        'Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories',
-        ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Compression-Geometry Resolution'],
+        'Table 6.2 · Comparative Matrix: Eternal Conscious Space vs. Rival Consciousness Theories',
+        ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Eternal-Space Resolution'],
         TABLE_M5_THEORY_COMPARISON.map((r) => [r.theory, r.coreMechanism, r.keyLimitation, r.compressionResolution])
       )
     ];
@@ -344,7 +345,7 @@ export function buildMindCompressionMarkdown(): string {
     if (chPlates.length) {
       parts.push(`#### Plates in Chapter ${ch.number}`);
       chPlates.forEach((pl) =>
-        parts.push(`- **${pl.plateNumber} (${pl.anchorSection} · ${pl.shadeName} ${pl.bgHex}):** *${pl.title}* — ${pl.caption}`)
+        parts.push(`- **${pl.plateNumber} (${pl.anchorSection}):** *${pl.title}* — ${pl.caption}`)
       );
       parts.push('');
     }
@@ -701,9 +702,9 @@ export function buildMindCompressionLatex(): string {
     if (ch.number === 1) {
       lines.push(
         makeTexLongTable(
-          'Table 1.1: Classical Hard-Problem Framing vs. Compression-Geometry Framework',
+          'Table 1.1: Classical Hard-Problem Framing vs. Eternal Conscious Space Model',
           'L{0.18} L{0.25} L{0.27} L{0.24}',
-          ['Axis', 'Standard Hard Problem', 'Compression Framework', 'Philosophical Gain'],
+          ['Axis', 'Standard View', 'Eternal Conscious Space', 'Philosophical Gain'],
           TABLE_M1_CATEGORY_COMPARISON.map((r) => [r.axis, r.standardHardProblem, r.compressionFramework, r.philosophicalGain])
         ),
         ''
@@ -711,9 +712,9 @@ export function buildMindCompressionLatex(): string {
     } else if (ch.number === 5) {
       lines.push(
         makeTexLongTable(
-          'Table 5.1: Classical Soul Substance vs. Localized Compression Locus',
+          'Table 5.1: Brain-Generator / Isolated Ghost vs. Body-Independent Eternal I',
           'L{0.22} L{0.35} L{0.37}',
-          ['Dimension', 'Classical Soul', 'Localized Compression Locus'],
+          ['Dimension', 'Brain-Generator / Ghost View', 'Eternal I and Somatic Aperture'],
           TABLE_M3_SOUL_VS_LOCUS.map((r) => [r.dimension, r.classicalSoul, r.localizedLocus])
         ),
         ''
@@ -730,9 +731,9 @@ export function buildMindCompressionLatex(): string {
       );
       lines.push(
         makeTexLongTable(
-          'Table 6.2: Comparative Matrix -- Thermodynamic Compression vs. Rival Consciousness Theories',
+          'Table 6.2: Comparative Matrix -- Eternal Conscious Space vs. Rival Consciousness Theories',
           'L{0.20} L{0.25} L{0.25} L{0.24}',
-          ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Compression Resolution'],
+          ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Eternal-Space Resolution'],
           TABLE_M5_THEORY_COMPARISON.map((r) => [r.theory, r.coreMechanism, r.keyLimitation, r.compressionResolution])
         ),
         ''
@@ -780,13 +781,13 @@ function triggerDownload(filename: string, content: string, mime: string) {
 }
 
 export function downloadMindCompressionHtml(): void {
-  triggerDownload('Paper_17_Consciousness_Thermodynamic_Compression.html', buildMindCompressionSelfContainedHtml(), 'text/html;charset=utf-8');
+  triggerDownload('Paper_17_Eternal_Conscious_Space.html', buildMindCompressionSelfContainedHtml(), 'text/html;charset=utf-8');
 }
 
 export function downloadMindCompressionLatex(): void {
-  triggerDownload('Paper_17_Consciousness_Thermodynamic_Compression.tex', buildMindCompressionLatex(), 'application/x-tex;charset=utf-8');
+  triggerDownload('Paper_17_Eternal_Conscious_Space.tex', buildMindCompressionLatex(), 'application/x-tex;charset=utf-8');
 }
 
 export function downloadMindCompressionMarkdown(): void {
-  triggerDownload('Paper_17_Consciousness_Thermodynamic_Compression.md', buildMindCompressionMarkdown(), 'text/markdown;charset=utf-8');
+  triggerDownload('Paper_17_Eternal_Conscious_Space.md', buildMindCompressionMarkdown(), 'text/markdown;charset=utf-8');
 }

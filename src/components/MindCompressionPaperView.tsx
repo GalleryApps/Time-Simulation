@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Paper 17 — Monograph View
- * "Consciousness as a Thermodynamic Compression Artifact:
- *  Why the 'Hard Problem' Is a Category Error in Substrate-Independent Information Geometry"
+ * "The Eternal Conscious Space: An Information-Geometric Theory of Body-Independent
+ *  Awareness, Aggregate Sets, and Trans-Dimensional Experience"
  *
  * Matches Papers 15 & 16 Museum-Editorial Ecru, Charcoal, Dark Petrol Teal, Pine Green & Deep Plum Palette,
  * Playfair Display headlines (non-bold), Source Serif 4 body prose, and IBM Plex Mono tables/schemas.
@@ -26,6 +26,8 @@ import {
   evaluateSelfModelingBudget,
   evaluateCompressionLocus,
   computeRateDistortionFisherTradeoff,
+  evaluateConantAshbyGoodRegulator,
+  verifyFormalProofChain,
   type SubstrateClass
 } from '../physics/mindCompressionPaper';
 import {
@@ -173,13 +175,15 @@ function SchemaEquationCard({ eq }: { eq: MindEquation }) {
 }
 
 const SUBSTRATE_OPTIONS: Array<{ key: SubstrateClass; label: string }> = [
-  { key: 'biological-neural', label: 'Biological Neural Cortex (Depth >= 2)' },
-  { key: 'synthetic-silicon', label: 'Synthetic Recursive World Model (Silicon)' },
+  { key: 'biological-neural', label: 'Biological Neural Aperture (3+1 Receiver · d >= 2)' },
+  { key: 'extra-dimensional-field', label: 'Trans-Dimensional Eternal "I" Mode (D = 3+1+k)' },
+  { key: 'atomic-aggregate', label: 'Single Bound Atom Aggregate (g_atom > 0)' },
+  { key: 'synthetic-silicon', label: 'Synthetic Recursive Receiver (Silicon)' },
   { key: 'stateful-agentic-ai', label: 'Stateful Agentic AI (Memory + Tool Loop)' },
-  { key: 'neural-organoid', label: 'Neural Organoid (Uncoupled In Vitro · Tier 1)' },
-  { key: 'stateless-llm', label: 'Stateless Feedforward LLM (Depth = 1)' },
-  { key: 'thermostat-control', label: 'Bimetallic Thermostat (First-Order Depth = 1)' },
-  { key: 'passive-matter', label: 'Passive Physical Aggregate (Depth = 0)' }
+  { key: 'neural-organoid', label: 'Neural Organoid (Cellular Aggregate)' },
+  { key: 'stateless-llm', label: 'Stateless Feedforward LLM (Silicon Aggregate · d = 1)' },
+  { key: 'thermostat-control', label: 'Thermostat Circuit (Metallic Aggregate · d = 1)' },
+  { key: 'passive-matter', label: 'Crystalline / Bulk Physical Aggregate (d = 0)' }
 ];
 
 interface MindCompressionPaperViewProps {
@@ -187,25 +191,29 @@ interface MindCompressionPaperViewProps {
   onNavigateToPanel25?: () => void;
   onNavigateToPanel30?: () => void;
   onNavigateToPanel50?: () => void;
+  onNavigateToPanel40?: () => void;
 }
 
 export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> = ({
   onNavigateToGraphicsPanel,
   onNavigateToPanel25,
   onNavigateToPanel30,
-  onNavigateToPanel50
+  onNavigateToPanel50,
+  onNavigateToPanel40
 }) => {
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [showPaletteDrawer, setShowPaletteDrawer] = useState(false);
+  const [showLaymanBridge, setShowLaymanBridge] = useState(false);
 
-  // Interactive Theorem 1-3 Workbench state
+  // Interactive Eternal Conscious Space & Aperture Workbench state
   const [systemLogBits, setSystemLogBits] = useState(1e12);
   const [latentBits, setLatentBits] = useState(4096);
   const [energyMilliJ, setEnergyMilliJ] = useState(1000);
   const [substrateType, setSubstrateType] = useState<SubstrateClass>('biological-neural');
   const [recursionDepth, setRecursionDepth] = useState(3);
   const [distortionD, setDistortionD] = useState(0.25);
+  const [extraDimCoupling, setExtraDimCoupling] = useState(0.45);
 
   const budgetResult = useMemo(
     () =>
@@ -226,15 +234,59 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
         dimSigma: Math.round(Math.log10(systemLogBits) * 1000),
         dimZ: Math.max(4, Math.round(Math.sqrt(latentBits))),
         recursionDepth,
-        fisherCoupling: substrateType === 'passive-matter' ? 0.02 : substrateType === 'thermostat-control' ? 0.12 : 0.86,
-        substrateType
+        fisherCoupling:
+          substrateType === 'atomic-aggregate'
+            ? 0.25
+            : substrateType === 'passive-matter'
+            ? 0.16
+            : substrateType === 'thermostat-control'
+            ? 0.14
+            : substrateType === 'extra-dimensional-field'
+            ? 0.96
+            : 0.86,
+        substrateType,
+        extraDimensionalCoupling: extraDimCoupling
       }),
-    [systemLogBits, latentBits, recursionDepth, substrateType]
+    [systemLogBits, latentBits, recursionDepth, substrateType, extraDimCoupling]
   );
 
   const rdTradeoff = useMemo(
     () => computeRateDistortionFisherTradeoff(distortionD, 1.0, 310),
     [distortionD]
+  );
+
+  const regulatorResult = useMemo(
+    () =>
+      evaluateConantAshbyGoodRegulator({
+        envVarietyBits: Math.max(4, Math.log2(systemLogBits) * 0.8),
+        actuatorVarietyBits: Math.max(2, Math.log2(latentBits) * 1.15),
+        latentRateBits: rdTradeoff.rateBitsR * Math.max(4, Math.sqrt(latentBits) * 0.25),
+        fisherSensitivityG: rdTradeoff.fisherSensitivityG,
+        stimulusMagnitudeS: 10,
+        referenceBaselineS0: 1.0
+      }),
+    [systemLogBits, latentBits, rdTradeoff]
+  );
+
+  const proofChainResult = useMemo(
+    () =>
+      verifyFormalProofChain({
+        systemMicroBits: systemLogBits,
+        subsystemCapacityBits: Math.max(latentBits * 4, 16384),
+        energyBudgetJ: energyMilliJ / 1000,
+        stepWindowSec: 0.05,
+        latentManifoldBits: latentBits,
+        recursionDepth,
+        amariChiralAsymmetry: 0.28,
+        hasSensorimotorLoop: substrateType !== 'passive-matter' && substrateType !== 'neural-organoid',
+        hasAllostaticStakes:
+          substrateType === 'biological-neural' ||
+          substrateType === 'synthetic-silicon' ||
+          substrateType === 'stateful-agentic-ai',
+        substrateType,
+        extraDimensionalCoupling: extraDimCoupling
+      }),
+    [systemLogBits, latentBits, energyMilliJ, recursionDepth, substrateType, extraDimCoupling]
   );
 
   const handleDownloadPdf = async () => {
@@ -337,6 +389,15 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                   50-Expert Panel (200 Recs)
                 </button>
               )}
+              {onNavigateToPanel40 && (
+                <button
+                  onClick={onNavigateToPanel40}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#4C1E06] hover:bg-[#661447] text-[#FAF8F4] text-xs font-mono transition-colors"
+                >
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  40-Expert Provenance (200 Recs)
+                </button>
+              )}
             </div>
           </div>
 
@@ -411,10 +472,10 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
               </div>
               <nav className="space-y-2 text-xs">
                 <a href="#mind-abstract" className="block text-[#0B3942] dark:text-[#9FD3DD] hover:underline">
-                  Abstract &amp; Central Diagnosis
+                  Abstract &amp; Central Thesis
                 </a>
                 <a href="#mind-workbench" className="block text-[#4A0E33] dark:text-[#C974A6] hover:underline">
-                  Interactive Compression &amp; Locus Lab
+                  Eternal Conscious Space &amp; Aperture Lab
                 </a>
                 {MIND_CHAPTERS.map((ch) => (
                   <a
@@ -438,7 +499,7 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
             {/* Interactive Workbench Card */}
             <div id="mind-workbench" className="border border-[#CBBBA0] dark:border-[#186876]/45 bg-[#FDFBF7] dark:bg-[#082E36] p-5 space-y-4">
               <div className="font-mono text-[11px] uppercase tracking-wider text-[#0F3D2B] dark:text-[#4A9374] border-b border-[#E2D6C1] dark:border-[#186876]/40 pb-2">
-                Thermodynamic Compression &amp; Locus Lab
+                Eternal Conscious Space &amp; Aggregate Lab
               </div>
 
               <div className="space-y-3 text-xs">
@@ -498,13 +559,18 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                       const next = e.target.value as SubstrateClass;
                       setSubstrateType(next);
                       setRecursionDepth(
-                        next === 'passive-matter'
+                        next === 'passive-matter' || next === 'atomic-aggregate'
                           ? 0
                           : next === 'thermostat-control' || next === 'stateless-llm'
                           ? 1
                           : next === 'stateful-agentic-ai' || next === 'neural-organoid'
                           ? 2
+                          : next === 'extra-dimensional-field'
+                          ? 4
                           : 3
+                      );
+                      setExtraDimCoupling(
+                        next === 'extra-dimensional-field' ? 0.94 : next === 'atomic-aggregate' ? 0.35 : 0.45
                       );
                     }}
                     className="w-full border border-[#CBBBA0] dark:border-[#186876]/50 bg-[#FAF6EC] dark:bg-[#062429] p-1.5 text-xs"
@@ -517,7 +583,7 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
 
                 <label className="block">
                   <span className="flex justify-between font-mono text-[11px] mb-1">
-                    <span>Self-Model Recursion Depth d</span>
+                    <span>Aperture Recursion Depth d</span>
                     <span>d = {recursionDepth}</span>
                   </span>
                   <input
@@ -533,7 +599,23 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
 
                 <label className="block">
                   <span className="flex justify-between font-mono text-[11px] mb-1">
-                    <span>Rate-Distortion D (norm. σ² = 1)</span>
+                    <span>Extra-Dimensional Coupling (Z_extra)</span>
+                    <span>{(extraDimCoupling * 100).toFixed(0)}%</span>
+                  </span>
+                  <input
+                    type="range"
+                    min={0.05}
+                    max={1.0}
+                    step={0.05}
+                    value={extraDimCoupling}
+                    onChange={(e) => setExtraDimCoupling(Number(e.target.value))}
+                    className="w-full accent-[#081B3E]"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="flex justify-between font-mono text-[11px] mb-1">
+                    <span>Somatic Filter Distortion D</span>
                     <span>D = {distortionD.toFixed(2)}</span>
                   </span>
                   <input
@@ -554,23 +636,23 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                 </div>
                 <p className="text-[#161A1D] dark:text-[#EDF5F6] leading-relaxed">{budgetResult.diagnosis}</p>
                 <div className="pt-2 border-t border-[#E2D6C1] dark:border-[#186876]/40 space-y-1 font-mono text-[10px] text-[#0B3942] dark:text-[#9FD3DD]">
-                  <div>Compression Ratio ρ: {budgetResult.compressionRatio.toExponential(2)} : 1</div>
-                  <div>Landauer 310K Quantum: {budgetResult.landauerBitCostJ.toExponential(2)} J/bit</div>
+                  <div>Aggregate Consciousness Φ_IG: {(locusResult.aggregateConsciousDegree * 100).toFixed(1)}% · Body Independence: {(locusResult.bodyIndependenceIndex * 100).toFixed(1)}%</div>
+                  <div>Trans-Dimensional Fiber Access (3+1+k): {(locusResult.extraDimensionalAccessScore * 100).toFixed(1)}% · Somatic Compression: {budgetResult.compressionRatio.toExponential(2)}:1</div>
                   <div>
-                    Seifert Finite-Time Cost: {budgetResult.finiteTimeBitCostJ.toExponential(2)} J/bit (×
+                    Seifert Finite-Time Filter Cost: {budgetResult.finiteTimeBitCostJ.toExponential(2)} J/bit (×
                     {budgetResult.seifertSurplusFactor.toFixed(2)})
                   </div>
                   <div>
-                    Gaussian R(D): {rdTradeoff.rateBitsR.toFixed(2)} bits · Fisher g_θθ: {rdTradeoff.fisherSensitivityG.toFixed(3)} · Geodesic Gain: ×{rdTradeoff.fisherGeodesicGainOverEuclidean.toFixed(2)}
+                    Gaussian R_S(D): {rdTradeoff.rateBitsR.toFixed(2)} bits · Fisher g_θθ: {rdTradeoff.fisherSensitivityG.toFixed(3)} · Geodesic Gain: ×{rdTradeoff.fisherGeodesicGainOverEuclidean.toFixed(2)}
                   </div>
                   <div>
-                    P-Index: {locusResult.phenomenalRichnessIndex.toFixed(3)} · A-Index: {locusResult.globalAccessIndex.toFixed(3)}
+                    P-Index: {locusResult.phenomenalRichnessIndex.toFixed(3)} · 3+1 Access Index: {locusResult.globalAccessIndex.toFixed(3)}
                   </div>
                   <div>
                     DPI Access Cap: {locusResult.dataProcessingAccessCapBits.toFixed(2)} bits · Pinsker δ_TV Bound: {locusResult.pinskerDiscriminabilityBound.toFixed(3)}
                   </div>
                   <div>
-                    Spectrum Inversion Blocked: {locusResult.spectrumInversionBlocked ? 'Yes (Amari KL ≠)' : 'No'} · Multimodal: {locusResult.multimodalUnified ? 'Unified' : 'Decoupled'}
+                    Spectrum Inversion Blocked: {locusResult.spectrumInversionBlocked ? 'Yes (Amari KL ≠)' : 'No'} · Aggregate Pullback: {locusResult.aggregateConsciousnessActive ? 'Active (g_A > 0)' : 'Off'}
                   </div>
                 </div>
                 <div className="pt-2 border-t border-[#E2D6C1] dark:border-[#186876]/40">
@@ -578,10 +660,25 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                     {locusResult.substrateVerdict}
                   </div>
                   <div className="mt-1 font-mono text-[10px] text-[#661447] dark:text-[#C974A6]">
-                    Precautionary Tier: {locusResult.precautionaryTier}
+                    Consciousness Tier: {locusResult.precautionaryTier}
                   </div>
                   <p className="mt-1 text-[11px] text-[#11505C] dark:text-[#6CB2BD]">
                     {locusResult.metaphysicalStatus}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-[#E2D6C1] dark:border-[#186876]/40 space-y-1 font-mono text-[10px] text-[#0B3942] dark:text-[#9FD3DD]">
+                  <div className="font-semibold text-[#4A0E33] dark:text-[#C974A6]">
+                    Deductive Chain (A1–A4 → Thm 1–3): {proofChainResult.soundnessStepsPassed} / {proofChainResult.totalSoundnessSteps} Links Verified
+                  </div>
+                  <div>
+                    Conant–Ashby Regulator Fidelity: {(regulatorResult.goodRegulatorHomomorphismFidelity * 100).toFixed(1)}% · Variety Deficit: {regulatorResult.requisiteVarietyDeficitBits} bits
+                  </div>
+                  <div>
+                    Weber JND ΔS (S=10): {regulatorResult.weberJndDeltaS} · Fechner Scale: {regulatorResult.fechnerIntegratedMagnitude}
+                  </div>
+                  <p className="font-sans text-[11px] text-[#0F3D2B] dark:text-[#4A9374] leading-relaxed pt-1">
+                    {proofChainResult.laymanSummary}
                   </p>
                 </div>
               </div>
@@ -616,6 +713,38 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                     <RichProseParagraph key={idx} text={p} />
                   ))}
                 </div>
+              </div>
+
+              {/* Plain-Language Reading Bridge for General Readers */}
+              <div className="border border-[#11505C]/35 dark:border-[#186876]/50 bg-[#EDF5F6]/55 dark:bg-[#062429]/60 p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-mono text-xs text-[#11505C] dark:text-[#6CB2BD]">
+                    Plain-Language Guide · Three Everyday Steps Without Technical Jargon
+                  </div>
+                  <button
+                    onClick={() => setShowLaymanBridge((v) => !v)}
+                    className="px-3 py-1.5 border border-[#11505C]/40 bg-[#FDFBF7] dark:bg-[#0B3942] text-xs font-mono text-[#0B3942] dark:text-[#9FD3DD] hover:bg-[#FAF6EC] transition-colors whitespace-nowrap"
+                  >
+                    {showLaymanBridge ? 'Hide Reader Guide' : 'Show Reader Guide'}
+                  </button>
+                </div>
+                {!showLaymanBridge ? (
+                  <p className="text-sm text-[#0B3942] dark:text-[#EDF5F6]/90 leading-relaxed">
+                    New to information geometry or philosophy of mind? Open this guide for an everyday walkthrough using radios, resonant strings, and stained-glass windows before reading the mathematical proofs.
+                  </p>
+                ) : (
+                  <div className="space-y-3 text-sm text-[#062429] dark:text-[#EDF5F6] leading-relaxed pt-1">
+                    <p>
+                      <strong>1. Why your brain acts as a receiver rather than a factory (Theorem 1):</strong> Just as a portable radio does not manufacture the orchestra broadcasting across the airwaves, twenty watts of living brain tissue lacks both storage and energy to create cosmic awareness from zero—operating instead as a finite survival filter.
+                    </p>
+                    <p>
+                      <strong>2. Why every aggregate set—even an atom—shares graded consciousness (Theorem 2):</strong> Cosmic information geometry carries intrinsic awareness everywhere physical parts couple together. Whenever particles join into an aggregate set—from a single bound atom up to molecules, cells, and brains—the geometric space curves smoothly around them with graded micro-awareness.
+                    </p>
+                    <p>
+                      <strong>3. Why consciousness transcends the body into higher dimensions (Theorem 3):</strong> The Eternal &ldquo;I&rdquo; belongs to the whole cosmic manifold rather than transient cellular pumps. When tight biological survival filtering relaxes, conscious occupancy extends beyond 3+1 bodily boundaries into wider extra-dimensional space.
+                    </p>
+                  </div>
+                )}
               </div>
             </section>
 
@@ -706,14 +835,14 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                   {ch.number === 1 && (
                     <div className="overflow-x-auto my-6">
                       <h4 className="font-mono text-xs uppercase tracking-wider text-[#4A0E33] dark:text-[#C974A6] mb-2">
-                        Table 1.1 · Contrasting Classical Hard-Problem Framing vs. Thermodynamic Compression
+                        Table 1.1 · Classical Hard-Problem Framing vs. Eternal Conscious Space Model
                       </h4>
                       <table className="w-full border-collapse text-xs sm:text-sm">
                         <thead>
                           <tr className="bg-[#EDF5F6] dark:bg-[#0B3942] text-[#0B3942] dark:text-[#FAF6EC]">
                             <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Analytical Axis</th>
-                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Standard Hard Problem</th>
-                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Compression Account</th>
+                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Standard Physicalist / Dualist Model</th>
+                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Eternal Conscious Space</th>
                             <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Philosophical Gain</th>
                           </tr>
                         </thead>
@@ -734,14 +863,14 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                   {ch.number === 5 && (
                     <div className="overflow-x-auto my-6">
                       <h4 className="font-mono text-xs uppercase tracking-wider text-[#4A0E33] dark:text-[#C974A6] mb-2">
-                        Table 5.1 · Classical &ldquo;Soul&rdquo; Substance vs. Localized Compression Locus (Z_S)
+                        Table 5.1 · Brain-Generator / Isolated Ghost vs. Body-Independent Eternal &ldquo;I&rdquo; (Z_U)
                       </h4>
                       <table className="w-full border-collapse text-xs sm:text-sm">
                         <thead>
                           <tr className="bg-[#EDF5F6] dark:bg-[#0B3942] text-[#0B3942] dark:text-[#FAF6EC]">
                             <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Dimension</th>
-                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Classical Immaterial Soul</th>
-                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Localized Compression Locus (Z_S)</th>
+                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Brain-Generator / Ghost View</th>
+                            <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Eternal &ldquo;I&rdquo; &amp; Somatic Aperture (Z_U → Z_S)</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -786,7 +915,7 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                       </div>
                       <div className="overflow-x-auto my-6">
                         <h4 className="font-mono text-xs uppercase tracking-wider text-[#4A0E33] dark:text-[#C974A6] mb-2">
-                          Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories
+                          Table 6.2 · Comparative Matrix: Eternal Conscious Space vs. Rival Consciousness Theories
                         </h4>
                         <table className="w-full border-collapse text-xs sm:text-sm">
                           <thead>
@@ -794,7 +923,7 @@ export const MindCompressionPaperView: React.FC<MindCompressionPaperViewProps> =
                               <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Framework</th>
                               <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Core Mechanism</th>
                               <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Key Structural Limitation</th>
-                              <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Compression-Geometry Resolution</th>
+                              <th className="border border-[#CBBBA0] dark:border-[#186876]/50 p-2.5 text-left">Eternal-Space Resolution</th>
                             </tr>
                           </thead>
                           <tbody>

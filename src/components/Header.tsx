@@ -60,6 +60,10 @@ export const Header: React.FC<HeaderProps> = ({
     {
       label: 'Adversarial Stress-Tests',
       items: [
+        { id: 'mind-panel-50', name: '50-Expert Adversarial Panel · Paper 17 (200 Recs)', badge: '1,000 pts' },
+        { id: 'mind-panel-30', name: '30-Expert Stress Test · Paper 17 (200 Recs)', badge: '200 Recs' },
+        { id: 'mind-panel-25', name: '25-Expert Panel · Paper 17 (100 Recs)', badge: '100 Recs' },
+        { id: 'mind-graphics-panel-20', name: '20-Expert Graphics Panel · Paper 17 (30 Plates)', badge: '30 Plates' },
         { id: 'h11-panel-200', name: '200-Expert Panel · Paper 11 (H11)', badge: '200 Recs' },
         { id: 'h13-panel-150', name: '200-Expert Panel · Paper 13 (H13)', badge: '200 Recs' },
         { id: 'p14-panel-200', name: '200-Expert Panel · Paper 14 (Clock)', badge: '200 Recs' },
@@ -137,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className="flex items-center gap-1.5 hover:text-[#081026] dark:hover:text-[#FDFBF7] transition-colors whitespace-nowrap shrink-0 font-medium py-1"
             >
-              <span>Explore All 26 Modules</span>
+              <span>Explore All 30 Modules</span>
               <span className="text-[10px] transform transition-transform" style={{ transform: dropdownOpen ? 'rotate(180deg)' : 'none' }}>▼</span>
             </button>
 
@@ -246,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({
                   Navigation &amp; Research Modules
                 </h3>
                 <p className="text-xs text-[#64748B] dark:text-[#94B2F5]">
-                  Select from 26 specialized quantum gravity modules
+                  Select from 30 specialized quantum gravity &amp; philosophy modules
                 </p>
               </div>
               <button

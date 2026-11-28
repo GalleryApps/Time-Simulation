@@ -353,6 +353,9 @@ export function formatSvgMathMarkup(svgMarkup: string): string {
   return svgMarkup.replace(
     /<text([^>]*)>([\s\S]*?)<\/text>/g,
     (_full, attrs: string, inner: string) => {
+      if (/<(?:textPath|tspan)\b/i.test(inner)) {
+        return `<text${attrs}>${inner}</text>`;
+      }
       const sizeMatch = attrs.match(/font-size="([0-9.]+)"/);
       const baseSize = sizeMatch ? Number(sizeMatch[1]) : 12;
       const unescaped = decodeHtmlEntities(inner);

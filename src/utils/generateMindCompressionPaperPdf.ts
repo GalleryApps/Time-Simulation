@@ -23,13 +23,10 @@ import {
   TABLE_M2_PUZZLE_DISSOLUTION,
   TABLE_M3_SOUL_VS_LOCUS,
   TABLE_M4_FALSIFICATION_MATRIX,
+  TABLE_M5_THEORY_COMPARISON,
   MIND_CHAPTERS,
   MIND_APPENDICES,
-  MIND_SYMBOL_GLOSSARY,
-  MIND_GLOSSARY,
   MIND_REFERENCES,
-  MIND_INDEX_OF_NAMES,
-  MIND_INDEX_OF_CONCEPTS,
   type MindEquation
 } from '../types/mindCompressionPaperData';
 import {
@@ -168,6 +165,7 @@ function verifyRegisteredFonts(doc: jsPDF): boolean {
 
 function bmpSafe(raw: string): string {
   const step1 = pdfBmpSafeUnicode(raw)
+    .replace(/∃\u0338/g, '∄')
     .replace(/𝐱/g, 'x')
     .replace(/𝐲/g, 'y')
     .replace(/↪/g, '->')
@@ -825,28 +823,6 @@ function createPdfContext(doc: jsPDF, hasUnicodeFonts: boolean) {
     y += gapAfter;
   };
 
-  const drawPullQuote = (quote: string) => {
-    const qLines = wrapMixedLines(quote, contentW - 14, false, 10.6, 'serif', 'italic');
-    ensureSpace(qLines.length * 5.3 + 12);
-    y += 2;
-    doc.setDrawColor(...ECRU_RULE);
-    doc.setLineWidth(0.32);
-    doc.line(marginX, y, marginX + contentW, y);
-    y += 5.5;
-    doc.setTextColor(...MAGENTA_CORE);
-    for (const l of qLines) {
-      const lw = measureSpansWidth(l.spans, false, 'serif', 'italic');
-      const cx = marginX + Math.max(4, Math.min(contentW - lw - 4, (contentW - lw) / 2));
-      drawStyledSpans(l.spans, cx, y, false, 'serif', 'italic');
-      y += 5.3;
-    }
-    y += 1.5;
-    doc.setDrawColor(...ECRU_RULE);
-    doc.setLineWidth(0.32);
-    doc.line(marginX, y, marginX + contentW, y);
-    y += 6.0;
-  };
-
   const drawEquationBox = (eq: MindEquation) => {
     const cap = `Schema ${eq.label} — ${eq.caption}`;
     const eqInnerW = contentW - 14;
@@ -1184,7 +1160,6 @@ function createPdfContext(doc: jsPDF, hasUnicodeFonts: boolean) {
     drawMathInlineText,
     drawFormattedParagraph,
     drawHeading,
-    drawPullQuote,
     drawEquationBox,
     drawCalloutBox,
     drawTable,
@@ -1325,29 +1300,14 @@ export async function buildMindCompressionPdfDocument(
   tocEntries.push({ label: 'Table of Contents', page: tocPages[0], indent: 0 });
   ctx.addEcruPage();
 
-  // List of Plates front-matter index
-  ctx.drawHeading('List of Full-Page Illustrations (Plates I–XXX)', 1, true, 0, false);
-  for (const pl of MIND_PLATES_META) {
-    ctx.drawMathInlineText(
-      `${pl.plateNumber} (Chapter ${pl.anchorChapter} ${pl.anchorSection} · ${pl.shadeName} ${pl.bgHex}): ${pl.title}`,
-      marginX + 2,
-      contentW - 2,
-      7.6,
-      3.45,
-      TEAL_INK
-    );
-    ctx.addY(0.25);
-  }
-
   // Chapters 1..8
   for (const ch of MIND_CHAPTERS) {
     ctx.startFreshEcruPage();
     ctx.drawHeading(`Chapter ${ch.number}: ${ch.title}`, 1, true, 0, false);
-    ctx.drawMathInlineText(ch.epigraph, marginX + 4, contentW - 8, 10.3, 5.2, TEAL_PETROL, false, true, 'serif', 'italic');
-    ctx.addY(2.4);
-    ctx.drawPullQuote(ch.pullQuote);
-    ctx.drawMathInlineText(ch.leadSummary, marginX, contentW, 10.8, 5.6, PINE_CORE, false, true, 'serif', 'italic');
-    ctx.addY(4.0);
+    if (ch.epigraph) {
+      ctx.drawMathInlineText(ch.epigraph, marginX + 4, contentW - 8, 10.3, 5.2, TEAL_PETROL, false, true, 'serif', 'italic');
+      ctx.addY(3.6);
+    }
 
     for (const introPara of ch.chapterIntro) {
       ctx.drawFormattedParagraph(introPara, marginX, contentW, 11.0, 5.9, CHARCOAL_INK, true);
@@ -1422,6 +1382,14 @@ export async function buildMindCompressionPdfDocument(
         7.5,
         3.9
       );
+      ctx.drawTable(
+        'Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories',
+        ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Compression-Geometry Resolution'],
+        [34, 44, 44, 44],
+        TABLE_M5_THEORY_COMPARISON.map((r) => [r.theory, r.coreMechanism, r.keyLimitation, r.compressionResolution]),
+        7.4,
+        3.85
+      );
     } else if (ch.number === 8) {
       ctx.drawTable(
         'Table 8.1 · Popperian Falsification Conditions (FC1–FC4) & Test Paradigms',
@@ -1463,40 +1431,15 @@ export async function buildMindCompressionPdfDocument(
     }
   }
 
-  // Glossary & Symbols
-  ctx.drawHeading('Glossary', 1, true, 0, true);
-  ctx.drawTable(
-    'Philosophical & Information-Geometric Lexicon',
-    ['Term', 'Definition'],
-    [50, 116],
-    MIND_GLOSSARY.map((g) => [g.acronym ? `${g.term} (${g.acronym})` : g.term, g.definition])
-  );
-  ctx.drawHeading('Formal Symbols & Operators', 2, true, 1, false, 44);
-  ctx.drawTable(
-    'Table G.1 · Formal Mathematical Symbols',
-    ['Symbol', 'Concept', 'Domain', 'Definition'],
-    [32, 34, 32, 68],
-    MIND_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition]),
-    7.8,
-    4.0
-  );
-
   // References
   ctx.drawHeading('References', 1, true, 0, true);
   for (const ref of MIND_REFERENCES) {
-    const refStr = `[${ref.id}] (${ref.group}) ${ref.citation}`;
+    const refStr = `[${ref.id}] ${ref.citation}`;
     const refLines = ctx.wrapMixedLines(refStr, contentW, false, 9.8, 'serif');
     ctx.ensureSpace(refLines.length * 5.0 + 2);
     ctx.drawMathInlineText(refStr, marginX, contentW, 9.8, 5.0, TEAL_INK, false, true);
     ctx.addY(1.8);
   }
-
-  // Back-Matter Indexes
-  ctx.drawHeading('Index of Names', 1, true, 0, true);
-  ctx.drawTable('Index of Cited Authors', ['Author', 'Sections'], [114, 52], MIND_INDEX_OF_NAMES.map((it) => [it.entry, it.sections]), 7.6, 3.65);
-
-  ctx.drawHeading('Index of Concepts', 1, true, 0, true);
-  ctx.drawTable('Index of Concepts & Theorems', ['Concept / Theorem', 'Sections'], [114, 52], MIND_INDEX_OF_CONCEPTS.map((it) => [it.entry, it.sections]), 7.6, 3.65);
 
   // Populate Reserved TOC and prune excess trailing TOC pages
   let simTocIdx = 0;

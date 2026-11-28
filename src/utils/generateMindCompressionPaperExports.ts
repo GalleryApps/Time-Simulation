@@ -15,13 +15,10 @@ import {
   TABLE_M2_PUZZLE_DISSOLUTION,
   TABLE_M3_SOUL_VS_LOCUS,
   TABLE_M4_FALSIFICATION_MATRIX,
+  TABLE_M5_THEORY_COMPARISON,
   MIND_CHAPTERS,
   MIND_APPENDICES,
-  MIND_SYMBOL_GLOSSARY,
-  MIND_GLOSSARY,
   MIND_REFERENCES,
-  MIND_INDEX_OF_NAMES,
-  MIND_INDEX_OF_CONCEPTS,
   type MindEquation,
   type MindTheoremBox,
   type MindWorkedExample
@@ -134,6 +131,11 @@ function renderHtmlChapterTable(chapterNum: number): string {
       <table>
         <thead><tr><th>Puzzle</th><th>Classical Premise</th><th>Category Error</th><th>Dissolution Under Theorems 1–3</th></tr></thead>
         <tbody>${TABLE_M2_PUZZLE_DISSOLUTION.map((r) => `<tr><td>${escapeHtml(r.puzzle)}</td><td>${escapeHtml(r.classicalPremise)}</td><td>${escapeHtml(r.categoryError)}</td><td>${escapeHtml(r.dissolution)}</td></tr>`).join('')}</tbody>
+      </table>
+      <h3>Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories</h3>
+      <table>
+        <thead><tr><th>Framework</th><th>Core Mechanism</th><th>Key Structural Limitation</th><th>Compression-Geometry Resolution</th></tr></thead>
+        <tbody>${TABLE_M5_THEORY_COMPARISON.map((r) => `<tr><td>${escapeHtml(r.theory)}</td><td>${escapeHtml(r.coreMechanism)}</td><td>${escapeHtml(r.keyLimitation)}</td><td>${escapeHtml(r.compressionResolution)}</td></tr>`).join('')}</tbody>
       </table>`;
   }
   if (chapterNum === 8) {
@@ -161,9 +163,7 @@ export function buildMindCompressionSelfContainedHtml(): string {
     return `
       <section class="chapter">
         <h2>Chapter ${ch.number}: ${escapeHtml(ch.title)}</h2>
-        <p class="epigraph">${escapeHtml(ch.epigraph)}</p>
-        <blockquote class="pull-quote">${escapeHtml(ch.pullQuote)}</blockquote>
-        <p class="lead">${escapeHtml(ch.leadSummary)}</p>
+        ${ch.epigraph ? `<blockquote class="epigraph">${escapeHtml(ch.epigraph)}</blockquote>` : ''}
         ${ch.chapterIntro.length ? `<div class="chapter-intro">${ch.chapterIntro.map((p) => renderHtmlRichParagraph(p)).join('')}</div>` : ''}
         ${ch.subsections
           .map(
@@ -238,21 +238,66 @@ export function buildMindCompressionSelfContainedHtml(): string {
   ${chaptersHtml}
   <h2>Appendix A: Formal Proofs and Mathematical Definitions</h2>
   ${MIND_APPENDICES.map((a) => `<h3>Appendix ${escapeHtml(a.letter)}: ${escapeHtml(a.title)}</h3><p><em>${escapeHtml(a.summary)}</em></p>${a.paragraphs.map(renderHtmlRichParagraph).join('')}${a.equations.map(renderHtmlEquation).join('')}`).join('\n')}
-  <h2>Symbol Glossary</h2>
-  <table>
-    <thead><tr><th>Symbol</th><th>Concept</th><th>Domain</th><th>Definition</th></tr></thead>
-    <tbody>${MIND_SYMBOL_GLOSSARY.map((s) => `<tr><td><code>${escapeHtml(s.symbol)}</code></td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.domain)}</td><td>${escapeHtml(s.definition)}</td></tr>`).join('')}</tbody>
-  </table>
-  <h2>Glossary</h2>
-  ${MIND_GLOSSARY.map((g) => `<p><strong>${escapeHtml(g.term)}${g.acronym ? ` (${escapeHtml(g.acronym)})` : ''}:</strong> ${escapeHtml(g.definition)}</p>`).join('\n')}
   <h2>References</h2>
-  <ol>${MIND_REFERENCES.map((r) => `<li>[${escapeHtml(r.group)}] ${escapeHtml(r.citation)}</li>`).join('')}</ol>
-  <h2>Index of Names &amp; Concepts</h2>
-  <p><strong>Names:</strong> ${MIND_INDEX_OF_NAMES.map((n) => `${escapeHtml(n.entry)} (${escapeHtml(n.sections)})`).join('; ')}</p>
-  <p><strong>Concepts:</strong> ${MIND_INDEX_OF_CONCEPTS.map((c) => `${escapeHtml(c.entry)} (${escapeHtml(c.sections)})`).join('; ')}</p>
+  <ol>${MIND_REFERENCES.map((r) => `<li>${escapeHtml(r.citation)}</li>`).join('')}</ol>
 </main>
 </body>
 </html>`;
+}
+
+function escapeMdCell(raw: string): string {
+  return raw.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+}
+
+function makeMdTable(title: string, headers: string[], rows: string[][]): string[] {
+  const sep = headers.map(() => '---').join(' | ');
+  return [
+    `#### ${title}`,
+    '',
+    `| ${headers.map(escapeMdCell).join(' | ')} |`,
+    `| ${sep} |`,
+    ...rows.map((r) => `| ${r.map(escapeMdCell).join(' | ')} |`),
+    ''
+  ];
+}
+
+function renderMarkdownChapterTables(chapterNum: number): string[] {
+  if (chapterNum === 1) {
+    return makeMdTable(
+      'Table 1.1 · Contrasting Classical Hard-Problem Framing vs. Thermodynamic Compression',
+      ['Analytical Axis', 'Standard Hard-Problem Assumption', 'Compression-Geometry Account', 'Philosophical Gain'],
+      TABLE_M1_CATEGORY_COMPARISON.map((r) => [r.axis, r.standardHardProblem, r.compressionFramework, r.philosophicalGain])
+    );
+  }
+  if (chapterNum === 5) {
+    return makeMdTable(
+      'Table 5.1 · Classical "Soul" Substance vs. Localized Compression Locus (Z_S)',
+      ['Property', 'Classical Immaterial Soul', 'Localized Compression Locus (Z_S)'],
+      TABLE_M3_SOUL_VS_LOCUS.map((r) => [r.dimension, r.classicalSoul, r.localizedLocus])
+    );
+  }
+  if (chapterNum === 6) {
+    return [
+      ...makeMdTable(
+        'Table 6.1 · Matrix of Dissolved Classical Consciousness Puzzles',
+        ['Puzzle', 'Classical Premise', 'Category Error', 'Dissolution Under Theorems 1–3'],
+        TABLE_M2_PUZZLE_DISSOLUTION.map((r) => [r.puzzle, r.classicalPremise, r.categoryError, r.dissolution])
+      ),
+      ...makeMdTable(
+        'Table 6.2 · Comparative Matrix: Thermodynamic Compression vs. Rival Consciousness Theories',
+        ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Compression-Geometry Resolution'],
+        TABLE_M5_THEORY_COMPARISON.map((r) => [r.theory, r.coreMechanism, r.keyLimitation, r.compressionResolution])
+      )
+    ];
+  }
+  if (chapterNum === 8) {
+    return makeMdTable(
+      'Table 8.1 · Popperian Falsification Conditions (FC1–FC4) & Empirical Paradigms',
+      ['Gate', 'Framework Prediction', 'Refuting Empirical Observation', 'Primary Test Venue'],
+      TABLE_M4_FALSIFICATION_MATRIX.map((r) => [r.condition, r.predictionOfFramework, r.refutingObservation, r.experimentalVenue])
+    );
+  }
+  return [];
 }
 
 export function buildMindCompressionMarkdown(): string {
@@ -272,9 +317,7 @@ export function buildMindCompressionMarkdown(): string {
 
   for (const ch of MIND_CHAPTERS) {
     parts.push(`## Chapter ${ch.number}: ${ch.title}`);
-    parts.push(`*${ch.epigraph}*`);
-    parts.push(`> ${ch.pullQuote}`);
-    parts.push(ch.leadSummary, '');
+    if (ch.epigraph) parts.push(`*${ch.epigraph}*`, '');
     ch.chapterIntro.forEach((p) => parts.push(p, ''));
     for (const sub of ch.subsections) {
       parts.push(`### §${sub.number} · ${sub.title}`);
@@ -296,6 +339,7 @@ export function buildMindCompressionMarkdown(): string {
         parts.push(`- *Takeaway:* ${sub.workedExample.takeaway}`, '');
       }
     }
+    parts.push(...renderMarkdownChapterTables(ch.number));
     const chPlates = MIND_PLATES_META.filter((p) => p.anchorChapter === ch.number);
     if (chPlates.length) {
       parts.push(`#### Plates in Chapter ${ch.number}`);
@@ -316,8 +360,9 @@ export function buildMindCompressionMarkdown(): string {
     });
   }
 
-  parts.push('## References');
-  MIND_REFERENCES.forEach((r) => parts.push(`[${r.id}] (${r.group}) ${r.citation}`));
+  parts.push('## References', '');
+  MIND_REFERENCES.forEach((r) => parts.push(`${r.id}. ${r.citation}`));
+
   return parts.join('\n');
 }
 
@@ -327,13 +372,13 @@ export function buildMindCompressionMarkdown(): string {
 
 const UNICODE_SUP: Record<string, string> = {
   '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
-  '⁺': '+', '⁻': '-', 'ⁿ': 'n', 'ʳ': 'r', 'ⁱ': 'i', 'ʲ': 'j'
+  '⁺': '+', '⁻': '-', 'ⁿ': 'n', 'ʳ': 'r', 'ⁱ': 'i', 'ʲ': 'j', 'ᶜ': 'c'
 };
 const UNICODE_SUB: Record<string, string> = {
   '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
   '₊': '+', '₋': '-', 'ᵢ': 'i'
 };
-const SUP_RE = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿʳⁱʲ]+/g;
+const SUP_RE = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿʳⁱʲᶜ]+/g;
 const SUB_RE = /[₀₁₂₃₄₅₆₇₈₉₊₋ᵢ]+/g;
 
 const LATIN_ACCENTS: Record<string, string> = {
@@ -365,18 +410,19 @@ const MATH_MAP: Record<string, string> = {
   'τ': '\\tau ', 'φ': '\\varphi ', 'χ': '\\chi ', 'ψ': '\\psi ', 'ω': '\\omega ',
   'ℝ': '\\mathbb{R}', 'ℏ': '\\hbar ', 'ħ': '\\hbar ',
   '∀': '\\forall ', '∃': '\\exists ', '∄': '\\nexists ', '¬': '\\neg ',
+  '∨': '\\lor ', '∧': '\\land ', '⊥': '\\perp ',
   '∅': '\\emptyset ', '∈': '\\in ', '∉': '\\notin ', '⊂': '\\subset ', '⊆': '\\subseteq ',
   '⟨': '\\langle ', '⟩': '\\rangle ', '⌈': '\\lceil ', '⌉': '\\rceil ',
   '≅': '\\cong ', '∼': '\\sim ', '∝': '\\propto ', '∑': '\\sum ', '∏': '\\prod ',
-  '∂': '\\partial ', '∫': '\\int ', '∞': '\\infty ', '×': '\\times ', '·': '\\cdot ',
+  '∂': '\\partial ', '∇': '\\nabla ', '∫': '\\int ', '∞': '\\infty ', '×': '\\times ', '·': '\\cdot ',
   '±': '\\pm ', '≈': '\\approx ', '≤': '\\le ', '≥': '\\ge ', '≪': '\\ll ', '≫': '\\gg ',
   '≠': '\\neq ', '≡': '\\equiv ', '⇔': '\\iff ', '↔': '\\leftrightarrow ', '→': '\\rightarrow ',
   '←': '\\leftarrow ', '⇒': '\\Rightarrow ', '↪': '\\hookrightarrow ', '−': '-', '∖': '\\setminus ',
-  '‖': '\\|', '∘': '\\circ ', '½': '\\frac{1}{2}', '′': '\\prime ', '√': '\\sqrt'
+  '‖': '\\|', '∥': '\\|', '∘': '\\circ ', '½': '\\frac{1}{2}', '′': '\\prime ', '√': '\\sqrt'
 };
 
 const MATH_CHECK_RE =
-  /[ΓΔΘΛΦΩΠΨΣαβγδεϵηθκλμνξπρστυφχψωℝℏħ∀∃∄¬∅∈∉⊂⊆⟨⟩⌈⌉≅∼∝∑∏∂∫∞×·±≈≤≥≪≫≠≡⇔↔→←⇒↪−∖‖∘½′√⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿʳⁱʲ₀₁₂₃₄₅₆₇₈₉₊₋ᵢ]/u;
+  /[ΓΔΘΛΦΩΠΨΣαβγδεϵηθκλμνξπρστυφχψωℝℏħ∀∃∄¬∨∧⊥∅∈∉⊂⊆⟨⟩⌈⌉≅∼∝∑∏∂∇∫∞×·±≈≤≥≪≫≠≡⇔↔→←⇒↪−∖‖∥∘½′√⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿʳⁱʲᶜ₀₁₂₃₄₅₆₇₈₉₊₋ᵢ]/u;
 
 function escapeTexTextChar(ch: string): string {
   if (ch in LATIN_ACCENTS) return LATIN_ACCENTS[ch];
@@ -463,6 +509,7 @@ function balanceBraces(s: string): string {
 
 function renderMathBodyToTex(rawMath: string): string {
   const expanded = rawMath
+    .replace(/∃\u0338/g, '∄')
     .replace(SUP_RE, (run) => `^{${[...run].map((c) => UNICODE_SUP[c] ?? c).join('')}}`)
     .replace(SUB_RE, (run) => `_{${[...run].map((c) => UNICODE_SUB[c] ?? c).join('')}}`);
   let s = '';
@@ -531,6 +578,7 @@ function texNonBoldLine(content: string): string {
 function texProse(input: string): string {
   if (!input) return '';
   return input
+    .replace(/∃\u0338/g, '∄')
     .replace(/\r\n/g, '\n')
     .split('\n')
     .map((line) => {
@@ -620,8 +668,9 @@ export function buildMindCompressionLatex(): string {
 
   for (const ch of MIND_CHAPTERS) {
     lines.push(`\\section{Chapter ${ch.number}: ${texProse(ch.title)}}`);
-    lines.push(`\\begin{quote}\\textit{${texProse(ch.epigraph)}} \\\\ \\textbf{Core Claim:} ${texProse(ch.pullQuote)}\\end{quote}`);
-    lines.push(`\\noindent\\textit{${texProse(ch.leadSummary)}}`, '');
+    if (ch.epigraph) {
+      lines.push(`\\begin{quote}\\textit{${texProse(ch.epigraph)}}\\end{quote}`, '');
+    }
     ch.chapterIntro.forEach((p) => lines.push(texProse(p), ''));
     for (const sub of ch.subsections) {
       lines.push(`\\subsection{Section ${texProse(sub.number)}: ${texProse(sub.title)}}`);
@@ -679,6 +728,15 @@ export function buildMindCompressionLatex(): string {
         ),
         ''
       );
+      lines.push(
+        makeTexLongTable(
+          'Table 6.2: Comparative Matrix -- Thermodynamic Compression vs. Rival Consciousness Theories',
+          'L{0.20} L{0.25} L{0.25} L{0.24}',
+          ['Framework', 'Core Mechanism', 'Key Structural Limitation', 'Compression Resolution'],
+          TABLE_M5_THEORY_COMPARISON.map((r) => [r.theory, r.coreMechanism, r.keyLimitation, r.compressionResolution])
+        ),
+        ''
+      );
     } else if (ch.number === 8) {
       lines.push(
         makeTexLongTable(
@@ -700,47 +758,10 @@ export function buildMindCompressionLatex(): string {
     app.equations.forEach((eq) => lines.push(renderTexEquation(eq), ''));
   }
 
-  lines.push('\\section*{Symbol Glossary}');
-  lines.push(
-    makeTexLongTable(
-      'Formal Symbols and Operators',
-      'L{0.18} L{0.20} L{0.18} L{0.38}',
-      ['Symbol', 'Concept', 'Domain', 'Definition'],
-      MIND_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition])
-    )
-  );
-
-  lines.push('\\section*{Glossary}');
-  lines.push('\\begin{description}');
-  MIND_GLOSSARY.forEach((g) => {
-    const head = `${g.term}${g.acronym ? ` (${g.acronym})` : ''}`;
-    lines.push(`\\item[${texProse(head)}] ${texProse(g.definition)}`);
-  });
-  lines.push('\\end{description}');
-
-  lines.push('\\section*{List of Plates (Plates I--XXX)}');
-  lines.push('\\begin{enumerate}');
-  MIND_PLATES_META.forEach((pl) =>
-    lines.push(
-      `\\item \\textbf{${texProse(pl.plateNumber)}} (Ch. ${pl.anchorChapter} ${texProse(pl.anchorSection)} --- ${texProse(pl.shadeName)} ${escapeTexCode(pl.bgHex)}): \\textit{${texProse(pl.title)}} --- ${texProse(pl.caption)}`
-    )
-  );
-  lines.push('\\end{enumerate}');
-
   lines.push('\\section*{References}');
   lines.push('\\begin{enumerate}');
-  MIND_REFERENCES.forEach((r) => lines.push(`\\item (${texProse(r.group)}) ${texProse(r.citation)}`));
+  MIND_REFERENCES.forEach((r) => lines.push(`\\item ${texProse(r.citation)}`));
   lines.push('\\end{enumerate}');
-
-  lines.push('\\section*{Index of Names}');
-  lines.push('\\begin{itemize}');
-  MIND_INDEX_OF_NAMES.forEach((n) => lines.push(`\\item \\textbf{${texProse(n.entry)}} --- ${texProse(n.sections)}`));
-  lines.push('\\end{itemize}');
-
-  lines.push('\\section*{Index of Concepts}');
-  lines.push('\\begin{itemize}');
-  MIND_INDEX_OF_CONCEPTS.forEach((c) => lines.push(`\\item \\textbf{${texProse(c.entry)}} --- ${texProse(c.sections)}`));
-  lines.push('\\end{itemize}');
 
   lines.push('\\end{document}');
   return lines.join('\n');

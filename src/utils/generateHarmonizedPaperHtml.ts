@@ -25,10 +25,14 @@ import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
   SCOPE_AND_NON_CLAIMS,
+  PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
+  TABLE_2_1_SPLIT_BOUND_CDL,
+  TABLE_3_1_CT_CONSTRAINTS,
   TABLE_4_1_CLOCK_COMPARISON,
+  TABLE_4_2_ACCEL_CLOCK_BOUNDS,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
@@ -39,7 +43,10 @@ import {
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
+  TABLE_7_4_PROTOCOLS_OPERATIONAL,
+  TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
+  TABLE_8_5_OPEN_PROBLEMS,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -118,6 +125,28 @@ export function buildSelfContainedMonographHtml(): string {
 </table>`;
         }
 
+        if (sub.anchorId === 'sec-2-1') {
+          specialTables += `<table class="data-table">
+  <caption>Table 2.1: Split Type I Nuclearity Corridor Bounds (c_DL, L_cav, and Crossed-Product Bridge)</caption>
+  <thead><tr><th>Sector / Regime</th><th>Scaling Law</th><th>Parameter Assumption</th><th>Numerical Bound</th></tr></thead>
+  <tbody>${TABLE_2_1_SPLIT_BOUND_CDL.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.regime)}</strong></td><td>${fmt(r.scalingLaw)}</td><td>${fmt(r.parameterAssumption)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;">${fmt(r.numericalBound)}</td></tr>`
+  ).join('')}</tbody>
+</table>`;
+        }
+
+        if (sub.anchorId === 'sec-3-1') {
+          specialTables += `<table class="data-table">
+  <caption>Table 3.1: Luminal Tensor Speed (c_T = c) &amp; KYY Positivity Constraints</caption>
+  <thead><tr><th>Quantity</th><th>Constraint in Eq. (3.1)</th><th>Observational Channel</th><th>Quantitative Limit</th></tr></thead>
+  <tbody>${TABLE_3_1_CT_CONSTRAINTS.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.quantity)}</strong></td><td>${fmt(r.constraintInEq31)}</td><td>${fmt(r.observationalChannel)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;">${fmt(r.quantitativeLimit)}</td></tr>`
+  ).join('')}</tbody>
+</table>`;
+        }
+
         if (sub.anchorId === 'sec-4-2') {
           specialTables += `<table class="data-table">
   <caption>Table 4.1: Comparison With Relational and Canonical Quantum-Gravity Clocks</caption>
@@ -125,6 +154,14 @@ export function buildSelfContainedMonographHtml(): string {
   <tbody>${TABLE_4_1_CLOCK_COMPARISON.map(
     (r) =>
       `<tr><td><strong>${fmt(r.approach)}</strong></td><td>${fmt(r.clockVariable)}</td><td>${fmt(r.inertialLimit)}</td><td>${fmt(r.acceleratedOrBackreactionDifference)}</td><td>${fmt(r.agreementWithIgrt)}</td></tr>`
+  ).join('')}</tbody>
+</table>
+<table class="data-table">
+  <caption>Table 4.2: Quantitative Inertial, Accelerated &amp; Cryogenic Qubit Clock Bounds</caption>
+  <thead><tr><th>Regime</th><th>Acceleration / Bath</th><th>Predicted Deviation</th><th>Experimental Floor &amp; Status</th></tr></thead>
+  <tbody>${TABLE_4_2_ACCEL_CLOCK_BOUNDS.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.regime)}</strong></td><td>${fmt(r.accelerationOrBath)}</td><td>${fmt(r.predictedDeviation)}</td><td>${fmt(r.experimentalFloorAndStatus)}</td></tr>`
   ).join('')}</tbody>
 </table>`;
         }
@@ -164,12 +201,28 @@ export function buildSelfContainedMonographHtml(): string {
     (r) =>
       `<tr><td><strong>${fmt(r.protocol)}</strong></td><td>${fmt(r.requiredSensitivity)}</td><td>${fmt(r.currentStateOfTheArt)}</td><td style="font-family:var(--paper-font-mono);white-space:nowrap;">${esc(r.expectedYear)}</td></tr>`
   ).join('')}</tbody>
+</table>
+<table class="data-table">
+  <caption>Table 7.4: Protocol Precision, Systematics, Blind Analysis, Cost &amp; Publication Plan (P1–P6)</caption>
+  <thead><tr><th>Protocol</th><th>Precision &amp; Systematics</th><th>Blind Analysis &amp; Data Plan</th><th>Collaboration Scope</th><th>Cost &amp; Funding Status</th><th>Publication Plan</th></tr></thead>
+  <tbody>${TABLE_7_4_PROTOCOLS_OPERATIONAL.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.protocol)}</strong></td><td>${fmt(r.precisionAndSystematics)}</td><td>${fmt(r.blindAnalysisAndDataPlan)}</td><td>${fmt(r.collaborationScope)}</td><td>${fmt(r.costAndFundingStatus)}</td><td>${fmt(r.publicationPlan)}</td></tr>`
+  ).join('')}</tbody>
+</table>
+<table class="data-table">
+  <caption>Table 7.5: Mutual Independence of Protocols P1–P6 Across Theoretical Sectors [fn. 2]</caption>
+  <thead><tr><th>Protocol</th><th>Cosmology</th><th>Horndeski</th><th>IGRT Core Eq. (4.1)</th><th>Hayward Core</th><th>ULDM</th></tr></thead>
+  <tbody>${TABLE_7_5_PROTOCOL_INDEPENDENCE.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.protocol)}</strong></td><td>${fmt(r.cosmologyDep)}</td><td>${fmt(r.horndeskiDep)}</td><td>${fmt(r.igrtCoreDep)}</td><td>${fmt(r.haywardDep)}</td><td>${fmt(r.uldmDep)}</td></tr>`
+  ).join('')}</tbody>
 </table>`;
         }
 
         if (sub.anchorId === 'sec-8-1') {
           specialTables += `<table class="data-table">
-  <caption>Table 8.1: Comparison of IGRT With String Theory &amp; Six Quantum-Gravity Approaches</caption>
+  <caption>Table 8.1: Comparison of IGRT With Seven Quantum-Gravity Approaches</caption>
   <thead><tr><th>Framework</th><th>Key Mechanism</th><th>4D Lorentzian</th><th>WDW Unfreezing</th><th>Singularity Status</th><th>Open Limitations</th></tr></thead>
   <tbody>${FRAMEWORKS_COMPARISON_TABLE.map(
     (r) =>
@@ -209,9 +262,13 @@ export function buildSelfContainedMonographHtml(): string {
           (f) => f.afterSubsectionAnchor === sub.anchorId
         )
           .map(
-            (fig) => `<figure id="${fig.anchorId}">
+            (fig) => `<figure id="${fig.anchorId}" class="plate-figure" style="background:${fig.bgHex};border-color:${fig.borderHex};">
+  <div class="plate-kicker-bar" style="border-bottom-color:${fig.borderHex};">
+    <span class="plate-kicker-label">Figure ${fig.id}</span>
+    <span class="plate-kicker-title" style="color:${fig.mutedHex};">${esc(fig.shadeLabel)}</span>
+  </div>
   ${formatSvgMathMarkup(fig.svgMarkup)}
-  <figcaption>${fmt(fig.caption)}</figcaption>
+  <figcaption style="border-top-color:${fig.borderHex};color:#E2E8F0;">${fmt(fig.caption)}</figcaption>
 </figure>`
           )
           .join('\n');
@@ -267,7 +324,15 @@ export function buildSelfContainedMonographHtml(): string {
   ${
     app.letter === 'I'
       ? `<h4>Known Open Problems (OP-1 to OP-5)</h4>
-<ul>${KNOWN_OPEN_PROBLEMS.map((op) => `<li><strong>${esc(op.code)} — ${fmt(op.topic)}:</strong> ${fmt(op.description)}</li>`).join('')}</ul>`
+<ul>${KNOWN_OPEN_PROBLEMS.map((op) => `<li><strong>${esc(op.code)} — ${fmt(op.topic)}:</strong> ${fmt(op.description)}</li>`).join('')}</ul>
+<table class="data-table">
+  <caption>Table 8.5: Open Problems (OP-1 to OP-5) &amp; External Validation Roadmap</caption>
+  <thead><tr><th>Code</th><th>Sector / Scope</th><th>Current Limitation</th><th>External Validation Roadmap</th></tr></thead>
+  <tbody>${TABLE_8_5_OPEN_PROBLEMS.map(
+    (row) =>
+      `<tr><td><strong>${esc(row.code)}</strong></td><td>${fmt(row.scope)}</td><td>${fmt(row.currentLimitation)}</td><td>${fmt(row.externalValidationRoadmap)}</td></tr>`
+  ).join('')}</tbody>
+</table>`
       : ''
   }
   ${
@@ -349,7 +414,7 @@ export function buildSelfContainedMonographHtml(): string {
     size: A4 portrait;
     margin: 25mm;
     @top-center {
-      content: "Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles — CQG";
+      content: "IGRT (Information-Geometric Resonant Time) — CQG";
       font-family: Georgia, serif;
       font-size: 9pt;
       color: #64748B;
@@ -579,10 +644,10 @@ export function buildSelfContainedMonographHtml(): string {
   }
 
   figure {
-    border: 1px solid var(--paper-rule);
-    background: #FAF8F3;
+    border: 1px solid #1E293B;
+    background: #061530;
     padding: 18px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
   .plate-kicker-bar {
     display: flex;
@@ -591,20 +656,23 @@ export function buildSelfContainedMonographHtml(): string {
     gap: 12px;
     padding-bottom: 10px;
     margin-bottom: 12px;
-    border-bottom: 1px solid #EAE2D2;
+    border-bottom: 1px solid #23416B;
   }
   .plate-kicker-label {
     font-family: var(--paper-font-mono);
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--paper-accent);
+    color: #FFFFFF;
+    font-weight: 700;
     white-space: nowrap;
   }
   .plate-kicker-title {
-    font-family: var(--paper-font-head);
-    font-size: 14.5px;
-    color: #0F172A;
+    font-family: var(--paper-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94A3B8;
     text-align: right;
   }
   figure svg,
@@ -612,16 +680,16 @@ export function buildSelfContainedMonographHtml(): string {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid #E2D9C8;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 6px;
   }
   figcaption {
     font-size: var(--paper-caption-size);
     font-style: italic;
-    color: var(--paper-muted);
+    color: #E2E8F0;
     margin-top: 34px;
     padding-top: 18px;
-    border-top: 1px solid #EAE2D2;
+    border-top: 1px solid #23416B;
     line-height: 1.54;
     text-align: justify;
   }
@@ -784,7 +852,7 @@ export function buildSelfContainedMonographHtml(): string {
           </li>`
       ).join('')}
       <li><strong>Appendices A–P:</strong> Formal Theorems, CODATA Constants, Numerical Derivations, Status Audit, Toy Model &amp; Verification Registry</li>
-      <li><strong>Backmatter:</strong> Governance Disclosures (CRediT, COI, Data, Funding, Computational Disclosure) · References [1]–[${PAPER_REFERENCES.length}]</li>
+      <li><strong>Backmatter:</strong> Governance Disclosures (CRediT, COI, Data, Funding, Computational Disclosure) · Explanatory Footnotes · References [1]–[${PAPER_REFERENCES.length}]</li>
     </ul>
   </nav>
 
@@ -906,6 +974,13 @@ export function buildSelfContainedMonographHtml(): string {
 
     <h3>AI and Computational Disclosure</h3>
     <p>${fmt(ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure)}</p>
+  </section>
+
+  <!-- EXPLANATORY FOOTNOTES -->
+  <section id="footnotes" class="chapter-start">
+    <div class="chapter-kicker">Manuscript Notes &amp; Clarifications</div>
+    <h2>Explanatory Footnotes</h2>
+    <ul>${PAPER_FOOTNOTES.map((fn) => `<li id="${esc(fn.anchorId)}"><strong>${esc(fn.marker)} (${esc(fn.section)} — ${fmt(fn.title)}):</strong> ${fmt(fn.text)}</li>`).join('')}</ul>
   </section>
 
   <!-- COMPREHENSIVE REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES) -->

@@ -30,13 +30,17 @@ import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
   SCOPE_AND_NON_CLAIMS,
+  PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
+  TABLE_2_1_SPLIT_BOUND_CDL,
+  TABLE_3_1_CT_CONSTRAINTS,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
   TABLE_4_1_CLOCK_COMPARISON,
+  TABLE_4_2_ACCEL_CLOCK_BOUNDS,
   FRAMEWORKS_COMPARISON_TABLE,
   CLAIM_EVIDENCE_LEDGER,
   ETHICS_AND_GOVERNANCE,
@@ -44,7 +48,10 @@ import {
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
+  TABLE_7_4_PROTOCOLS_OPERATIONAL,
+  TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
+  TABLE_8_5_OPEN_PROBLEMS,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -1166,7 +1173,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
 
   doc.setProperties({
     title: pdfBmpSafeUnicode(PAPER_META.title),
-    subject: 'Relational Fisher–Rao Clock Calibration and Modular Energy–Time Bounds in Canonical Quantum Gravity — Classical and Quantum Gravity',
+    subject: 'IGRT (Information-Geometric Resonant Time) Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation — Classical and Quantum Gravity',
     author: PAPER_META.authors.map((a) => a.name).join(', '),
     keywords: pdfBmpSafeUnicode(PAPER_META.keywords.join(', ')),
     creator: 'IGRT Research Group'
@@ -2670,6 +2677,11 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     label: 'Governance Disclosures (CRediT, COI, Data, Code & Funding)'
   });
   tocEntries.push({
+    key: 'footnotes',
+    kind: 'major',
+    label: 'Explanatory Footnotes ([fn. 1], [fn. 2])'
+  });
+  tocEntries.push({
     key: 'references',
     kind: 'major',
     label: `References [1]–[${PAPER_REFERENCES.length}]`
@@ -2952,6 +2964,44 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
         );
       }
 
+      if (sub.anchorId === 'sec-2-1') {
+        drawPdfTable(
+          'TABLE 2.1: SPLIT TYPE I NUCLEARITY CORRIDOR BOUNDS (c_DL, L_cav & TYPE II_∞ BRIDGE)',
+          [
+            { header: 'Sector / Regime', width: 1.32, font: 'serif', style: 'bold', justify: false },
+            { header: 'Scaling Law', width: 1.72, font: 'serif', justify: false },
+            { header: 'Parameter Assumption', width: 2.04, justify: false },
+            { header: 'Numerical Bound', width: CONTENT_W - 5.08, font: 'mono', color: [139, 69, 19], justify: false }
+          ],
+          TABLE_2_1_SPLIT_BOUND_CDL.map((row) => [
+            row.regime,
+            row.scalingLaw,
+            row.parameterAssumption,
+            row.numericalBound
+          ]),
+          { cellSize: 8.1, padX: 0.055 }
+        );
+      }
+
+      if (sub.anchorId === 'sec-3-1') {
+        drawPdfTable(
+          'TABLE 3.1: LUMINAL TENSOR SPEED (c_T = c) & KYY POSITIVITY CONSTRAINTS',
+          [
+            { header: 'Quantity', width: 1.30, font: 'serif', style: 'bold', justify: false },
+            { header: 'Constraint in Eq. (3.1)', width: 1.88, font: 'serif', justify: false },
+            { header: 'Observational Channel', width: 1.80, justify: false },
+            { header: 'Quantitative Limit', width: CONTENT_W - 4.98, font: 'mono', color: [139, 69, 19], justify: false }
+          ],
+          TABLE_3_1_CT_CONSTRAINTS.map((row) => [
+            row.quantity,
+            row.constraintInEq31,
+            row.observationalChannel,
+            row.quantitativeLimit
+          ]),
+          { cellSize: 8.1, padX: 0.055 }
+        );
+      }
+
       if (sub.anchorId === 'sec-4-2') {
         drawPdfTable(
           'TABLE 4.1: COMPARISON OF CLOCK PRESCRIPTIONS IN QUANTUM GRAVITY',
@@ -2970,6 +3020,23 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
             row.agreementWithIgrt
           ]),
           { cellSize: 7.9, padX: 0.05 }
+        );
+
+        drawPdfTable(
+          'TABLE 4.2: QUANTITATIVE INERTIAL, ACCELERATED & CRYOGENIC QUBIT CLOCK BOUNDS',
+          [
+            { header: 'Regime', width: 1.32, font: 'serif', style: 'bold', justify: false },
+            { header: 'Acceleration / Bath', width: 1.68, justify: false },
+            { header: 'Predicted Deviation', width: 1.68, font: 'serif', justify: false },
+            { header: 'Experimental Floor & Status', width: CONTENT_W - 4.68, justify: false }
+          ],
+          TABLE_4_2_ACCEL_CLOCK_BOUNDS.map((row) => [
+            row.regime,
+            row.accelerationOrBath,
+            row.predictedDeviation,
+            row.experimentalFloorAndStatus
+          ]),
+          { cellSize: 8.1, padX: 0.055 }
         );
       }
 
@@ -3025,11 +3092,53 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
           ]),
           { cellSize: 8.3, padX: 0.06 }
         );
+
+        drawPdfTable(
+          'TABLE 7.4: PROTOCOL PRECISION, SYSTEMATICS, BLIND ANALYSIS, COST & PUBLICATION PLAN',
+          [
+            { header: 'Protocol', width: 0.85, font: 'serif', style: 'bold', color: [139, 69, 19], justify: false },
+            { header: 'Precision & Systematics', width: 1.40, justify: false },
+            { header: 'Blind & Data Plan', width: 1.25, justify: false },
+            { header: 'Collaboration Scope', width: 0.95, justify: false },
+            { header: 'Cost & Funding', width: 0.95, justify: false },
+            { header: 'Publication Plan', width: CONTENT_W - 5.40, justify: false }
+          ],
+          TABLE_7_4_PROTOCOLS_OPERATIONAL.map((r) => [
+            r.protocol,
+            r.precisionAndSystematics,
+            r.blindAnalysisAndDataPlan,
+            r.collaborationScope,
+            r.costAndFundingStatus,
+            r.publicationPlan
+          ]),
+          { cellSize: 7.4, padX: 0.045 }
+        );
+
+        drawPdfTable(
+          'TABLE 7.5: MUTUAL INDEPENDENCE OF PROTOCOLS P1–P6 ACROSS SECTORS [fn. 2]',
+          [
+            { header: 'Protocol', width: 0.92, font: 'serif', style: 'bold', color: [139, 69, 19], justify: false },
+            { header: 'Cosmology', width: 1.08, justify: false },
+            { header: 'Horndeski', width: 1.08, justify: false },
+            { header: 'IGRT Core', width: 1.15, justify: false },
+            { header: 'Hayward Core', width: 1.04, justify: false },
+            { header: 'ULDM', width: CONTENT_W - 5.27, justify: false }
+          ],
+          TABLE_7_5_PROTOCOL_INDEPENDENCE.map((r) => [
+            r.protocol,
+            r.cosmologyDep,
+            r.horndeskiDep,
+            r.igrtCoreDep,
+            r.haywardDep,
+            r.uldmDep
+          ]),
+          { cellSize: 7.5, padX: 0.045 }
+        );
       }
 
       if (sub.anchorId === 'sec-8-1') {
         drawPdfTable(
-          'TABLE 8.1: COMPARISON OF IGRT WITH STRING THEORY & SIX QUANTUM-GRAVITY APPROACHES',
+          'TABLE 8.1: COMPARISON OF IGRT WITH SEVEN QUANTUM-GRAVITY APPROACHES',
           [
             { header: 'Framework', width: 0.93, justify: false },
             { header: 'Key Mechanism', width: 1.12, justify: false },
@@ -3201,6 +3310,22 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
           afterSpace: 0.06
         });
       }
+      drawPdfTable(
+        'TABLE 8.5: OPEN PROBLEMS (OP-1 TO OP-5) & EXTERNAL VALIDATION ROADMAP',
+        [
+          { header: 'Code', width: 0.56, font: 'mono', color: [139, 69, 19] },
+          { header: 'Sector / Scope', width: 1.32, font: 'serif', style: 'bold', justify: false },
+          { header: 'Current Limitation', width: 2.12, justify: false },
+          { header: 'External Validation Roadmap', width: CONTENT_W - 4.00, justify: false }
+        ],
+        TABLE_8_5_OPEN_PROBLEMS.map((row) => [
+          row.code,
+          row.scope,
+          row.currentLimitation,
+          row.externalValidationRoadmap
+        ]),
+        { cellSize: 8.0, padX: 0.055 }
+      );
     }
     if (app.letter === 'M') {
       drawPdfTable(
@@ -3258,6 +3383,24 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     size: 10.4,
     afterSpace: 0.16
   });
+
+  // =========================================================
+  // EXPLANATORY FOOTNOTES
+  // =========================================================
+  if (y > MAX_Y - 2.2) {
+    startChapterOnNewPage('Explanatory Footnotes');
+  } else {
+    y += 0.18;
+  }
+  tocSectionPageMap.set('footnotes', doc.getNumberOfPages());
+  drawPlayfairHeadline('Explanatory Footnotes', 24, 0.14);
+  for (const fn of PAPER_FOOTNOTES) {
+    writeRichParagraph(fn.text, {
+      prefixBold: `${fn.marker} (${fn.section} — ${fn.title}): `,
+      size: 10.0,
+      afterSpace: 0.10
+    });
+  }
 
   // =========================================================
   // REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES)
@@ -3341,7 +3484,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     doc.setTextColor(110, 120, 138);
     activeInkRgb = [110, 120, 138];
     if (p > 1) {
-      const leftHeader = 'Relational Fisher–Rao Clock Calibration (CQG)';
+      const leftHeader = 'IGRT: Quantum Constraints, Thermodynamics & Gravity (CQG)';
       let rightHeader = pageSectionLabels[p] ?? 'Classical and Quantum Gravity Manuscript';
       drawTextMixed(leftHeader, MARGIN, 0.48, 'serif', 'italic', 8.2);
       const leftW = measureTextMixed(leftHeader, 'serif', 'italic', 8.2);

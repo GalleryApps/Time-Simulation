@@ -1816,22 +1816,29 @@ assert(
 );
 programmaticChecks += 2;
 
-// View, HTML exporter, PDF exporter parity on Table 0.2a/0.2b, Table 4.1, Table 7.2, Appendices A–P & Core Falsifier
+// View, HTML exporter, PDF exporter parity on Table 0.2a/0.2b, Tables 2.1, 3.1, 4.1, 4.2, 7.2, 7.3, 7.4, 7.5, 8.4, 8.5, Appendices A–P, Footnotes & Core Falsifier
 const parityTokens = [
   'DIMENSIONAL_ANALYSIS_CLOSURE_A',
   'DIMENSIONAL_ANALYSIS_CLOSURE_B',
+  'PAPER_FOOTNOTES',
+  'TABLE_2_1_SPLIT_BOUND_CDL',
+  'TABLE_3_1_CT_CONSTRAINTS',
   'TABLE_4_1_CLOCK_COMPARISON',
+  'TABLE_4_2_ACCEL_CLOCK_BOUNDS',
   'KNOWN_OPEN_PROBLEMS',
   'TABLE_7_2_FITTED_VS_PREDICTED',
   'TABLE_7_3_PROTOCOL_TIMELINE',
+  'TABLE_7_4_PROTOCOLS_OPERATIONAL',
+  'TABLE_7_5_PROTOCOL_INDEPENDENCE',
   'TABLE_8_4_SCALAR_BUDGET',
+  'TABLE_8_5_OPEN_PROBLEMS',
   'APPENDIX_M_STATUS_TABLE',
   'CORE_TIME_MECHANISM_FALSIFIER',
   'aiAndComputationalDisclosure'
 ];
-requireIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx', ['Appendices A–P', 'Table 0.2a', 'Table 0.2b', 'Table 4.1', 'Table 7.2', 'Table 7.3', 'Table 8.4', 'Table M.1', 'IGRT_CQG_Research_Article.html', ...parityTokens]);
-requireIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts', ['Appendices A–P', 'margin-top: 34px', 'Table 0.2a', 'Table 0.2b', 'Table 4.1', 'Table 7.2', 'Table 7.3', 'Table 8.4', 'Table M.1', ...parityTokens]);
-requireIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts', ['Appendices A–', 'LIST OF TABLES', 'const gapAboveRule = 0.26;', 'const gapBelowRule = 0.32;', 'tocSectionPageMap', 'tocLastReservedPage', 'tocPlacements', 'if (targetPage > tocLastReservedPage) continue;', 'currentRunningSection = \'Summary & Editorial Reference Apparatus\';\n  addPage();', 'app-${app.letter}', 'TABLE 0.2a', 'TABLE 0.2b', 'TABLE 4.1', 'TABLE 7.2', 'TABLE 7.3', 'TABLE 8.4', 'TABLE M.1', 'IGRT_CQG_Research_Article.pdf', ...parityTokens]);
+requireIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx', ['Appendices A–P', 'Table 0.2a', 'Table 0.2b', 'Table 2.1', 'Table 3.1', 'Table 4.1', 'Table 4.2', 'Table 7.2', 'Table 7.3', 'Table 7.4', 'Table 7.5', 'Table 8.4', 'Table 8.5', 'Table M.1', 'Explanatory Footnotes', 'IGRT_CQG_Research_Article.html', ...parityTokens]);
+requireIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts', ['Appendices A–P', 'margin-top: 34px', 'Table 0.2a', 'Table 0.2b', 'Table 2.1', 'Table 3.1', 'Table 4.1', 'Table 4.2', 'Table 7.2', 'Table 7.3', 'Table 7.4', 'Table 7.5', 'Table 8.4', 'Table 8.5', 'Table M.1', 'Explanatory Footnotes', ...parityTokens]);
+requireIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts', ['Appendices A–', 'LIST OF TABLES', 'const gapAboveRule = 0.26;', 'const gapBelowRule = 0.32;', 'tocSectionPageMap', 'tocLastReservedPage', 'tocPlacements', 'if (targetPage > tocLastReservedPage) continue;', 'currentRunningSection = \'Summary & Editorial Reference Apparatus\';\n  addPage();', 'app-${app.letter}', 'TABLE 0.2a', 'TABLE 0.2b', 'TABLE 2.1', 'TABLE 3.1', 'TABLE 4.1', 'TABLE 4.2', 'TABLE 7.2', 'TABLE 7.3', 'TABLE 7.4', 'TABLE 7.5', 'TABLE 8.4', 'TABLE 8.5', 'TABLE M.1', 'Explanatory Footnotes', 'IGRT_CQG_Research_Article.pdf', ...parityTokens]);
 
 // Regression guards preventing legacy H9 SHA-256 digests, Appendices A-J labels, markdown ** leaks, or typo regressions
 const h10ForbiddenAcrossPaper = [
@@ -1950,8 +1957,8 @@ requireIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts (SVG @font-face & glyph g
 // Parity checks for apparatus indices, C_ell parser support, and [1]..[119] full citation coverage
 requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (CQG apparatus indices)', ['Table 4.1', 'Table M.1', '(K.1)', '(L.1)', '(N.1)', '(O.1)', '(O.3)', 'scripts/igrt-cosmology-suite.mjs']);
 requireIncludes(dataSrc, 'harmonizedPaperData.ts (CQG Title & 5-author order)', [
-  'Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles: Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation',
-  'A Calibration Postulate for Proper Time over Split Type I Detector Algebras, Type Ia Horndeski Gravity, Regular Hayward Cores, and Observational Bounds',
+  'IGRT (Information-Geometric Resonant Time) Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation',
+  'How Quantum Clocks, Heat Flow, and Curved Spacetime Stay on the Same Beat — Without Extra Spatial Dimensions',
   'Manuel Avila Gomez',
   "IUT de l'Indre, Université d'Orléans & Laboratoire PRISME",
   "affiliation: 'Independent Researcher'",

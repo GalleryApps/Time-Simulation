@@ -39,8 +39,16 @@ import {
   buildPanel400H11MarkdownReport
 } from '../types/panel400H11CqgReview.ts';
 import {
+  PAPER_FOOTNOTES,
+  TABLE_2_1_SPLIT_BOUND_CDL,
+  TABLE_3_1_CT_CONSTRAINTS,
   TABLE_4_1_CLOCK_COMPARISON,
+  TABLE_4_2_ACCEL_CLOCK_BOUNDS,
   TABLE_7_2_FITTED_VS_PREDICTED,
+  TABLE_7_4_PROTOCOLS_OPERATIONAL,
+  TABLE_7_5_PROTOCOL_INDEPENDENCE,
+  TABLE_8_5_OPEN_PROBLEMS,
+  FRAMEWORKS_COMPARISON_TABLE,
   ETHICS_AND_GOVERNANCE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX,
@@ -202,12 +210,13 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
 
   assert.equal(
     PAPER_META.title,
-    'Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles: Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation'
+    'IGRT (Information-Geometric Resonant Time) Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation'
   );
   assert.equal(
     PAPER_META.subtitle,
-    'A Calibration Postulate for Proper Time over Split Type I Detector Algebras, Type Ia Horndeski Gravity, Regular Hayward Cores, and Observational Bounds'
+    'How Quantum Clocks, Heat Flow, and Curved Spacetime Stay on the Same Beat — Without Extra Spatial Dimensions'
   );
+  assert.ok(PAPER_META.keywords.length <= 8, `Expected <= 8 keywords, got ${PAPER_META.keywords.length}`);
   assert.ok(!PAPER_META.title.includes('Unifying'));
   assert.deepEqual(SHORTENED_ABSTRACT.paragraphs, [
     'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter. We propose a relational prescription in which proper time along a worldline is calibrated against the symmetric-logarithmic-derivative (SLD) Fisher–Rao arc length of a local clock state, using a modular-energy scale E_mod and single-mode dispersion σ₁. We formulate the construction on a trivial principal PU(H)-bundle over a Lorentzian spacetime with split Type I detector algebras, restrict it to rank-preserving trajectories where the SLD metric is smooth, and verify it on a two-level clock in flat minisuperspace. For inertial clocks the prescription reproduces GR proper time by construction; for accelerated clocks it predicts a fractional deviation of order (k_B T_U/ℏω₀)², which we bound for current optical clocks. We state the calibration relation as a postulate, discuss its relation to Page–Wootters and quantum-reference-frame approaches, and list the conditions under which it would be falsified. We do not claim a resolution of the Problem of Time in full generality.'
@@ -259,6 +268,14 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
   assert.equal(hasConsistency81, true, 'Consistency Proposition 8.1 must be defined in Chapter 8');
 
   assert.equal(TABLE_4_1_CLOCK_COMPARISON.length, 5);
+  assert.equal(PAPER_FOOTNOTES.length, 2);
+  assert.ok(TABLE_2_1_SPLIT_BOUND_CDL.length >= 4);
+  assert.ok(TABLE_3_1_CT_CONSTRAINTS.length >= 4);
+  assert.ok(TABLE_4_2_ACCEL_CLOCK_BOUNDS.length >= 4);
+  assert.equal(TABLE_7_4_PROTOCOLS_OPERATIONAL.length, 6);
+  assert.equal(TABLE_7_5_PROTOCOL_INDEPENDENCE.length, 6);
+  assert.equal(TABLE_8_5_OPEN_PROBLEMS.length, 5);
+  assert.ok(FRAMEWORKS_COMPARISON_TABLE.some((r) => r.framework.includes('Unruh–Wald (1989)')));
   assert.ok('calibratedInput' in TABLE_7_2_FITTED_VS_PREDICTED[0]);
   assert.ok('conditionalOutput' in TABLE_7_2_FITTED_VS_PREDICTED[0]);
 
@@ -307,7 +324,25 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
   ] as const) {
     assert.ok(blob.includes('Classical and Quantum Gravity'), `${label} missing CQG journal name`);
     assert.ok(blob.includes('Calibration Postulate 4.1'), `${label} missing Calibration Postulate 4.1`);
+    assert.ok(blob.includes('Table 2.1'), `${label} missing Table 2.1`);
+    assert.ok(blob.includes('Table 3.1'), `${label} missing Table 3.1`);
     assert.ok(blob.includes('Table 4.1'), `${label} missing Table 4.1`);
+    assert.ok(blob.includes('Table 4.2'), `${label} missing Table 4.2`);
+    assert.ok(blob.includes('Table 7.4'), `${label} missing Table 7.4`);
+    assert.ok(blob.includes('Table 7.5'), `${label} missing Table 7.5`);
+    assert.ok(blob.includes('Table 8.5'), `${label} missing Table 8.5`);
+    assert.ok(blob.includes('[fn. 1]') && blob.includes('[fn. 2]'), `${label} missing explanatory footnotes`);
+    assert.ok(
+      /K\(0,\s*(?:π|\$?\\pi\s*\/?2\$?|\\pi\s*\/2)[\s\S]{0,40}48\/(?:ℓ|\\ell\s*)[\s\S]{0,30}Pl/i.test(blob),
+      `${label} missing Kerr-Hayward 48/l_Pl^4 bound`
+    );
+    assert.ok(
+      blob.includes('Unruh–Wald (1989)') || blob.includes('Unruh--Wald (1989)'),
+      `${label} missing Unruh-Wald (1989) comparison`
+    );
+    assert.ok(blob.includes('Lindblad decoherence'), `${label} missing Lindblad decoherence limitation`);
+    assert.ok(blob.includes('3+1 Dirac') && blob.includes('backreaction'), `${label} missing §8.3 Dirac/many-clock limitations`);
+    assert.ok(blob.includes('R5.1') && blob.includes('R5.2'), `${label} missing R5.1/R5.2 framing`);
     assert.ok(blob.includes('Cosmological Summary 7.1'), `${label} missing Cosmological Summary 7.1`);
     assert.ok(blob.includes('Consistency Proposition 8.1'), `${label} missing Consistency Proposition 8.1`);
     assert.ok(blob.includes('CQG Subject Index') || blob.includes('PACS'), `${label} missing CQG Subject Index / PACS`);

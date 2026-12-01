@@ -29,11 +29,29 @@ export type EpistemicStatus =
   | 'Input';
 
 export const PLAIN_LANGUAGE_SUMMARY =
-  'In Einstein’s General Relativity, time is geometric proper duration along timelike worldlines, whereas in quantum mechanics time enters as an external evolution parameter. Canonical quantization eliminates coordinate time from the Wheeler–DeWitt constraint, producing the Problem of Time. This article formulates a relational clock-calibration prescription (Information-Geometric Resonant Time, IGRT) over a four-dimensional Lorentzian spacetime equipped with a trivial principal PU(H)-bundle and split Type I detector algebras. Along rank-preserving trajectories where the symmetric-logarithmic-derivative (SLD) Fisher–Rao metric is smooth, worldline proper time is calibrated as a postulate against statistical distinguishability arc length using a modular-energy scale E_mod and single-mode dispersion σ_1, while irreversible dissipation is governed by Bogoliubov–Kubo–Mori (BKM) relative-entropy gradient flow. For inertial clocks the prescription reproduces general-relativistic proper time by construction; for accelerated clocks it predicts a smooth fractional deviation of order (k_B T_U / (ℏω_0))², bounded far below current optical-clock floors at terrestrial accelerations and isolated cleanly via dimensionless cryogenic qubit thermometry R_mod(T). Phenomenological extensions—luminal Type Ia Horndeski gravity, a limiting-curvature cosmological bounce ansatz, regular Hayward cores, and extended Krein–Connes spectral-trace weights—are clearly separated from the core clock construction and tested against observational data and six experimental protocols.';
+  'In Einstein’s General Relativity, time is geometric proper duration along timelike worldlines, whereas in quantum mechanics time enters as an external evolution parameter. Canonical quantization eliminates coordinate time from the Wheeler–DeWitt constraint, producing the Problem of Time. This article formulates a relational clock-calibration prescription (Information-Geometric Resonant Time, IGRT) over a four-dimensional Lorentzian spacetime equipped with a trivial principal PU(H)-bundle (Dixmier–Douady class δ(P) = 0) and split Type I detector algebras. Along rank-preserving trajectories where the symmetric-logarithmic-derivative (SLD) Fisher–Rao metric is smooth, worldline proper time is calibrated as a postulate against statistical distinguishability arc length using a modular-energy scale E_mod and single-mode dispersion σ_1, while irreversible dissipation is governed by Bogoliubov–Kubo–Mori (BKM) relative-entropy gradient flow (Proposition 2.4). For inertial clocks the prescription reproduces general-relativistic proper time under Calibration Postulate III; for accelerated clocks it predicts a smooth fractional deviation of order (k_B T_U / (ℏω_0))², bounded far below current |Δτ/τ| < 10⁻¹⁸ optical-clock floors at terrestrial accelerations (~10⁻⁴⁸ at 1g) and isolated cleanly via dimensionless cryogenic qubit thermometry R_mod(T). Phenomenological extensions allocated to Companion Paper II—luminal Type Ia Horndeski gravity, a limiting-curvature cosmological bounce ansatz, regular Hayward cores, and extended Krein–Connes spectral-trace weights—are clearly separated from the core clock construction and tested against observational data and six experimental protocols.';
 
 export const SHORTENED_ABSTRACT = {
   paragraphs: [
-    'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter. We propose a relational prescription in which proper time along a worldline is calibrated against the symmetric-logarithmic-derivative (SLD) Fisher–Rao arc length of a local clock state, using a modular-energy scale E_mod and single-mode dispersion σ₁. We formulate the construction on a trivial principal PU(H)-bundle over a Lorentzian spacetime with split Type I detector algebras, restrict it to rank-preserving trajectories where the SLD metric is smooth, and verify it on a two-level clock in flat minisuperspace. For inertial clocks the prescription reproduces GR proper time by construction; for accelerated clocks it predicts a fractional deviation of order (k_B T_U/ℏω₀)², which we bound for current optical clocks. We state the calibration relation as a postulate, discuss its relation to Page–Wootters and quantum-reference-frame approaches, and list the conditions under which it would be falsified. We do not claim a resolution of the Problem of Time in full generality.'
+    'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter. We propose a local, semiclassical relational prescription addressing the frozen-formalism facet in which proper time along a worldline is calibrated against the symmetric-logarithmic-derivative (SLD) Fisher–Rao arc length of a local clock state, using a modular-energy scale E_mod and single-mode dispersion σ₁. We formulate the construction on a trivial principal PU(H)-bundle (δ(P) = 0) over a Lorentzian spacetime with split Type I detector algebras, restrict it to open-dense rank-preserving trajectories where the SLD metric is smooth, establish the SLD-vs-BKM Petz correspondence (Proposition 2.4), and verify it on a two-level clock in flat minisuperspace. For inertial clocks the prescription reproduces GR proper time under Calibration Postulate III; for accelerated clocks it predicts a fractional deviation of order (k_B T_U/ℏω₀)², bounded at |Δτ/τ| ~ 10⁻⁴⁸ at 1g far below current |Δτ/τ| < 10⁻¹⁸ optical-clock floors. We state the calibration relation as a postulate, discuss its relation to Page–Wootters, quantum-reference-frame, and Unruh–Wald analyses, allocate extended Horndeski/cosmology sectors to [Companion Paper II, in prep.], and list the conditions under which it would be falsified. We do not claim a resolution of the Problem of Time in full generality.'
+  ]
+};
+
+export const STATEMENT_OF_NOVELTY = {
+  heading: 'Statement of Novelty (Core Calibration vs. Companion Extensions)',
+  bullets: [
+    {
+      label: '1. Explicit Calibration Postulate & Optical-Clock Consistency Bound',
+      text: 'Formalizes worldline–fiber synchronization Eq. (4.1) explicitly as Calibration Postulate III over split Type I algebras (avoiding tautological variational claims), deriving exact inertial GR agreement and a smooth accelerated shift |Δτ/τ| ~ ½(2π k_B T_U/(ℏω_0))² ≈ 10⁻⁴⁸ at 1g—safe below 10⁻¹⁸ optical-clock floors yet testable at >127% contrast in 50 mK circuit-QED thermometry Eq. (O.1).'
+    },
+    {
+      label: '2. Clean SLD vs. BKM Monotone Separation (Proposition 2.4 & O(N⁻²) Convergence)',
+      text: 'Elevates the Petz operator-monotone split into Proposition 2.4 on the open-dense full-rank subset S_reg: reversible clock arc length obeys f_SLD(t) = (1+t)/2 while KMS detailed-balance entropy flow obeys f_BKM(t) = (t−1)/ln t (g^SLD ≤ g^BKM ≤ g^RLD), paired with doubly unbounded H_Fisher (k ∈ ℤ) and an O(N⁻²) Uhlmann–Frobenius convergence table.'
+    },
+    {
+      label: '3. Rigorous Epistemic Quarantine & Core-vs-Phenomenology Split (R5.1 / R5.2)',
+      text: 'Quarantines the self-contained zero-parameter clock core (Chs. 2, 4, 5 & App. A–D, L–N) from Companion Paper II phenomenology (Chs. 3, 6, 7 & App. E–K, O, P), reporting c_DL-parameterized split nuclearity f(c_DL) < 10⁻³⁰, k_eff = 2 parameter accounting, inconclusive ΔAIC = −1.84, and mutually independent falsifiers P1–P6.'
+    }
   ]
 };
 
@@ -41,27 +59,27 @@ export const SCOPE_AND_NON_CLAIMS: { title: string; detail: string }[] = [
   {
     title: '1. Bundle Architecture, Split Independence & Global Hyperbolicity Scope',
     detail:
-      'Macroscopic spacetime is a smooth 4D Lorentzian manifold (M, g_μν) of signature (−,+,+,+), globally hyperbolic on domains of outer communication and across physical 1+1D Hayward–Vaidya (max κ_− ℓ_0 = 0.9294 < 1), axisymmetric Kerr–Hayward (κ_− ℓ_0 ≤ 0.6639 < 1, ring core K ≤ 48/ℓ_Pl⁴), charged RN–Hayward (κ_−^{RN} ℓ_0 = 0.2614 < 1), and dynamical Israel–Darmois mass-inflation saturated (ρ_infl/ρ_Pl = 0.4094 < 0.41) black-hole regions (§6.3, App. P). Quantum frames use trivial principal bundle P(M, PU(H)) over split Type I detector factors N ⊂ A(O_ext) with proof-derived Buchholz–Wichmann split bound < 10⁻³⁰ conditioned on non-unique nuclearity constant c_DL (2 × 10⁻¹¹⁰ nominal evaluation; massless L_cav = 1.0 cm cavity leakage < 10⁻¹²; App. D & P).'
+      'Macroscopic spacetime is a smooth 4D Lorentzian manifold (M, g_μν) of signature (−,+,+,+), globally hyperbolic on domains of outer communication and across physical 1+1D Hayward–Vaidya (max κ_− ℓ_0 = 0.9294 < 1 [fn. 1]), axisymmetric Kerr–Hayward (κ_− ℓ_0 ≤ 0.6639 < 1, ring core K(0, π/2) ≤ 48/ℓ_Pl⁴), charged RN–Hayward (κ_−^{RN} ℓ_0 = 0.2614 < 1), and dynamical Israel–Darmois mass-inflation saturated (ρ_infl/ρ_Pl = 0.4094 < 0.41) black-hole regions (§6.3, App. L & P). Quantum frames use trivial principal bundle P(M, PU(H)) (δ(P) = 0 ∈ H³(M, ℤ)) over split Type I detector factors N ⊂ A(O_ext) with parameterized Buchholz–Wichmann split bound f(c_DL) = c_DL · (ℓ_Pl/ε_det)² exp(−Δm δr_eff) < 10⁻³⁰ over sensitivity window c_DL ∈ [10⁻⁴, 10⁴] (2 × 10⁻¹¹⁰ nominal evaluation; massless L_cav = 1.0 cm cavity leakage < 10⁻¹²; Table 2.1, Fig. 13, App. D & P).'
   },
   {
     title: '2. Epistemic Classification: Postulates, Cited Theorems, Derivations & Ansätze',
     detail:
-      'External mathematical theorems (Morozova–Chentsov–Petz [15, 16], Šafránek [92], Araki–Klein [34], Spohn [93], Carlen–Maas [99, 100], Bisognano–Wichmann [48], Doplicher–Longo, Belenchia–Benincasa–Dowker [97]) are tagged Cited Theorem or Cited. Worldline–fiber synchronization Eq. (4.1) and modular scale E_mod are stated explicitly as Calibration Postulate III (not derived from a variational action); inertial equivalence dτ_IGRT = dτ_GR and accelerated fractional shifts of order (k_B T_U / (ℏω_0))² are derived in §4.2; Proposition 4.1 establishes split KMS dispersion invariance (§4.3); Theorem 3.2 combines Casini–Huerta–Myers thermodynamics with a matching postulate ℓ_* = ℓ_Pl for κ_ψ; covariant Noether conservation ∇^μ(T_μν + I_μν) ≡ 0 is checked classically (App. A); and cosmological bounce L_UV, Hayward core f(r), and spectral multiplet A_F^{H11} are labeled Ansatz / Input.'
+      'External mathematical theorems (Morozova–Chentsov–Petz [15, 16], Šafránek [92], Araki–Klein [34], Spohn [93], Carlen–Maas [99, 100], Bisognano–Wichmann [48], Doplicher–Longo [120], Buchholz–Wichmann [121], Casini–Huerta–Myers [122], Unruh–Wald [123], Belenchia–Benincasa–Dowker [97]) are tagged Cited Theorem or Cited. Proposition 2.4 establishes the Petz SLD-vs-BKM correspondence on open-dense S_reg (proved in App. B). Worldline–fiber synchronization Eq. (4.1) and modular scale E_mod are stated explicitly as Calibration Postulate III (not derived from a variational action); inertial equivalence dτ_IGRT = dτ_GR and accelerated fractional shifts of order (k_B T_U / (ℏω_0))² are derived in §4.2 (Table 4.2, Fig. 14); Proposition 4.1 establishes split KMS dispersion invariance (§4.3, proved in App. D); Proposition 3.2 combines Casini–Huerta–Myers thermodynamics [122] with a matching postulate ℓ_* = ℓ_Pl for κ_ψ; covariant Noether conservation ∇^μ(T_μν + I_μν) ≡ 0 is checked classically (App. A); and cosmological bounce L_UV, Hayward core f(r), and spectral multiplet A_F^{H11} are labeled Ansatz / Input.'
   },
   {
-    title: '3. Five-Scalar Spectral Ansatz A_F^{H11} & Explicit Input Disclosure',
+    title: '3. Minimal Core vs. Companion Paper II Phenomenology Split (R5.1) & k_eff = 2 Audit (R5.2)',
     detail:
-      'All five scalar excitations—Araki modulus ψ ≥ 0, thawing PNGB φ_DE (1.94 × 10⁻³³ eV), ULDM holonomy φ_osc (2.65 × 10⁻²³ eV, capped at f_DM ≤ 0.02 alongside remnant density Ω_rem h² = 0.1170), heavy Higgs portal Φ_portal (1.84 TeV), and IR Chameleon φ_Ch (M_Ch = 2.44 meV ≈ 2.4 meV)—are packaged as spectral trace weights of extended Krein–Connes ansatz A_F^{H11} = ℂ ⊕ ℍ ⊕ M_3(ℂ) ⊕ ℂ_hol ⊕ ℂ_Ch [49–51, 119] with ℤ_2 suppression |ε_{ψ,Ch}| = 4.42 × 10⁻¹⁶. While two continuous cosmological moduli (θ_i, β_EDE) vary in the compressed 5D MCMC fit (ΔAIC = −1.84, Δln Z = +1.42 vs. ΛCDM — statistically weak/inconclusive under Burnham–Anderson [117]), all fixed spectral trace ratios and benchmark scales are declared explicitly as Ansatz/Input quantities in Table 7.2.'
+      'Under restructuring rule R5.1, the minimal relational time core (Chs. 2, 4, 5 & App. A–D, L, M, N) stands strictly independent of the extended cosmology and particle phenomenology allocated to Companion Paper II [in prep.] (condensed here to a two-page Executive Summary in Ch. 7 & detailed in App. E–K, O, P). All five scalar sectors—ψ ≥ 0, thawing PNGB φ_DE (1.94 × 10⁻³³ eV), ULDM holonomy φ_osc (2.65 × 10⁻²³ eV, f_DM ≤ 0.02 alongside Ω_rem h² = 0.1170, Ω_DM h² = 0.1194), Φ_portal (1.84 TeV), and φ_Ch (M_Ch = 2.44 meV)—are parameterized by A_F^{H11} [49–51, 119] with |ε_{ψ,Ch}| = 4.42 × 10⁻¹⁶. Under audit R5.2, exactly k_eff = 2 continuous cosmological moduli (θ_i, β_EDE) vary in the 8,000-step 5D MCMC (ΔAIC = −1.84, Δln Z = +1.42 vs. ΛCDM — weak/inconclusive under Burnham–Anderson [117]), while fixed discrete inputs are disclosed in Table 7.2 and Table 8.4 and operational protocols P1–P6 are mutually independent [fn. 2] (Tables 7.4–7.5).'
   },
   {
     title: '4. Effective Field Theory Cutoffs, Constraint Checks & Reproducibility',
     detail:
-      'Horndeski braiding scale Λ_3 = 1.758 × 10⁻¹³ eV lifts under terrestrial Vainshtein screening Z_ψ ≈ 7.05 × 10¹⁴ to Λ_local = 4.67 μeV (c_2 = 2.1 × 10⁵⁷ GeV⁻⁴ > 0) and is matched onto a 1-loop Wetterich FRG fixed point (g_* = 1.3105, λ_* = 0.1440, ±15–20% regulator-scheme error band), simplicial Regge–CDT scaling d_GH = [0.142, 0.045, 0.0142] across N = [10⁴, 10⁶, 10⁸], off-shell 3+1 BFV–BRST numerical Jacobiator {Ω_BFV, Ω_BFV} < 10⁻¹⁵, Picard–Lefschetz steepest-descent weight 2.412, and a self-contained 8,000-step 5D MCMC (posterior H_0 = 70.74 ± 0.70 km s⁻¹ Mpc⁻¹, R̂ − 1 = 0.0053, against early-braiding benchmark 70.77 ± 0.72).'
+      'Luminal Type Ia Horndeski gravity (c_T = c, G_{4,X} = 0, G_5 = 0; Table 3.1, −3×10⁻¹⁵ ≤ c_GW/c − 1 ≤ +7×10⁻¹⁶ from GW170817) fixes braiding scale Λ_3 = (M̄_Pl·H_0²)^{1/3} = 1.758 × 10⁻¹³ eV, lifted under terrestrial Vainshtein screening Z_ψ ≈ 7.05 × 10¹⁴ to Λ_local = 4.67 μeV (c_2 = 2.1 × 10⁵⁷ GeV⁻⁴ > 0) and matched onto a 1-loop Wetterich FRG fixed point (g_* = 1.3105, λ_* = 0.1440, ±15–20% regulator-scheme band), Regge–CDT scaling d_GH = [0.142, 0.045, 0.0142] across N = [10⁴, 10⁶, 10⁸], off-shell 3+1 BFV–BRST numerical Jacobiator {Ω_BFV, Ω_BFV} < 10⁻¹⁵, Picard–Lefschetz steepest-descent weight 2.412, and a compressed 8,000-step 5D MCMC (posterior H_0 = 70.74 ± 0.70 km s⁻¹ Mpc⁻¹, R̂ − 1 = 0.0053, against early-braiding benchmark 70.77 ± 0.72).'
   },
   {
-    title: '5. Limitations, Program Abandonment & External Validation Roadmap',
+    title: '5. Limitations, Program Abandonment & External Validation Roadmap (OP-1 to OP-5)',
     detail:
-      'As detailed in §8.3, rank-changing trajectories (evaporation, Lindblad decoherence), full non-perturbative 3+1 inhomogeneous Dirac operator-ordering, and universal many-clock backreaction remain outside the present prescription. Independent external Boltzmann runs in CLASS/hi_class against Planck PR4, ACT DR6, SPT-3G, and unbinned DESI DR2 [113, 114], blinded LVK–KAGRA echo injections [110, 111, 118], and 2026–2041 laboratory experiments P1–P6 plus cryogenic qubit thermometry Eq. (O.1) stand outside this article.'
+      'As itemized in §8.3, four foundational/phenomenological boundaries remain outside the present prescription: (1) rank-changing trajectories [92], (2) Lindblad decoherence, (3) non-perturbative 3+1 Dirac ordering, and (4) universal many-clock backreaction. Independent external CLASS/hi_class runs against Planck PR4, ACT DR6, SPT-3G, and unbinned DESI DR2 [113, 114], blinded LVK–KAGRA echo injections [110, 111, 118], and 2026–2041 lab experiments P1–P6 plus cryogenic qubit thermometry Eq. (O.1) define Open Problems OP-1 through OP-5 (Table 8.5, across Figures 1–15).'
   }
 ];
 
@@ -127,7 +145,7 @@ export const LIST_OF_SYMBOLS: SymbolEntry[] = [
     symbol: 'κ_ψ, γ, β',
     name: 'Planck-normalized Araki constant ℏc ℓ_Pl/(12π), Galileon γ (≈ 0.83), matter trace coupling β',
     units: 'κ_ψ in J·m² (GeV⁻¹); γ, β dimensionless',
-    collisionNote: 'κ_ψ = 1.355 × 10^{−62} J·m² = 2.173 × 10^{−21} GeV⁻¹ (Theorem 3.2 CHM integral + Hubbard–Stratonovich saddle + matching postulate ℓ_* = ℓ_Pl)',
+    collisionNote: 'κ_ψ = 1.355 × 10^{−62} J·m² = 2.173 × 10^{−21} GeV⁻¹ (Proposition 3.2 CHM integral + Hubbard–Stratonovich saddle + matching postulate ℓ_* = ℓ_Pl)',
     firstDefined: '§3.1, §3.2, App. C'
   },
   {
@@ -146,9 +164,9 @@ export const LIST_OF_SYMBOLS: SymbolEntry[] = [
   },
   {
     symbol: 'Λ vs. Λ_3 vs. Λ_local',
-    name: 'Λ: cosmological constant; Λ_3: Galileon scale (1.76×10^{−13} eV); Λ_local: Z_ψ^{1/2}Λ_3 ≈ 4.67 μeV',
+    name: 'Λ: cosmological constant; Λ_3 = (M̄_Pl·H_0²)^{1/3} (1.758×10^{−13} eV); Λ_local = Z_ψ^{1/2} Λ_3 ≈ 4.67 μeV',
     units: 'Λ in m^{−2}; Λ_3, Λ_local in eV',
-    collisionNote: 'Terrestrial screening Z_ψ ≈ 7.05 × 10^{14} lifts cubic-Galileon cutoff to 4.67 μeV (4.2 cm)',
+    collisionNote: 'Galileon braiding Λ_3 = (M̄_Pl · H_0²)^{1/3} = 1.758 × 10^{−13} eV; terrestrial screening Z_ψ ≈ 7.05 × 10^{14} lifts local cutoff to 4.67 μeV (4.2 cm)',
     firstDefined: '§3.1, §3.4'
   },
   {
@@ -192,6 +210,20 @@ export const LIST_OF_SYMBOLS: SymbolEntry[] = [
     units: 'Γ_Araki in s⁻¹; η_Araki dimensionless; R_0 in μm',
     collisionNote: 'Exact overlapping-sphere calculation at R_0 = 1.028 μm, Δx = 180 nm gives Γ_Araki ≈ 1.18 s⁻¹',
     firstDefined: '§1.3, §7.3 (P2)'
+  },
+  {
+    symbol: 'c_DL, c_T, K_echo',
+    name: 'Doplicher–Longo split nuclearity constant, tensor speed c_T = √(F_T/G_T), & Hayward WKB echo reflectivity',
+    units: 'c_DL, K_echo dimensionless; c_T in m/s (c_T = c)',
+    collisionNote: 'c_DL scales the < 10⁻³⁰ split bound (Table 2.1); c_T = c (GW170817, Table 3.1); K_echo = |R_eff| = 0.184 (§4.5, §6.3)',
+    firstDefined: '§2.1, §3.1, §4.5'
+  },
+  {
+    symbol: 'K(0, π/2), R_mod(T), ΔAIC, Δln Z',
+    name: 'Kerr–Hayward ring Kretschmann bound, cryogenic qubit ratio σ_1⁻¹(x), & MCMC model-selection criteria',
+    units: 'K in m⁻⁴ / ℓ_Pl⁻⁴; R_mod(T), ΔAIC, Δln Z dimensionless',
+    collisionNote: 'K(0, π/2) ≤ 48/ℓ_Pl⁴ (§6.3); R_mod(50 mK) = 2.2771 (Eq. O.1, Table 4.2); ΔAIC = −1.84, Δln Z = +1.42 (Burnham–Anderson Δ_i < 2)',
+    firstDefined: '§4.2, §6.3, §7.1, §8.2'
   }
 ];
 
@@ -226,16 +258,23 @@ export const LIST_OF_TABLES: { number: string; title: string; location: string }
   { number: 'Table 0.2b', title: 'Dimensional-Analysis Closure — Part II: Gravity, Bounce, Black Holes & Metrology (Items 12–20)', location: 'Summary & Indices / App. G' },
   { number: 'Table 0.3', title: 'Equation Index (0.1)–(8.1) and Appendices A–P with Epistemic Status', location: 'Summary & Indices' },
   { number: 'Table 1.1', title: 'Foundational Postulates of IGRT (Postulates I–VII)', location: '§1.4' },
-  { number: 'Table 4.1', title: 'Comparison With Relational and Canonical Quantum-Gravity Clocks', location: '§4.2' },
-  { number: 'Table 7.1', title: 'Observable Falsification Protocols (P1–P6) & Parameter Thresholds', location: '§7.3' },
-  { number: 'Table 7.2', title: 'Fitted / Calibrated Inputs & Ansätze vs. Conditional / Fitted Model Outputs', location: '§7.1' },
-  { number: 'Table 7.3', title: 'Experimental Protocol Timeline, Noise Floors and Required Sensitivity', location: '§7.3' },
-  { number: 'Table 8.1', title: 'Comparison With String Theory, Relational Clocks & Quantum-Gravity Approaches', location: '§8.1' },
+  { number: 'Table 2.1', title: 'Parameterized Doplicher–Longo Split Bound f(c_DL), Cavity Cutoff L_cav & Type II_∞ Bridge', location: '§2.1' },
+  { number: 'Table 3.1', title: 'Luminal Type Ia Horndeski Tensor Speed (c_T = c) & Observational Constraints', location: '§3.1' },
+  { number: 'Table 4.1', title: 'Comparison With Relational and Canonical Quantum-Gravity Clocks (incl. Unruh–Wald 1989)', location: '§4.2' },
+  { number: 'Table 4.2', title: 'Inertial & Accelerated Clock Bounds (Eq. 4.2) and Cryogenic Qubit Ratio R_mod(T)', location: '§4.2' },
+  { number: 'Table 7.1', title: 'Observable Falsification Protocols (P1–P6) & Parameter Thresholds (Companion Paper II Allocation)', location: '§7.3' },
+  { number: 'Table 7.2', title: 'Fitted / Calibrated Inputs & Ansätze vs. Conditional / Fitted Model Outputs (k_eff = 2 Audit)', location: '§7.1' },
+  { number: 'Table 7.3', title: 'Experimental Protocol Timeline, Noise Floors and Required Sensitivity (2026–2041)', location: '§7.3' },
+  { number: 'Table 7.4', title: 'Protocols P1–P6 Precision, Systematic Errors, Blind Analysis, Data Sharing, Collaboration, Cost & Funding', location: '§7.3' },
+  { number: 'Table 7.5', title: 'Empirical Independence Matrix of P1–P6 Across Cosmology, Horndeski, IGRT Core, Hayward & ULDM', location: '§7.3' },
+  { number: 'Table 8.1', title: 'Comparison With String Theory & Seven Quantum-Gravity / Clock Approaches', location: '§8.1' },
   { number: 'Table 8.2', title: 'Summary of Core Formal Results, Postulates & Cited Theorems', location: '§8.1' },
   { number: 'Table 8.3', title: 'Epistemic Claim, Status, Quantitative Evidence & Falsification Ledger', location: '§8.1' },
-  { number: 'Table 8.4', title: 'Five-Scalar Parameter Budget & Compressed Likelihood Summary', location: '§8.2' },
+  { number: 'Table 8.4', title: 'Five-Scalar k_eff = 2 Audit Table: Fixed/Tuned Ansätze vs. Varied Cosmological Moduli', location: '§8.2' },
+  { number: 'Table 8.5', title: 'Open Problems & External Validation Roadmap (OP-1 through OP-5)', location: 'Appendix I' },
   { number: 'Table H.1', title: 'Reproducible Numerical & Parameter Register', location: 'Appendix H' },
-  { number: 'Table M.1', title: 'Status Reclassification Audit of Table 0.3 Equations (Epistemic Ladder)', location: 'Appendix M' }
+  { number: 'Table M.1', title: 'Status Reclassification Audit of Table 0.3 Equations (Epistemic Ladder)', location: 'Appendix M' },
+  { number: 'Table N.1', title: 'Numerical O(N⁻²) Uhlmann–Frobenius Discretization Convergence (N = 10 to 10⁴)', location: 'Appendix N' }
 ];
 
 export interface ClockComparisonRow {
@@ -276,11 +315,52 @@ export const TABLE_4_1_CLOCK_COMPARISON: ClockComparisonRow[] = [
     agreementWithIgrt: 'Shares Tomita–Takesaki modular generator K_ξ; IGRT adds split N dispersion σ_1(K_ξ) and separate SLD vs. BKM metrics'
   },
   {
+    approach: 'Unruh–Wald (1989) [123]',
+    clockVariable: 'Canonical Schrödinger clock variable with finite-probability back-reaction cutoff',
+    inertialLimit: 'Proves bounded-below clocks exhibit nonzero amplitude for backward-in-time ticks',
+    acceleratedOrBackreactionDifference: 'No exact unitary forward-only evolution unless clock Hamiltonian is doubly unbounded',
+    agreementWithIgrt: 'IGRT incorporates this no-go theorem via doubly unbounded S¹ spectrum H_Fisher (k ∈ ℤ, Eq. 5.1) restricted to adiabatic k > 0 (§4.2, §5.1)'
+  },
+  {
     approach: 'Kuchař / Isham / Anderson [6–8]',
     clockVariable: 'Classifies multiple-choice, global-time, and operator-ordering obstructions',
     inertialLimit: 'No single clock variable imposed externally',
     acceleratedOrBackreactionDifference: 'Shows global monotonic clocks generally fail on closed cosmologies & inhomogeneous constraints',
     agreementWithIgrt: 'IGRT addresses only the local frozen-formalism & worldline branch along semiclassical rank-preserving histories (§4.2, §8.3)'
+  }
+];
+
+export interface UhlmannConvergenceRow {
+  stepsN: string;
+  discreteSum: string;
+  absResidual: string;
+  asymptoticBound: string;
+}
+
+export const APP_N_CONVERGENCE_TABLE: UhlmannConvergenceRow[] = [
+  {
+    stepsN: '10',
+    discreteSum: '0.785196272',
+    absResidual: '2.0189 × 10⁻⁴',
+    asymptoticBound: '(π³/1536) · 10⁻² = 2.0186 × 10⁻⁴'
+  },
+  {
+    stepsN: '10² (100)',
+    discreteSum: '0.785396144',
+    absResidual: '2.0186 × 10⁻⁶',
+    asymptoticBound: '(π³/1536) · 10⁻⁴ = 2.0186 × 10⁻⁶'
+  },
+  {
+    stepsN: '10³ (1,000)',
+    discreteSum: '0.785398143',
+    absResidual: '2.0186 × 10⁻⁸',
+    asymptoticBound: '(π³/1536) · 10⁻⁶ = 2.0186 × 10⁻⁸'
+  },
+  {
+    stepsN: '10⁴ (10,000)',
+    discreteSum: '0.78539816320',
+    absResidual: '2.0186 × 10⁻¹⁰',
+    asymptoticBound: '(π³/1536) · 10⁻⁸ = 2.0186 × 10⁻¹⁰'
   }
 ];
 
@@ -450,7 +530,7 @@ export const EQUATION_INDEX: { label: string; title: string; section: string; st
   { label: '(2.2)', title: 'Rank-Preserving Fubini–Study Limit & S³ Regularization Scope', section: '§2.3', status: 'Cited Theorem' },
   { label: '(2.3)', title: 'Worked Example: Unitary S³ Qubit Line Element ds_QFI²', section: '§2.3', status: 'Derived' },
   { label: '(3.1)', title: 'Extended Five-Scalar + Fiber + L_UV Horndeski Type Ia Action (Luminal c_T = c)', section: '§3.1', status: 'Axiom' },
-  { label: '(3.2)', title: 'Theorem 3.2: Jacobson–CHM Integral, Hubbard–Stratonovich Saddle & Matching Postulate ℓ_* = ℓ_Pl', section: '§3.2', status: 'Derived' },
+  { label: '(3.2)', title: 'Proposition 3.2: Jacobson–CHM Integral, Hubbard–Stratonovich Saddle & Matching Postulate ℓ_* = ℓ_Pl', section: '§3.2', status: 'Derived' },
   { label: '(3.3)', title: 'Extended Einstein Equations & Classical Covariant Noether Identity', section: '§3.3', status: 'Consistency' },
   { label: '(4.1)', title: 'Calibration Postulate Eq. (4.1): α_mod = ℏ/(E_mod σ_1) & General O(N⁻²) Uhlmann Limit', section: '§4.1', status: 'Calibration Postulate' },
   { label: '(4.2)', title: 'Inertial Equivalence dτ_IGRT = dτ_GR & Accelerated Fractional Clock Shift δτ/τ_GR', section: '§4.2', status: 'Derived' },
@@ -522,6 +602,14 @@ export const FRAMEWORKS_COMPARISON_TABLE: FrameworkComparisonRow[] = [
     wdwUnfreezing: 'Equilibrium KMS state selects physical thermal clock',
     singularityStatus: 'No strong-field cosmological bounce or BH interior',
     openLimitations: 'Non-equilibrium states lack global KMS flow without split local regulation.'
+  },
+  {
+    framework: 'Unruh–Wald (1989) No-Unitary-Clock Analysis',
+    keyMechanism: 'Proves no bounded-below Hermitian clock yields exact monotonic evolution without retrograde ticks',
+    preserves4DLorentzian: 'Canonical Hamiltonian constraint analysis on Lorentzian slices',
+    wdwUnfreezing: 'Requires doubly unbounded clock spectrum (H_Fisher ∝ 2πk/L) or conditioned accuracy',
+    singularityStatus: 'Diagonal/kinematic clock theorem rather than gravitational UV dynamics',
+    openLimitations: 'IGRT accepts the Unruh–Wald theorem, adopts doubly unbounded H_Fisher (k ∈ ℤ) on H¹(S¹), and restricts k > 0 unitarity to adiabatic M = 1 branches (§4.2, §5.1).'
   },
   {
     framework: 'Loop Quantum Gravity (LQG) [58, 59]',
@@ -598,9 +686,15 @@ export const CLAIM_EVIDENCE_LEDGER: ClaimEvidenceRow[] = [
     evasionOrFreeParameter: 'Equality holds strictly under KMS detailed balance; generic CPTP obeys Spohn inequality.'
   },
   {
-    claim: 'Theorem 3.2: Jacobson–CHM Integral, HS Saddle & Matching Postulate κ_ψ',
+    claim: 'Proposition 2.4: BKM–QFI Petz Correspondence on Open-Dense S_reg (§2.2–§2.3, App. B)',
     status: 'Derived',
-    evidenceAndDerivation: 'CHM causal-diamond modular integral 8π²r⁴/(15ℏc) + Hubbard–Stratonovich saddle + matching postulate ℓ_* = ℓ_Pl give κ_ψ = ℏc ℓ_Pl/(12π) = 2.173×10⁻²¹ GeV⁻¹ at benchmark N_eff = 1 (§3.2, App. C).',
+    evidenceAndDerivation: 'Full-rank invertible S_reg is open and dense in S(N) (avoiding Šafránek jumps [92]); operator monotone inequality f_RLD ≤ f_BKM ≤ f_SLD flips order to g^SLD ≤ g^BKM ≤ g^RLD, identifying Araki Hessian g^BKM (Eq. 5.2) distinctly from SLD clock arc length (Eq. 4.1).',
+    evasionOrFreeParameter: 'Coincides on mutually commuting Gibbs trajectories; strict separation holds on non-commuting thermal/coherent states.'
+  },
+  {
+    claim: 'Proposition 3.2: Jacobson–CHM Integral, HS Saddle & Matching Postulate κ_ψ',
+    status: 'Derived',
+    evidenceAndDerivation: 'CHM causal-diamond modular integral 8π²r⁴/(15ℏc) [122] + Hubbard–Stratonovich saddle + matching postulate ℓ_* = ℓ_Pl give κ_ψ = ℏc ℓ_Pl/(12π) = 2.173×10⁻²¹ GeV⁻¹ at benchmark N_eff = 1 (§3.2, App. C).',
     evasionOrFreeParameter: 'ℓ_* = ℓ_Pl is an explicit matching postulate; multi-species UV counting scales κ_ψ linearly as 1/N_eff.'
   },
   {
@@ -674,7 +768,7 @@ export const ETHICS_AND_GOVERNANCE = {
   ethicalCompliance:
     'In accordance with IOP Publishing and Classical and Quantum Gravity ethical standards, this manuscript represents original research not currently under consideration at any other journal. The study involves purely theoretical mathematical physics, numerical simulation, and analysis of public empirical bounds, with zero human participants or animal subjects. All five co-authors satisfy ICMJE/CRediT authorship criteria and approve the manuscript.',
   preprintProvenanceDisclosure:
-    'Non-peer-reviewed author-origin working preprints [1]–[3] (IGEG and RES=RAG) are cited strictly for historical conceptual provenance and are non-load-bearing premises. All analytical derivations and numerical evaluations in this article proceed from stated postulates and published peer-reviewed literature [4]–[119].',
+    'Non-peer-reviewed author-origin working preprints [1]–[3] (IGEG and RES=RAG) are cited strictly for historical conceptual provenance and are non-load-bearing premises. All analytical derivations and numerical evaluations in this article proceed from stated postulates and published peer-reviewed literature [4]–[123].',
   aiAndComputationalDisclosure:
     'In accordance with IOP Publishing policy on transparency in computational and editorial tools, symbolic algebra checks, numerical ODE/MCMC verification scripts (scripts/verify-igrt-monograph.mjs and scripts/igrt-cosmology-suite.mjs), and manuscript typesetting helpers were executed computationally alongside human author verification of all analytical steps, signs, units, and epistemic classifications.',
   fundingStatement:
@@ -692,10 +786,10 @@ export interface ParameterClosureRow {
 
 export const TABLE_H1_CLOSURES: ParameterClosureRow[] = [
   {
-    parameter: 'Araki Scale Constant κ_ψ (Theorem 3.2)',
+    parameter: 'Araki Scale Constant κ_ψ (Proposition 3.2)',
     formula: 'κ_ψ = ℏc · ℓ_Pl / (12π)\n(CHM + HS + ℓ_* = ℓ_Pl Postulate)',
     value: '1.355 × 10^{−62} J·m²\n(2.173 × 10^{−21} GeV⁻¹)',
-    regime: 'Matter diamond ΔK_V = 8π²r⁴/(15ℏc) Δ⟨T_00⟩; Hubbard–Stratonovich 1PI saddle at N_eff = 1 (§3.2, App. C)'
+    regime: 'Matter diamond ΔK_V = 8π²r⁴/(15ℏc) Δ⟨T_00⟩ [122]; Hubbard–Stratonovich 1PI saddle at N_eff = 1 (§3.2, App. C)'
   },
   {
     parameter: 'Inertial/Accelerated Clock Law & Qubit Thermometry',
@@ -865,12 +959,12 @@ export interface ScalarBudgetRow {
 }
 
 export const TABLE_8_4_SCALAR_BUDGET: ScalarBudgetRow[] = [
-  { scalar: 'ψ (Araki modulus, Thm 3.2)', freeParameters: 'κ_ψ fixed via matching postulate ℓ_* = ℓ_Pl; γ = 0.83 & β ~ O(1) coupling inputs; varied braiding modulus β_EDE in MCMC', count: '1 varied (+ 2 fixed couplings)' },
-  { scalar: 'φ_DE (PNGB dark energy)', freeParameters: 'Varied misalignment angle θ_i in MCMC (V_0 fixed by Ω_Λ, f_φ = M̄_Pl)', count: '1 varied' },
-  { scalar: 'φ_osc (ULDM holonomy)', freeParameters: 'm_osc = 2.65×10⁻²³ eV, f_DM = 0.02 cap, Ω_osc h² set as discrete A_F^{H11} ansatz inputs', count: '3 discrete ansatz inputs' },
-  { scalar: 'Φ_portal (Higgs portal)', freeParameters: 'm_portal = 1.84 TeV, λ_mix ≈ 0.70, CP phases set as discrete A_F^{H11} ansatz inputs', count: '3 discrete ansatz inputs' },
-  { scalar: 'φ_Ch (Chameleon)', freeParameters: 'M_Ch = 2.44 meV & β_Ch set as geometric-mean spectral ansatz inputs; ℤ_2 protected', count: '2 discrete ansatz inputs' },
-  { scalar: 'Total (Spectral + Cosmological Sector)', freeParameters: 'k_eff = 2 varied continuous MCMC moduli (plus explicit discrete inputs above); ΔAIC = −1.84, Δln Z = +1.42 vs. ΛCDM (inconclusive [117])', count: '2 varied + explicit inputs' }
+  { scalar: 'ψ (Araki modulus, Prop. 3.2) & L_UV Bounce', freeParameters: 'VARIED (k_eff): continuous braiding amplitude β_EDE = 0.042 ± 0.013. FIXED / TUNED INPUTS: ℓ_* = ℓ_Pl (κ_ψ), γ = 0.83, β ~ O(1), f_EDE = 0.148, γ_BI = 0.2375, w_ekp = 2.0, a_tr = 5×10⁴ a_min, c_w = 0.0030, c_s = 0.08.', count: '1 varied (β_EDE) + 9 fixed inputs' },
+  { scalar: 'φ_DE (PNGB dark energy)', freeParameters: 'VARIED (k_eff): continuous misalignment angle θ_i = 1.956 ± 0.146 rad (plus standard background Ω_m, H_0). FIXED / CALIBRATED: V_0 matched to Ω_Λ, f_φ = M̄_Pl.', count: '1 varied (θ_i) + 2 fixed/anchor' },
+  { scalar: 'φ_osc (ULDM holonomy)', freeParameters: 'VARIED: 0 continuous MCMC parameters. FIXED / TUNED A_F^{H11} ANSATZ: m_osc = 2.65×10⁻²³ eV, f_DM ≤ 0.02 cap, Ω_osc h² = 0.0024 (alongside Ω_rem h² = 0.1170, total Ω_DM h² = 0.1194).', count: '0 varied + 3 discrete ansatz' },
+  { scalar: 'Φ_portal (Higgs portal)', freeParameters: 'VARIED: 0 continuous MCMC parameters. FIXED / TUNED A_F^{H11} ANSATZ: m_portal = 1.84 TeV, v_Φ ≈ 1.4 TeV, λ_mix ≈ 0.70 (sin θ_H ∈ [0.04, 0.08]), leptogenesis CP phase.', count: '0 varied + 4 discrete ansatz' },
+  { scalar: 'φ_Ch (Chameleon)', freeParameters: 'VARIED: 0 continuous MCMC parameters. FIXED / TUNED A_F^{H11} ANSATZ: M_Ch = 2.44 meV, β_Ch ≥ 1, ℤ_2-protected |ε_{ψ,Ch}| = 4.42×10⁻¹⁶.', count: '0 varied + 2 discrete ansatz' },
+  { scalar: 'Total Audit (R5.2: k_eff = 2 vs. Full Parameter Count)', freeParameters: 'Exactly k_eff = 2 varied continuous moduli (θ_i, β_EDE) enter ΔAIC = Δχ² + 2 k_eff = −1.84 (Δln Z = +1.42; inconclusive vs. ΛCDM [117]); counting all 14+ discrete ansatz/coupling settings prevents claiming parameter parsimony globally.', count: 'k_eff = 2 varied (+ 18 fixed/ansatz inputs)' }
 ];
 
 export interface StatusReclassificationRow {
@@ -969,6 +1063,13 @@ export const FORMAL_THEOREMS_INDEX: FormalTheoremIndexEntry[] = [
     anchorId: 'sec-2-2'
   },
   {
+    label: 'Proposition 2.4',
+    title: 'BKM–QFI Petz Monotone Correspondence on Open-Dense Rank-Preserving States S_reg',
+    status: 'Derived',
+    section: '§2.3',
+    anchorId: 'sec-2-3'
+  },
+  {
     label: 'Theorem 3.1',
     title: 'Luminal Horndeski Type Ia Propagation, Solar PPN & TOV Neutron-Star Calculations',
     status: 'Computed',
@@ -976,7 +1077,7 @@ export const FORMAL_THEOREMS_INDEX: FormalTheoremIndexEntry[] = [
     anchorId: 'sec-3-1'
   },
   {
-    label: 'Theorem 3.2',
+    label: 'Proposition 3.2',
     title: 'Jacobson–CHM Causal-Diamond Integral, Hubbard–Stratonovich Saddle & ℓ_* = ℓ_Pl Postulate',
     status: 'Derived',
     section: '§3.2',
@@ -1019,9 +1120,302 @@ export const FORMAL_THEOREMS_INDEX: FormalTheoremIndexEntry[] = [
   },
   {
     label: 'Consistency Proposition 8.1',
-    title: 'EFT Scale Decoupling, Classical Covariant Conservation & P1–P6 Falsifiability',
+    title: 'EFT Scale Decoupling, Classical Covariance & P1–P6 Falsifiability',
     status: 'Consistency',
     section: '§8.4',
     anchorId: 'sec-8-4'
+  }
+];
+
+export interface PaperFootnote {
+  marker: string;
+  anchorId: string;
+  section: string;
+  title: string;
+  text: string;
+}
+
+export const PAPER_FOOTNOTES: PaperFootnote[] = [
+  {
+    marker: '[fn. 1]',
+    anchorId: 'fn-1',
+    section: '§6.3',
+    title: 'Sub-Extremal Inner-Horizon Surface-Gravity Bound (max κ_− ℓ_0 = 0.9294 < 1)',
+    text: 'The bound max κ_− ℓ_0 = 0.9294 < 1 refers specifically to our direct 1+1D spherical Hayward–Vaidya dynamical collapse integration up to the L_UV Israel–Darmois saturation threshold ρ_infl/ρ_Pl = 0.4094 < 0.41 (§6.3, App. E & L), halting continuous Poisson–Israel Hiscock–Konkowski null-flux blow-up; it is distinct from the stationary axisymmetric Kerr–Hayward bound κ_− ℓ_0 ≤ 0.6639 (a_* = 0 → 0.3486 at a_* = 0.5 → 0.09, with finite equatorial ring-core Kretschmann scalar K(0, π/2) ≤ 48/ℓ_Pl⁴) and charged RN–Hayward bound κ_−^{RN} ℓ_0 = 0.2614 < 1 (App. L).'
+  },
+  {
+    marker: '[fn. 2]',
+    anchorId: 'fn-2',
+    section: '§7.3',
+    title: 'Mutual Statistical & Theoretical Independence of Protocols P1–P6 From Cosmology, Horndeski, Core & Ansätze',
+    text: 'Protocols P1–P6 probe logically disjoint physical sectors and are NEVER combined into a single global detection significance. Specifically: P1 (ULDM φ_osc + dual-clock) is independent of Horndeski screening and Hayward cores; P2 (10⁻¹⁴ kg SiO₂ Araki rate Γ_Araki = 1.18 s⁻¹) depends only on κ_ψ and is independent of Companion Paper II cosmology, ULDM, and Hayward; P3 (LiteBIRD/SO r = 0.0123, DESI DR2) tests bounce/early-braiding cosmology independently of P1, P5, and P6; P4 (K_echo = 0.184) depends only on the Hayward–RW cavity ansatz independently of ULDM and cosmology; P5 (CANNEX ΔP_Ch) tests the decoupled ℤ_2-protected Chameleon φ_Ch independently of cosmology, Horndeski (screened at 4.2 cm), IGRT clock calibration, Hayward, and ULDM; and P6 (HL-LHC Φ_portal) tests the electroweak singlet portal independently of cosmology and Hayward cores.'
+  }
+];
+
+export interface SplitBoundCdlRow {
+  regime: string;
+  scalingLaw: string;
+  parameterAssumption: string;
+  numericalBound: string;
+}
+
+export const TABLE_2_1_SPLIT_BOUND_CDL: SplitBoundCdlRow[] = [
+  {
+    regime: 'Parameterized Split Envelope f(c_DL) (Δm > 0)',
+    scalingLaw: 'f(c_DL) = c_DL · (ℓ_Pl / ε_det)² exp(−Δm δr_eff)',
+    parameterAssumption: 'Sensitivity window c_DL ∈ [10⁻⁴, 10⁴] around detector width ε_det = 1 μm & buffer δr_eff [120, 121] (Fig. 13)',
+    numericalBound: 'f(c_DL) < 10⁻³⁰ (across entire [10⁻⁴, 10⁴] window)'
+  },
+  {
+    regime: 'Nominal Gapped Evaluation',
+    scalingLaw: 'f(c_DL) = c_DL · (Vol / δr_eff³) exp(−Δm δr_eff)',
+    parameterAssumption: 'Illustrative benchmark evaluation at c_DL = 1, ε_det = 1 μm',
+    numericalBound: '2 × 10⁻¹¹⁰ (illustrative nominal)'
+  },
+  {
+    regime: 'Massless Optical Cavity (Δm → 0)',
+    scalingLaw: 'O((ε_det/δr_eff)^p), p ≥ 4 regulated by ω_min ~ c/L_cav',
+    parameterAssumption: 'Macroscopic bench cavity L_cav = 1.0 cm (ω_min ≈ 3.0 × 10¹⁰ rad/s), ratio 10⁻³',
+    numericalBound: '< 10⁻¹² leakage'
+  },
+  {
+    regime: 'KAGRA 3 km High-Finesse Cavity',
+    scalingLaw: 'ω_min ~ π c / (F L_cav) supporting broadband QRPN inside N',
+    parameterAssumption: 'L_cav = 3 km, finesse F ~ 1500, 20 K cryogenic sapphire mirrors',
+    numericalBound: 'ω_min ≈ 210 rad/s (~33 Hz)'
+  },
+  {
+    regime: 'Crossed-Product Upgrade Bridge',
+    scalingLaw: 'Type II_∞ factor A(V) ⋊ ℝ with trace Tr̂(a e^{−h/T}) [37]',
+    parameterAssumption: 'Eliminates c_DL ambiguity on Killing/stationary horizons; full 3+1 Dirac tracked in OP-2',
+    numericalBound: 'c_DL-independent canonical trace'
+  }
+];
+
+export interface CtConstraintRow {
+  quantity: string;
+  constraintInEq31: string;
+  observationalChannel: string;
+  quantitativeLimit: string;
+}
+
+export const TABLE_3_1_CT_CONSTRAINTS: CtConstraintRow[] = [
+  {
+    quantity: 'Tensor Propagation Speed c_T',
+    constraintInEq31: 'G_{4,X} = 0, G_5 = 0 ⇒ F_T = G_T = M̄_Pl² (Type Ia Horndeski [25])',
+    observationalChannel: 'GW170817 / GRB170817A arrival delay (+1.74 s over 40 Mpc) [29, 77]',
+    quantitativeLimit: '|c_T/c − 1| < 10⁻¹⁵ (IGRT exact c_T ≡ c)'
+  },
+  {
+    quantity: 'KYY Tensor Stability Positivity',
+    constraintInEq31: 'G_T/M̄_Pl² = F_T/M̄_Pl² = 1 > 0 across all FLRW & spherical interiors',
+    observationalChannel: 'No tensor ghost or gradient instability up to UV bounce / TOV stars',
+    quantitativeLimit: 'G_T > 0, F_T > 0 everywhere'
+  },
+  {
+    quantity: 'Scalar Kinetic / Sound Positivity',
+    constraintInEq31: 'G_S = 1 + 6γ H ψ̇/Λ_3³ > 0, F_S = 1 + 2γ(ψ̈ + 2Hψ̇)/Λ_3³ > 0',
+    observationalChannel: 'Davies–Melville–Noller + screened interior c_{s,r}², c_{s,Ω}² ∈ (0, 1]',
+    quantitativeLimit: '0 < c_s² ≤ 1 (subluminal, ghost-free)'
+  },
+  {
+    quantity: 'Inhomogeneous GW–EM Shapiro Delay',
+    constraintInEq31: 'Type Ia Vainshtein voids (Z_ψ ~ 1) vs. halo filaments (Z_ψ ≫ 1)',
+    observationalChannel: 'Differential multimessenger Shapiro travel time along sightlines [77]',
+    quantitativeLimit: '|Δt_Shapiro| < 10⁻¹¹ s ≪ 1.7 s'
+  }
+];
+
+export interface AcceleratedClockBoundRow {
+  regime: string;
+  accelerationOrBath: string;
+  predictedDeviation: string;
+  experimentalFloorAndStatus: string;
+}
+
+export const TABLE_4_2_ACCEL_CLOCK_BOUNDS: AcceleratedClockBoundRow[] = [
+  {
+    regime: 'Inertial Geodesic (Pure State)',
+    accelerationOrBath: 'a = 0 (T_U = 0, σ_1 = 1, E_mod^(smooth) = ℏω_0)',
+    predictedDeviation: 'dτ_IGRT / dτ_GR = 1 identically (exact equivalence)',
+    experimentalFloorAndStatus: 'Matches GPS, Gravity Probe A & Galileo redshifts identically'
+  },
+  {
+    regime: 'Terrestrial Optical Lattice (1g)',
+    accelerationOrBath: 'a = 9.81 m/s² (T_U = 3.98 × 10⁻²⁰ K; ⁸⁷Sr/¹⁷¹Yb 1.77 eV)',
+    predictedDeviation: 'δτ/τ_GR = −½(2π k_B T_U/(ℏω_0))² ≈ −7.4 × 10⁻⁴⁷ (~−10⁻⁴⁸)',
+    experimentalFloorAndStatus: '29 orders below 10⁻¹⁸–10⁻¹⁹ optical-clock floor [83, 84, 90, 106]'
+  },
+  {
+    regime: 'Heavy-Ion / Extreme Acceleration',
+    accelerationOrBath: 'a → a_* = cω_0 (~10²⁴ m/s² optical) or near-horizon gradients',
+    predictedDeviation: 'dτ_IGRT/dτ_GR = [1 + (a/a_*)²]^{−1/2} (smooth quadrature saturation)',
+    experimentalFloorAndStatus: 'No corner singularity at a_*; species-differential cancellation'
+  },
+  {
+    regime: 'Cryogenic 5 GHz Qubit Bath (Eq. O.1)',
+    accelerationOrBath: 'ω_0 = 2π × 5 GHz (ℏω_0/k_B = 0.2400 K), T = 50–200 mK',
+    predictedDeviation: 'R_mod(T) = σ_1⁻¹(x) = 2.2771 (50 mK), 1.0611 (200 mK)',
+    experimentalFloorAndStatus: 'Directly falsifies Eq. (4.1) if circuit-QED measures R_mod = 1.00 ± 0.05'
+  }
+];
+
+export interface ProtocolOperationalRow {
+  protocol: string;
+  precisionAndSystematics: string;
+  blindAnalysisAndDataPlan: string;
+  collaborationScope: string;
+  costAndFundingStatus: string;
+  publicationPlan: string;
+}
+
+export const TABLE_7_4_PROTOCOLS_OPERATIONAL: ProtocolOperationalRow[] = [
+  {
+    protocol: 'P1 (Dual-Clock + IPTA 2:1)',
+    precisionAndSystematics: 'Precision: Δβ_eff > 3 × 10⁻¹⁰, joint ratio 2.00 ± 0.08 (15 yr). Systematics: optical flicker (~10⁻¹⁸), random-walk drift, TT(BIPM), JPL DE440 ephemeris (0.1–0.3 nHz), H-maser White Rabbit common-mode, galactic Δf/f ~ 10⁻⁶, PTA red noise f⁻¹³/³.',
+    blindAnalysisAndDataPlan: 'Blinded frequency-injection offset on synthetic 6.4/12.8 nHz dual-clock + IPTA TOA residuals; public FITS/HDF5 cross-PSD & MCMC scripts under CC-BY-4.0 / Apache-2.0.',
+    collaborationScope: 'IPTA/NANOGrav pulsar timing consortia + PTB/JILA/RIKEN optical lattice clock links.',
+    costAndFundingStatus: 'Incremental archival analysis (~0.2–0.5 M USD equivalent computing & link coordination); unfunded external collaboration proposal.',
+    publicationPlan: 'Companion Paper II (§7.2–§7.3, App. F) + joint IPTA–optical clock analysis note.'
+  },
+  {
+    protocol: 'P2 (10⁻¹⁴ kg SiO₂ Interferometer)',
+    precisionAndSystematics: 'Precision: Γ_Araki = 1.18 s⁻¹ vs. 0.05 s⁻¹ UHV/BBR ceiling at R_0 = 1.028 μm, Δx = 180 nm. Systematics: P < 10⁻¹³ mbar gas (0.021 s⁻¹), T < 4 K BBR (0.012 s⁻¹), internal T_int > 4 K phonon heating, UV charge (0.004 s⁻¹), seismic/recoil (0.013 s⁻¹).',
+    blindAnalysisAndDataPlan: 'Hardware-blinded free-fall phase readout (< 1 mrad lock) comparing dark diamagnetic/Paul-trap runs at Δx = 100 vs. 180 nm; open visibility histograms on Zenodo.',
+    collaborationScope: 'Cryo-UHV levitated optomechanics & 10-m VLBAI / macro-quantum consortium (2030–2038).',
+    costAndFundingStatus: 'Next-gen cryogenic UHV apparatus (~5–15 M EUR greenfield/upgrade); speculative long-term roadmap, unfunded.',
+    publicationPlan: 'Companion Paper II + dedicated quantum-metrology experimental proposal.'
+  },
+  {
+    protocol: 'P3 (B-Modes, H_0 & DESI DR2)',
+    precisionAndSystematics: 'Precision: σ(r) ≈ 0.0010 targeting r = 0.0123 (n_T = −0.036, f_NL = −4.38), H_0 = 70.74 ± 0.70. Systematics: CMB foreground delensing (A_lens → 0.15), ACT DR6 / SPT-3G high-ℓ damping tails, BAO reconstruction.',
+    blindAnalysisAndDataPlan: 'External blinded CLASS/hi_class likelihood runs (OP-1) locking (f_EDE, θ_i) prior to unblinding Planck PR4 + ACT DR6 + SPT-3G + unbinned DESI DR2; public Cobaya chains.',
+    collaborationScope: 'Simons Observatory, LiteBIRD, DESI, ACT/SPT external cosmology analysis teams.',
+    costAndFundingStatus: 'Computing allocation only (< 0.1 M USD CPU/cluster time using public survey releases); unfunded archival program.',
+    publicationPlan: 'Companion Paper II cosmology release + external CLASS/Cobaya validation paper.'
+  },
+  {
+    protocol: 'P4 (GW Echoes K_echo = 0.184)',
+    precisionAndSystematics: 'Precision: |R_eff| < 0.03 across Δt_echo ∈ [10, 150] ms (3G MF SNR ~ 9.2). Systematics: 2% amp / 2° phase calibration, KAGRA Noto duty cycle & 20 K sapphire/AlGaAs thermal noise, N_trials ≈ 280, BayesWave χ² veto, ~8–12% spin/eccentricity scatter.',
+    blindAnalysisAndDataPlan: 'Blinded SEOBNRv5-IGRT echo injections into LVK O4/O5 & 3G mock data challenges with pre-registered BayesWave logB > 5 veto; public Bilby/PyCBC waveform plugin.',
+    collaborationScope: 'LIGO–Virgo–KAGRA ringdown group, Cosmic Explorer & Einstein Telescope 3G science teams.',
+    costAndFundingStatus: 'Waveform modeling & cluster injection budget (~0.2 M USD); relies on existing O5 / planned 3G facilities.',
+    publicationPlan: 'Companion Paper II + blinded LVK–KAGRA mock-data challenge methodology paper.'
+  },
+  {
+    protocol: 'P5 (CANNEX Chameleon Force)',
+    precisionAndSystematics: 'Precision: ΔP_Ch ~ 10⁻¹⁰–2 × 10⁻⁹ N/m² vs. 10⁻¹¹–10⁻¹² N/m² noise floor (10 μm–1 cm). Systematics: Kelvin-probe electrostatic patch-potential subtraction, < 0.1 nm RMS piezo parallelism, Casimir thermal subtraction.',
+    blindAnalysisAndDataPlan: 'Salt-added / blind pressure-offset calibration across Au-coated SiC plate separations d ∈ [10 μm, 1 cm]; raw force-vs-distance tables archived in open repository.',
+    collaborationScope: 'CANNEX Vienna / TU Wien parallel-plate metrology & short-range gravity teams (2026–2030).',
+    costAndFundingStatus: 'Piggybacks on funded CANNEX upgrade runs (~0.3–0.8 M EUR dedicated shield/run time); theory team unfunded.',
+    publicationPlan: 'Companion Paper II (§7.3) + short-range Fifth-Force phenomenology note.'
+  },
+  {
+    protocol: 'P6 (HL-LHC Portal & Eq. O.1 Lab)',
+    precisionAndSystematics: 'Precision: HL-LHC σ(pp→Φ→hh/VV) > 0.15 fb & |δσ_Zh| > 3.0% (95% CL); Qubit R_mod(50 mK) = 2.2771 ± 0.05. Systematics: HL-LHC ⟨μ⟩ = 200 S2 pileup, PDF4LHC21, 15–25% VV box interference; circuit-QED 50 mK bath thermometry calibration.',
+    blindAnalysisAndDataPlan: 'Collider: Signal-region blinding in m_{hh/VV} ∈ [1.66, 2.02] TeV until S2 background validated + MadGraph5/Delphes cards public; Qubit: blind drive-detuning runs.',
+    collaborationScope: 'ATLAS/CMS exotic diboson/di-Higgs groups (2030–2041) & university circuit-QED dilution-fridge labs (2026–2029).',
+    costAndFundingStatus: 'HL-LHC existing facility (theory MC ~0.05 M USD); tabletop 5 GHz qubit thermometry ~0.15 M USD existing fridge time, unfunded.',
+    publicationPlan: 'Core Paper I (§4.2 & App. O Eq. O.1) for qubit thermometry; Companion Paper II for HL-LHC Φ_portal.'
+  }
+];
+
+export interface ProtocolIndependenceRow {
+  protocol: string;
+  cosmologyDep: string;
+  horndeskiDep: string;
+  igrtCoreDep: string;
+  haywardDep: string;
+  uldmDep: string;
+}
+
+export const TABLE_7_5_PROTOCOL_INDEPENDENCE: ProtocolIndependenceRow[] = [
+  {
+    protocol: 'P1 (2:1 Clock–PTA)',
+    cosmologyDep: 'Independent (late-time local galactic halo f_DM ≤ 0.02)',
+    horndeskiDep: 'Independent (common redshift cancels; tests φ_osc coupling Δβ_eff)',
+    igrtCoreDep: 'Independent of Eq. (4.1) calibration (tests spectral ULDM φ_osc)',
+    haywardDep: 'Only assumes Ω_rem h² = 0.1170 budget; PTA 2:1 test is independent',
+    uldmDep: 'Direct test of spectral ULDM φ_osc (2.65 × 10⁻²³ eV)'
+  },
+  {
+    protocol: 'P2 (10⁻¹⁴ kg SiO₂)',
+    cosmologyDep: 'Independent (tabletop UHV decoherence)',
+    horndeskiDep: 'Independent (screened at laboratory scales; probes linear κ_ψ)',
+    igrtCoreDep: 'Tests Prop. 3.2 κ_ψ = ℏc ℓ_Pl/(12π); independent of Eq. (4.1) R_mod(T)',
+    haywardDep: 'Independent (zero BH core dependence)',
+    uldmDep: 'Independent (zero ULDM dependence)'
+  },
+  {
+    protocol: 'P3 (B-Modes / H_0 / DESI)',
+    cosmologyDep: 'Direct test of Companion Paper II cosmology (r = 0.0123, f_EDE = 0.148)',
+    horndeskiDep: 'Probes early-braiding Horndeski G_3 + L_UV bounce sector',
+    igrtCoreDep: 'Independent of Core Eq. (4.1) and R_mod(T)',
+    haywardDep: 'Independent (primordial perturbation sector)',
+    uldmDep: 'Independent (2% ULDM enters Ly-α/T(k) at sub-4% level only)'
+  },
+  {
+    protocol: 'P4 (GW Echoes K_echo)',
+    cosmologyDep: 'Independent (astrophysical BBH ringdown distances only)',
+    horndeskiDep: 'Independent of infrared Horndeski braiding (c_T ≡ c)',
+    igrtCoreDep: 'Independent of Eq. (4.1) clock calibration',
+    haywardDep: 'Direct test of assumed Hayward–RW cavity reflectivity K_echo = 0.184',
+    uldmDep: 'Independent (zero ULDM dependence)'
+  },
+  {
+    protocol: 'P5 (CANNEX Chameleon)',
+    cosmologyDep: 'Independent (10 μm–1 cm laboratory vacuum plates)',
+    horndeskiDep: 'Independent (Galileon Z_ψ = 7.05 × 10¹⁴ decoupled at 4.2 cm)',
+    igrtCoreDep: 'Independent of Eq. (4.1) time mechanism',
+    haywardDep: 'Independent (zero BH core dependence)',
+    uldmDep: 'Independent (zero ULDM dependence)'
+  },
+  {
+    protocol: 'P6 (HL-LHC) & Core Eq. (O.1)',
+    cosmologyDep: 'Independent (TeV collider / 50 mK dilution refrigerator)',
+    horndeskiDep: 'Independent (ℤ_2 portal / SU(2) qubit trace)',
+    igrtCoreDep: 'HL-LHC tests A_F^{H11} Φ_portal; Qubit Eq. (O.1) R_mod(50 mK) = 2.2771 directly falsifies Eq. (4.1)',
+    haywardDep: 'Independent (zero BH core dependence)',
+    uldmDep: 'Independent (zero ULDM dependence)'
+  }
+];
+
+export interface OpenProblemTableRow {
+  code: string;
+  scope: string;
+  currentLimitation: string;
+  externalValidationRoadmap: string;
+}
+
+export const TABLE_8_5_OPEN_PROBLEMS: OpenProblemTableRow[] = [
+  {
+    code: 'OP-1',
+    scope: 'Companion Paper II Cosmology (Ch. 7, App. K, O)',
+    currentLimitation: 'Uses compressed N_data = 64 dataset (ΔAIC = −1.84, Δln Z = +1.42) rather than unbinned high-ℓ damping tails.',
+    externalValidationRoadmap: 'Run full external CLASS / hi_class chains against unbinned Planck PR4, ACT DR6 [113], SPT-3G [114], DESI DR2 [74], and Pantheon+/DES-Y5.'
+  },
+  {
+    code: 'OP-2',
+    scope: 'Core Quantum Constraints (Ch. 2, 5, App. D, P)',
+    currentLimitation: '3+1 BFV–BRST checked numerically on truncations; split N retains nuclearity constant c_DL.',
+    externalValidationRoadmap: 'Prove non-perturbative 3+1 inhomogeneous Dirac ordering closure, upgrade N → Type II_∞ A(V) ⋊ ℝ [37], and generalize M ≫ 2 QRF backreaction.'
+  },
+  {
+    code: 'OP-3',
+    scope: 'Core Clock Calibration (§4.1–§4.3, §8.3, App. D)',
+    currentLimitation: 'Breaks at Šafránek rank-changing boundaries / Lindblad decoherence [92]; E_mod^(smooth) borrows Fermi–Walker a.',
+    externalValidationRoadmap: 'Extend calibration across rank-changing trajectories & open Lindblad dissipation; derive T_U ab initio; run 50 mK qubit thermometry Eq. (O.1).'
+  },
+  {
+    code: 'OP-4',
+    scope: 'NCG Spectral Ansatz & GW Injections (§6.2–§6.3, App. L)',
+    currentLimitation: 'A_F^{H11} fixes (c_w, c_s, Φ_portal) as ansatz weights without full Seeley–DeWitt proof [119].',
+    externalValidationRoadmap: 'Compute full a_0, a_2, a_4 heat-kernel matching + fermion doubling; perform blinded Bilby/PyCBC LVK–KAGRA SEOBNRv5-IGRT echo injections [110, 118].'
+  },
+  {
+    code: 'OP-5',
+    scope: 'Strong-Field & 2026–2041 Experiments (§3.4, §6.3, §7.3)',
+    currentLimitation: 'Hayward saturation uses 1+1D Israel–Darmois gluing and slow-spin 1D QES; TOV/LLR static.',
+    externalValidationRoadmap: 'Execute full 3+1D NR BSSNOK/CCZ4 binary Hayward + Galileon mergers, non-static N-body/LLR fits, MadGraph/Delphes, and 2026–2041 runs P1–P6.'
   }
 ];

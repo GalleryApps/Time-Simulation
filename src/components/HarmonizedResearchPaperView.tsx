@@ -3,9 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Devoted Audited Research Article Page (Classical and Quantum Gravity Submission):
- * "Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles:
- *  Bridging Canonical Quantum Constraints, Statistical Thermodynamics,
- *  and Relativistic Gravitation"
+ * "IGRT (Information-Geometric Resonant Time) Bridging Canonical Quantum Constraints,
+ *  Statistical Thermodynamics, and Relativistic Gravitation"
  *
  * - Zero LaTeX: pure Unicode & HTML <sup>/<sub> typography
  * - Refined museum-editorial scale (.igrt-monograph: 18.5px body, 32px H1, 26px H2, 20.5px H3, 1.66 line-height)
@@ -31,10 +30,14 @@ import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
   SCOPE_AND_NON_CLAIMS,
+  PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
+  TABLE_2_1_SPLIT_BOUND_CDL,
+  TABLE_3_1_CT_CONSTRAINTS,
   TABLE_4_1_CLOCK_COMPARISON,
+  TABLE_4_2_ACCEL_CLOCK_BOUNDS,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
@@ -45,7 +48,10 @@ import {
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
+  TABLE_7_4_PROTOCOLS_OPERATIONAL,
+  TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
+  TABLE_8_5_OPEN_PROBLEMS,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -698,6 +704,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Table 0.1: List of Symbols &amp; Collision Disambiguation</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      Table 0.1: List of Symbols &amp; Collision Disambiguation
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Symbol</th>
@@ -727,6 +736,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Acronyms Glossary</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      Acronyms Glossary
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Acronym</th>
@@ -752,6 +764,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Table 0.2a: Dimensional-Analysis Closure — Part I: Bundle, Clock &amp; Quantum Information (Items 1–11)</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      Table 0.2a: Dimensional-Analysis Closure — Part I: Bundle, Clock &amp; Quantum Information
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Quantity</th>
@@ -780,6 +795,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Table 0.2b: Dimensional-Analysis Closure — Part II: Gravity, Bounce, Black Holes &amp; Metrology (Items 12–20)</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      Table 0.2b: Dimensional-Analysis Closure — Part II: Gravity, Bounce, Black Holes &amp; Metrology
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Quantity</th>
@@ -809,6 +827,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Table 0.3: Equation Index</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      Table 0.3: Master Equation Index
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Eq.</th>
@@ -836,6 +857,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Index of Formal Theorems, Results &amp; Closures</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      Index of Formal Statements, Postulates &amp; Closures
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Statement</th>
@@ -870,6 +894,9 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>CQG Subject Index (PACS &amp; MSC 2020 Cross-Reference)</h3>
                 <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                   <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                      CQG Subject Index (PACS &amp; MSC 2020 Cross-Reference)
+                    </caption>
                     <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                       <tr>
                         <th className="p-3 font-normal">Topic</th>
@@ -1061,34 +1088,120 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                         </div>
                       )}
 
-                      {/* §4.2 Table 4.1 Relational Clock Comparison */}
-                      {sub.anchorId === 'sec-4-2' && (
+                      {/* §2.1 Table 2.1 Split Type I Nuclearity Corridor Bounds */}
+                      {sub.anchorId === 'sec-2-1' && (
                         <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] my-6">
                           <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
                             <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
-                              Table 4.1: Comparison With Relational and Canonical Quantum-Gravity Clocks
+                              Table 2.1: Split Type I Nuclearity Corridor Bounds (c_DL, L_cav, and Crossed-Product Bridge)
                             </caption>
                             <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                               <tr>
-                                <th className="p-3 font-normal">Approach</th>
-                                <th className="p-3 font-normal">Clock Variable</th>
-                                <th className="p-3 font-normal">Inertial / Static Limit</th>
-                                <th className="p-3 font-normal">Accelerated / Backreaction Behavior</th>
-                                <th className="p-3 font-normal">Relation to Present Prescription</th>
+                                <th className="p-3 font-normal">Sector / Regime</th>
+                                <th className="p-3 font-normal">Scaling Law</th>
+                                <th className="p-3 font-normal">Parameter Assumption</th>
+                                <th className="p-3 font-normal">Numerical Bound</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
-                              {TABLE_4_1_CLOCK_COMPARISON.map((row) => (
-                                <tr key={row.approach}>
-                                  <td className="p-3 font-medium"><MathText text={row.approach} /></td>
-                                  <td className="p-3"><MathText text={row.clockVariable} /></td>
-                                  <td className="p-3"><MathText text={row.inertialLimit} /></td>
-                                  <td className="p-3"><MathText text={row.acceleratedOrBackreactionDifference} /></td>
-                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.agreementWithIgrt} /></td>
+                              {TABLE_2_1_SPLIT_BOUND_CDL.map((row) => (
+                                <tr key={row.regime}>
+                                  <td className="p-3 font-medium"><MathText text={row.regime} /></td>
+                                  <td className="p-3 font-serif text-[13px]"><MathText text={row.scalingLaw} /></td>
+                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.parameterAssumption} /></td>
+                                  <td className="p-3 font-mono text-[12.5px] text-[#8B4513] dark:text-[#FB923C]"><MathText text={row.numericalBound} /></td>
                                 </tr>
                               ))}
                             </tbody>
                           </table>
+                        </div>
+                      )}
+
+                      {/* §3.1 Table 3.1 Luminal Tensor Speed c_T = c & KYY Constraints */}
+                      {sub.anchorId === 'sec-3-1' && (
+                        <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] my-6">
+                          <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                            <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                              Table 3.1: Luminal Tensor Speed (c_T = c) &amp; KYY Positivity Constraints
+                            </caption>
+                            <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                              <tr>
+                                <th className="p-3 font-normal">Quantity</th>
+                                <th className="p-3 font-normal">Constraint in Eq. (3.1)</th>
+                                <th className="p-3 font-normal">Observational Channel</th>
+                                <th className="p-3 font-normal">Quantitative Limit</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                              {TABLE_3_1_CT_CONSTRAINTS.map((row) => (
+                                <tr key={row.quantity}>
+                                  <td className="p-3 font-medium"><MathText text={row.quantity} /></td>
+                                  <td className="p-3 font-serif text-[13px]"><MathText text={row.constraintInEq31} /></td>
+                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.observationalChannel} /></td>
+                                  <td className="p-3 font-mono text-[12.5px] text-[#8B4513] dark:text-[#FB923C]"><MathText text={row.quantitativeLimit} /></td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+
+                      {/* §4.2 Table 4.1 & Table 4.2 Relational & Accelerated Clock Bounds */}
+                      {sub.anchorId === 'sec-4-2' && (
+                        <div className="space-y-6 my-6">
+                          <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
+                            <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                              <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                                Table 4.1: Comparison With Relational and Canonical Quantum-Gravity Clocks
+                              </caption>
+                              <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                                <tr>
+                                  <th className="p-3 font-normal">Approach</th>
+                                  <th className="p-3 font-normal">Clock Variable</th>
+                                  <th className="p-3 font-normal">Inertial / Static Limit</th>
+                                  <th className="p-3 font-normal">Accelerated / Backreaction Behavior</th>
+                                  <th className="p-3 font-normal">Relation to Present Prescription</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                                {TABLE_4_1_CLOCK_COMPARISON.map((row) => (
+                                  <tr key={row.approach}>
+                                    <td className="p-3 font-medium"><MathText text={row.approach} /></td>
+                                    <td className="p-3"><MathText text={row.clockVariable} /></td>
+                                    <td className="p-3"><MathText text={row.inertialLimit} /></td>
+                                    <td className="p-3"><MathText text={row.acceleratedOrBackreactionDifference} /></td>
+                                    <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.agreementWithIgrt} /></td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+
+                          <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
+                            <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                              <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                                Table 4.2: Quantitative Inertial, Accelerated &amp; Cryogenic Qubit Clock Bounds
+                              </caption>
+                              <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                                <tr>
+                                  <th className="p-3 font-normal">Regime</th>
+                                  <th className="p-3 font-normal">Acceleration / Bath</th>
+                                  <th className="p-3 font-normal">Predicted Deviation</th>
+                                  <th className="p-3 font-normal">Experimental Floor &amp; Status</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                                {TABLE_4_2_ACCEL_CLOCK_BOUNDS.map((row) => (
+                                  <tr key={row.regime}>
+                                    <td className="p-3 font-medium"><MathText text={row.regime} /></td>
+                                    <td className="p-3"><MathText text={row.accelerationOrBath} /></td>
+                                    <td className="p-3 font-serif text-[13px]"><MathText text={row.predictedDeviation} /></td>
+                                    <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.experimentalFloorAndStatus} /></td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
                       )}
 
@@ -1208,6 +1321,66 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                               </tbody>
                             </table>
                           </div>
+
+                          <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
+                            <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                              <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                                Table 7.4: Protocol Precision, Systematics, Blind Analysis, Cost &amp; Publication Plan (P1–P6)
+                              </caption>
+                              <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                                <tr>
+                                  <th className="p-3 font-normal">Protocol</th>
+                                  <th className="p-3 font-normal">Precision &amp; Systematics</th>
+                                  <th className="p-3 font-normal">Blind Analysis &amp; Data Plan</th>
+                                  <th className="p-3 font-normal">Collaboration Scope</th>
+                                  <th className="p-3 font-normal">Cost &amp; Funding Status</th>
+                                  <th className="p-3 font-normal">Publication Plan</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                                {TABLE_7_4_PROTOCOLS_OPERATIONAL.map((row) => (
+                                  <tr key={row.protocol}>
+                                    <td className="p-3 font-mono text-[#8B4513] dark:text-[#FB923C] whitespace-nowrap"><MathText text={row.protocol} /></td>
+                                    <td className="p-3"><MathText text={row.precisionAndSystematics} /></td>
+                                    <td className="p-3"><MathText text={row.blindAnalysisAndDataPlan} /></td>
+                                    <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.collaborationScope} /></td>
+                                    <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.costAndFundingStatus} /></td>
+                                    <td className="p-3"><MathText text={row.publicationPlan} /></td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+
+                          <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
+                            <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                              <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                                Table 7.5: Mutual Independence of Protocols P1–P6 Across Theoretical Sectors [fn. 2]
+                              </caption>
+                              <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                                <tr>
+                                  <th className="p-3 font-normal">Protocol</th>
+                                  <th className="p-3 font-normal">Cosmology</th>
+                                  <th className="p-3 font-normal">Horndeski</th>
+                                  <th className="p-3 font-normal">IGRT Core Eq. (4.1)</th>
+                                  <th className="p-3 font-normal">Hayward Core</th>
+                                  <th className="p-3 font-normal">ULDM</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                                {TABLE_7_5_PROTOCOL_INDEPENDENCE.map((row) => (
+                                  <tr key={row.protocol}>
+                                    <td className="p-3 font-mono text-[#8B4513] dark:text-[#FB923C] whitespace-nowrap"><MathText text={row.protocol} /></td>
+                                    <td className="p-3"><MathText text={row.cosmologyDep} /></td>
+                                    <td className="p-3"><MathText text={row.horndeskiDep} /></td>
+                                    <td className="p-3"><MathText text={row.igrtCoreDep} /></td>
+                                    <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.haywardDep} /></td>
+                                    <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.uldmDep} /></td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
                       )}
 
@@ -1217,7 +1390,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                           <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
                             <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
                               <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
-                                Table 8.1: Comparison of IGRT With String Theory &amp; Six Quantum-Gravity Approaches
+                                Table 8.1: Comparison of IGRT With Seven Quantum-Gravity Approaches
                               </caption>
                               <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                                 <tr>
@@ -1441,6 +1614,32 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                             ))}
                           </ul>
                         </div>
+
+                        <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#0B1530]">
+                          <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                            <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                              Table 8.5: Open Problems (OP-1 to OP-5) &amp; External Validation Roadmap
+                            </caption>
+                            <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                              <tr>
+                                <th className="p-3 font-normal">Code</th>
+                                <th className="p-3 font-normal">Sector / Scope</th>
+                                <th className="p-3 font-normal">Current Limitation</th>
+                                <th className="p-3 font-normal">External Validation Roadmap</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                              {TABLE_8_5_OPEN_PROBLEMS.map((row) => (
+                                <tr key={row.code}>
+                                  <td className="p-3 font-mono text-[#8B4513] dark:text-[#FB923C] whitespace-nowrap">{row.code}</td>
+                                  <td className="p-3 font-medium"><MathText text={row.scope} /></td>
+                                  <td className="p-3"><MathText text={row.currentLimitation} /></td>
+                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.externalValidationRoadmap} /></td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
                       </div>
                     )}
                     {app.letter === 'J' && (
@@ -1556,6 +1755,37 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                   <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>AI &amp; Computational Disclosure</h3>
                   <p><MathText text={ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure} /></p>
                 </div>
+              </section>
+
+              {/* EXPLANATORY FOOTNOTES ([fn. 1], [fn. 2]) */}
+              <section
+                id="footnotes"
+                className="igrt-chapter-break rounded-2xl border border-[#D6CABE] dark:border-[#1E293B] bg-white dark:bg-[#0B1530] p-6 sm:p-10 lg:p-14 space-y-6 scroll-mt-32 shadow-sm"
+              >
+                <div className="border-b border-[#D6CABE] dark:border-[#1E293B] pb-4">
+                  <div className="font-cinzel text-[13px] uppercase tracking-wider text-[#8B4513] dark:text-[#FDBA74]">
+                    Manuscript Notes &amp; Clarifications
+                  </div>
+                  <h2 style={{ fontSize: 'var(--igrt-h2-size)', lineHeight: 1.2 }}>
+                    Explanatory Footnotes
+                  </h2>
+                </div>
+                <dl className="space-y-4">
+                  {PAPER_FOOTNOTES.map((fn) => (
+                    <div
+                      key={fn.anchorId}
+                      id={fn.anchorId}
+                      className="rounded-xl border border-[#D6CABE] dark:border-[#334155] bg-[#FAF8F3] dark:bg-[#081026] p-4 sm:p-5 space-y-1.5"
+                    >
+                      <dt className="font-mono text-[13.5px] text-[#8B4513] dark:text-[#FB923C]">
+                        {fn.marker} ({fn.section}) — <MathText text={fn.title} />
+                      </dt>
+                      <dd className="text-[#1E293B] dark:text-[#CBD5E1]" style={{ fontSize: '16px', lineHeight: 1.6 }}>
+                        <MathText text={fn.text} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </section>
             </>
           )}

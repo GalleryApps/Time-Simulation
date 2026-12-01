@@ -27,13 +27,17 @@ import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
   SCOPE_AND_NON_CLAIMS,
+  PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
+  TABLE_2_1_SPLIT_BOUND_CDL,
+  TABLE_3_1_CT_CONSTRAINTS,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
   TABLE_4_1_CLOCK_COMPARISON,
+  TABLE_4_2_ACCEL_CLOCK_BOUNDS,
   FRAMEWORKS_COMPARISON_TABLE,
   CLAIM_EVIDENCE_LEDGER,
   ETHICS_AND_GOVERNANCE,
@@ -41,7 +45,10 @@ import {
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
+  TABLE_7_4_PROTOCOLS_OPERATIONAL,
+  TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
+  TABLE_8_5_OPEN_PROBLEMS,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -988,7 +995,7 @@ function buildPreambleTex(): string {
 
 \\pagestyle{fancy}
 \\fancyhf{}
-\\fancyhead[L]{\\small\\itshape Relational Fisher--Rao Clock Calibration | Classical and Quantum Gravity}
+\\fancyhead[L]{\\small\\itshape IGRT: Quantum Constraints, Thermodynamics \\& Gravity | Classical and Quantum Gravity}
 \\fancyhead[R]{\\small\\color{igrtslate}\\leftmark}
 \\fancyfoot[C]{\\small\\thepage}
 \\renewcommand{\\headrulewidth}{0.4pt}
@@ -1336,6 +1343,38 @@ function buildChapterTex(chapterIndex: number): string {
       );
     }
 
+    if (sub.anchorId === 'sec-2-1') {
+      out.push(
+        makeLongTable(
+          'Table 2.1: Split Type I Nuclearity Corridor Bounds (c_DL, L_cav, and Crossed-Product Bridge)',
+          'L{0.18\\textwidth} L{0.25\\textwidth} L{0.28\\textwidth} L{0.17\\textwidth}',
+          ['Sector / Regime', 'Scaling Law', 'Parameter Assumption', 'Numerical Bound'],
+          TABLE_2_1_SPLIT_BOUND_CDL.map((row) => [
+            `\\textbf{${proseToLatex(row.regime)}}`,
+            proseToLatex(row.scalingLaw),
+            proseToLatex(row.parameterAssumption),
+            proseToLatex(row.numericalBound)
+          ])
+        )
+      );
+    }
+
+    if (sub.anchorId === 'sec-3-1') {
+      out.push(
+        makeLongTable(
+          'Table 3.1: Luminal Tensor Speed (c_T = c) & KYY Positivity Constraints',
+          'L{0.18\\textwidth} L{0.28\\textwidth} L{0.25\\textwidth} L{0.17\\textwidth}',
+          ['Quantity', 'Constraint in Eq. (3.1)', 'Observational Channel', 'Quantitative Limit'],
+          TABLE_3_1_CT_CONSTRAINTS.map((row) => [
+            `\\textbf{${proseToLatex(row.quantity)}}`,
+            proseToLatex(row.constraintInEq31),
+            proseToLatex(row.observationalChannel),
+            proseToLatex(row.quantitativeLimit)
+          ])
+        )
+      );
+    }
+
     if (sub.anchorId === 'sec-4-2') {
       out.push(
         makeLongTable(
@@ -1348,6 +1387,20 @@ function buildChapterTex(chapterIndex: number): string {
             proseToLatex(row.inertialLimit),
             proseToLatex(row.acceleratedOrBackreactionDifference),
             proseToLatex(row.agreementWithIgrt)
+          ])
+        )
+      );
+
+      out.push(
+        makeLongTable(
+          'Table 4.2: Quantitative Inertial, Accelerated & Cryogenic Qubit Clock Bounds',
+          'L{0.18\\textwidth} L{0.24\\textwidth} L{0.24\\textwidth} L{0.22\\textwidth}',
+          ['Regime', 'Acceleration / Bath', 'Predicted Deviation', 'Experimental Floor & Status'],
+          TABLE_4_2_ACCEL_CLOCK_BOUNDS.map((row) => [
+            `\\textbf{${proseToLatex(row.regime)}}`,
+            proseToLatex(row.accelerationOrBath),
+            proseToLatex(row.predictedDeviation),
+            proseToLatex(row.experimentalFloorAndStatus)
           ])
         )
       );
@@ -1402,12 +1455,44 @@ function buildChapterTex(chapterIndex: number): string {
           ])
         )
       );
+
+      out.push(
+        makeLongTable(
+          'Table 7.4: Protocol Precision, Systematics, Blind Analysis, Cost & Publication Plan (P1--P6)',
+          'L{0.11\\textwidth} L{0.20\\textwidth} L{0.19\\textwidth} L{0.13\\textwidth} L{0.13\\textwidth} L{0.12\\textwidth}',
+          ['Protocol', 'Precision & Systematics', 'Blind & Data Plan', 'Collaboration Scope', 'Cost & Funding', 'Publication Plan'],
+          TABLE_7_4_PROTOCOLS_OPERATIONAL.map((r) => [
+            `\\textbf{${proseToLatex(r.protocol)}}`,
+            proseToLatex(r.precisionAndSystematics),
+            proseToLatex(r.blindAnalysisAndDataPlan),
+            proseToLatex(r.collaborationScope),
+            proseToLatex(r.costAndFundingStatus),
+            proseToLatex(r.publicationPlan)
+          ])
+        )
+      );
+
+      out.push(
+        makeLongTable(
+          'Table 7.5: Mutual Independence of Protocols P1--P6 Across Theoretical Sectors [fn. 2]',
+          'L{0.13\\textwidth} L{0.16\\textwidth} L{0.15\\textwidth} L{0.16\\textwidth} L{0.14\\textwidth} L{0.14\\textwidth}',
+          ['Protocol', 'Cosmology', 'Horndeski', 'IGRT Core', 'Hayward Core', 'ULDM'],
+          TABLE_7_5_PROTOCOL_INDEPENDENCE.map((r) => [
+            `\\textbf{${proseToLatex(r.protocol)}}`,
+            proseToLatex(r.cosmologyDep),
+            proseToLatex(r.horndeskiDep),
+            proseToLatex(r.igrtCoreDep),
+            proseToLatex(r.haywardDep),
+            proseToLatex(r.uldmDep)
+          ])
+        )
+      );
     }
 
     if (sub.anchorId === 'sec-8-1') {
       out.push(
         makeLongTable(
-          'Table 8.1: Comparison of IGRT With String Theory & Six Quantum-Gravity Approaches',
+          'Table 8.1: Comparison of IGRT With Seven Quantum-Gravity Approaches',
           'L{0.13\\textwidth} L{0.19\\textwidth} L{0.12\\textwidth} L{0.13\\textwidth} L{0.14\\textwidth} L{0.15\\textwidth}',
           ['Framework', 'Key Mechanism', '4D Lorentzian', 'WDW Unfreezing', 'Singularity Status', 'Open Limitations'],
           FRAMEWORKS_COMPARISON_TABLE.map((r) => [
@@ -1511,6 +1596,19 @@ function buildAppendixLatex(app: PaperAppendix): string {
       out.push(`  \\item \\textbf{${escapeRawText(op.code)} --- ${proseToLatex(op.topic)}:} ${proseToLatex(op.description)}`);
     }
     out.push(`\\end{itemize}\n`);
+    out.push(
+      makeLongTable(
+        'Table 8.5: Open Problems (OP-1 to OP-5) & External Validation Roadmap',
+        'L{0.08\\textwidth} L{0.19\\textwidth} L{0.30\\textwidth} L{0.31\\textwidth}',
+        ['Code', 'Sector / Scope', 'Current Limitation', 'External Validation Roadmap'],
+        TABLE_8_5_OPEN_PROBLEMS.map((row) => [
+          `\\textbf{\\texttt{${escapeCodeText(row.code)}}}`,
+          proseToLatex(row.scope),
+          proseToLatex(row.currentLimitation),
+          proseToLatex(row.externalValidationRoadmap)
+        ])
+      )
+    );
   }
 
   if (app.letter === 'M') {
@@ -1567,6 +1665,13 @@ function buildGovernanceTex(): string {
 
   out.push(`\\section*{AI and Computational Disclosure}`);
   out.push(proseToLatex(ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure) + '\n');
+
+  out.push(`\\section*{Explanatory Footnotes}\\label{footnotes}`);
+  out.push(`\\begin{itemize}[leftmargin=1.5em,itemsep=4pt]`);
+  for (const fn of PAPER_FOOTNOTES) {
+    out.push(`  \\item \\textbf{${escapeRawText(fn.marker)} (${proseToLatex(fn.section)} --- ${proseToLatex(fn.title)}):} ${proseToLatex(fn.text)}`);
+  }
+  out.push(`\\end{itemize}\n`);
 
   return out.join('\n');
 }

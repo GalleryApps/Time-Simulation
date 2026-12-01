@@ -12,8 +12,6 @@ import {
   SYNTHESE_DECLARATIONS,
   SYNTHESE_ABSTRACT,
   SYNTHESE_PLAIN_SUMMARY,
-  SYNTHESE_AXIOM_INTUITION_GUIDE,
-  SYNTHESE_LIST_OF_TABLES,
   SYNTHESE_AXIOM_TABLE,
   SYNTHESE_SORT_SIGNATURE,
   SYNTHESE_ROADMAP,
@@ -38,171 +36,12 @@ import {
   SYNTHESE_GLOSSARY,
   SYNTHESE_APPENDICES,
   SYNTHESE_REFERENCES,
-  SYNTHESE_INDEX_OF_NAMES,
-  SYNTHESE_INDEX_OF_CONCEPTS,
   type SyntheseEquation,
   type SyntheseTheoremBox,
   type SyntheseWorkedExample
 } from '../types/synthesePaperData';
 import { SYNTHESE_FIGURES } from '../types/synthesePaperFigures';
 import { formatMathToHtml, formatSvgMathMarkup } from './formatMathUnicode';
-
-const SYNTHESE_PLATES_INDEX = [
-  {
-    plateNumber: 'Plate I',
-    anchorChapter: 1,
-    title: 'Kant & Husserl: Situated Astronomical Horizon, Armillary Sphere & Modal S4 ⟨W, R, D(w)⟩',
-    caption:
-      'Immanuel Kant and Edmund Husserl flanking a brass armillary sphere and concentric varying-domain modal S4 horizon ⟨W, R, D(w)⟩: illustrating Axiom A1 (Perspectival Immanence) and the impossibility of an unsituated global view (§1).'
-  },
-  {
-    plateNumber: 'Plate II',
-    anchorChapter: 1,
-    title: 'Aristotle, Dignāga & Leibniz: Non-Monotonic Domains D(w₀) ⊈ D(w₁) & Breuer’s Diagonal Limit',
-    caption:
-      'Portraits of Aristotle, Dignāga (svasaṃvedana), and G. W. Leibniz (perspectival monadology) framing the Barcan-blocking varying-domain lattice D(w₀) = ∅ → D(w₁) and Breuer’s subsystem self-measurement blind spot (§1, Theorem 1.1).'
-  },
-  {
-    plateNumber: 'Plate III',
-    anchorChapter: 2,
-    title: 'Humans Experiencing Lived Time: Musical Melody Unfolded Across Husserl’s Bernau Zeitdiagramm',
-    caption:
-      'An embodied human listener experiencing musical pitch succession mapped geometrically onto Edmund Husserl’s diagonal Bernau time diagram (retentional tails E′, E″, primal impression Urimp, and open protentional horizon, §§3–5).'
-  },
-  {
-    plateNumber: 'Plate IV',
-    anchorChapter: 2,
-    title: 'Heidegger, Merleau-Ponty, Henry & Levinas: Chiasmic Écart, Clearing Cone & Ethical Face',
-    caption:
-      'Four phenomenological masterworks synthesized: Martin Heidegger’s ecstatic clearing (Lichtung), Maurice Merleau-Ponty’s touching–touched hand chiasm around quartz, Michel Henry’s immanent auto-affection ring, and Emmanuel Levinas’s asymmetrical Face (§§6–9).'
-  },
-  {
-    plateNumber: 'Plate V',
-    anchorChapter: 3,
-    title: 'Derrida, Foucault & Lacan: Möbius Trace, Barred Subject ($) & Panopticon Dispositif',
-    caption:
-      'Portraits of Jacques Derrida, Michel Foucault, and Jacques Lacan surrounding a continuous Möbius topology, the barred subject under erasure ($), the optical rays of Velázquez’s Las Meninas, and radial Benthamite dispositif geometry (§§10–12).'
-  },
-  {
-    plateNumber: 'Plate VI',
-    anchorChapter: 3,
-    title: 'Deleuze, Nancy & Marion: Bergsonian Memory Cones, Le Pli & Saturated Aperture Overflow',
-    caption:
-      'Gilles Deleuze’s virtual pure-past memory cone and invaginated fold (le pli), Jean-Luc Nancy’s co-original plural-pole boundary exposure (être-avec), and Jean-Luc Marion’s saturated ray bundle overflowing finite aperture cuts (§§13–15a).'
-  },
-  {
-    plateNumber: 'Plate VII',
-    anchorChapter: 4,
-    title: 'Bohr, Von Neumann & Heisenberg: Solvay Photon-Box & Covariant Movable Cuts c₁, c₂',
-    caption:
-      'Niels Bohr, John von Neumann, and Werner Heisenberg surrounding the 1930 Solvay gravitational photon-box and sliding measurement boundaries c₁, c₂ along H_S ⊗ H_A ⊗ H_O: empirical probability remains cut-shift invariant (§§16–17).'
-  },
-  {
-    plateNumber: 'Plate VIII',
-    anchorChapter: 4,
-    title: 'Everett, Wigner & Wheeler: Wigner’s Friend Interferometer & Cosmic Participatory U-Eye',
-    caption:
-      'Hugh Everett III, Eugene Wigner, and John Archibald Wheeler framing Wigner’s sealed Friend inside a nested Mach–Zehnder interferometer beneath Wheeler’s self-observing cosmic U-loop: refuting absolute observer-independent macro-facts (§§18–20).'
-  },
-  {
-    plateNumber: 'Plate IX',
-    anchorChapter: 5,
-    title: 'Rovelli, Fuchs & Zurek: Doplicher–Longo Type I Split Collar & No-Go Theorem 5.1 Circuit',
-    caption:
-      'Carlo Rovelli, Christopher Fuchs, and Wojciech Zurek framing the Doplicher–Longo Type I algebraic split collar M(O₁) ⊂ N ⊂ M(O₂)′, the two-qubit Bell witness for No-Go Theorem 5.1 (F > 1/2 vs. r = m), Quantum Darwinism pointer fragments, and QBism’s Born simplex (§§21–23).'
-  },
-  {
-    plateNumber: 'Plate X',
-    anchorChapter: 5,
-    title: 'Cramer, Griffiths & Hartle: Bilateral Spacetime Handshake, History Lattice & IGUS Engine',
-    caption:
-      'John Cramer, Robert Griffiths, and James Hartle uniting the bilateral emitter–absorber handshake (ψ and ψ*), orthogonal consistent Boolean history chains D(α, α′) = 0, and Gell-Mann–Hartle’s negentropic IGUS record cycle (§§24–27).'
-  },
-  {
-    plateNumber: 'Plate XI',
-    anchorChapter: 6,
-    title: 'Maturana, Varela & Friston: Embodied Human Brain–Torso & Markov Blanket Closure (S/A)',
-    caption:
-      'Humberto Maturana, Francisco Varela, and Karl Friston enclosing an embodied human nervous system connected via bidirectional sensory (S) and active (A) states across a conditional Markov blanket isolating internal autonomous metabolism (§§27, 30–31).'
-  },
-  {
-    plateNumber: 'Plate XII',
-    anchorChapter: 6,
-    title: 'Von Foerster, Luhmann, Metzinger & Dennett: Eigenbehavior Fixed Point & Retinal Blind Spot',
-    caption:
-      'Heinz von Foerster’s recursive eigenbehavior O(O(x)) = x*, Niklas Luhmann’s Spencer-Brown unmarked-exterior re-entry, Thomas Metzinger’s transparent Phenomenal Self-Model, and Daniel Dennett’s narrative gravity around the optical blind spot (§§28–29, 32–33).'
-  },
-  {
-    plateNumber: 'Plate XIII',
-    anchorChapter: 7,
-    title: 'The Thick Living Now: Human Subject in EEG Cap & Stratified Allen Intervals (I_ret, I_now, I_prot)',
-    caption:
-      'A human observer wearing a neural EEG sensor array experiencing the 100–3000 ms Varela–Pöppel integration window mapped directly onto Allen’s interval temporal relations Overlaps(I_ret, I_now) and Meets(I_now, I_prot) alongside Francisco Varela (§37).'
-  },
-  {
-    plateNumber: 'Plate XIV',
-    anchorChapter: 7,
-    title: 'Four Separating Countermodels (M_~A1..M_~A4) & Stratified Four-Axiom Logic Architecture',
-    caption:
-      'Archival cutaway of the stratified modal lattice A1–A4 proving minimal non-redundancy via the four explicit separating countermodels: Archimedean sensor M_~A1, Leibnizian bubble M_~A2, cut-free continuum M_~A3, and static block cut M_~A4 (§§34–37).'
-  },
-  {
-    plateNumber: 'Plate XV',
-    anchorChapter: 8,
-    title: 'Structural Identity Thesis (SIT): Faithful Functors Phen, Quant, Sys Converging on Σ_Obs',
-    caption:
-      'Husserl (Phen), Rovelli (Quant), and Varela (Sys) projecting their respective categories through three commutative functor beams onto the shared invariant observer prism Σ_Obs while preserving composition F(g ∘ f) = F(g) ∘ F(f) (§38).'
-  },
-  {
-    plateNumber: 'Plate XVI',
-    anchorChapter: 8,
-    title: 'Anti-Holism Crucibles: Interferometer, Lipid Vesicle Calorimeter, EEG Masking & Pulsar Timing',
-    caption:
-      'Four physically disjoint experimental falsification apparatuses decoupling Axioms A1–A4 against Duhem–Quine evasion: Local Friendliness interferometry (A1/A2), active lipid vesicle persistence (A3), psychophysical EEG masking (A4a), and optical–pulsar chronometry (§40).'
-  },
-  {
-    plateNumber: 'Plate XVII',
-    anchorChapter: 9,
-    title: 'Resolution of Constitutive Absence: Interlocked Celestial Meridian & Optical Retina Prism',
-    caption:
-      'A human retina aligned along an interlocked astronomical meridian prism: resolving the Paradox of Constitutive Absence by showing why an observer inhabits a relational, finite, asymmetric horizon rather than sitting inside or outside reality (§§41, 43).'
-  },
-  {
-    plateNumber: 'Plate XVIII',
-    anchorChapter: 9,
-    title: 'Nāgārjuna, Haraway & Kant: Svasaṃvedana Mirror-Eye & Situated Standpoint Reticle',
-    caption:
-      'Nāgārjuna (emptiness/interdependence), Donna Haraway (situated partial knowledges against the "god trick"), and Immanuel Kant converging on Dignāga’s reflexive svasaṃvedana mirror-eye and multi-perspective parity without Eurocentric privilege (§§42–43).'
-  },
-  {
-    plateNumber: 'Plate XIX',
-    anchorChapter: 7,
-    title: 'Existence Predicate E(x) and Non-Monotonic Varying Domains D(w₀) ⊈ D(w₁)',
-    caption:
-      'Varying-domain modal S4 Kripke frame ⟨W, R, D(w)⟩ illustrating objects entering and exiting world domains via existence predicate E(x) across accessible contexts R, explicitly blocking Barcan (BF) and Converse Barcan (CBF) schemas (Appendix E & §1).'
-  },
-  {
-    plateNumber: 'Plate XX',
-    anchorChapter: 4,
-    title: 'Quantum Measurement-Cut Taxonomy: Bohr, Von Neumann, Heisenberg & Rovelli',
-    caption:
-      'Fourfold structural taxonomy contrasting Bohr’s epistemic-pragmatic classical boundary, von Neumann’s Hilbert-space Process I/II partition, Heisenberg’s shiftable observer/object cut, and Rovelli’s relational bipartite interaction cut under Axiom A3 (§§16–17, §21).'
-  },
-  {
-    plateNumber: 'Plate XXI',
-    anchorChapter: 3,
-    title: 'The Levinas–Marion Anomaly Zone: Ethical Asymmetry & Saturated Aperture Overflow',
-    caption:
-      'Spatial demarcation of scope limits: Emmanuel Levinas’s asymmetrical ethical Face (§9) and Jean-Luc Marion’s Saturated Phenomenon (§15, I(Phen : B_o) ≫ C(B_o)) overflowing the bounded epistemic horizon H_o and cut B_o of Axioms A1–A4.'
-  },
-  {
-    plateNumber: 'Plate XXII',
-    anchorChapter: 8,
-    title: 'Operationalized Empirical Falsification Protocol Matrix Across Axioms A1–A4',
-    caption:
-      'Four-channel laboratory crucible mapping each axiom (A1–A4) to physically disjoint experimental apparatuses—Local Friendliness interferometry (η > 2/3), Bell-frame covariance polarizers, dissipative lipid-vesicle micro-calorimetry, and EEG temporal-binding oscillometry (§40).'
-  }
-];
 
 function escapeHtml(raw: string): string {
   return raw
@@ -368,12 +207,20 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 7) {
     return `
+      <h3>Table A.0 · Canonical Statement, Modality Separation, Reductio &amp; Operationalized Falsifier for Axioms A1–A4 (§34)</h3>
+      <table>
+        <thead><tr><th>Axiom</th><th>Canonical S4 Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Falsification Protocol (§40)</th></tr></thead>
+        <tbody>${SYNTHESE_AXIOM_TABLE.map(
+          (ax) =>
+            `<tr><td>${escapeHtml(ax.code)} · ${escapeHtml(ax.name)}</td><td><code>${formatMathToHtml(ax.canonicalFormula)}</code></td><td><strong>Logical:</strong> ${formatMathToHtml(ax.logicalStatus)}<br/><small><strong>Constitutive:</strong> ${formatMathToHtml(ax.constitutiveStatus)}<br/><strong>Empirical:</strong> ${formatMathToHtml(ax.empiricalStatus)}</small></td><td>${formatMathToHtml(ax.reductioOnDenial)}</td><td>${formatMathToHtml(ax.falsificationTrigger)}<br/><small>${formatMathToHtml(ax.operationalFalsifierSpec)}</small></td></tr>`
+        ).join('')}</tbody>
+      </table>
       <h3>Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)</h3>
       <table>
         <thead><tr><th>Logical Principle</th><th>Structural Role</th><th>Phenomenological Correlate</th><th>Antinomy Dissolved</th></tr></thead>
         <tbody>${TABLE_6_1_RESOLUTION.map((r) => `<tr><td>${formatMathToHtml(r.formalObject)}</td><td>${formatMathToHtml(r.mathematicalRole)}</td><td>${formatMathToHtml(r.phenomenologicalCorrelate)}</td><td>${formatMathToHtml(r.obstructionResolved)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 7.2 · Separating Countermodels &amp; Axiom Independence Matrix (M<sub>~A1</sub>..M<sub>~A4</sub>, §37)</h3>
+      <h3>Table 7.2 · Separating Countermodels &amp; Axiom Independence Matrix (M<sub>~A1</sub>..M<sub>~A4</sub>, §34A)</h3>
       <table>
         <thead><tr><th>Model</th><th>Semantic Domain &amp; Structure</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>Independence Proof</th></tr></thead>
         <tbody>${SYNTHESE_INDEPENDENCE_MODELS.map((m) => `<tr><td>${formatMathToHtml(m.model)}</td><td>${formatMathToHtml(m.domainAndStructure)}</td><td>${escapeHtml(m.a1)}</td><td>${escapeHtml(m.a2)}</td><td>${escapeHtml(m.a3)}</td><td>${escapeHtml(m.a4)}</td><td>${formatMathToHtml(m.diagnosticProof)}</td></tr>`).join('')}</tbody>
@@ -386,7 +233,7 @@ function renderHtmlChapterTable(chapterNum: number): string {
         <thead><tr><th>§</th><th>Framework</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>Structural Synthesis &amp; Anomaly Note</th></tr></thead>
         <tbody>${SYNTHESE_32_MATRIX.map((r) => `<tr><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.framework)}</td><td>${escapeHtml(r.a1)}</td><td>${escapeHtml(r.a2)}</td><td>${escapeHtml(r.a3)}</td><td>${escapeHtml(r.a4)}</td><td>${formatMathToHtml(r.statusNote)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 8.2 · Cross-Tradition Structural Identity Audit (§§38–39)</h3>
+      <h3>Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)</h3>
       <table>
         <thead><tr><th>Invariant Criterion</th><th>Husserl</th><th>Rovelli RQM</th><th>Autopoiesis</th><th>Four-Axiom Logic</th></tr></thead>
         <tbody>${TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => `<tr><td>${formatMathToHtml(r.structuralCriterion)}</td><td>${formatMathToHtml(r.husserlPhenom)}</td><td>${formatMathToHtml(r.rovelliRqm)}</td><td>${formatMathToHtml(r.autopoiesisBio)}</td><td>${formatMathToHtml(r.fiberBundleFormal)}</td></tr>`).join('')}</tbody>
@@ -513,12 +360,12 @@ export function buildSyntheseSelfContainedHtml(): string {
       }
       ${
         a.fitchProofLines?.length
-          ? `<h4>Gentzen / Fitch Natural-Deduction Proof (§34 Axiom A1 Reductio)</h4><pre>${escapeHtml(a.fitchProofLines.join('\n'))}</pre>`
+          ? `<h4>Gentzen–Fitch Natural-Deduction Proof Trees (§34 Axiom A1 &amp; §35 Axiom A3)</h4><pre>${escapeHtml(a.fitchProofLines.join('\n'))}</pre>`
           : ''
       }
       ${
         a.lean4Code
-          ? `<h4>Lean 4 Machine-Checkable Type Signature &amp; Counterexample (v4.12+, zero sorry)</h4><pre>${escapeHtml(a.lean4Code)}</pre>`
+          ? `<h4>Lean 4 Prelude-Only Signature &amp; Theorems (v4.12+, ObserverFoundations.lean)</h4><pre>${escapeHtml(a.lean4Code)}</pre>`
           : ''
       }
       ${
@@ -541,6 +388,33 @@ export function buildSyntheseSelfContainedHtml(): string {
                 (obj) => `<div class="worked-box"><div class="box-title">${formatMathToHtml(obj.objection)}</div><p>${formatMathToHtml(obj.reply)}</p></div>`
               )
               .join('')
+          : ''
+      }
+      ${
+        a.letter === 'B'
+          ? `<div id="glossary">
+               <h4>Standardized Notation (Chapters 1–9)</h4>
+               <table>
+                 <thead><tr><th>Symbol</th><th>Formal Meaning</th><th>First Defined</th></tr></thead>
+                 <tbody>${SYNTHESE_NOTATION_TABLE.map(
+                   (n) => `<tr><td><code>${formatMathToHtml(n.symbol)}</code></td><td>${formatMathToHtml(n.role)}</td><td>${escapeHtml(n.firstDefined)}</td></tr>`
+                 ).join('')}</tbody>
+               </table>
+               <h4>Many-Sorted Hybrid S4 Domain &amp; Sort Signature</h4>
+               <table>
+                 <thead><tr><th>Sort Symbol</th><th>Sort Name</th><th>Domain &amp; Quantification</th><th>Axiomatic Role</th></tr></thead>
+                 <tbody>${SYNTHESE_SORT_SIGNATURE.map(
+                   (s) => `<tr><td><code>${formatMathToHtml(s.sortSymbol)}</code></td><td>${escapeHtml(s.sortName)}</td><td>${formatMathToHtml(s.domainAndQuantification)}</td><td>${formatMathToHtml(s.axiomaticRole)}</td></tr>`
+                 ).join('')}</tbody>
+               </table>
+               <h4>Glossary: Philosophical &amp; Conceptual Lexicon</h4>
+               ${SYNTHESE_GLOSSARY.map((g) => `<p><strong>${escapeHtml(g.term)}${g.acronym ? ` (${escapeHtml(g.acronym)})` : ''}:</strong> ${formatMathToHtml(g.definition)}</p>`).join('')}
+               <h4>Logical Symbols &amp; Axioms</h4>
+               <table>
+                 <thead><tr><th>Symbol</th><th>Concept</th><th>Domain</th><th>Logical Definition</th></tr></thead>
+                 <tbody>${SYNTHESE_SYMBOL_GLOSSARY.map((s) => `<tr><td>${formatMathToHtml(s.symbol)}</td><td>${escapeHtml(s.name)}</td><td>${formatMathToHtml(s.domain)}</td><td>${formatMathToHtml(s.definition)}</td></tr>`).join('')}</tbody>
+               </table>
+             </div>`
           : ''
       }
     `
@@ -599,8 +473,6 @@ export function buildSyntheseSelfContainedHtml(): string {
   figure svg { width: 100%; aspect-ratio: 210 / 297; height: auto; display: block; margin: 0 auto; background: #08182E; }
   .fig-meta { font-family: monospace; font-size: 0.82rem; color: #E5EFF5; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid #51677B; padding-bottom: 0.5rem; margin-bottom: 0.85rem; }
   figcaption { font-size: 0.88rem; color: #BFD0DA; border-top: 1px solid #51677B; padding-top: 0.65rem; margin-top: 0.85rem; }
-  .idx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; font-size: 0.84rem; }
-  .idx-row { display: flex; justify-content: space-between; border-bottom: 1px solid #BFD0DA; padding: 0.25rem 0; gap: 0.5rem; }
 </style>
 </head>
 <body>
@@ -630,26 +502,18 @@ export function buildSyntheseSelfContainedHtml(): string {
   <nav class="toc-nav" aria-label="Contents">
     <strong>Contents</strong>
     <div class="toc-grid">
-      <a href="#overview">Overview &amp; Axiom Guide</a>
+      <a href="#overview">Roadmap &amp; Positionality</a>
       <a href="#roadmap">Article Roadmap (Ch. 1–9)</a>
-      <a href="#theorem-index">Tables &amp; Theorem Index</a>
+      <a href="#theorem-index">Index of Formal Theorems</a>
       ${SYNTHESE_CHAPTERS.map((c) => `<a href="#${escapeHtml(c.id)}">Ch. ${c.number}: ${formatMathToHtml(c.title)}</a>`).join('')}
-      <a href="#appendices">Appendices A–${escapeHtml(SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'E')}</a>
+      <a href="#appendices">Appendices A–${escapeHtml(SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B')}</a>
+      <a href="#glossary">Glossary &amp; Notation (App. B)</a>
       <a href="#declarations">Declarations &amp; References (${SYNTHESE_REFERENCES.length})</a>
     </div>
   </nav>
 
-  <h2 id="overview">Overview: History, Significance &amp; Axiom Guide</h2>
+  <h2 id="overview">Roadmap &amp; Positionality</h2>
   ${SYNTHESE_PLAIN_SUMMARY.map((p) => renderHtmlRichParagraph(p)).join('')}
-
-  <h2>Axiom Intuition Guide (A1–A4)</h2>
-  <table>
-    <thead><tr><th>Axiom</th><th>Plain Title</th><th>Everyday Analogy</th><th>What Failure Mode It Prevents</th></tr></thead>
-    <tbody>${SYNTHESE_AXIOM_INTUITION_GUIDE.map(
-      (ax) =>
-        `<tr><td><strong>${escapeHtml(ax.code)}</strong></td><td>${escapeHtml(ax.title)}</td><td>${formatMathToHtml(ax.everydayAnalogy)}</td><td>${formatMathToHtml(ax.whatItPrevents)}</td></tr>`
-    ).join('')}</tbody>
-  </table>
 
   <h2 id="roadmap">Article Roadmap (Chapters 1–9)</h2>
   <table>
@@ -657,31 +521,6 @@ export function buildSyntheseSelfContainedHtml(): string {
     <tbody>${SYNTHESE_ROADMAP.map(
       (rm) =>
         `<tr><td>${escapeHtml(rm.chapter)}</td><td><code>${escapeHtml(rm.sections)}</code></td><td>${escapeHtml(rm.readingTime ?? '')}</td><td>${escapeHtml(rm.difficulty ?? '')}</td><td>${formatMathToHtml(rm.centralMove)}</td><td>${formatMathToHtml(rm.visualAnchor)}</td></tr>`
-    ).join('')}</tbody>
-  </table>
-
-  <h2>Table of Axioms (A1–A4)</h2>
-  <table>
-    <thead><tr><th>Axiom</th><th>Canonical S4 Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Falsification Protocol (§40)</th></tr></thead>
-    <tbody>${SYNTHESE_AXIOM_TABLE.map(
-      (ax) =>
-        `<tr><td>${escapeHtml(ax.code)} · ${escapeHtml(ax.name)}</td><td><code>${formatMathToHtml(ax.canonicalFormula)}</code></td><td><strong>Logical:</strong> ${formatMathToHtml(ax.logicalStatus)}<br/><small><strong>Constitutive:</strong> ${formatMathToHtml(ax.constitutiveStatus)}<br/><strong>Empirical:</strong> ${formatMathToHtml(ax.empiricalStatus)}</small></td><td>${formatMathToHtml(ax.reductioOnDenial)}</td><td>${formatMathToHtml(ax.falsificationTrigger)}<br/><small>${formatMathToHtml(ax.operationalFalsifierSpec)}</small></td></tr>`
-    ).join('')}</tbody>
-  </table>
-
-  <h2>Standardized Notation (Chapters 1–9)</h2>
-  <table>
-    <thead><tr><th>Symbol</th><th>Formal Meaning</th><th>First Defined</th></tr></thead>
-    <tbody>${SYNTHESE_NOTATION_TABLE.map(
-      (n) => `<tr><td><code>${formatMathToHtml(n.symbol)}</code></td><td>${formatMathToHtml(n.role)}</td><td>${escapeHtml(n.firstDefined)}</td></tr>`
-    ).join('')}</tbody>
-  </table>
-
-  <h2>Many-Sorted Hybrid S4 Domain &amp; Sort Signature</h2>
-  <table>
-    <thead><tr><th>Sort Symbol</th><th>Sort Name</th><th>Domain &amp; Quantification</th><th>Axiomatic Role</th></tr></thead>
-    <tbody>${SYNTHESE_SORT_SIGNATURE.map(
-      (s) => `<tr><td><code>${formatMathToHtml(s.sortSymbol)}</code></td><td>${escapeHtml(s.sortName)}</td><td>${formatMathToHtml(s.domainAndQuantification)}</td><td>${formatMathToHtml(s.axiomaticRole)}</td></tr>`
     ).join('')}</tbody>
   </table>
 
@@ -694,16 +533,7 @@ export function buildSyntheseSelfContainedHtml(): string {
     ).join('')}</tbody>
   </table>
 
-  <h2 id="theorem-index">List of Tables</h2>
-  <table>
-    <thead><tr><th>Table</th><th>Title</th><th>Location</th></tr></thead>
-    <tbody>${SYNTHESE_LIST_OF_TABLES.map(
-      (tb) =>
-        `<tr><td><strong>${escapeHtml(tb.tableNumber)}</strong></td><td>${formatMathToHtml(tb.title)}</td><td>${escapeHtml(tb.location)}</td></tr>`
-    ).join('')}</tbody>
-  </table>
-
-  <h2>Index of Formal Theorems, Propositions &amp; Lemmas</h2>
+  <h2 id="theorem-index">Index of Formal Theorems, Propositions &amp; Lemmas</h2>
   <table>
     <thead><tr><th>Result</th><th>Title</th><th>Location</th></tr></thead>
     <tbody>${theoremIndexRows
@@ -715,18 +545,11 @@ export function buildSyntheseSelfContainedHtml(): string {
   </table>
 
   ${chaptersHtml}
-  <h2>Glossary</h2>
-  <h3>Philosophical &amp; Conceptual Lexicon</h3>
-  ${SYNTHESE_GLOSSARY.map((g) => `<p><strong>${escapeHtml(g.term)}${g.acronym ? ` (${escapeHtml(g.acronym)})` : ''}:</strong> ${formatMathToHtml(g.definition)}</p>`).join('')}
-  <h3>Logical Symbols &amp; Axioms</h3>
-  <table>
-    <thead><tr><th>Symbol</th><th>Concept</th><th>Domain</th><th>Logical Definition</th></tr></thead>
-    <tbody>${SYNTHESE_SYMBOL_GLOSSARY.map((s) => `<tr><td>${formatMathToHtml(s.symbol)}</td><td>${escapeHtml(s.name)}</td><td>${formatMathToHtml(s.domain)}</td><td>${formatMathToHtml(s.definition)}</td></tr>`).join('')}</tbody>
-  </table>
-  <h2 id="appendices">Supplementary Appendices A–${escapeHtml(SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'D')}</h2>
+  <h2 id="appendices">Supplementary Appendices A–${escapeHtml(SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B')}</h2>
   ${appendicesHtml}
   <section id="declarations" class="declarations-box">
   <h2>Declarations</h2>
+  <p><strong>Verification &amp; Reproducibility:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.verificationAndReproducibility)}</p>
   <p><strong>Funding:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.funding)}</p>
   <p><strong>Competing Interests:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.competingInterests)}</p>
   <p><strong>Ethics Approval:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.ethicsApproval)}</p>
@@ -736,17 +559,6 @@ export function buildSyntheseSelfContainedHtml(): string {
   </section>
   <h2>References</h2>
   ${SYNTHESE_REFERENCES.map((r) => `<p>[${r.id}] ${escapeHtml(r.citation)}</p>`).join('')}
-  <h2>Index of Names &amp; Index of Concepts</h2>
-  <div class="idx-grid">
-    <div>
-      <h3>Index of Names</h3>
-      ${SYNTHESE_INDEX_OF_NAMES.map((it) => `<div class="idx-row"><span>${formatMathToHtml(it.entry)}</span><span>${escapeHtml(it.sections)}</span></div>`).join('')}
-    </div>
-    <div>
-      <h3>Index of Concepts</h3>
-      ${SYNTHESE_INDEX_OF_CONCEPTS.map((it) => `<div class="idx-row"><span>${formatMathToHtml(it.entry)}</span><span>${escapeHtml(it.sections)}</span></div>`).join('')}
-    </div>
-  </div>
 </main>
 </body>
 </html>`;
@@ -772,27 +584,12 @@ export function buildSyntheseMarkdown(): string {
   lines.push('## Abstract');
   SYNTHESE_ABSTRACT.forEach((p) => lines.push(p, ''));
 
-  lines.push('## Overview: History, Significance & Axiom Guide');
+  lines.push('## Roadmap & Positionality');
   SYNTHESE_PLAIN_SUMMARY.forEach((p) => lines.push(p, ''));
-
-  lines.push('## Axiom Intuition Guide (A1–A4)');
-  SYNTHESE_AXIOM_INTUITION_GUIDE.forEach((ax) => {
-    lines.push(`- **${ax.code} · ${ax.title}:** ${ax.everydayAnalogy} (*Prevents:* ${ax.whatItPrevents})`);
-  });
-  lines.push('');
-
-  lines.push('## Editorial Plates & Vector Figures Index (44 Full-Page A4 Illustrations)');
-  SYNTHESE_PLATES_INDEX.forEach((pl) => {
-    lines.push(`- **${pl.plateNumber} (Chapter ${pl.anchorChapter}):** *${pl.title}* — ${pl.caption}`);
-  });
-  SYNTHESE_FIGURES.forEach((fg) => {
-    lines.push(`- **${fg.figureNumber} (${fg.anchorChapter === 0 ? 'Abstract' : `Chapter ${fg.anchorChapter}`}):** *${fg.title}* — ${fg.caption}`);
-  });
-  lines.push('');
 
   lines.push('## Contents');
   SYNTHESE_CHAPTERS.forEach((ch) => lines.push(`- Chapter ${ch.number}: ${ch.title}`));
-  lines.push(`- Glossary, Appendices A–${SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'E'}, Declarations & References (${SYNTHESE_REFERENCES.length})`);
+  lines.push(`- Appendices A–${SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B'}, Declarations & References (${SYNTHESE_REFERENCES.length})`);
   lines.push('');
 
   lines.push('## Article Roadmap (Chapters 1–9)');
@@ -801,33 +598,9 @@ export function buildSyntheseMarkdown(): string {
   });
   lines.push('');
 
-  lines.push('## Table of Axioms (A1–A4)');
-  SYNTHESE_AXIOM_TABLE.forEach((ax) => {
-    lines.push(`- **${ax.code} · ${ax.name}:** \`${ax.canonicalFormula}\` — Logical: ${ax.logicalStatus} Constitutive: ${ax.constitutiveStatus} Empirical: ${ax.empiricalStatus} Reductio: ${ax.reductioOnDenial}. Falsifier: ${ax.falsificationTrigger} (${ax.operationalFalsifierSpec})`);
-  });
-  lines.push('');
-
-  lines.push('## Standardized Notation (Chapters 1–9)');
-  SYNTHESE_NOTATION_TABLE.forEach((n) => {
-    lines.push(`- \`${n.symbol}\` — ${n.role} (${n.firstDefined})`);
-  });
-  lines.push('');
-
-  lines.push('## Many-Sorted Hybrid S4 Domain & Sort Signature');
-  SYNTHESE_SORT_SIGNATURE.forEach((s) => {
-    lines.push(`- \`${s.sortSymbol}\` (**${s.sortName}**): ${s.domainAndQuantification} — ${s.axiomaticRole}`);
-  });
-  lines.push('');
-
   lines.push('## How to Read This Treatise');
   SYNTHESE_HOW_TO_READ.forEach((tr) => {
     lines.push(`- **${tr.audience}** (\`${tr.essentialSections}\`): ${tr.entryFocus}`);
-  });
-  lines.push('');
-
-  lines.push('## List of Tables');
-  SYNTHESE_LIST_OF_TABLES.forEach((tb) => {
-    lines.push(`- **${tb.tableNumber}** (${tb.location}): ${tb.title}`);
   });
   lines.push('');
 
@@ -943,12 +716,17 @@ export function buildSyntheseMarkdown(): string {
       lines.push('');
     }
     if (ch.number === 7) {
+      lines.push('### Table A.0 · Canonical Statement, Modality Separation, Reductio & Operationalized Falsifier (Axioms A1–A4, §34)');
+      SYNTHESE_AXIOM_TABLE.forEach((ax) => {
+        lines.push(`- **${ax.code} · ${ax.name}:** \`${ax.canonicalFormula}\` — Logical: ${ax.logicalStatus} Constitutive: ${ax.constitutiveStatus} Empirical: ${ax.empiricalStatus} Reductio: ${ax.reductioOnDenial}. Falsifier: ${ax.falsificationTrigger} (${ax.operationalFalsifierSpec})`);
+      });
+      lines.push('');
       lines.push('### Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)');
       lines.push('| Logical Principle | Structural Role | Phenomenological Correlate | Antinomy Dissolved |');
       lines.push('|---|---|---|---|');
       TABLE_6_1_RESOLUTION.forEach((r) => lines.push(`| ${r.formalObject} | ${r.mathematicalRole} | ${r.phenomenologicalCorrelate} | ${r.obstructionResolved} |`));
       lines.push('');
-      lines.push('### Table 7.2 · Separating Countermodels & Axiom Independence Matrix (M_~A1..M_~A4, §37)');
+      lines.push('### Table 7.2 · Separating Countermodels & Axiom Independence Matrix (M_~A1..M_~A4, §34A)');
       lines.push('| Model | Semantic Domain & Structure | A1 | A2 | A3 | A4 | Independence Proof |');
       lines.push('|---|---|---|---|---|---|---|');
       SYNTHESE_INDEPENDENCE_MODELS.forEach((m) => lines.push(`| ${m.model} | ${m.domainAndStructure} | ${m.a1} | ${m.a2} | ${m.a3} | ${m.a4} | ${m.diagnosticProof} |`));
@@ -962,7 +740,7 @@ export function buildSyntheseMarkdown(): string {
         lines.push(`| ${r.section} | ${r.framework} | ${r.a1} | ${r.a2} | ${r.a3} | ${r.a4} | ${r.statusNote} |`);
       });
       lines.push('');
-      lines.push('### Table 8.2 · Cross-Tradition Structural Identity Matrix (§§38–39)');
+      lines.push('### Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)');
       lines.push('| Invariant Criterion | Husserl | Rovelli RQM | Autopoiesis | Four-Axiom Logic |');
       lines.push('|---|---|---|---|---|');
       TABLE_7_1_IDENTITY_SYNTHESIS.forEach((r) => {
@@ -986,18 +764,6 @@ export function buildSyntheseMarkdown(): string {
     }
   });
 
-  lines.push('## Glossary');
-  SYNTHESE_GLOSSARY.forEach((g) => {
-    lines.push(`- **${g.term}${g.acronym ? ` (${g.acronym})` : ''}:** ${g.definition}`);
-  });
-  lines.push('');
-  lines.push('### Logical Symbols & Axioms');
-  lines.push('| Symbol | Concept | Domain | Logical Definition |');
-  lines.push('|---|---|---|---|');
-  SYNTHESE_SYMBOL_GLOSSARY.forEach((s) => {
-    lines.push(`| ${s.symbol} | ${s.name} | ${s.domain} | ${s.definition} |`);
-  });
-  lines.push('');
   SYNTHESE_APPENDICES.forEach((a) => {
     lines.push(`## Appendix ${a.letter}: ${a.title}`);
     lines.push(`*${a.summary}*`, '');
@@ -1015,11 +781,11 @@ export function buildSyntheseMarkdown(): string {
       lines.push('');
     });
     if (a.fitchProofLines?.length) {
-      lines.push('### Gentzen / Fitch Natural-Deduction Proof (§34 Axiom A1 Reductio)');
+      lines.push('### Gentzen–Fitch Natural-Deduction Proof Trees (§34 Axiom A1 & §35 Axiom A3)');
       lines.push('```text', ...a.fitchProofLines, '```', '');
     }
     if (a.lean4Code) {
-      lines.push('### Lean 4 Machine-Checkable Type Signature & Counterexample (v4.12+, zero sorry)');
+      lines.push('### Lean 4 Prelude-Only Signature & Theorems (v4.12+, ObserverFoundations.lean)');
       lines.push('```lean', a.lean4Code, '```', '');
     }
     if (a.reproducibilityLedger?.length) {
@@ -1031,9 +797,33 @@ export function buildSyntheseMarkdown(): string {
     a.refereeObjections?.forEach((o) => {
       lines.push(`- **${o.objection}** ${o.reply}`);
     });
+    if (a.letter === 'B') {
+      lines.push('### Standardized Notation (Chapters 1–9)');
+      SYNTHESE_NOTATION_TABLE.forEach((n) => {
+        lines.push(`- \`${n.symbol}\` — ${n.role} (${n.firstDefined})`);
+      });
+      lines.push('');
+      lines.push('### Many-Sorted Hybrid S4 Domain & Sort Signature');
+      SYNTHESE_SORT_SIGNATURE.forEach((s) => {
+        lines.push(`- \`${s.sortSymbol}\` (**${s.sortName}**): ${s.domainAndQuantification} — ${s.axiomaticRole}`);
+      });
+      lines.push('');
+      lines.push('### Glossary');
+      SYNTHESE_GLOSSARY.forEach((g) => {
+        lines.push(`- **${g.term}${g.acronym ? ` (${g.acronym})` : ''}:** ${g.definition}`);
+      });
+      lines.push('');
+      lines.push('### Logical Symbols & Axioms');
+      lines.push('| Symbol | Concept | Domain | Logical Definition |');
+      lines.push('|---|---|---|---|');
+      SYNTHESE_SYMBOL_GLOSSARY.forEach((s) => {
+        lines.push(`| ${s.symbol} | ${s.name} | ${s.domain} | ${s.definition} |`);
+      });
+    }
     lines.push('');
   });
   lines.push('## Declarations');
+  lines.push(`- **Verification & Reproducibility:** ${SYNTHESE_DECLARATIONS.verificationAndReproducibility}`);
   lines.push(`- **Funding:** ${SYNTHESE_DECLARATIONS.funding}`);
   lines.push(`- **Competing Interests:** ${SYNTHESE_DECLARATIONS.competingInterests}`);
   lines.push(`- **Ethics Approval:** ${SYNTHESE_DECLARATIONS.ethicsApproval}`);
@@ -1043,12 +833,6 @@ export function buildSyntheseMarkdown(): string {
   lines.push('');
   lines.push('## References');
   SYNTHESE_REFERENCES.forEach((r) => lines.push(`${r.id}. ${r.citation}`));
-  lines.push('');
-  lines.push('## Index of Names');
-  SYNTHESE_INDEX_OF_NAMES.forEach((it) => lines.push(`- ${it.entry} — ${it.sections}`));
-  lines.push('');
-  lines.push('## Index of Concepts');
-  SYNTHESE_INDEX_OF_CONCEPTS.forEach((it) => lines.push(`- ${it.entry} — ${it.sections}`));
   return lines.join('\n');
 }
 
@@ -1135,7 +919,7 @@ const ROMAN_WORDS = new Set([
   'Cut', 'ego', 'Kant', 'obj', 'env', 'mod', 'diag', 'Tr', 'det', 'ln', 'log', 'lim',
   'split', 'present', 'inv', 'coh', 'ret', 'prot', 'FOH', 'context', 'ordinary',
   'NonComm', 'DispositifCut', 'Remainder', 'InstantPresent', 'Role', 'Autonomous',
-  'Passive', 'herald', 'LF', 'mem', 'RBW', 'id', 'Obs', 'Phen', 'RQM', 'Bio', 'SA',
+  'Passive', 'herald', 'LF', 'mem', 'RBW', 'id', 'Obs', 'Phen', 'RQM', 'Quant', 'Sys', 'FFE', 'SA',
   'ms', 'KL', 'TV', 'PM', 'HV', 'QM', 'Op', 'Ob', 'Eq', 'Pr', 'Id', 'Ex', 'vs', 'if',
   'in', 'or', 'of', 'to', 'by', 'at', 'as', 'is', 'no', 'so'
 ]);
@@ -1197,6 +981,8 @@ function escapeCodeText(s: string): string {
 
 function toAsciiVerbatimCode(s: string): string {
   return s
+    .replace(/Σ/g, 'Sigma')
+    .replace(/ε/g, 'eps')
     .replace(/∀/g, 'forall ')
     .replace(/∃/g, 'exists ')
     .replace(/→/g, '->')
@@ -1211,12 +997,23 @@ function toAsciiVerbatimCode(s: string): string {
     .replace(/≤/g, '<=')
     .replace(/·/g, '.')
     .replace(/⊢/g, '|-')
+    .replace(/‖/g, '||')
+    .replace(/⊊/g, ' subsetneq ')
+    .replace(/⊆/g, ' subseteq ')
+    .replace(/∪/g, ' cup ')
+    .replace(/∩/g, ' cap ')
     .replace(/∉/g, ' notin ')
     .replace(/∈/g, ' in ')
     .replace(/₀/g, '0')
     .replace(/₁/g, '1')
     .replace(/₂/g, '2')
     .replace(/₃/g, '3')
+    .replace(/₄/g, '4')
+    .replace(/₅/g, '5')
+    .replace(/₆/g, '6')
+    .replace(/₇/g, '7')
+    .replace(/₈/g, '8')
+    .replace(/₉/g, '9')
     .replace(/′/g, "'")
     .replace(/[–—−]/g, '-')
     .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, '');
@@ -1543,13 +1340,25 @@ function renderTexChapterTables(chapterNum: number): string {
   if (chapterNum === 7) {
     return [
       makeLongTable(
+        'Table A.0: Canonical Statement, Modality Separation, Reductio and Operationalized Falsifier (Axioms A1-A4, Section 34)',
+        'L{0.12} L{0.18} L{0.20} L{0.16} L{0.22}',
+        ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operationalized Falsifier'],
+        SYNTHESE_AXIOM_TABLE.map((ax) => [
+          `${ax.code} ${ax.name}`,
+          ax.canonicalFormula,
+          `Logical: ${ax.logicalStatus} Constitutive: ${ax.constitutiveStatus} Empirical: ${ax.empiricalStatus}`,
+          ax.reductioOnDenial,
+          `${ax.falsificationTrigger} (${ax.operationalFalsifierSpec})`
+        ])
+      ),
+      makeLongTable(
         'Table 7.1: Axiomatic Resolution of the Constitutive-Absence Paradox (Sections 34-37)',
         'L{0.20} L{0.22} L{0.23} L{0.23}',
         ['Logical Principle', 'Structural Role', 'Phenomenological Correlate', 'Antinomy Dissolved'],
         TABLE_6_1_RESOLUTION.map((r) => [r.formalObject, r.mathematicalRole, r.phenomenologicalCorrelate, r.obstructionResolved])
       ),
       makeLongTable(
-        'Table 7.2: Separating Countermodels and Axiom Independence Matrix (M_~A1..M_~A4, Section 37)',
+        'Table 7.2: Separating Countermodels and Axiom Independence Matrix (M_~A1..M_~A4, Section 34A)',
         'L{0.16} L{0.28} L{0.05} L{0.05} L{0.05} L{0.05} L{0.24}',
         ['Model', 'Semantic Domain and Structure', 'A1', 'A2', 'A3', 'A4', 'Independence Proof'],
         SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.diagnosticProof])
@@ -1565,7 +1374,7 @@ function renderTexChapterTables(chapterNum: number): string {
         SYNTHESE_32_MATRIX.map((r) => [r.section, r.framework, r.a1, r.a2, r.a3, r.a4, r.statusNote])
       ),
       makeLongTable(
-        'Table 8.2: Cross-Tradition Structural Identity Audit (Sections 38-39)',
+        'Table 8.2: Cross-Tradition Faithful Functorial Embedding Audit (Sections 38-39)',
         'L{0.16} L{0.18} L{0.18} L{0.18} L{0.18}',
         ['Criterion', 'Husserl', 'Rovelli RQM', 'Autopoiesis', 'Four-Axiom Logic'],
         TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => [r.structuralCriterion, r.husserlPhenom, r.rovelliRqm, r.autopoiesisBio, r.fiberBundleFormal])
@@ -1636,15 +1445,8 @@ ${SYNTHESE_ABSTRACT.map((p) => texProse(p)).join('\n\n')}
 
 \\noindent\\textbf{Keywords:} ${SYNTHESE_META.keywords.map((k) => texProse(k)).join('; ')}.
 
-\\section*{Overview: History, Significance \\& Axiom Guide}
+\\section*{Roadmap and Positionality}
 ${SYNTHESE_PLAIN_SUMMARY.map((p) => texProse(p)).join('\n\n')}
-
-${makeLongTable(
-  'Axiom Intuition Guide (A1-A4)',
-  'L{0.08} L{0.20} L{0.34} L{0.26}',
-  ['Axiom', 'Title', 'Everyday Analogy', 'What Failure Mode It Prevents'],
-  SYNTHESE_AXIOM_INTUITION_GUIDE.map((ax) => [ax.code, ax.title, ax.everydayAnalogy, ax.whatItPrevents])
-)}
 
 \\tableofcontents
 
@@ -1663,44 +1465,10 @@ ${makeLongTable(
 )}
 
 ${makeLongTable(
-  'Table of Axioms (A1-A4)',
-  'L{0.12} L{0.18} L{0.20} L{0.16} L{0.22}',
-  ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operationalized Falsifier'],
-  SYNTHESE_AXIOM_TABLE.map((ax) => [
-    `${ax.code} ${ax.name}`,
-    ax.canonicalFormula,
-    `Logical: ${ax.logicalStatus} Constitutive: ${ax.constitutiveStatus} Empirical: ${ax.empiricalStatus}`,
-    ax.reductioOnDenial,
-    `${ax.falsificationTrigger} (${ax.operationalFalsifierSpec})`
-  ])
-)}
-
-${makeLongTable(
-  'Standardized Notation (Chapters 1-9)',
-  'L{0.20} L{0.50} L{0.18}',
-  ['Symbol', 'Formal Meaning', 'First Defined'],
-  SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined])
-)}
-
-${makeLongTable(
-  'Many-Sorted Hybrid S4 Domain and Sort Signature',
-  'L{0.18} L{0.20} L{0.28} L{0.22}',
-  ['Sort Symbol', 'Sort Name', 'Domain & Quantification', 'Axiomatic Role'],
-  SYNTHESE_SORT_SIGNATURE.map((s) => [s.sortSymbol, s.sortName, s.domainAndQuantification, s.axiomaticRole])
-)}
-
-${makeLongTable(
   'How to Read This Treatise',
   'L{0.22} L{0.26} L{0.40}',
   ['Discipline / Audience', 'Essential Reading Path', 'Entry Focus'],
   SYNTHESE_HOW_TO_READ.map((tr) => [tr.audience, tr.essentialSections, tr.entryFocus])
-)}
-
-${makeLongTable(
-  'List of Tables',
-  'L{0.14} L{0.56} L{0.18}',
-  ['Table', 'Title', 'Location'],
-  SYNTHESE_LIST_OF_TABLES.map((tb) => [tb.tableNumber, tb.title, tb.location])
 )}
 
 ${makeLongTable(
@@ -1718,12 +1486,6 @@ ${makeLongTable(
     )
   ]
 )}
-
-\\section*{List of Plates and Figures (44 Full-Page A4 Illustrations)}
-\\begin{description}
-${SYNTHESE_PLATES_INDEX.map((pl) => `  \\item[${texProse(pl.plateNumber)} (Chapter ${pl.anchorChapter})] ${texProse(pl.title)}: ${texProse(pl.caption)}`).join('\n')}
-${SYNTHESE_FIGURES.map((fg) => `  \\item[${texProse(fg.figureNumber)} (${fg.anchorChapter === 0 ? 'Abstract' : `Chapter ${fg.anchorChapter}`})] ${texProse(fg.title)}: ${texProse(fg.caption)}`).join('\n')}
-\\end{description}
 
 ${SYNTHESE_CHAPTERS.map(
   (ch) => `\\clearpage
@@ -1758,19 +1520,6 @@ ${sub.epistemicFocus ? `\\noindent{\\small\\textit{Focus: ${texProse(sub.epistem
 ${renderTexChapterTables(ch.number)}`
 ).join('\n\n')}
 
-\\clearpage
-\\section*{Glossary}
-\\begin{description}
-${SYNTHESE_GLOSSARY.map((g) => `  \\item[${texProse(g.term)}] ${texProse(g.definition)}`).join('\n')}
-\\end{description}
-
-${makeLongTable(
-  'Logical Symbols and Axioms',
-  'L{0.16} L{0.20} L{0.18} L{0.34}',
-  ['Symbol', 'Concept', 'Domain', 'Logical Definition'],
-  SYNTHESE_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition])
-)}
-
 \\appendix
 ${SYNTHESE_APPENDICES.map(
   (a) => `\\clearpage
@@ -1794,13 +1543,13 @@ ${
 
 ${
   a.fitchProofLines?.length
-    ? `\\subsection*{Gentzen / Fitch Natural-Deduction Proof (Section 34 Axiom A1 Reductio)}\n\\begin{verbatim}\n${toAsciiVerbatimCode(a.fitchProofLines.join('\n'))}\n\\end{verbatim}`
+    ? `\\subsection*{Gentzen-Fitch Natural-Deduction Proof Trees (Section 34 Axiom A1 and Section 35 Axiom A3)}\n\\begin{verbatim}\n${toAsciiVerbatimCode(a.fitchProofLines.join('\n'))}\n\\end{verbatim}`
     : ''
 }
 
 ${
   a.lean4Code
-    ? `\\subsection*{Lean 4 Machine-Checkable Signature and Counterexample (v4.12+, zero sorry)}\n\\begin{verbatim}\n${toAsciiVerbatimCode(a.lean4Code)}\n\\end{verbatim}`
+    ? `\\subsection*{Lean 4 Prelude-Only Signature and Theorems (v4.12+, ObserverFoundations.lean)}\n\\begin{verbatim}\n${toAsciiVerbatimCode(a.lean4Code)}\n\\end{verbatim}`
     : ''
 }
 
@@ -1819,11 +1568,44 @@ ${
   a.refereeObjections?.length
     ? `\\begin{description}\n${a.refereeObjections.map((o) => `  \\item[${texProse(o.objection)}] ${texProse(o.reply)}`).join('\n')}\n\\end{description}`
     : ''
+}
+
+${
+  a.letter === 'B'
+    ? `\\subsection*{Standardized Notation (Chapters 1-9)}
+${makeLongTable(
+  'Standardized Notation (Chapters 1-9)',
+  'L{0.20} L{0.50} L{0.18}',
+  ['Symbol', 'Formal Meaning', 'First Defined'],
+  SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined])
+)}
+
+\\subsection*{Many-Sorted Hybrid S4 Domain and Sort Signature}
+${makeLongTable(
+  'Many-Sorted Hybrid S4 Domain and Sort Signature',
+  'L{0.18} L{0.20} L{0.28} L{0.22}',
+  ['Sort Symbol', 'Sort Name', 'Domain & Quantification', 'Axiomatic Role'],
+  SYNTHESE_SORT_SIGNATURE.map((s) => [s.sortSymbol, s.sortName, s.domainAndQuantification, s.axiomaticRole])
+)}
+
+\\subsection*{Glossary}
+\\begin{description}
+${SYNTHESE_GLOSSARY.map((g) => `  \\item[${texProse(g.term)}] ${texProse(g.definition)}`).join('\n')}
+\\end{description}
+
+${makeLongTable(
+  'Logical Symbols and Axioms',
+  'L{0.16} L{0.20} L{0.18} L{0.34}',
+  ['Symbol', 'Concept', 'Domain', 'Logical Definition'],
+  SYNTHESE_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition])
+)}`
+    : ''
 }`
 ).join('\n\n')}
 
 \\clearpage
 \\section*{Declarations}
+\\paragraph{Verification and Reproducibility.} ${texProse(SYNTHESE_DECLARATIONS.verificationAndReproducibility)}
 \\paragraph{Funding.} ${texProse(SYNTHESE_DECLARATIONS.funding)}
 \\paragraph{Competing Interests.} ${texProse(SYNTHESE_DECLARATIONS.competingInterests)}
 \\paragraph{Ethics Approval.} ${texProse(SYNTHESE_DECLARATIONS.ethicsApproval)}
@@ -1835,17 +1617,6 @@ ${
 \\begin{thebibliography}{99}
 ${SYNTHESE_REFERENCES.map((r) => `\\bibitem{ref${r.id}} ${texProse(r.citation)}`).join('\n')}
 \\end{thebibliography}
-
-\\clearpage
-\\section*{Index of Names}
-\\begin{description}
-${SYNTHESE_INDEX_OF_NAMES.map((it) => `  \\item[${texProse(it.entry)}] ${texProse(it.sections)}`).join('\n')}
-\\end{description}
-
-\\section*{Index of Concepts}
-\\begin{description}
-${SYNTHESE_INDEX_OF_CONCEPTS.map((it) => `  \\item[${texProse(it.entry)}] ${texProse(it.sections)}`).join('\n')}
-\\end{description}
 
 \\end{document}
 `;

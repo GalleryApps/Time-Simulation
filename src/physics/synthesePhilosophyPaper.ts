@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Formal Philosophical Logic, Cross-Tradition Consistency Evaluators,
- * Allen Interval Temporal Logic, SIT Category Functors, No-Go Theorem 5.1,
+ * Allen Interval Temporal Logic, Faithful Functorial Embedding (FFE) Functors, No-Go Theorem 5.1,
  * and 40-Shade Dark Blue / Slate / Muted Blue-Green Color System for Paper 15:
  * "Where or Who Is the Observer? The Observer in Phenomenology,
  *  Quantum Foundations, and Systems Theory" (*Synthese*)
@@ -300,7 +300,7 @@ export function evaluatePhilosophicalConsistency(
       '3. [Premise P3 — Stratified Closure A3 ∧ A4] ∀o (TemporalObs(o) → ∃B_o Sep(B_o, Inside_o, Ext_o) ∧ ∃S_o,I_now [Asym(S_o) ∧ |I_now| > 0]).'
     );
     formalInferenceChain.push(
-      '4. [Conclusion ⊢ SIT] The Constitutive-Absence Paradox resolves into faithful structure-preserving functors across Phenomenology, RQM, and Autopoiesis.'
+      '4. [Conclusion ⊢ FFE] The Constitutive-Absence Paradox resolves into faithful functorial embeddings across Phenomenology, Quantum Foundations, and Systems Theory.'
     );
   }
 
@@ -507,7 +507,7 @@ export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
     case 'Quant':
       return {
         sourceCategory: 'Quant',
-        functorName: 'F_RQM : Quant → Σ_Obs',
+        functorName: 'F_Quant : Quant → Σ_Obs',
         targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
         objectsDefinition: 'Ob(Quant) = ⟨A(O), B_cut, ρ_S|o, ε_split⟩ (Local algebraic contexts & split collars)',
         morphismsDefinition: 'Hom(Quant): Covariant CPTP transition & Adlam–Rovelli cross-perspective link maps T_{o₁→o₂}',
@@ -518,8 +518,8 @@ export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
           { axiom: 'A4', imageText: 'IGUS / First Observer dissipative entropy export ↦ S_o ≥ 0 ∧ Asym(S_o)' }
         ],
         functorLaws: [
-          'Identity: F_RQM(id_{A(O)}) = id_{Σ_Obs} (Frame covariance reflexivity)',
-          'Composition: F_RQM(T₂ ∘ T₁) = F_RQM(T₂) ∘ F_RQM(T₁) modulo Type I split factorization'
+          'Identity: F_Quant(id_{A(O)}) = id_{Σ_Obs} (Frame covariance reflexivity)',
+          'Composition: F_Quant(T₂ ∘ T₁) = F_Quant(T₂) ∘ F_Quant(T₁) modulo Type I split factorization'
         ],
         anomalousBoundaryNotes:
           'QBist radical subjectivity and Copenhagen classical-boundary stipulations are partial projections highlighting A1/A3 while leaving inter-agent bridge rules under-specified.'
@@ -527,7 +527,7 @@ export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
     case 'Sys':
       return {
         sourceCategory: 'Sys',
-        functorName: 'F_Bio : Sys → Σ_Obs',
+        functorName: 'F_Sys : Sys → Σ_Obs',
         targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
         objectsDefinition: 'Ob(Sys) = ⟨(Ω_int, B_o, Ω_ext), Φ_closure, τ_TBW⟩ (Autopoietic & Markov-blanket systems)',
         morphismsDefinition: 'Hom(Sys): Structural coupling & second-order distinction re-entry morphisms σ : Σ₁ → Σ₂',
@@ -538,14 +538,16 @@ export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
           { axiom: 'A4', imageText: 'Varela–Pöppel 100–3000 ms binding & negentropy loop ↦ Asym(S_o) ∧ |I_now| > 0' }
         ],
         functorLaws: [
-          'Identity: F_Bio(id_Σ) = id_{F_Bio(Σ)} (Recursive autopoietic homeostatic invariance)',
-          'Composition: F_Bio(σ₂ ∘ σ₁) = F_Bio(σ₂) ∘ F_Bio(σ₁) across sensorimotor re-entry loops'
+          'Identity: F_Sys(id_Σ) = id_{F_Sys(Σ)} (Recursive autopoietic homeostatic invariance)',
+          'Composition: F_Sys(σ₂ ∘ σ₁) = F_Sys(σ₂) ∘ F_Sys(σ₁) across sensorimotor re-entry loops'
         ],
         anomalousBoundaryNotes:
           'Strict behaviorist or eliminativist sub-positions (e.g., hyper-deflationary Dennett readings) challenge A4a intrinsic mineness while preserving A1–A3 functional closure.'
       };
   }
 }
+
+export const evaluateFfeFunctor = evaluateSitFunctor;
 
 export interface NoGoTheorem51Audit {
   channelFidelity: number;

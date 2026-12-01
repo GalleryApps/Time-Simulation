@@ -5,7 +5,7 @@
  * Full-Page A4 Scientific & Philosophical Visual Apparatus for Paper 15 (Synthese Journal):
  * - 22 Full-Page A4 Portrait Scientific Engraving Plates (Chapters 1–9)
  * - 22 Full-Page A4 Pure Vector Scientific Diagrams from synthesePaperFigures.ts
- * = 44 Full-Page A4 Illustrations Total (>= 3 per Chapter 1–9)
+ * 22 Editorial Plates & 22 Scientific Diagrams across Chapters 1–9
  * Palette: Strictly Dark Blue (#08182E, #0B203B), Slate Gray Blue (#51677B, #8B9FAF),
  *          Muted Blue-Green (#48827E, #87B9B2), and Frost Ice Ink (#E5EFF5, #F0F6FA).
  */
@@ -238,7 +238,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
     id: 'synthese-plate-15',
     plateNumber: 'Plate XV',
     anchorChapter: 8,
-    title: 'Structural Identity Thesis (SIT): Faithful Functors Phen, Quant, Sys Converging on Σ_Obs',
+    title: 'Faithful Functorial Embedding (FFE): Functors Phen, Quant, Sys Converging on Σ_Obs',
     imagePath: plate15Img,
     caption:
       'Husserl (Phen), Rovelli (Quant), and Varela (Sys) projecting their respective categories through three commutative functor beams onto the shared invariant observer prism Σ_Obs while preserving composition F(g ∘ f) = F(g) ∘ F(f) (§38).'
@@ -279,7 +279,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
     title: 'Existence Predicate E(x) and Non-Monotonic Varying Domains D(w₀) ⊈ D(w₁)',
     imagePath: plate19Img,
     caption:
-      'Varying-domain modal S4 Kripke frame ⟨W, R, D(w)⟩ illustrating objects entering and exiting world domains via existence predicate E(x) across accessible contexts R, explicitly blocking Barcan (BF) and Converse Barcan (CBF) schemas (Appendix E & §1).'
+      'Varying-domain modal S4 Kripke frame ⟨W, R, D(w)⟩ illustrating objects entering and exiting world domains via existence predicate E(x) across accessible contexts R, explicitly blocking Barcan (BF) and Converse Barcan (CBF) schemas (Appendix A & §1).'
   },
   {
     id: 'synthese-plate-20',

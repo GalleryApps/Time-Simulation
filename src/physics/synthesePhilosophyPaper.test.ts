@@ -9,9 +9,9 @@
  * - 40-Shade Color Palette integrity
  * - Formal philosophical-logic & S4 reductio evaluators across A1-A4 and 4 traditions
  * - ISO 7064 Mod 11-2 ORCID verification across all author records
- * - 9-Chapter architectural completeness (§§0.1–0.2, 1, 1a, 2–15, 15a, 16–34, 34.5, 35–38, 38.1–38.4, 39–43 = 52 subsections) and 5 Appendices (A–E)
- * - Master 32-Position Matrix (§§2–33 × A1–A4), Table of Axioms, Sort Signature, Tables 3.0 & 4.0, Notation Table, Table 8.4, Argument Map, Indexes
- * - Single-epigraph chapter openings, 7-bit ASCII LaTeX parity audit, and 22 Full-Page A4 Dark Blue SVGs + 22 Plates = 44 Illustrations
+ * - 9-Chapter architectural completeness (§§0.1–0.2, 1, 1.1–1.2, 2–15, 15a, 16–34, 34A, 35–38, 38.1–38.4, 39–42, 42A, 43 = 54 subsections) and 2 Appendices (A–B)
+ * - Master 32-Position Matrix (§§2–33 × A1–A4), Table A.0, Sort Signature, Tables 3.0 & 4.0, Notation Table, Table 8.4, Argument Map
+ * - Single-epigraph chapter openings, 7-bit ASCII LaTeX parity audit, and 22 Full-Page A4 Dark Blue SVGs
  */
 
 import test from 'node:test';
@@ -47,9 +47,7 @@ import {
   SYNTHESE_APPENDICES,
   SYNTHESE_GLOSSARY,
   SYNTHESE_SYMBOL_GLOSSARY,
-  SYNTHESE_REFERENCES,
-  SYNTHESE_INDEX_OF_NAMES,
-  SYNTHESE_INDEX_OF_CONCEPTS
+  SYNTHESE_REFERENCES
 } from '../types/synthesePaperData.ts';
 import { SYNTHESE_FIGURES } from '../types/synthesePaperFigures.ts';
 import {
@@ -280,59 +278,63 @@ test('Paper 15 9-chapter treatise completeness (§§0.1-43), 32-position matrix,
   assert.equal(chapter1.subsections[0].number, '0.1');
   assert.equal(chapter1.subsections[1].number, '0.2');
   assert.equal(chapter1.subsections[2].number, '1');
-  assert.equal(chapter1.subsections[3].number, '1a');
+  assert.equal(chapter1.subsections[3].number, '1.1');
+  assert.equal(chapter1.subsections[4].number, '1.2');
   const introText = [...chapter1.chapterIntro, ...chapter1.subsections[2].paragraphs].join(' ');
   assert.ok(introText.includes('Aristotle') && introText.includes('Kant') && introText.includes('Bohr'));
   assert.ok(introText.includes('Cognitive Science') && introText.includes('Quantum Measurement Debate'));
   const conclusionText = SYNTHESE_CHAPTERS[8].subsections.find((s) => s.number === '43')?.paragraphs.join(' ') ?? '';
   assert.ok(
-    conclusionText.includes('Phenomenology') &&
-      conclusionText.includes('Quantum Foundations') &&
-      conclusionText.includes('Systems Theory') &&
-      conclusionText.includes('Philosophy of Science')
+    /phenomenology/i.test(conclusionText) &&
+      /quantum foundations/i.test(conclusionText) &&
+      /systems theory/i.test(conclusionText) &&
+      /philosophy of science/i.test(conclusionText)
   );
 
   assert.ok(SYNTHESE_ABSTRACT.join(' ').includes('faithful composition-preserving functorial embeddings'));
   assert.ok(!SYNTHESE_ABSTRACT.join(' ').includes('proves a category isomorphism'));
 
-  const expectedSections: string[] = ['0.1', '0.2', '1', '1a'];
+  const expectedSections: string[] = ['0.1', '0.2', '1', '1.1', '1.2'];
   for (let i = 2; i <= 15; i++) expectedSections.push(String(i));
   expectedSections.push('15a');
   for (let i = 16; i <= 34; i++) expectedSections.push(String(i));
-  expectedSections.push('34.5');
+  expectedSections.push('34A');
   for (let i = 35; i <= 38; i++) expectedSections.push(String(i));
   expectedSections.push('38.1', '38.2', '38.3', '38.4');
-  for (let i = 39; i <= 43; i++) expectedSections.push(String(i));
+  for (let i = 39; i <= 42; i++) expectedSections.push(String(i));
+  expectedSections.push('42A', '43');
 
   const actualSections: string[] = [];
   for (const ch of SYNTHESE_CHAPTERS) {
     for (const sub of ch.subsections) actualSections.push(sub.number);
   }
   assert.deepEqual(actualSections, expectedSections);
-  assert.equal(actualSections.length, 52);
+  assert.equal(actualSections.length, 54);
 
   assert.ok(SYNTHESE_GLOSSARY.length >= 36);
   assert.ok(SYNTHESE_SYMBOL_GLOSSARY.length >= 16);
   assert.equal(SYNTHESE_INDEPENDENCE_MODELS.length, 4);
-  assert.equal(SYNTHESE_APPENDICES.length, 5);
+  assert.equal(SYNTHESE_APPENDICES.length, 2);
+  assert.equal(SYNTHESE_APPENDICES[0].letter, 'A');
   assert.ok(SYNTHESE_APPENDICES[0].theoremBoxes && SYNTHESE_APPENDICES[0].theoremBoxes.length >= 1);
-  assert.ok(SYNTHESE_APPENDICES[3].fitchProofLines && SYNTHESE_APPENDICES[3].fitchProofLines.length >= 10);
-  const lean4 = SYNTHESE_APPENDICES[3].lean4Code ?? '';
+  assert.ok(SYNTHESE_APPENDICES[0].theoremBoxes?.some((tb) => tb.number === 'A.1'));
+  assert.ok(SYNTHESE_APPENDICES[0].paragraphs.join(' ').includes('E(x)') && SYNTHESE_APPENDICES[0].paragraphs.join(' ').includes('=_w'));
+  assert.ok(SYNTHESE_APPENDICES[0].fitchProofLines && SYNTHESE_APPENDICES[0].fitchProofLines.length >= 10);
+  const lean4 = SYNTHESE_APPENDICES[0].lean4Code ?? '';
   assert.ok(
     lean4.includes('structure VaryingS4Frame') &&
       lean4.includes('theorem barcan_blocked_example') &&
-      lean4.includes('theorem A1_archimedean_reductio')
+      lean4.includes('theorem A1_archimedean_reductio') &&
+      lean4.includes('theorem A3_demarcation_split')
   );
-  assert.ok(!/\bsorry\b|\badmit\b/.test(lean4), 'Appendix D Lean 4 module must contain zero sorry or admit');
-  assert.equal(SYNTHESE_APPENDICES[4].letter, 'E');
-  assert.ok(SYNTHESE_APPENDICES[4].paragraphs.join(' ').includes('E(x)') && SYNTHESE_APPENDICES[4].paragraphs.join(' ').includes('=_w'));
-  assert.ok(SYNTHESE_APPENDICES[4].theoremBoxes?.some((tb) => tb.number === 'E.1'));
-  assert.equal(SYNTHESE_REFERENCES.length, 167);
-  assert.ok(SYNTHESE_INDEX_OF_NAMES.length >= 30);
-  assert.ok(SYNTHESE_INDEX_OF_CONCEPTS.length >= 20);
+  assert.ok(!/\bsorry\b|\badmit\b/.test(lean4), 'Appendix A Lean 4 module must contain no sorry or admit');
+  assert.equal(SYNTHESE_APPENDICES[1].letter, 'B');
+  assert.ok(SYNTHESE_APPENDICES[1].paragraphs.join(' ').includes('Pre-Registration'));
+  assert.equal(SYNTHESE_REFERENCES.length, 183);
   assert.ok(SYNTHESE_META.authors.some((a) => a.email === 'walter.goldberger@yale.edu'));
   assert.equal(SYNTHESE_META.paperNumber, 'Synthese · Original Research Article');
   assert.ok(SYNTHESE_META.runningTitle.length <= 60);
+  assert.ok(SYNTHESE_DECLARATIONS.verificationAndReproducibility.length > 20);
   assert.ok(SYNTHESE_DECLARATIONS.funding.length > 20);
   assert.ok(SYNTHESE_DECLARATIONS.competingInterests.length > 20);
   assert.ok(SYNTHESE_DECLARATIONS.ethicsApproval.length > 20);
@@ -373,10 +375,10 @@ test('Paper 15 9-chapter treatise completeness (§§0.1-43), 32-position matrix,
       assert.ok(eq.plainEquation && eq.plainEquation.trim().length > 10, `Missing plainEquation on ${eq.label}`);
     }
   }
-  assert.equal(eqCount, 27);
+  assert.equal(eqCount, 26);
 });
 
-test('Paper 15 HTML, Markdown, and Pure 7-bit ASCII LaTeX exports include Chapters 1-9, Table 8.4, Prop A.1, Appendix D, and zero panel leakage', () => {
+test('Paper 15 HTML, Markdown, and Pure 7-bit ASCII LaTeX exports include Chapters 1-9, Table A.0, Table 8.4, Prop A.1, Appendices A-B, and clean apparatus', () => {
   const html = buildSyntheseSelfContainedHtml();
   assert.ok(!html.includes('Symbolic Form:'));
   assert.ok(!html.includes('Plain Math Equation:'));
@@ -392,21 +394,25 @@ test('Paper 15 HTML, Markdown, and Pure 7-bit ASCII LaTeX exports include Chapte
   assert.ok(html.includes('Chapter 1:'));
   assert.ok(html.includes('Chapter 9:'));
   assert.ok(html.includes('Logical Schema'));
-  assert.ok(html.includes('Table of Axioms (A1–A4)'));
+  assert.ok(html.includes('Table A.0'));
   assert.ok(html.includes('How to Read This Treatise'));
   assert.ok(html.includes('Table 1.1'));
   assert.ok(html.includes('Table 3.0'));
   assert.ok(html.includes('Table 4.0'));
   assert.ok(html.includes('Table 7.2'));
+  assert.ok(html.includes('Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit'));
   assert.ok(html.includes('Table 8.4'));
   assert.ok(html.includes('Many-Sorted Hybrid S4 Domain'));
   assert.ok(html.includes('Proposition A.1'));
-  assert.ok(html.includes('Appendix D'));
-  assert.ok(html.includes('Appendix E'));
+  assert.ok(html.includes('Appendix A'));
+  assert.ok(html.includes('Appendix B'));
+  assert.ok(!html.includes('Appendix D'));
+  assert.ok(!html.includes('Appendix E'));
   assert.ok(html.includes('VaryingS4Frame'));
+  assert.ok(html.includes('Gentzen–Fitch Natural-Deduction Proof Trees'));
+  assert.ok(html.includes('Lean 4 Prelude-Only Signature'));
   assert.ok(html.includes('No-Go Theorem 5.1'));
   assert.ok(html.includes('Lemma 35.1') && !html.includes('Lemma 7.0'));
-  assert.ok(html.includes('Proposition E.1'));
   assert.ok(html.includes('§43'));
   assert.ok(html.includes('walter.goldberger@yale.edu'));
   assert.ok(html.includes('Table 8.1'));
@@ -414,43 +420,50 @@ test('Paper 15 HTML, Markdown, and Pure 7-bit ASCII LaTeX exports include Chapte
   assert.ok(html.includes('How Philosophy, Physics, and Biology Answer the Same Question'));
   assert.ok(!html.includes('Geneaological'));
   assert.ok(html.includes('Plain Equation:'));
-  assert.ok(html.includes('Overview: History, Significance'));
+  assert.ok(html.includes('Roadmap &amp; Positionality'));
+  assert.ok(html.includes('Verification &amp; Reproducibility'));
   assert.ok(!html.includes('Plain-Language Overview'));
   assert.ok(!html.includes('Chatterjee'));
-  assert.ok(html.includes('Axiom Intuition Guide (A1–A4)'));
-  assert.ok(html.includes('List of Tables'));
-  assert.ok(html.includes('Index of Names'));
-  assert.ok(html.includes('Index of Concepts'));
+  assert.ok(!html.includes('Axiom Intuition Guide'));
+  assert.ok(!html.includes('List of Tables'));
+  assert.ok(!html.includes('Index of Names'));
+  assert.ok(!html.includes('Index of Concepts'));
 
   const md = buildSyntheseMarkdown();
   assert.ok(md.includes('How Philosophy, Physics, and Biology Answer the Same Question'));
   assert.ok(!md.includes('Geneaological'));
   assert.ok(md.includes('**Plain Equation:**'));
-  assert.ok(md.includes('## Overview: History, Significance'));
+  assert.ok(md.includes('## Roadmap & Positionality'));
+  assert.ok(md.includes('Verification & Reproducibility'));
   assert.ok(!md.includes('Plain-Language Overview'));
   assert.ok(!md.includes('Chatterjee'));
-  assert.ok(md.includes('## List of Tables'));
+  assert.ok(!md.includes('## List of Tables'));
   assert.ok(!md.includes('Symbolic Form:'));
   assert.ok(!md.includes('## Part 1:'));
   assert.ok(md.includes('## Chapter 1:'));
   assert.ok(md.includes('## Chapter 9:'));
   assert.ok(md.includes('Lemma 35.1') && !md.includes('Lemma 7.0'));
+  assert.ok(md.includes('Table A.0'));
   assert.ok(md.includes('Table 1.1'));
   assert.ok(md.includes('Table 3.0'));
   assert.ok(md.includes('Table 4.0'));
   assert.ok(md.includes('Table 7.2'));
+  assert.ok(md.includes('Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit'));
   assert.ok(md.includes('Table 8.3'));
   assert.ok(md.includes('Table 8.4'));
-  assert.ok(md.includes('44 Full-Page A4 Illustrations'));
   assert.ok(md.includes('Many-Sorted Hybrid S4 Domain'));
   assert.ok(md.includes('Logical Symbols & Axioms'));
   assert.ok(md.includes('Proposition A.1'));
-  assert.ok(md.includes('Appendix D'));
-  assert.ok(md.includes('Appendix E'));
+  assert.ok(md.includes('## Appendix A:'));
+  assert.ok(md.includes('## Appendix B:'));
+  assert.ok(!md.includes('Appendix D'));
+  assert.ok(!md.includes('Appendix E'));
+  assert.ok(md.includes('Gentzen–Fitch Natural-Deduction Proof Trees'));
+  assert.ok(md.includes('Lean 4 Prelude-Only Signature'));
   assert.ok(md.includes('No-Go Theorem 5.1'));
   assert.ok(md.includes('§43'));
-  assert.ok(md.includes('## Index of Names'));
-  assert.ok(md.includes('## Index of Concepts'));
+  assert.ok(!md.includes('## Index of Names'));
+  assert.ok(!md.includes('## Index of Concepts'));
   assert.ok(md.includes('**Logical Schema'));
 
   const tex = buildSyntheseLatex();
@@ -460,10 +473,11 @@ test('Paper 15 HTML, Markdown, and Pure 7-bit ASCII LaTeX exports include Chapte
   assert.ok(tex.includes('How Philosophy, Physics, and Biology Answer the Same Question'));
   assert.ok(!tex.includes('Geneaological'));
   assert.ok(tex.includes('\\textbf{Plain Equation:}'));
-  assert.ok(tex.includes('Overview: History, Significance'));
+  assert.ok(tex.includes('Roadmap and Positionality'));
+  assert.ok(tex.includes('Verification and Reproducibility'));
   assert.ok(!tex.includes('Plain-Language Overview'));
   assert.ok(!tex.includes('Chatterjee'));
-  assert.ok(tex.includes('List of Tables'));
+  assert.ok(!tex.includes('List of Tables'));
   assert.ok(tex.includes('\\eta'));
   assert.ok(tex.includes('\\hookrightarrow'));
   assert.ok(tex.includes('\\urcorner'));
@@ -477,20 +491,20 @@ test('Paper 15 HTML, Markdown, and Pure 7-bit ASCII LaTeX exports include Chapte
   assert.ok(tex.includes('\\section{Chapter 1:'));
   assert.ok(tex.includes('\\section{Chapter 9:'));
   assert.ok(tex.includes('\\checkmark'));
+  assert.ok(tex.includes('Table A.0'));
   assert.ok(tex.includes('Table 1.1'));
   assert.ok(tex.includes('Table 3.0'));
   assert.ok(tex.includes('Table 4.0'));
   assert.ok(tex.includes('Table 7.2'));
+  assert.ok(tex.includes('Table 8.2: Cross-Tradition Faithful Functorial Embedding Audit'));
   assert.ok(tex.includes('Table 8.4'));
   assert.ok(tex.includes('Many-Sorted Hybrid S4 Domain'));
   assert.ok(tex.includes('Proposition A.1'));
-  assert.ok(tex.includes('Appendix D') || tex.includes('Gentzen / Fitch Natural-Deduction Proof'));
-  assert.ok(tex.includes('Lean 4 Machine-Checkable Signature'));
-  assert.ok(tex.includes('Formal Semantics: Varying-Domain S4'));
-  assert.ok(tex.includes('44 Full-Page A4 Illustrations'));
+  assert.ok(tex.includes('Gentzen-Fitch Natural-Deduction Proof Trees'));
+  assert.ok(tex.includes('Lean 4 Prelude-Only Signature and Theorems'));
   assert.ok(tex.includes('Buchholz'));
-  assert.ok(tex.includes('Index of Names'));
-  assert.ok(tex.includes('Index of Concepts'));
+  assert.ok(!tex.includes('Index of Names'));
+  assert.ok(!tex.includes('Index of Concepts'));
 
   // Synthese compliance & literature assertions across HTML, Markdown, and LaTeX
   for (const [label, blob] of [
@@ -683,7 +697,7 @@ test('Paper 15 Synthese prose register, Focus headers, Theorem Index, rigor addi
     ['Markdown', md],
     ['LaTeX', tex]
   ] as const) {
-    for (const marker of ['Landauer', 'Sellars', 'Querintentionalit', 'Proposition 2.2', 'Buchholz', 'Dowker', 'Non-Surjectivity']) {
+    for (const marker of ['Landauer', 'Sellars', 'Querintentionalit', 'Proposition 2.2', 'Buchholz', 'Dowker', 'Non-Fullness']) {
       assert.ok(blob.includes(marker), `${label} export missing philosophical rigor marker: ${marker}`);
     }
     assert.ok(

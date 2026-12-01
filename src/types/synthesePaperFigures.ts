@@ -1122,14 +1122,14 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     id: 'fig-8-1',
     figureNumber: 'Figure 8.1',
     anchorChapter: 8,
-    title: 'Structural Identity Functors (Phen, Quant, Sys → ObsCat / Σ_Obs) & Empirical Crucibles',
+    title: 'Faithful Functorial Embedding (FFE) Functors (Phen, Quant, Sys → Σ_Obs) & Empirical Crucibles',
     caption:
       'Category-theoretic schematic uniting Husserlian phenomenology, Rovelli’s RQM, Varela’s autopoiesis, and Śāntarakṣita’s svasamvedana via faithful functors onto ObsCat (Σ_Obs) alongside four decoupled laboratory tests (§§38–40).',
-    svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structural Identity Category Functors and Four Falsification Crucibles">
+    svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Faithful Functorial Embedding Category Functors and Four Falsification Crucibles">
   <rect x="0" y="0" width="740" height="1046" fill="#08182E"/>
   <rect x="28" y="28" width="684" height="990" fill="none" stroke="#51677B" stroke-width="1.3"/>
 
-  <text x="370" y="72" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" fill="#87B9B2">CHAPTER 8 · STRUCTURAL IDENTITY &amp; FALSIFICATION (§§38–40)</text>
+  <text x="370" y="72" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" fill="#87B9B2">CHAPTER 8 · FAITHFUL FUNCTORIAL EMBEDDING (§§38–40)</text>
   <text x="370" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" letter-spacing="1.2" fill="#F0F6FA">CATEGORY FUNCTORS &amp; EMPIRICAL CRUCIBLES</text>
   <line x1="115" y1="134" x2="625" y2="134" stroke="#48827E" stroke-width="1.4"/>
 
@@ -1148,8 +1148,8 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <polygon points="422,310 426,324 434,315" fill="#87B9B2"/>
 
   <text x="208" y="378" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#87B9B2">F_Phen</text>
-  <text x="394" y="396" text-anchor="start" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#E5EFF5">F_RQM</text>
-  <text x="532" y="378" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#87B9B2">F_Bio</text>
+  <text x="394" y="396" text-anchor="start" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#E5EFF5">F_Quant</text>
+  <text x="532" y="378" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#87B9B2">F_Sys</text>
 
   <line x1="258" y1="518" x2="282" y2="518" stroke="#8B9FAF" stroke-width="1.8"/>
   <line x1="458" y1="518" x2="482" y2="518" stroke="#8B9FAF" stroke-width="1.8"/>
@@ -1195,7 +1195,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="523" y="890" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">Varela 100–3000 ms + Clock Null</text>
   <text x="523" y="922" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Defeats Duhem–Quine Holistic Evasion</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 8.1 · STRUCTURAL IDENTITY FUNCTORS &amp; TESTBENCH (§§38–40)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 8.1 · FAITHFUL FUNCTORIAL EMBEDDINGS &amp; TESTBENCH (§§38–40)</text>
 </svg>`
   },
   {
@@ -1204,7 +1204,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     anchorChapter: 9,
     title: 'Comprehensive Synthesis Ledger: Resolving the Five Disciplinary Questions of §§0.1–1',
     caption:
-      'Closing A4 architecture diagram mapping how Axioms A1–A4 and the Structural Identity Thesis systematically resolve all five foundational problems posed in the Abstract and Chapter 1 across Epistemology, Mind, Physics, Biology/AI, and Ethics.',
+      'Closing A4 architecture diagram mapping how Axioms A1–A4 and Faithful Functorial Embedding (FFE) systematically resolve all five foundational problems posed in the Abstract and Chapter 1 across Epistemology, Mind, Physics, Biology/AI, and Ethics.',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comprehensive Synthesis Ledger Engraving Closing All Opening Questions">
   <defs>
     <radialGradient id="f91-bg" cx="50%" cy="30%" r="70%">
@@ -1253,7 +1253,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="444" y="216" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13.5" fill="#E5EFF5">Neither a marble trapped inside nature nor an external deity outside it:</text>
   <rect x="234" y="230" width="424" height="34" fill="#08182E" stroke="#48827E" stroke-width="1.4"/>
   <text x="446" y="252" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#87B9B2">Obs(o) ≡ Horizon H_o (A1) + Equiv_inv (A2) + Cut B_o (A3) + Thick Now I_now (A4)</text>
-  <text x="446" y="288" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Structural Identity Thesis across 5 Disciplines · 32 Historical Observer Frameworks</text>
+  <text x="446" y="288" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Faithful Functorial Embedding across 5 Disciplines · 32 Selected Frameworks</text>
 
   <!-- Spine Connecting Medallion to 5 Frieze Plaques -->
   <line x1="144" y1="310" x2="144" y2="884" stroke="#48827E" stroke-width="1.6" stroke-dasharray="4 3"/>
@@ -1694,7 +1694,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     anchorChapter: 7,
     title: 'Four Separating Countermodels (M_~A1..M_~A4) as Explicit Kripke World Diagrams',
     caption:
-      'Explicit varying-domain Kripke world diagrams ⟨W, R, D(w), Σ_o, I⟩ for M_~A1 (Archimedean Sensor), M_~A2 (Leibnizian Bubble), M_~A3 (Cut-Free Continuum), and M_~A4 (Passive Static Cut), proving strict independence of {A1–A3} and stratified A4 → A3 (§34.5 & §37).',
+      'Explicit varying-domain Kripke world diagrams ⟨W, R, D(w), Σ_o, I⟩ for M_~A1 (Archimedean Sensor), M_~A2 (Leibnizian Bubble), M_~A3 (Cut-Free Continuum), and M_~A4 (Passive Static Cut), proving strict independence of {A1–A3} and stratified A4 → A3 (§34A & §37).',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Separating Countermodels Kripke Diagrams Engraving">
   <defs>
     <radialGradient id="f73-bg" cx="50%" cy="38%" r="68%">
@@ -1714,7 +1714,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="20" y="20" width="700" height="1006" fill="none" stroke="#35485B" stroke-width="1"/>
   <rect x="28" y="28" width="684" height="990" fill="none" stroke="#51677B" stroke-width="1.4"/>
   <path d="M 28 54 A 26 26 0 0 0 54 28 M 686 28 A 26 26 0 0 0 712 54 M 28 992 A 26 26 0 0 1 54 1018 M 686 1018 A 26 26 0 0 1 712 992" fill="none" stroke="#87B9B2" stroke-width="1.3"/>
-  <text x="370" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3.2" fill="#87B9B2">CHAPTER 7 · MODEL-THEORETIC INDEPENDENCE PROOF (§34.5)</text>
+  <text x="370" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3.2" fill="#87B9B2">CHAPTER 7 · MODEL-THEORETIC INDEPENDENCE PROOF (§34A)</text>
   <text x="370" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F0F6FA">KRIPKE COUNTERMODELS M_~A1 .. M_~A4</text>
   <line x1="92" y1="122" x2="354" y2="122" stroke="#48827E" stroke-width="1.3"/>
   <polygon points="370,116 378,122 370,128 362,122" fill="#87B9B2"/>
@@ -1790,17 +1790,17 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="534" y="876" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#87B9B2">⊢ A1,A2,A3 ⊭ A4 (Strict Stratification)</text>
 
   <text x="370" y="952" text-anchor="middle" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#F0F6FA">Minimal Stratified Independence Proven: No Weaker Proper Subset Entails {A1..A4}</text>
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 7.3 · KRIPKE SEPARATING COUNTERMODELS (§34.5 &amp; §37)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 7.3 · KRIPKE SEPARATING COUNTERMODELS (§34A &amp; §37)</text>
 </svg>`
   },
   {
     id: 'fig-8-2',
     figureNumber: 'Figure 8.2',
     anchorChapter: 8,
-    title: 'Functorial Structural Identity Thesis (SIT) as Explicit Commutative Diagrams',
+    title: 'Faithful Functorial Embedding (FFE) as Explicit Commutative Diagrams',
     caption:
-      'Commutative category-theoretic diagram illustrating faithful (hom-set injective), identity- and composition-preserving functors F_Phen, F_RQM, F_Bio from Phen, Quant, Sys into Σ_Obs (explicitly distinguishing faithful embedding from invertible category isomorphism, §§38.1–38.4).',
-    svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Functorial SIT Commutative Diagram Engraving">
+      'Commutative category-theoretic diagram illustrating faithful (hom-set injective), identity- and composition-preserving functors F_Phen, F_Quant, F_Sys from Phen, Quant, Sys into Σ_Obs (explicitly distinguishing faithful embedding from invertible category isomorphism, §§38.1–38.4).',
+    svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Functorial FFE Commutative Diagram Engraving">
   <defs>
     <radialGradient id="f82-bg" cx="50%" cy="38%" r="68%">
       <stop offset="0%" stop-color="#0F294A"/>
@@ -1817,14 +1817,14 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="28" y="28" width="684" height="990" fill="none" stroke="#51677B" stroke-width="1.4"/>
   <path d="M 28 54 A 26 26 0 0 0 54 28 M 686 28 A 26 26 0 0 0 712 54 M 28 992 A 26 26 0 0 1 54 1018 M 686 1018 A 26 26 0 0 1 712 992" fill="none" stroke="#87B9B2" stroke-width="1.3"/>
   <text x="370" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3.2" fill="#87B9B2">CHAPTER 8 · FORMAL CATEGORY FUNCTORS (§§38.1–38.4)</text>
-  <text x="370" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F0F6FA">COMMUTATIVE FUNCTORIAL SIT · Σ_Obs</text>
+  <text x="370" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F0F6FA">COMMUTATIVE FUNCTORIAL FFE · Σ_Obs</text>
   <line x1="92" y1="122" x2="354" y2="122" stroke="#48827E" stroke-width="1.3"/>
   <polygon points="370,116 378,122 370,128 362,122" fill="#87B9B2"/>
   <line x1="386" y1="122" x2="648" y2="122" stroke="#48827E" stroke-width="1.3"/>
 
   <rect x="54" y="150" width="632" height="244" fill="#0B203B" stroke="#87B9B2" stroke-width="1.7"/>
   <rect x="60" y="156" width="620" height="232" fill="url(#f82-hatch)" opacity="0.22"/>
-  <text x="370" y="186" text-anchor="middle" font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="#F0F6FA">I. SOURCE MORPHISM TRIANGLE COMMUTING UNDER F ∈ {F_Phen, F_RQM, F_Bio}</text>
+  <text x="370" y="186" text-anchor="middle" font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="#F0F6FA">I. SOURCE MORPHISM TRIANGLE COMMUTING UNDER F ∈ {F_Phen, F_Quant, F_Sys}</text>
 
   <circle cx="146" cy="242" r="32" fill="#14335A" stroke="#F0F6FA" stroke-width="1.8"/>
   <text x="146" y="247" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="700" fill="#F0F6FA">X ∈ C</text>
@@ -1953,12 +1953,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     anchorChapter: 0,
     title: 'Two-Stage Methodological Architecture: Dialectical Genealogy vs. Non-Circular Deductive Proof',
     caption:
-      'Methodological separation diagram contrasting historical dialectical discovery across §§2–33 (left) with non-circular formal S4 proofs, separating Kripke countermodels M_~A1..M_~A4, and apparatus-disjoint empirical falsifiers in §§34–40 (right) (§0.1 & §34.5).',
+      'Methodological separation diagram contrasting historical dialectical discovery across §§2–33 (left) with non-circular formal S4 proofs, separating Kripke countermodels M_~A1..M_~A4, and apparatus-disjoint empirical falsifiers in §§34–40 (right) (§0.1 & §34A).',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-Stage Methodological Architecture Diagram">
   <rect x="0" y="0" width="740" height="1046" fill="#08182E"/>
   <rect x="28" y="28" width="684" height="990" fill="none" stroke="#51677B" stroke-width="1.3"/>
 
-  <text x="370" y="70" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" fill="#87B9B2">CHAPTER 1 · NON-CIRCULAR METHODOLOGY (§0.1 &amp; §34.5)</text>
+  <text x="370" y="70" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" fill="#87B9B2">CHAPTER 1 · NON-CIRCULAR METHODOLOGY (§0.1 &amp; §34A)</text>
   <text x="370" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#F0F6FA">DISCOVERY GENEALOGY VS. FORMAL PROOF</text>
   <line x1="90" y1="128" x2="650" y2="128" stroke="#48827E" stroke-width="1.4"/>
 
@@ -1993,7 +1993,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
 
   <rect x="414" y="256" width="244" height="86" fill="#263B54" stroke="#E5EFF5" stroke-width="1.5"/>
   <text x="536" y="284" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#F0F6FA">1. Hybrid Varying-Domain S4</text>
-  <text x="536" y="308" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#87B9B2">⟨W, R, D(w), E, =_w⟩ · Prop. E.1</text>
+  <text x="536" y="308" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#87B9B2">⟨W, R, D(w), E, =_w⟩ · Prop. A.1</text>
   <text x="536" y="328" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Fitch RAA + Lean 4 Type Signatures</text>
 
   <rect x="414" y="362" width="244" height="86" fill="#263B54" stroke="#E5EFF5" stroke-width="1.5"/>
@@ -2002,7 +2002,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="536" y="434" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Lemma 35.1 Proper Split Inclusion</text>
 
   <rect x="414" y="468" width="244" height="86" fill="#263B54" stroke="#E5EFF5" stroke-width="1.5"/>
-  <text x="536" y="496" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#F0F6FA">3. Faithful SIT Functors</text>
+  <text x="536" y="496" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#F0F6FA">3. Faithful FFE Functors</text>
   <text x="536" y="520" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#87B9B2">Phen, Quant, Sys ↪ Σ_Obs (§38)</text>
   <text x="536" y="540" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Non-A1–A4 Axes (Table 8.1, Fig 8.3)</text>
 
@@ -2022,11 +2022,11 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="90" y="822" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">• Tier (ii) Constitutive:</text>
   <text x="278" y="822" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Axioms A1–A4 conditioning coherent experience &amp; cut covariance.</text>
   <text x="90" y="856" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">• Tier (iii) Empirical:</text>
-  <text x="278" y="856" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Testable predictions (§40) capable of triggering SIT revisions R1–R3.</text>
+  <text x="278" y="856" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Testable predictions (§40) capable of triggering FFE revisions R1–R3.</text>
   <text x="90" y="904" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#BFD0DA">Circularity blocked: historical synthesis discovers the candidate constraints;</text>
-  <text x="90" y="926" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#BFD0DA">semantic Kripke models (§34.5) and disjoint apparatus (§40) test them independently.</text>
+  <text x="90" y="926" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#BFD0DA">semantic Kripke models (§34A) and disjoint apparatus (§40) test them independently.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 0.2 · DISCOVERY VS. NON-CIRCULAR JUSTIFICATION (§0.1 &amp; §34.5)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 0.2 · DISCOVERY VS. NON-CIRCULAR JUSTIFICATION (§0.1 &amp; §34A)</text>
 </svg>`
   },
   {
@@ -2035,12 +2035,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     anchorChapter: 1,
     title: 'Hybrid Modal Indexicals (@_i, ↓x) and Fichte’s Anstoß Horizon Boundary',
     caption:
-      'Geometric schematic unifying Perry–Lewis–Shoemaker essential indexicals (“I, here, now”) bound via hybrid operators @_i and ↓o inside situated horizon H_o with Fichte’s external check (Anstoß), halting infinite Archimedean ω-regress against operational cut B_o (§1a).',
+      'Geometric schematic unifying Perry–Lewis–Shoemaker essential indexicals (“I, here, now”) bound via hybrid operators @_i and ↓o inside situated horizon H_o with Fichte’s external check (Anstoß), halting infinite Archimedean ω-regress against operational cut B_o (§1.1).',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hybrid Modal Indexicals and Fichte Anstoß Diagram">
   <rect x="0" y="0" width="740" height="1046" fill="#08182E"/>
   <rect x="28" y="28" width="684" height="990" fill="none" stroke="#51677B" stroke-width="1.3"/>
 
-  <text x="370" y="70" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" fill="#87B9B2">CHAPTER 1 · DE SE INDEXICALITY &amp; ANSTOß (§1a)</text>
+  <text x="370" y="70" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" fill="#87B9B2">CHAPTER 1 · DE SE INDEXICALITY &amp; ANSTOß (§1.1)</text>
   <text x="370" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#F0F6FA">HYBRID NOMINALS &amp; FICHTE’S ANSTOß</text>
   <line x1="90" y1="128" x2="650" y2="128" stroke="#48827E" stroke-width="1.4"/>
 
@@ -2084,13 +2084,13 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="370" y="750" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">↓o ( @_i [ Situated(o, H_o) ∧ Anstoß(Ext_o, B_o) ] )  ⊢  ¬ReducibleTo3rdPerson</text>
 
   <rect x="58" y="810" width="624" height="144" fill="#16263A" stroke="#48827E" stroke-width="1.5"/>
-  <text x="370" y="842" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#F0F6FA">MODAL SYNTAX GUARD AGAINST BARCAN COLLAPSE (APPENDIX E)</text>
+  <text x="370" y="842" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#F0F6FA">MODAL SYNTAX GUARD AGAINST BARCAN COLLAPSE (APPENDIX A)</text>
   <text x="92" y="876" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">• Actualist E(o):</text>
   <text x="236" y="876" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Quantifiers range over world domain D(w), allowing D(w₀) = ∅.</text>
   <text x="92" y="908" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">• Non-Rigid =_w:</text>
   <text x="236" y="908" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Composite observers persist via world-indexed equivalence without S5 rigid necessity.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 1a.1 · ESSENTIAL INDEXICALS &amp; FICHTE ANSTOß LIMIT (§1a)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 1a.1 · ESSENTIAL INDEXICALS &amp; FICHTE ANSTOß LIMIT (§1.1)</text>
 </svg>`
   },
   {
@@ -2313,7 +2313,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     anchorChapter: 9,
     title: 'Five-Discipline Transformation Architecture Closing the Observer Monograph',
     caption:
-      'Concluding synthesis blueprint summarizing how Axioms A1–A4 and faithful SIT functors transform Phenomenology, Post-Structuralism, Quantum Foundations, Systems Biology/Cognitive Science, and Philosophy of Science while marking scope boundaries Excl_Eth and Excl_Sat (§43).',
+      'Concluding synthesis blueprint summarizing how Axioms A1–A4 and faithful FFE functors transform Phenomenology, Post-Structuralism, Quantum Foundations, Systems Biology/Cognitive Science, and Philosophy of Science while marking scope boundaries Excl_Eth and Excl_Sat (§43).',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-Discipline Transformation Architecture Engraving">
   <defs>
     <radialGradient id="f93-bg" cx="50%" cy="38%" r="68%">
@@ -2332,7 +2332,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <path d="M 28 54 A 26 26 0 0 0 54 28 M 686 28 A 26 26 0 0 0 712 54 M 28 992 A 26 26 0 0 1 54 1018 M 686 1018 A 26 26 0 0 1 712 992" fill="none" stroke="#87B9B2" stroke-width="1.3"/>
 
   <text x="370" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3.2" fill="#87B9B2">CHAPTER 9 · FIVE-DISCIPLINE TRANSFORMATIONS (§43)</text>
-  <text x="370" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F0F6FA">DISCIPLINARY OUTCOMES OF SIT &amp; A1–A4</text>
+  <text x="370" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F0F6FA">DISCIPLINARY OUTCOMES OF FFE &amp; A1–A4</text>
   <line x1="92" y1="122" x2="354" y2="122" stroke="#48827E" stroke-width="1.3"/>
   <polygon points="370,116 378,122 370,128 362,122" fill="#87B9B2"/>
   <line x1="386" y1="122" x2="648" y2="122" stroke="#48827E" stroke-width="1.3"/>
@@ -2340,7 +2340,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="54" y="150" width="632" height="134" fill="#0B203B" stroke="#87B9B2" stroke-width="1.7"/>
   <rect x="60" y="156" width="620" height="122" fill="url(#f93-hatch)" opacity="0.22"/>
   <text x="82" y="184" text-anchor="start" font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="#F0F6FA">I. PHENOMENOLOGY · FORMAL SOUNDNESS &amp; TIME RECONSTRUCTION</text>
-  <text x="82" y="212" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">• Hybrid varying-domain S4 semantics ⟨W, R, D(w), E⟩ blocking BF/CBF (Prop. E.1)</text>
+  <text x="82" y="212" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">• Hybrid varying-domain S4 semantics ⟨W, R, D(w), E⟩ blocking BF/CBF (Prop. A.1)</text>
   <text x="82" y="238" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">• Closed 13-relation Allen rational reconstruction of Husserl Bernau living present</text>
   <text x="82" y="264" text-anchor="start" font-family="ui-monospace,monospace" font-size="11" fill="#87B9B2">Gains empirical binding &amp; TOJ bounds (TBW 100–3000 ms vs. τ_min 20–100 ms)</text>
 
@@ -2368,7 +2368,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="54" y="750" width="632" height="204" fill="#12373A" stroke="#48827E" stroke-width="1.9"/>
   <text x="82" y="782" text-anchor="start" font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="#F0F6FA">V. PHILOSOPHY OF SCIENCE · RELATIVIZED A PRIORI VERIFICATION</text>
   <text x="82" y="814" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#F0F6FA">• Main-text Theorem 7.0 Kripke countermodels (M_~A1..M_~A4) prove exact 4-axiom minimality</text>
-  <text x="82" y="842" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#F0F6FA">• Appendix D shallow Lean 4 embedding + Gentzen/Fitch trees establish full auditability</text>
+  <text x="82" y="842" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#F0F6FA">• Appendix A Prelude Lean 4 embedding + Gentzen/Fitch trees establish full auditability</text>
   <text x="82" y="870" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#F0F6FA">• Faithful functors Phen, Quant, Sys ↪ Σ_Obs defeat reductionism &amp; Duhem–Quine holism</text>
   <line x1="82" y1="894" x2="658" y2="894" stroke="#48827E" stroke-width="1"/>
   <text x="370" y="924" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#87B9B2">Obs(o) ≡ Situated Horizon H_o (A1) + Parity (A2) + Split Collar B_o (A3) + Thick Now I_now (A4)</text>

@@ -10,7 +10,7 @@
  * - Mineral White & Ice Folio reading sheets with nocturnal #08182E full-page plate/figure backdrops
  * - PlayfairDisplay-Regular (non-bold) headlines
  * - DejaVuSerif / NotoSerif-Italic / DejaVuSans / DejaVuSansMono for body, captions, math & logic
- * - Hardened pagination, dynamic 5-page TOC pruning, per-line rules, and strict A4 margin guards (22..188mm, <=270mm)
+ * - Hardened pagination, 1-page TOC, per-line rules, and strict A4 margin guards (22..188mm, <=270mm)
  */
 
 import { jsPDF } from 'jspdf';
@@ -19,8 +19,6 @@ import {
   SYNTHESE_DECLARATIONS,
   SYNTHESE_ABSTRACT,
   SYNTHESE_PLAIN_SUMMARY,
-  SYNTHESE_AXIOM_INTUITION_GUIDE,
-  SYNTHESE_LIST_OF_TABLES,
   SYNTHESE_AXIOM_TABLE,
   SYNTHESE_SORT_SIGNATURE,
   SYNTHESE_ROADMAP,
@@ -45,8 +43,6 @@ import {
   SYNTHESE_GLOSSARY,
   SYNTHESE_APPENDICES,
   SYNTHESE_REFERENCES,
-  SYNTHESE_INDEX_OF_NAMES,
-  SYNTHESE_INDEX_OF_CONCEPTS,
   type SyntheseEquation
 } from '../types/synthesePaperData';
 import {
@@ -1223,9 +1219,59 @@ function registerAllFontsOnDoc(doc: jsPDF, fonts: LoadedPdfFonts | null): boolea
   }
 }
 
-export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsPDF> {
+export interface SynthesePdfOptions {
+  blind?: boolean;
+}
+
+function redactBlindText(raw: string): string {
+  return raw
+    .replace(
+      /by M\.\s*D\.\s*Bulaqueña and W\.\s*Goldberger/gi,
+      'by two members of the author team [redacted for double-blind peer review]'
+    )
+    .replace(/Jean-Charles Tassan/gi, '[Author Redacted]')
+    .replace(/Wilson John Sterking Lauret/gi, '[Author Redacted]')
+    .replace(/Marlon D\. Bulaqueña(?:, Ph\.D\.)?/gi, '[Author Redacted]')
+    .replace(/M\. D\. Bulaqueña/gi, '[Author Redacted]')
+    .replace(/Manuel Avila Gomez/gi, '[Author Redacted]')
+    .replace(/M\. Avila Gomez/gi, '[Author Redacted]')
+    .replace(/Walter Goldberger/gi, '[Author Redacted]')
+    .replace(/W\. Goldberger/gi, '[Author Redacted]')
+    .replace(/J\.-C\. Tassan/gi, '[Author Redacted]')
+    .replace(/W\. J\. S\. Lauret/gi, '[Author Redacted]')
+    .replace(/walter\.goldberger@yale\.edu/gi, '[email redacted]')
+    .replace(/Sloane Physics Laboratory, Department of Physics, Yale University, New Haven, CT 06511, USA/gi, '[Affiliation Redacted]')
+    .replace(/Department of Physics \(Sloane Physics Laboratory\) at Yale University/gi, '[Institutional Appointment Redacted]')
+    .replace(/Université d[’']Orléans(?: & Laboratoire PRISME, France)?/gi, '[Institutional Appointment Redacted]')
+    .replace(/https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/gi, '[ORCID Redacted]')
+    .replace(/\b0000-\d{4}-\d{4}-\d{3}[\dX]\b/g, '[ORCID Redacted]');
+}
+
+export async function buildSynthesePdfDocument(
+  existingDoc?: jsPDF,
+  options: SynthesePdfOptions = {}
+): Promise<jsPDF> {
+  const isBlind = Boolean(options.blind);
   const fonts = await loadFonts();
   const doc = existingDoc ?? new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+  if (typeof (doc as unknown as { setProperties?: unknown }).setProperties === 'function') {
+    doc.setProperties(
+      isBlind
+        ? {
+            title: `${SYNTHESE_META.title} (Double-Blind Review Copy)`,
+            subject: 'Synthese Double-Blind Peer Review Manuscript',
+            author: 'Anonymized for Double-Blind Peer Review',
+            keywords: SYNTHESE_META.keywords.join(', '),
+            creator: 'Synthese Blind Review Formatter'
+          }
+        : {
+            title: SYNTHESE_META.title,
+            subject: SYNTHESE_META.journalTarget,
+            author: SYNTHESE_META.authors.map((a) => a.name).join(', '),
+            keywords: SYNTHESE_META.keywords.join(', ')
+          }
+    );
+  }
   const hasUnicodeFonts = registerAllFontsOnDoc(doc, fonts);
   const ctx = createPdfContext(doc, hasUnicodeFonts);
   const { marginX, contentW, topY, bottomLimit, pageW, tocEntries } = ctx;
@@ -1270,7 +1316,9 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
   doc.line(marginX, ctx.getY(), marginX + contentW, ctx.getY());
   ctx.addY(5.0);
   ctx.drawMathInlineText(
-    `${SYNTHESE_META.journalTarget} · ${SYNTHESE_META.paperNumber}`,
+    isBlind
+      ? `${SYNTHESE_META.journalTarget} · Double-Blind Peer Review Manuscript`
+      : `${SYNTHESE_META.journalTarget} · ${SYNTHESE_META.paperNumber}`,
     marginX,
     contentW,
     8.2,
@@ -1293,24 +1341,35 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
   ctx.drawMathInlineText(SYNTHESE_META.laymanDeck, marginX, contentW, 12.2, 5.8, ROYAL_BLUE, false, false, 'serif', 'italic');
   ctx.addY(8.0);
 
-  for (const author of SYNTHESE_META.authors) {
-    ctx.drawMathInlineText(author.name, marginX, contentW, 9.8, 4.2, PRUSSIAN_INK, true, false);
-    ctx.drawMathInlineText(author.affiliation, marginX + 2, contentW - 2, 8.2, 3.7, IRON_SLATE, false, false);
-    if (author.orcidUrl) {
-      const orcidText = `ORCID: ${author.orcidUrl}`;
-      const orcidY = ctx.getY();
-      ctx.drawMathInlineText(orcidText, marginX + 2, contentW - 2, 7.2, 3.4, PELAGIC_BG, false, false, 'mono');
-      const linkW = Math.min(contentW - 2, ctx.measureTokenWidth(orcidText, false, 7.2, 'mono'));
-      if (typeof (doc as unknown as { link?: unknown }).link === 'function') {
-        doc.link(marginX + 2, orcidY - 2.6, linkW, 3.3, { url: author.orcidUrl });
+  if (isBlind) {
+    ctx.drawCalloutBox(
+      'Double-Blind Peer Review Manuscript · Author Identity Anonymized',
+      'In accordance with Synthese double-blind peer review policy, all author names, institutional affiliations, ORCID identifiers, correspondence emails, CRediT roles, funding identifiers, and personal acknowledgements have been removed from this manuscript copy. Complete author details appear exclusively on the separate Title Page.',
+      FOLIO_ICE,
+      PELAGIC_BG,
+      9.4,
+      4.9
+    );
+  } else {
+    for (const author of SYNTHESE_META.authors) {
+      ctx.drawMathInlineText(author.name, marginX, contentW, 9.8, 4.2, PRUSSIAN_INK, true, false);
+      ctx.drawMathInlineText(author.affiliation, marginX + 2, contentW - 2, 8.2, 3.7, IRON_SLATE, false, false);
+      if (author.orcidUrl) {
+        const orcidText = `ORCID: ${author.orcidUrl}`;
+        const orcidY = ctx.getY();
+        ctx.drawMathInlineText(orcidText, marginX + 2, contentW - 2, 7.2, 3.4, PELAGIC_BG, false, false, 'mono');
+        const linkW = Math.min(contentW - 2, ctx.measureTokenWidth(orcidText, false, 7.2, 'mono'));
+        if (typeof (doc as unknown as { link?: unknown }).link === 'function') {
+          doc.link(marginX + 2, orcidY - 2.6, linkW, 3.3, { url: author.orcidUrl });
+        }
+      } else if (author.email) {
+        const emailText = `Email: ${author.email} (Corresponding Author)`;
+        ctx.drawMathInlineText(emailText, marginX + 2, contentW - 2, 7.2, 3.4, PELAGIC_BG, false, false, 'mono');
+      } else if (author.orcidNote) {
+        ctx.drawMathInlineText(author.orcidNote, marginX + 2, contentW - 2, 7.0, 3.3, GLACIER_SLATE, false, false, 'mono');
       }
-    } else if (author.email) {
-      const emailText = `Email: ${author.email} (Corresponding Author)`;
-      ctx.drawMathInlineText(emailText, marginX + 2, contentW - 2, 7.2, 3.4, PELAGIC_BG, false, false, 'mono');
-    } else if (author.orcidNote) {
-      ctx.drawMathInlineText(author.orcidNote, marginX + 2, contentW - 2, 7.0, 3.3, GLACIER_SLATE, false, false, 'mono');
+      ctx.addY(2.2);
     }
-    ctx.addY(2.2);
   }
 
   if (ctx.getY() < 256) ctx.setY(256);
@@ -1330,9 +1389,9 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
   ctx.addY(2.5);
   ctx.drawMathInlineText(`Keywords: ${SYNTHESE_META.keywords.join('; ')}.`, marginX, contentW, 8.7, 4.4, PELAGIC_BG, false, true);
 
-  // Reserve 6 TOC Pages (unused trailing pages pruned dynamically below)
+  // Reserve 1 TOC Page (top-level sections only)
   const tocPages: number[] = [];
-  for (let tp = 0; tp < 6; tp++) {
+  for (let tp = 0; tp < 1; tp++) {
     doc.addPage();
     ctx.paintSheetBackdrop();
     tocPages.push(doc.getNumberOfPages());
@@ -1341,22 +1400,14 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
   ctx.paintSheetBackdrop();
   ctx.setY(topY);
 
-  // Front-Matter Overview, Intuition Guide, Roadmap, Table of Axioms, Notation & Reading Guide
-  ctx.drawHeading('Overview: History, Significance & Axiom Guide', 1, true, 0, false);
+  // Front-Matter Roadmap & Positionality, Article Architecture, Reading Guide & Formal Theorem Index
+  ctx.drawHeading('Roadmap & Positionality', 1, true, 0, false);
   for (const p of SYNTHESE_PLAIN_SUMMARY) {
     ctx.drawFormattedParagraph(p, marginX, contentW, 10.6, 5.5, PRUSSIAN_INK, true);
     ctx.addY(2.8);
   }
-  ctx.drawTable(
-    'Axiom Intuition Guide (A1–A4)',
-    ['Axiom', 'Plain Title', 'Everyday Analogy', 'What Failure Mode It Prevents'],
-    [16, 36, 62, 52],
-    SYNTHESE_AXIOM_INTUITION_GUIDE.map((ax) => [ax.code, ax.title, ax.everydayAnalogy, ax.whatItPrevents]),
-    7.6,
-    3.9
-  );
 
-  ctx.drawHeading('Table of Axioms (A1–A4) & Article Apparatus', 1, true, 0, false);
+  ctx.drawHeading('Article Roadmap & Theorem Index', 1, false, 0, false);
   ctx.drawTable(
     'Article Roadmap Across Chapters 1–9 (§§0.1–43)',
     ['Chapter', 'Sections', 'Time', 'Difficulty', 'Core Deductive Contribution', 'Visual Anchor'],
@@ -1372,38 +1423,8 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     7.3,
     3.8
   );
-  ctx.drawTable(
-    'Table A.0 · Canonical Statement, Modality Separation, Reductio & Operationalized Falsifier for Axioms A1–A4',
-    ['Axiom', 'Canonical S4 Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operationalized Falsifier (§40)'],
-    [24, 34, 42, 26, 40],
-    SYNTHESE_AXIOM_TABLE.map((ax) => [
-      `${ax.code} · ${ax.name}`,
-      ax.canonicalFormula,
-      `Logical: ${ax.logicalStatus} — Constitutive: ${ax.constitutiveStatus} — Empirical: ${ax.empiricalStatus}`,
-      ax.reductioOnDenial,
-      `${ax.falsificationTrigger} — ${ax.operationalFalsifierSpec}`
-    ]),
-    6.9,
-    3.6
-  );
-  ctx.drawTable(
-    'Standardized Logical Notation Across Chapters 1–9',
-    ['Symbol', 'Formal Meaning', 'First Defined'],
-    [36, 98, 32],
-    SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined]),
-    7.6,
-    3.9
-  );
-  ctx.drawTable(
-    'Many-Sorted Hybrid S4 Domain & Sort Signature',
-    ['Sort Symbol', 'Sort Name', 'Domain & Quantification', 'Axiomatic Role'],
-    [34, 34, 54, 44],
-    SYNTHESE_SORT_SIGNATURE.map((s) => [s.sortSymbol, s.sortName, s.domainAndQuantification, s.axiomaticRole]),
-    7.4,
-    3.85
-  );
 
-  ctx.drawHeading('How to Read This Treatise', 2, true, 1, false, 36);
+  ctx.drawHeading('How to Read This Treatise', 2, false, 1, false, 36);
   ctx.drawTable(
     'Recommended Disciplinary Entry Paths',
     ['Audience', 'Essential Reading Path', 'Primary Focus'],
@@ -1411,14 +1432,6 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     SYNTHESE_HOW_TO_READ.map((tr) => [tr.audience, tr.essentialSections, tr.entryFocus]),
     7.8,
     4.0
-  );
-  ctx.drawTable(
-    'List of Tables',
-    ['Table', 'Title', 'Location'],
-    [26, 108, 32],
-    SYNTHESE_LIST_OF_TABLES.map((tb) => [tb.tableNumber, tb.title, tb.location]),
-    7.6,
-    3.9
   );
   ctx.drawTable(
     'Index of Formal Theorems, Propositions & Lemmas',
@@ -1437,20 +1450,6 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     7.6,
     3.9
   );
-
-  // Front-Matter Illustrations Index
-  ctx.drawHeading('List of Plates & Figures (44 Full-Page A4 Plates & Schematics)', 1, true, 0, true);
-  ctx.drawHeading('Editorial Calligram Plates I–XXII (22 Full-Page Plates)', 2, false, 1);
-  for (const pl of SYNTHESE_PLATES) {
-    ctx.drawMathInlineText(`${pl.plateNumber} (Chapter ${pl.anchorChapter}): ${pl.title}`, marginX + 2, contentW - 2, 9.6, 4.9, PRUSSIAN_INK);
-    ctx.addY(1.0);
-  }
-  ctx.addY(2.0);
-  ctx.drawHeading('Conceptual Calligram Schematics 0.1–9.3 (22 Full-Page Vector Figures)', 2, false, 1);
-  for (const fg of SYNTHESE_FIGURES) {
-    ctx.drawMathInlineText(`${fg.figureNumber} (${fg.anchorChapter === 0 ? 'Abstract' : `Chapter ${fg.anchorChapter}`}): ${fg.title}`, marginX + 2, contentW - 2, 9.6, 4.9, PRUSSIAN_INK);
-    ctx.addY(1.0);
-  }
 
   for (const { fig, raster, format } of svgAssets.filter((x) => x.fig.anchorChapter === 0)) {
     if (!raster) continue;
@@ -1493,7 +1492,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
       ctx.drawMathInlineText(SYNTHESE_ARGUMENT_MAP.summary, marginX, contentW, 10.2, 5.2, PELAGIC_BG, false, true);
       ctx.addY(2.5);
       ctx.drawTable(
-        'Argument Map · Stratified Dependencies Among A1–A4 & SIT',
+        'Argument Map · Stratified Dependencies Among A1–A4 & FFE',
         ['Stage', 'Logical Rule', 'Establishes'],
         [38, 66, 62],
         SYNTHESE_ARGUMENT_MAP.nodes.map((n) => [n.step, n.rule, n.leadsTo]),
@@ -1503,7 +1502,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     }
 
     for (const sub of ch.subsections) {
-      ctx.drawHeading(`§${sub.number}. ${sub.title}`, 2, true, 1, false, 36);
+      ctx.drawHeading(`§${sub.number}. ${sub.title}`, 2, false, 1, false, 36);
       if (sub.epistemicFocus) {
         ctx.drawMathInlineText(`Focus: ${sub.epistemicFocus}`, marginX, contentW, 9.0, 4.4, PELAGIC_BG, false, false, 'serif', 'italic');
         ctx.addY(2.2);
@@ -1617,13 +1616,27 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     }
     if (ch.number === 7) {
       ctx.drawTable(
+        'Table A.0 · Canonical Statement, Modality Separation, Reductio & Operationalized Falsifier for Axioms A1–A4 (§34)',
+        ['Axiom', 'Canonical S4 Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operationalized Falsifier (§40)'],
+        [24, 34, 42, 26, 40],
+        SYNTHESE_AXIOM_TABLE.map((ax) => [
+          `${ax.code} · ${ax.name}`,
+          ax.canonicalFormula,
+          `Logical: ${ax.logicalStatus} — Constitutive: ${ax.constitutiveStatus} — Empirical: ${ax.empiricalStatus}`,
+          ax.reductioOnDenial,
+          `${ax.falsificationTrigger} — ${ax.operationalFalsifierSpec}`
+        ]),
+        6.9,
+        3.6
+      );
+      ctx.drawTable(
         'Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)',
         ['Logical Principle', 'Structural Role', 'Phenomenological Correlate', 'Antinomy Dissolved'],
         [38, 42, 43, 43],
         TABLE_6_1_RESOLUTION.map((r) => [r.formalObject, r.mathematicalRole, r.phenomenologicalCorrelate, r.obstructionResolved])
       );
       ctx.drawTable(
-        'Table 7.2 · Separating Countermodels & Axiom Independence Matrix (M_~A1..M_~A4, §37)',
+        'Table 7.2 · Separating Countermodels & Axiom Independence Matrix (M_~A1..M_~A4, §34A)',
         ['Model', 'Semantic Domain & Structure', 'A1', 'A2', 'A3', 'A4', 'Independence Proof'],
         [28, 46, 10, 10, 10, 10, 52],
         SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.diagnosticProof]),
@@ -1641,7 +1654,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
         3.75
       );
       ctx.drawTable(
-        'Table 8.2 · Cross-Tradition Structural Identity Audit (§§38–39)',
+        'Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)',
         ['Criterion', 'Husserl', 'Rovelli RQM', 'Autopoiesis & Four-Axiom Logic'],
         [34, 42, 42, 48],
         TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => [r.structuralCriterion, r.husserlPhenom, r.rovelliRqm, `${r.autopoiesisBio} · ${r.fiberBundleFormal}`])
@@ -1685,27 +1698,9 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     }
   }
 
-  // Glossary
-  ctx.drawHeading('Glossary', 1, true, 0, true);
-  ctx.drawTable(
-    'Philosophical & Conceptual Lexicon',
-    ['Term', 'Definition'],
-    [48, 118],
-    SYNTHESE_GLOSSARY.map((g) => [g.acronym ? `${g.term} (${g.acronym})` : g.term, g.definition])
-  );
-  ctx.drawHeading('Logical Symbols & Axioms', 2, true, 1, false, 44);
-  ctx.drawTable(
-    'Table G.1 · Logical Symbols & Conventions',
-    ['Symbol', 'Concept', 'Domain', 'Logical Definition'],
-    [28, 34, 32, 72],
-    SYNTHESE_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition]),
-    7.8,
-    4.0
-  );
-
-  // Supplementary Appendices A–E
+  // Supplementary Appendices A–B (Glossary, Notation & Sort Signature inside Appendix B)
   ctx.drawHeading(
-    `Supplementary Appendices A–${SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'E'}`,
+    `Supplementary Appendices A–${SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B'}`,
     1,
     true,
     0,
@@ -1718,7 +1713,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     ctx.addY(3.0);
 
     for (const p of app.paragraphs) {
-      ctx.drawFormattedParagraph(p, marginX, contentW, 10.8, 5.8, PRUSSIAN_INK, true);
+      ctx.drawFormattedParagraph(isBlind ? redactBlindText(p) : p, marginX, contentW, 10.8, 5.8, PRUSSIAN_INK, true);
       ctx.addY(3.0);
     }
     for (const eq of app.equations) {
@@ -1738,7 +1733,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     }
     if (app.fitchProofLines?.length) {
       ctx.drawCalloutBox(
-        'Gentzen / Fitch Natural-Deduction Proof (§34 Axiom A1 Archimedean Reductio)',
+        'Gentzen–Fitch Natural-Deduction Proof Trees (§34 Axiom A1 & §35 Axiom A3)',
         app.fitchProofLines.join('\n'),
         FOLIO_ICE,
         COBALT_ACCENT,
@@ -1748,7 +1743,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     }
     if (app.lean4Code) {
       ctx.drawCalloutBox(
-        'Lean 4 Machine-Checkable Type Signature & Counterexample (v4.12+, zero sorry)',
+        'Lean 4 Prelude-Only Signature & Theorems (v4.12+, ObserverFoundations.lean)',
         app.lean4Code,
         SLATE_WASH,
         PELAGIC_BG,
@@ -1771,16 +1766,59 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
         ctx.drawCalloutBox(obj.objection, obj.reply, FOLIO_ICE, FROST_BORDER, 9.7, 4.9);
       }
     }
+    if (app.letter === 'B') {
+      ctx.drawTable(
+        'Standardized Logical Notation Across Chapters 1–9',
+        ['Symbol', 'Formal Meaning', 'First Defined'],
+        [36, 98, 32],
+        SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined]),
+        7.6,
+        3.9
+      );
+      ctx.drawTable(
+        'Many-Sorted Hybrid S4 Domain & Sort Signature',
+        ['Sort Symbol', 'Sort Name', 'Domain & Quantification', 'Axiomatic Role'],
+        [34, 34, 54, 44],
+        SYNTHESE_SORT_SIGNATURE.map((s) => [s.sortSymbol, s.sortName, s.domainAndQuantification, s.axiomaticRole]),
+        7.4,
+        3.85
+      );
+      ctx.drawTable(
+        'Glossary: Philosophical & Conceptual Lexicon',
+        ['Term', 'Definition'],
+        [48, 118],
+        SYNTHESE_GLOSSARY.map((g) => [g.acronym ? `${g.term} (${g.acronym})` : g.term, g.definition])
+      );
+      ctx.drawTable(
+        'Table B.2 · Logical Symbols & Conventions',
+        ['Symbol', 'Concept', 'Domain', 'Logical Definition'],
+        [28, 34, 32, 72],
+        SYNTHESE_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition]),
+        7.8,
+        4.0
+      );
+    }
   }
 
   // Springer Declarations
   ctx.drawHeading('Declarations', 1, true, 0, true);
-  ctx.drawCalloutBox('Funding', SYNTHESE_DECLARATIONS.funding, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
-  ctx.drawCalloutBox('Competing Interests', SYNTHESE_DECLARATIONS.competingInterests, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
-  ctx.drawCalloutBox('Ethics Approval', SYNTHESE_DECLARATIONS.ethicsApproval, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
-  ctx.drawCalloutBox('Data & Code Availability', SYNTHESE_DECLARATIONS.dataAndCodeAvailability, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
-  ctx.drawCalloutBox('Author Contributions (CRediT)', SYNTHESE_DECLARATIONS.authorContributions, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
-  ctx.drawCalloutBox('Acknowledgements', SYNTHESE_DECLARATIONS.acknowledgements, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+  if (isBlind) {
+    ctx.drawCalloutBox('Verification & Reproducibility', redactBlindText(SYNTHESE_DECLARATIONS.verificationAndReproducibility), FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Funding', 'Omitted for double-blind peer review (provided separately on the Title Page).', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Competing Interests', 'Institutional appointments are omitted for double-blind peer review; the authors hold no financial stakes, patents, consultancies, or commercial interests connected to the proposed protocols.', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Ethics Approval', SYNTHESE_DECLARATIONS.ethicsApproval, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Data & Code Availability', SYNTHESE_DECLARATIONS.dataAndCodeAvailability, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Author Contributions (CRediT)', 'Omitted for double-blind peer review (provided separately on the Title Page).', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Acknowledgements', 'Omitted for double-blind peer review.', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+  } else {
+    ctx.drawCalloutBox('Verification & Reproducibility', SYNTHESE_DECLARATIONS.verificationAndReproducibility, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Funding', SYNTHESE_DECLARATIONS.funding, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Competing Interests', SYNTHESE_DECLARATIONS.competingInterests, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Ethics Approval', SYNTHESE_DECLARATIONS.ethicsApproval, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Data & Code Availability', SYNTHESE_DECLARATIONS.dataAndCodeAvailability, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Author Contributions (CRediT)', SYNTHESE_DECLARATIONS.authorContributions, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Acknowledgements', SYNTHESE_DECLARATIONS.acknowledgements, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+  }
 
   // References
   ctx.drawHeading('References', 1, true, 0, true);
@@ -1791,27 +1829,6 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
     ctx.drawMathInlineText(refStr, marginX, contentW, 9.9, 5.1, PRUSSIAN_INK, false, true);
     ctx.addY(2.0);
   }
-
-  // Back-Matter Indexes
-  ctx.drawHeading('Index of Names', 1, true, 0, true);
-  ctx.drawTable(
-    'Index of Names (Philosophers, Physicists & Systems Theorists)',
-    ['Author / Thinker', 'Sections'],
-    [114, 52],
-    SYNTHESE_INDEX_OF_NAMES.map((it) => [it.entry, it.sections]),
-    8.2,
-    4.1
-  );
-
-  ctx.drawHeading('Index of Concepts', 1, true, 0, true);
-  ctx.drawTable(
-    'Index of Concepts & Theorems',
-    ['Concept / Theorem', 'Sections'],
-    [114, 52],
-    SYNTHESE_INDEX_OF_CONCEPTS.map((it) => [it.entry, it.sections]),
-    8.2,
-    4.1
-  );
 
   // Populate Reserved TOC and prune unused trailing TOC pages
   let simTocIdx = 0;
@@ -1886,7 +1903,7 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
   // Stamp Running Headers & Footers
   const totalPages = doc.getNumberOfPages();
   const runningHeader = ctx.clipMixedLine(
-    ctx.safeStr(`${SYNTHESE_META.runningTitle} · Synthese`),
+    ctx.safeStr(isBlind ? `${SYNTHESE_META.runningTitle} · Synthese (Blind Review)` : `${SYNTHESE_META.runningTitle} · Synthese`),
     contentW,
     false,
     7.6,
@@ -1911,7 +1928,15 @@ export async function buildSynthesePdfDocument(existingDoc?: jsPDF): Promise<jsP
   return doc;
 }
 
-export async function generateSynthesePaperPdf(): Promise<void> {
-  const doc = await buildSynthesePdfDocument();
-  doc.save('Paper_15_Synthese_Where_Is_The_Observer.pdf');
+export async function generateSynthesePaperPdf(options: SynthesePdfOptions = {}): Promise<void> {
+  const doc = await buildSynthesePdfDocument(undefined, options);
+  doc.save(
+    options.blind
+      ? 'Paper_15_Synthese_Where_Is_The_Observer_Blind_Review.pdf'
+      : 'Paper_15_Synthese_Where_Is_The_Observer.pdf'
+  );
+}
+
+export async function generateSyntheseBlindReviewPdf(): Promise<void> {
+  return generateSynthesePaperPdf({ blind: true });
 }

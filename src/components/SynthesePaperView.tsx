@@ -10,6 +10,7 @@ import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
   Download,
+  EyeOff,
   FileCode2,
   FileText,
   Palette,
@@ -32,8 +33,6 @@ import {
   SYNTHESE_DECLARATIONS,
   SYNTHESE_ABSTRACT,
   SYNTHESE_PLAIN_SUMMARY,
-  SYNTHESE_AXIOM_INTUITION_GUIDE,
-  SYNTHESE_LIST_OF_TABLES,
   SYNTHESE_AXIOM_TABLE,
   SYNTHESE_SORT_SIGNATURE,
   SYNTHESE_INDEPENDENCE_MODELS,
@@ -58,8 +57,6 @@ import {
   SYNTHESE_GLOSSARY,
   SYNTHESE_APPENDICES,
   SYNTHESE_REFERENCES,
-  SYNTHESE_INDEX_OF_NAMES,
-  SYNTHESE_INDEX_OF_CONCEPTS,
   type SyntheseEquation,
   type SyntheseMatrixRow
 } from '../types/synthesePaperData';
@@ -75,7 +72,10 @@ import {
   downloadSyntheseLatex,
   downloadSyntheseMarkdown
 } from '../utils/generateSynthesePaperExports';
-import { generateSynthesePaperPdf } from '../utils/generateSynthesePaperPdf';
+import {
+  generateSyntheseBlindReviewPdf,
+  generateSynthesePaperPdf
+} from '../utils/generateSynthesePaperPdf';
 
 const TRADITION_OPTIONS: Array<{ key: TraditionKey; label: string }> = [
   { key: 'phenomenology', label: 'Transcendental Phenomenology (§§2–9)' },
@@ -252,10 +252,11 @@ function LogicalSchemaCard({ eq }: { eq: SyntheseEquation }) {
 }
 
 export const SynthesePaperView: React.FC = () => {
-  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfModeBusy, setPdfModeBusy] = useState<'full' | 'blind' | null>(null);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [showPaletteDrawer, setShowPaletteDrawer] = useState(false);
   const [glossaryFilter, setGlossaryFilter] = useState('');
+  const pdfBusy = pdfModeBusy !== null;
 
   // Interactive Philosophical Logic & Dialectical Consistency Evaluator state
   const [axioms, setAxioms] = useState<PhilosophicalAxiomSet>({
@@ -339,14 +340,26 @@ export const SynthesePaperView: React.FC = () => {
   }, [glossaryFilter]);
 
   const handleDownloadPdf = async () => {
-    setPdfBusy(true);
+    setPdfModeBusy('full');
     setPdfError(null);
     try {
       await generateSynthesePaperPdf();
     } catch (err) {
       setPdfError(err instanceof Error ? err.message : 'Unable to generate PDF export');
     } finally {
-      setPdfBusy(false);
+      setPdfModeBusy(null);
+    }
+  };
+
+  const handleDownloadBlindPdf = async () => {
+    setPdfModeBusy('blind');
+    setPdfError(null);
+    try {
+      await generateSyntheseBlindReviewPdf();
+    } catch (err) {
+      setPdfError(err instanceof Error ? err.message : 'Unable to generate blind peer review PDF export');
+    } finally {
+      setPdfModeBusy(null);
     }
   };
 
@@ -423,7 +436,20 @@ export const SynthesePaperView: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F294A] hover:bg-[#14335A] text-[#F7FAFC] text-xs font-mono tracking-wide border border-[#08182E] transition-colors cursor-pointer disabled:opacity-60"
             >
               <Download className="w-4 h-4" />
-              <span>{pdfBusy ? 'Compiling A4 Synthese PDF...' : 'Download Full A4 PDF'}</span>
+              <span>{pdfModeBusy === 'full' ? 'Compiling A4 Synthese PDF...' : 'Download Full A4 PDF'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadBlindPdf}
+              disabled={pdfBusy}
+              title="Download anonymized A4 PDF for Synthese double-blind peer review"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#28676A] hover:bg-[#1E5255] text-[#F7FAFC] text-xs font-mono tracking-wide border border-[#14335A] transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <EyeOff className="w-4 h-4" />
+              <span>
+                {pdfModeBusy === 'blind' ? 'Compiling Blind Review PDF...' : 'Download Blind Review PDF (Synthese)'}
+              </span>
             </button>
 
             <button
@@ -531,94 +557,32 @@ export const SynthesePaperView: React.FC = () => {
               ))}
             </section>
 
-            {/* Overview: History, Significance & Axiom Guide */}
+            {/* Roadmap & Positionality */}
             <section
               id="plain-summary"
               className="bg-[#F7FAFC] dark:bg-[#0B203B] border border-[#A6BCC8] dark:border-[#51677B]/60 p-6 sm:p-10 space-y-6"
             >
               <h2 className="font-['Playfair_Display'] text-2xl sm:text-3xl text-[#0B203B] dark:text-[#F0F6FA] font-normal pb-4 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
-                Overview: History, Significance &amp; Axiom Guide (A1–A4)
+                Roadmap &amp; Positionality
               </h2>
               <div className="space-y-4 font-['Source_Serif_4',Georgia,serif] text-base sm:text-[17px] leading-[1.78] text-[#0B203B] dark:text-[#E5EFF5] max-w-[70ch]">
                 {SYNTHESE_PLAIN_SUMMARY.map((p, i) => (
                   <RichProseParagraph key={i} text={p} />
                 ))}
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                {SYNTHESE_AXIOM_INTUITION_GUIDE.map((ax) => (
-                  <div
-                    key={ax.code}
-                    className="p-4 bg-[#E5EFF5]/70 dark:bg-[#08182E] border border-[#A6BCC8] dark:border-[#51677B]/50 space-y-1.5 text-xs"
-                  >
-                    <div className="font-semibold text-[#14335A] dark:text-[#87B9B2]">
-                      {ax.code} · {ax.title}
-                    </div>
-                    <p className="text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed">
-                      <strong>Analogy:</strong> {ax.everydayAnalogy}
-                    </p>
-                    <p className="text-[#28676A] dark:text-[#7DA39D] leading-relaxed">
-                      <strong>Prevents:</strong> {ax.whatItPrevents}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </section>
 
-            {/* Canonical Table of Axioms (A1–A4), Roadmap, Notation & Reader Navigation */}
+            {/* Article Architecture Roadmap, Reading Guide & Formal Theorem Index */}
             <section
-              id="axioms-table"
+              id="roadmap"
               className="bg-[#F7FAFC] dark:bg-[#0B203B] border border-[#A6BCC8] dark:border-[#51677B]/60 p-6 sm:p-10 space-y-8"
             >
               <div>
                 <h2 className="font-['Playfair_Display'] text-2xl sm:text-3xl text-[#0B203B] dark:text-[#F0F6FA] font-normal pb-4 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
-                  Table of Axioms (A1–A4), Structural Roadmap &amp; Reading Guide
+                  Article Architecture Roadmap &amp; Theorem Index
                 </h2>
-                <div className="mt-5 overflow-x-auto">
-                  <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
-                    <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
-                      <tr>
-                        <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Axiom</th>
-                        <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Canonical Modal S4 Formula</th>
-                        <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Logical, Constitutive &amp; Empirical Status</th>
-                        <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Reductio on Denial</th>
-                        <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Empirical Falsifier (§40)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {SYNTHESE_AXIOM_TABLE.map((ax) => (
-                        <tr key={ax.code} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
-                          <td className="p-2.5 font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
-                            {ax.code} · {ax.name}
-                          </td>
-                          <td className="p-2.5 font-mono text-[11px] text-[#28676A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
-                            <MathText text={ax.canonicalFormula} />
-                          </td>
-                          <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
-                            <div><strong className="text-[#14335A] dark:text-[#F0F6FA]">Logical:</strong> <MathText text={ax.logicalStatus} /></div>
-                            <div className="mt-1.5 pt-1.5 border-t border-[#BFD0DA]/70 dark:border-[#51677B]/40 text-[11px] text-[#14335A] dark:text-[#87B9B2]">
-                              <strong>Constitutive:</strong> <MathText text={ax.constitutiveStatus} />
-                            </div>
-                            <div className="mt-1.5 pt-1.5 border-t border-[#BFD0DA]/70 dark:border-[#51677B]/40 text-[11px] text-[#2E6966] dark:text-[#BFD0DA]">
-                              <strong>Empirical:</strong> <MathText text={ax.empiricalStatus} />
-                            </div>
-                          </td>
-                          <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50 align-top"><MathText text={ax.reductioOnDenial} /></td>
-                          <td className="p-2.5 text-[#2E6966] dark:text-[#7DA39D] border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
-                            <div><MathText text={ax.falsificationTrigger} /></div>
-                            <div className="mt-1.5 pt-1.5 border-t border-[#BFD0DA]/70 dark:border-[#51677B]/40 text-[11px] text-[#14335A] dark:text-[#BFD0DA]">
-                              <MathText text={ax.operationalFalsifierSpec} />
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50">
-                <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                  Article Architecture Roadmap (Chapters 1–9)
+                <h3 className="mt-5 font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
+                  Chapters 1–9 Overview
                 </h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
@@ -648,69 +612,6 @@ export const SynthesePaperView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                  <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA]">
-                    Standardized Notation Index
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('glossary')}
-                    className="font-mono text-[11px] text-[#28676A] dark:text-[#87B9B2] hover:underline cursor-pointer"
-                  >
-                    See Full Logical Symbols &amp; Axioms Glossary →
-                  </button>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
-                    <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
-                      <tr>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Symbol</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Formal Meaning</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">First Defined</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {SYNTHESE_NOTATION_TABLE.map((n) => (
-                        <tr key={n.symbol} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
-                          <td className="p-2 font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={n.symbol} /></td>
-                          <td className="p-2 border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={n.role} /></td>
-                          <td className="p-2 font-mono text-[#28676A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50">{n.firstDefined}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50">
-                <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                  Many-Sorted Hybrid S4 Domain &amp; Sort Signature
-                </h3>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
-                    <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
-                      <tr>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Sort Symbol</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Sort Name</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Domain &amp; Quantification</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Axiomatic Role</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {SYNTHESE_SORT_SIGNATURE.map((s) => (
-                        <tr key={s.sortSymbol} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
-                          <td className="p-2 font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.sortSymbol} /></td>
-                          <td className="p-2 font-semibold border border-[#A6BCC8] dark:border-[#51677B]/50">{s.sortName}</td>
-                          <td className="p-2 border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.domainAndQuantification} /></td>
-                          <td className="p-2 text-[#2E6966] dark:text-[#7DA39D] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.axiomaticRole} /></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
               <div id="how-to-read" className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50">
                 <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
                   How to Read This Treatise
@@ -729,66 +630,44 @@ export const SynthesePaperView: React.FC = () => {
                 </div>
               </div>
 
-              <div id="theorem-index" className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50 space-y-6">
-                <div>
-                  <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                    List of Tables
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    {SYNTHESE_LIST_OF_TABLES.map((tb) => (
-                      <div
-                        key={tb.tableNumber}
-                        className="p-2.5 bg-[#E5EFF5]/50 dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50 flex items-baseline justify-between gap-2"
-                      >
-                        <div>
-                          <span className="font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] tabular-nums">{tb.tableNumber}</span>{' '}
-                          <span className="text-[#0B203B] dark:text-[#E5EFF5]">{tb.title}</span>
-                        </div>
-                        <span className="font-mono text-[10px] text-[#28676A] dark:text-[#7DA39D] shrink-0">{tb.location}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                    Index of Formal Theorems, Propositions &amp; Lemmas
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    {[
-                      ...SYNTHESE_CHAPTERS.flatMap((c) =>
-                        c.subsections
-                          .filter((s) => s.theoremBox)
-                          .map((s) => ({
-                            anchorId: `thm-${s.theoremBox!.number.replace(/[^a-z0-9]/gi, '-')}`,
-                            label: `${s.theoremBox!.kind} ${s.theoremBox!.number}`,
-                            title: s.theoremBox!.title,
-                            location: `Ch. ${c.number} (§${s.number})`
-                          }))
-                      ),
-                      ...SYNTHESE_APPENDICES.flatMap((a) =>
-                        (a.theoremBoxes ?? []).map((tb) => ({
-                          anchorId: `thm-${tb.number.replace(/[^a-z0-9]/gi, '-')}`,
-                          label: `${tb.kind} ${tb.number}`,
-                          title: tb.title,
-                          location: `Appendix ${a.letter}`
+              <div id="theorem-index" className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50">
+                <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
+                  Index of Formal Theorems, Propositions &amp; Lemmas
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  {[
+                    ...SYNTHESE_CHAPTERS.flatMap((c) =>
+                      c.subsections
+                        .filter((s) => s.theoremBox)
+                        .map((s) => ({
+                          anchorId: `thm-${s.theoremBox!.number.replace(/[^a-z0-9]/gi, '-')}`,
+                          label: `${s.theoremBox!.kind} ${s.theoremBox!.number}`,
+                          title: s.theoremBox!.title,
+                          location: `Ch. ${c.number} (§${s.number})`
                         }))
-                      )
-                    ].map((item) => (
-                      <button
-                        key={`${item.anchorId}-${item.location}`}
-                        type="button"
-                        onClick={() => scrollToSection(item.anchorId)}
-                        className="text-left p-2.5 bg-[#E5EFF5]/50 dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50 hover:border-[#28676A] flex items-baseline justify-between gap-2 cursor-pointer transition-colors"
-                      >
-                        <div>
-                          <span className="font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] tabular-nums">{item.label}</span>{' '}
-                          <span className="text-[#0B203B] dark:text-[#E5EFF5]"><MathText text={item.title} /></span>
-                        </div>
-                        <span className="font-mono text-[10px] text-[#28676A] dark:text-[#7DA39D] shrink-0">{item.location}</span>
-                      </button>
-                    ))}
-                  </div>
+                    ),
+                    ...SYNTHESE_APPENDICES.flatMap((a) =>
+                      (a.theoremBoxes ?? []).map((tb) => ({
+                        anchorId: `thm-${tb.number.replace(/[^a-z0-9]/gi, '-')}`,
+                        label: `${tb.kind} ${tb.number}`,
+                        title: tb.title,
+                        location: `Appendix ${a.letter}`
+                      }))
+                    )
+                  ].map((item) => (
+                    <button
+                      key={`${item.anchorId}-${item.location}`}
+                      type="button"
+                      onClick={() => scrollToSection(item.anchorId)}
+                      className="text-left p-2.5 bg-[#E5EFF5]/50 dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50 hover:border-[#28676A] flex items-baseline justify-between gap-2 cursor-pointer transition-colors"
+                    >
+                      <div>
+                        <span className="font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] tabular-nums">{item.label}</span>{' '}
+                        <span className="text-[#0B203B] dark:text-[#E5EFF5]"><MathText text={item.title} /></span>
+                      </div>
+                      <span className="font-mono text-[10px] text-[#28676A] dark:text-[#7DA39D] shrink-0">{item.location}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </section>
@@ -844,7 +723,7 @@ export const SynthesePaperView: React.FC = () => {
                       : 'bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#E5EFF5] border-[#A6BCC8] dark:border-[#51677B]/50'
                   }`}
                 >
-                  3. SIT Category Functors (Σ_Obs)
+                  3. FFE Category Functors (Σ_Obs)
                 </button>
                 <button
                   type="button"
@@ -1155,7 +1034,7 @@ export const SynthesePaperView: React.FC = () => {
               {workbenchTab === 'functors' && (
                 <div className="mt-5 space-y-5">
                   <p className="text-sm font-['Source_Serif_4',Georgia,serif] text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed max-w-[72ch]">
-                    Inspect the Structural Identity Thesis (§38) category-theoretic functors mapping Phenomenology (<code>Phen</code>), Relational Quantum Mechanics (<code>Quant</code>), and Autopoietic Systems Theory (<code>Sys</code>) onto the shared invariant signature <code>Σ_Obs</code>.
+                    Inspect the Faithful Functorial Embedding (FFE, §38) category-theoretic functors mapping Phenomenology (<code>Phen</code>), Quantum Foundations (<code>Quant</code>), and Systems Biology &amp; Enaction (<code>Sys</code>) onto the shared invariant signature <code>Σ_Obs</code>.
                   </p>
 
                   <div className="flex flex-wrap gap-2.5">
@@ -1171,8 +1050,8 @@ export const SynthesePaperView: React.FC = () => {
                         }`}
                       >
                         {src === 'Phen' && 'F_Phen : Phen → Σ_Obs (§§2–15a)'}
-                        {src === 'Quant' && 'F_RQM : Quant → Σ_Obs (§§16–27)'}
-                        {src === 'Sys' && 'F_Bio : Sys → Σ_Obs (§§28–33)'}
+                        {src === 'Quant' && 'F_Quant : Quant → Σ_Obs (§§16–27)'}
+                        {src === 'Sys' && 'F_Sys : Sys → Σ_Obs (§§28–33)'}
                       </button>
                     ))}
                   </div>
@@ -1678,6 +1557,51 @@ export const SynthesePaperView: React.FC = () => {
 
                   {ch.number === 7 && (
                     <div className="mt-10 space-y-8">
+                      <div id="table-a0" className="overflow-x-auto">
+                        <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
+                          Table A.0 · Canonical Statement, Modality Separation, Reductio &amp; Operationalized Falsifier for Axioms A1–A4 (§34)
+                        </h4>
+                        <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
+                          <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
+                            <tr>
+                              <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Axiom</th>
+                              <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Canonical Modal S4 Formula</th>
+                              <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Logical, Constitutive &amp; Empirical Status</th>
+                              <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Reductio on Denial</th>
+                              <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Empirical Falsifier (§40)</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {SYNTHESE_AXIOM_TABLE.map((ax) => (
+                              <tr key={ax.code} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
+                                <td className="p-2.5 font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
+                                  {ax.code} · {ax.name}
+                                </td>
+                                <td className="p-2.5 font-mono text-[11px] text-[#28676A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
+                                  <MathText text={ax.canonicalFormula} />
+                                </td>
+                                <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
+                                  <div><strong className="text-[#14335A] dark:text-[#F0F6FA]">Logical:</strong> <MathText text={ax.logicalStatus} /></div>
+                                  <div className="mt-1.5 pt-1.5 border-t border-[#BFD0DA]/70 dark:border-[#51677B]/40 text-[11px] text-[#14335A] dark:text-[#87B9B2]">
+                                    <strong>Constitutive:</strong> <MathText text={ax.constitutiveStatus} />
+                                  </div>
+                                  <div className="mt-1.5 pt-1.5 border-t border-[#BFD0DA]/70 dark:border-[#51677B]/40 text-[11px] text-[#2E6966] dark:text-[#BFD0DA]">
+                                    <strong>Empirical:</strong> <MathText text={ax.empiricalStatus} />
+                                  </div>
+                                </td>
+                                <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50 align-top"><MathText text={ax.reductioOnDenial} /></td>
+                                <td className="p-2.5 text-[#2E6966] dark:text-[#7DA39D] border border-[#A6BCC8] dark:border-[#51677B]/50 align-top">
+                                  <div><MathText text={ax.falsificationTrigger} /></div>
+                                  <div className="mt-1.5 pt-1.5 border-t border-[#BFD0DA]/70 dark:border-[#51677B]/40 text-[11px] text-[#14335A] dark:text-[#BFD0DA]">
+                                    <MathText text={ax.operationalFalsifierSpec} />
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
                           Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)
@@ -1706,7 +1630,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#28676A] dark:text-[#87B9B2] mb-2">
-                          Table 7.2 · Separating Countermodels &amp; Axiom Independence Matrix (M_~A1..M_~A4, §37)
+                          Table 7.2 · Separating Countermodels &amp; Axiom Independence Matrix (M_~A1..M_~A4, §34A)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1834,7 +1758,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table 8.2 · Structural Identity Matrix Across Phenomenology, RQM, Autopoiesis &amp; Four-Axiom Logic (§38)
+                          Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit Across Phenomenology, RQM, Autopoiesis &amp; Four-Axiom Logic (§§38–39)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1926,71 +1850,6 @@ export const SynthesePaperView: React.FC = () => {
               );
             })}
 
-            {/* Glossary */}
-            <section
-              id="glossary"
-              className="bg-[#F7FAFC] dark:bg-[#0B203B] border border-[#A6BCC8] dark:border-[#51677B]/60 p-6 sm:p-10"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
-                <h2 className="font-['Playfair_Display'] font-normal text-2xl sm:text-3xl text-[#0B203B] dark:text-[#F0F6FA]">
-                  Glossary of Concepts &amp; Logical Notation
-                </h2>
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#14335A] dark:text-[#87B9B2]" />
-                  <input
-                    type="text"
-                    value={glossaryFilter}
-                    onChange={(e) => setGlossaryFilter(e.target.value)}
-                    placeholder="Filter glossary terms..."
-                    className="pl-8 pr-3 py-1.5 text-xs bg-[#F0F6FA] dark:bg-[#08182E] border border-[#A6BCC8] dark:border-[#51677B]/60 text-[#0B203B] dark:text-[#F0F6FA] focus:outline-none focus:border-[#14335A]"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredGlossary.map((g) => (
-                  <div
-                    key={g.term}
-                    className="p-4 bg-[#F0F6FA] dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50"
-                  >
-                    <div className="font-['Playfair_Display'] text-base text-[#14335A] dark:text-[#87B9B2]">
-                      {g.term}
-                      {g.acronym ? ` (${g.acronym})` : ''}
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#0B203B] dark:text-[#E5EFF5]">
-                      <MathText text={g.definition} />
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <h3 className="mt-8 font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                Logical Symbols &amp; Axioms
-              </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
-                  <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
-                    <tr>
-                      <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Symbol</th>
-                      <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Concept</th>
-                      <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Domain</th>
-                      <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Logical Definition</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {SYNTHESE_SYMBOL_GLOSSARY.map((s) => (
-                      <tr key={s.symbol} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
-                        <td className="p-2.5 font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.symbol} /></td>
-                        <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50">{s.name}</td>
-                        <td className="p-2.5 font-mono border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.domain} /></td>
-                        <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.definition} /></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
             {/* Appendices */}
             <section
               id="appendices"
@@ -1998,7 +1857,7 @@ export const SynthesePaperView: React.FC = () => {
             >
               <div className="pb-4 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
                 <h2 className="font-['Playfair_Display'] font-normal text-2xl sm:text-3xl text-[#0B203B] dark:text-[#F0F6FA]">
-                  Supplementary Appendices A–{SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'D'}
+                  Supplementary Appendices A–{SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B'}
                 </h2>
               </div>
 
@@ -2048,7 +1907,7 @@ export const SynthesePaperView: React.FC = () => {
                   {app.fitchProofLines && app.fitchProofLines.length > 0 && (
                     <div className="mt-6">
                       <div className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                        Gentzen / Fitch Natural-Deduction Proof (§34 Axiom A1 Archimedean Reductio)
+                        Gentzen–Fitch Natural-Deduction Proof Trees (§34 Axiom A1 &amp; §35 Axiom A3)
                       </div>
                       <pre className="p-4 bg-[#E5EFF5]/80 dark:bg-[#08182E] border border-[#A6BCC8] dark:border-[#51677B]/60 font-mono text-[11px] leading-relaxed overflow-x-auto text-[#0B203B] dark:text-[#E5EFF5]">
                         {app.fitchProofLines.join('\n')}
@@ -2059,7 +1918,7 @@ export const SynthesePaperView: React.FC = () => {
                   {app.lean4Code && (
                     <div className="mt-6">
                       <div className="font-mono text-xs text-[#28676A] dark:text-[#87B9B2] mb-2">
-                        Lean 4 Machine-Checkable Signature &amp; Counterexample (v4.12+, zero sorry)
+                        Lean 4 Prelude-Only Signature &amp; Theorems (v4.12+, ObserverFoundations.lean)
                       </div>
                       <pre className="p-4 bg-[#08182E] text-[#E5EFF5] border border-[#51677B]/70 font-mono text-[11px] leading-relaxed overflow-x-auto">
                         {app.lean4Code}
@@ -2109,6 +1968,127 @@ export const SynthesePaperView: React.FC = () => {
                       ))}
                     </div>
                   )}
+
+                  {app.letter === 'B' && (
+                    <div id="glossary" className="mt-8 pt-6 border-t border-[#BFD0DA] dark:border-[#51677B]/50 space-y-8">
+                      <div>
+                        <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
+                          Standardized Notation Index (Chapters 1–9)
+                        </h4>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
+                            <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
+                              <tr>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Symbol</th>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Formal Meaning</th>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">First Defined</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {SYNTHESE_NOTATION_TABLE.map((n) => (
+                                <tr key={n.symbol} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
+                                  <td className="p-2 font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={n.symbol} /></td>
+                                  <td className="p-2 border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={n.role} /></td>
+                                  <td className="p-2 font-mono text-[#28676A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50">{n.firstDefined}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
+                          Many-Sorted Hybrid S4 Domain &amp; Sort Signature
+                        </h4>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
+                            <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
+                              <tr>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Sort Symbol</th>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Sort Name</th>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Domain &amp; Quantification</th>
+                                <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Axiomatic Role</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {SYNTHESE_SORT_SIGNATURE.map((s) => (
+                                <tr key={s.sortSymbol} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
+                                  <td className="p-2 font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.sortSymbol} /></td>
+                                  <td className="p-2 font-semibold border border-[#A6BCC8] dark:border-[#51677B]/50">{s.sortName}</td>
+                                  <td className="p-2 border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.domainAndQuantification} /></td>
+                                  <td className="p-2 text-[#2E6966] dark:text-[#7DA39D] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.axiomaticRole} /></td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
+                          <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA]">
+                            Glossary of Concepts &amp; Logical Notation
+                          </h4>
+                          <div className="relative">
+                            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#14335A] dark:text-[#87B9B2]" />
+                            <input
+                              type="text"
+                              value={glossaryFilter}
+                              onChange={(e) => setGlossaryFilter(e.target.value)}
+                              placeholder="Filter glossary terms..."
+                              className="pl-8 pr-3 py-1.5 text-xs bg-[#F0F6FA] dark:bg-[#08182E] border border-[#A6BCC8] dark:border-[#51677B]/60 text-[#0B203B] dark:text-[#F0F6FA] focus:outline-none focus:border-[#14335A]"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {filteredGlossary.map((g) => (
+                            <div
+                              key={g.term}
+                              className="p-4 bg-[#F0F6FA] dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50"
+                            >
+                              <div className="font-['Playfair_Display'] text-base text-[#14335A] dark:text-[#87B9B2]">
+                                {g.term}
+                                {g.acronym ? ` (${g.acronym})` : ''}
+                              </div>
+                              <p className="mt-1.5 text-xs leading-relaxed text-[#0B203B] dark:text-[#E5EFF5]">
+                                <MathText text={g.definition} />
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
+                          Logical Symbols &amp; Axioms
+                        </h4>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
+                            <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
+                              <tr>
+                                <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Symbol</th>
+                                <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Concept</th>
+                                <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Domain</th>
+                                <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Logical Definition</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {SYNTHESE_SYMBOL_GLOSSARY.map((s) => (
+                                <tr key={s.symbol} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
+                                  <td className="p-2.5 font-mono font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.symbol} /></td>
+                                  <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50">{s.name}</td>
+                                  <td className="p-2.5 font-mono border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.domain} /></td>
+                                  <td className="p-2.5 border border-[#A6BCC8] dark:border-[#51677B]/50"><MathText text={s.definition} /></td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </section>
@@ -2122,6 +2102,10 @@ export const SynthesePaperView: React.FC = () => {
                 Declarations
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+                <div className="p-4 bg-[#F0F6FA] dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50 space-y-1 md:col-span-2">
+                  <div className="font-mono font-semibold text-[#14335A] dark:text-[#87B9B2]">Verification &amp; Reproducibility</div>
+                  <p className="text-[#0B203B] dark:text-[#E5EFF5]">{SYNTHESE_DECLARATIONS.verificationAndReproducibility}</p>
+                </div>
                 <div className="p-4 bg-[#F0F6FA] dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50 space-y-1">
                   <div className="font-mono font-semibold text-[#14335A] dark:text-[#87B9B2]">Funding</div>
                   <p className="text-[#0B203B] dark:text-[#E5EFF5]">{SYNTHESE_DECLARATIONS.funding}</p>
@@ -2169,47 +2153,6 @@ export const SynthesePaperView: React.FC = () => {
               </ol>
             </section>
 
-            {/* Index of Names & Index of Concepts */}
-            <section
-              id="indexes"
-              className="bg-[#F7FAFC] dark:bg-[#0B203B] border border-[#A6BCC8] dark:border-[#51677B]/60 p-6 sm:p-10 space-y-8"
-            >
-              <div className="pb-4 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
-                <h2 className="font-['Playfair_Display'] font-normal text-2xl sm:text-3xl text-[#0B203B] dark:text-[#F0F6FA]">
-                  Index of Names &amp; Index of Concepts
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                    Index of Names ({SYNTHESE_INDEX_OF_NAMES.length})
-                  </h3>
-                  <div className="border-t border-[#BFD0DA] dark:border-[#51677B]/50 divide-y divide-[#BFD0DA]/70 dark:divide-[#51677B]/40 text-xs">
-                    {SYNTHESE_INDEX_OF_NAMES.map((item) => (
-                      <div key={item.entry} className="py-1.5 flex items-baseline justify-between gap-3">
-                        <span className="text-[#0B203B] dark:text-[#F0F6FA]"><MathText text={item.entry} /></span>
-                        <span className="font-mono text-[#28676A] dark:text-[#87B9B2] shrink-0">{item.sections}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                    Index of Concepts ({SYNTHESE_INDEX_OF_CONCEPTS.length})
-                  </h3>
-                  <div className="border-t border-[#BFD0DA] dark:border-[#51677B]/50 divide-y divide-[#BFD0DA]/70 dark:divide-[#51677B]/40 text-xs">
-                    {SYNTHESE_INDEX_OF_CONCEPTS.map((item) => (
-                      <div key={item.entry} className="py-1.5 flex items-baseline justify-between gap-3">
-                        <span className="text-[#0B203B] dark:text-[#F0F6FA]"><MathText text={item.entry} /></span>
-                        <span className="font-mono text-[#14335A] dark:text-[#87B9B2] shrink-0">{item.sections}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
           </div>
 
           {/* Right 30% Sticky Navigation Rail */}
@@ -2231,14 +2174,14 @@ export const SynthesePaperView: React.FC = () => {
                   onClick={() => scrollToSection('plain-summary')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
-                  Overview: History, Significance &amp; Action Guide
+                  Roadmap &amp; Positionality
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('axioms-table')}
+                  onClick={() => scrollToSection('roadmap')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
-                  Table of Axioms (A1–A4)
+                  Article Architecture Roadmap
                 </button>
                 <button
                   type="button"
@@ -2252,7 +2195,14 @@ export const SynthesePaperView: React.FC = () => {
                   onClick={() => scrollToSection('theorem-index')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
-                  Tables &amp; Theorem Index
+                  Theorem Index
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('table-a0')}
+                  className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
+                >
+                  Table A.0 (Axioms A1–A4) · Ch. 7
                 </button>
                 <button
                   type="button"
@@ -2274,17 +2224,17 @@ export const SynthesePaperView: React.FC = () => {
                 ))}
                 <button
                   type="button"
-                  onClick={() => scrollToSection('glossary')}
-                  className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
-                >
-                  Glossary &amp; Logical Notation
-                </button>
-                <button
-                  type="button"
                   onClick={() => scrollToSection('appendices')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
-                  Appendices A–{SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'D'}
+                  Appendices A–{SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('glossary')}
+                  className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
+                >
+                  Appendix B · Glossary &amp; Notation
                 </button>
                 <button
                   type="button"
@@ -2299,13 +2249,6 @@ export const SynthesePaperView: React.FC = () => {
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
                   References ({SYNTHESE_REFERENCES.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('indexes')}
-                  className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
-                >
-                  Index of Names &amp; Concepts
                 </button>
               </nav>
             </div>

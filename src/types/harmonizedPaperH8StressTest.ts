@@ -95,7 +95,7 @@ export const H8_EDITION_META = {
   edition: 'IGRT-2026-H11',
   priorEdition: 'IGRT-2026-H10',
   priorCriteriaScore: 1442,
-  title: 'Information-Geometric Resonant Time (IGRT): Harmonized Monograph Audit (H11)',
+  title: 'Information-Geometric Resonant Time: Unifying Canonical Quantum Gravity with Quantum Information, Statistical Thermodynamics, and Relativistic Physics (H11)',
   verifyScriptAssertions: 639,
   scalarsDisclosed: 2,
   openProblemsCount: 0

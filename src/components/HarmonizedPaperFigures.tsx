@@ -2,22 +2,13 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Publication-Grade Inline SVG Figures (Figures 1–12) & Archival Plates (Plates I–XIV) for the IGRT Monograph.
+ * Publication-Grade Inline SVG Figures (Figures 1–12) for the IGRT Research Article.
  * Zero LaTeX markup; pure Unicode symbols; analytical curves sampled from exact equations.
  */
 
 import React from 'react';
 import { formatSvgMathMarkup } from '../utils/formatMathUnicode';
 import { MathText } from './MathText';
-import plate6ProblemTimeImg from '../assets/images/igrt_canonical_time_1794795468442.jpg';
-import plate7Thm41CalibImg from '../assets/images/igrt_thm41_calibration_1794795469011.jpg';
-import plate8WdwUnfreezeImg from '../assets/images/igrt_wdw_unfreezing_1794795469398.jpg';
-import plate9SpectralDiscImg from '../assets/images/igrt_spectral_discrimination_1794795469345.jpg';
-import plate10DiamondImg from '../assets/images/h11_plate_diamond_clean_1795211426706.jpg';
-import plate11BkmImg from '../assets/images/h11_plate_bkm_clean_1795211425744.jpg';
-import plate12BfvImg from '../assets/images/h11_plate_bfv_1795211406436.jpg';
-import plate13H0Img from '../assets/images/h11_plate_h0_clean_1795211425708.jpg';
-import plate14LabImg from '../assets/images/h11_plate_lab_clean_1795211426734.jpg';
 
 export interface PaperFigureSpec {
   id: number;
@@ -29,174 +20,6 @@ export interface PaperFigureSpec {
   isSchematic: boolean;
   svgMarkup: string;
 }
-
-export interface PaperIllustrationSpec {
-  id: number;
-  roman: string;
-  anchorId: string;
-  chapterAnchor: string;
-  afterSubsectionAnchor: string;
-  imagePath: string;
-  title: string;
-  caption: string;
-}
-
-export const PAPER_ILLUSTRATIONS: PaperIllustrationSpec[] = [
-  {
-    id: 1,
-    roman: 'I',
-    anchorId: 'plate-1',
-    chapterAnchor: 'chapter-2',
-    afterSubsectionAnchor: 'sec-2-1',
-    imagePath: '/illustrations/plate_1_fiber_bundle.jpg',
-    title: 'Principal Fiber Bundle P(M, PU(ℋ)) and Statistical State Manifold Geometry',
-    caption:
-      'Illustration Plate I. Conceptual differential-geometric plate of the trivial principal bundle P(M, PU(ℋ)) over the 4D Lorentzian spacetime manifold M (navy wire-mesh) with attached projective Hilbert fibers (terracotta & emerald Bloch spheres) endowed with the CPTP-monotone Petz SLD quantum Fisher–Rao metric g_ij^QFI. Geodesic curves along horizontal sections synchronize coordinate intervals via Theorem 4.1 without requiring a preferred external clock.'
-  },
-  {
-    id: 2,
-    roman: 'II',
-    anchorId: 'plate-2',
-    chapterAnchor: 'chapter-3',
-    afterSubsectionAnchor: 'sec-3-1',
-    imagePath: '/illustrations/plate_2_spectral_manifold.jpg',
-    title: 'Extended Noncommutative Spectral Triple 𝒜_F^{H11} Unifying Five Scalar Sectors',
-    caption:
-      'Illustration Plate II. Archival geometric representation of the five-mode finite Krein–Connes spectral algebra 𝒜_F^{H11} = ℂ ⊕ ℍ ⊕ M_3(ℂ) ⊕ ℂ_hol ⊕ ℂ_Ch bridging two continuum product sheets (navy) via discrete internal matrix rings (terracotta braiding links and emerald Standard Model / Chameleon gauge fluxes). Seeley–DeWitt trace identities lock coupling ratios so all five scalar modes compress to k_eff = 2 spectral moduli.'
-  },
-  {
-    id: 3,
-    roman: 'III',
-    anchorId: 'plate-3',
-    chapterAnchor: 'chapter-6',
-    afterSubsectionAnchor: 'sec-6-1',
-    imagePath: '/illustrations/plate_3_cosmic_bounce.jpg',
-    title: 'Non-Singular Two-Stage Ekpyrotic-to-Matter L_UV Cosmic Bounce Geometry',
-    caption:
-      'Illustration Plate III. Smooth Lorentzian hourglass spacetime manifold transitioning from an upper contracting ekpyrotic-matter epoch into a lower expanding universe across a minimal Planck-density throat (terracotta ring at ρ_max = 0.4094 ρ_Pl). Emerald causal light-cone trajectories traverse the bounce smoothly without cusp formation, diluting BKL anisotropic shear to 4.0×10^{−15} while preserving TCC bound H_max = 0.926 M_Pl < M_Pl.'
-  },
-  {
-    id: 4,
-    roman: 'IV',
-    anchorId: 'plate-4',
-    chapterAnchor: 'chapter-6',
-    afterSubsectionAnchor: 'sec-6-3',
-    imagePath: '/illustrations/plate_4_hayward_bh.jpg',
-    title: 'Regular Kerr–Hayward Black Hole Interior, De Sitter Core, and QES Island',
-    caption:
-      'Illustration Plate IV. Cross-sectional embedding funnel of a regular Hayward–Kerr black hole. The outer event horizon and inner Cauchy core envelope a smooth, non-singular de Sitter plateau (terracotta concentric core, ℓ_0 = 2^{−1/4} ℓ_Pl, K ≤ 48/ℓ_Pl⁴) free of curvature singularities, with unitary Hawking entanglement and Quantum Extremal Surface (QES) island loops (emerald) saturating dynamic mass inflation.'
-  },
-  {
-    id: 5,
-    roman: 'V',
-    anchorId: 'plate-5',
-    chapterAnchor: 'chapter-7',
-    afterSubsectionAnchor: 'sec-7-2',
-    imagePath: '/illustrations/plate_5_clock_pta.jpg',
-    title: 'Protocol P1 Precision Metrology: Optical Lattice Clock Cavity and Pulsar Array',
-    caption:
-      'Illustration Plate V. Dual-scale experimental plate pairing a terrestrial ⁸⁷Sr/¹⁷¹Yb optical lattice atomic clock cavity (left, navy & emerald standing-wave lattice) with a cosmological millisecond pulsar beam array across nanohertz gravitational wavefronts (right, terracotta). The center harmonic wave depicts the exact 2:1 frequency resonance f_PTA = 2 f_clock = 12.8 nHz probing Eq. (4.1) and ULDM holonomy mass m_osc = 2.65×10^{−23} eV.'
-  },
-  {
-    id: 6,
-    roman: 'VI',
-    anchorId: 'plate-6',
-    chapterAnchor: 'chapter-1',
-    afterSubsectionAnchor: 'sec-1-1',
-    imagePath: plate6ProblemTimeImg,
-    title: 'Canonical Problem of Time: Frozen WDW Hypersurface vs. Synchronized Fiber Folia',
-    caption:
-      'Illustration Plate VI. Contrasting the timeless four-dimensional Wheeler–DeWitt spatial lattice where external clocks freeze (left, slate ink) against emergent statistical trajectory bundles along curved projective-Hilbert fiber foliations (right, emerald & terracotta arrows synchronized by harmonic arcs). Varying the 3+1 ADM decomposition of S_IGRT derives Ĥ_total Ψ = 0, unfreezing relational duration via information-geometric arc length.'
-  },
-  {
-    id: 7,
-    roman: 'VII',
-    anchorId: 'plate-7',
-    chapterAnchor: 'chapter-4',
-    afterSubsectionAnchor: 'sec-4-1',
-    imagePath: plate7Thm41CalibImg,
-    title: 'Theorem 4.1 Variational Synchronization & O(N⁻²) Uhlmann–Frobenius Convergence',
-    caption:
-      'Illustration Plate VII. Riemannian SLD Fisher–Rao geodesic arc (deep navy & emerald) inside a curved state manifold dome approached by a discrete Uhlmann–Frobenius polygonal staircase (terracotta chords ‖RAG_k − RES_k‖_F = 2 sin(Δθ_k/4)). Extremizing the coupled worldline–clock action δS_clock/δα_mod = 0 analytically derives unique Mandelstam–Tamm calibration α_mod = ℏ/(E_mod σ_1) (IEEE-754 numerical check 5.55×10⁻¹⁷) with O(N⁻²) continuum limit.'
-  },
-  {
-    id: 8,
-    roman: 'VIII',
-    anchorId: 'plate-8',
-    chapterAnchor: 'chapter-5',
-    afterSubsectionAnchor: 'sec-5-1',
-    imagePath: plate8WdwUnfreezeImg,
-    title: 'Compact S¹ Unbounded Modular Clock Spectrum & Detailed-Balance BKM Flow',
-    caption:
-      'Illustration Plate VIII. Rotating compact Bures circle S¹ (terracotta ring manifold, circumference L) driving the unbounded discrete Fisher clock spectrum Spec(H_Fisher) = {E_mod σ_1 (2πk/L) : k ∈ ℤ} along a helical Born–Oppenheimer wavepacket trajectory (navy & emerald detailed-balance flow streamlines). Positive-branch k > 0 projection unfreezes iℏ ∂χ/∂τ_FR while Landau–Zener branch-mixing decay exp(−10²⁰) protects adiabatic evolution.'
-  },
-  {
-    id: 9,
-    roman: 'IX',
-    anchorId: 'plate-9',
-    chapterAnchor: 'chapter-8',
-    afterSubsectionAnchor: 'sec-8-2',
-    imagePath: plate9SpectralDiscImg,
-    title: 'Compressed A_F^{H11} Five-Scalar Seesaw (k_eff = 2) Across Six Orthogonal Observatories',
-    caption:
-      'Illustration Plate IX. Central compressed Krein–Connes spectral hub (twin continuous moduli k_eff = 2 tying five scalar sectors at |ε_{ψ,Ch}| = 4.42×10⁻¹⁶) radiating orthogonal discrimination channels to optical lattice clocks (P1), levitated SiO₂ interferometers (P2), CMB B-mode satellites (P3), gravitational-wave detectors (P4), Casimir parallel plates (P5), and HL-LHC Higgs-portal detectors (P6), separating IGRT from competing models by > 7.4σ.'
-  },
-  {
-    id: 10,
-    roman: 'X',
-    anchorId: 'plate-10',
-    chapterAnchor: 'chapter-3',
-    afterSubsectionAnchor: 'sec-3-2',
-    imagePath: plate10DiamondImg,
-    title: 'Theorem 3.2: Jacobson–CHM Causal Diamond & Hubbard–Stratonovich Saddle',
-    caption:
-      'Illustration Plate X. Cutaway of a geodesic causal diamond V(ℓ_CG) embedded inside 4D Lorentzian spacetime (M, g_μν), showing boundary null modular flow K_V and Casini–Huerta–Myers spherical weighting integrating short-wavelength matter fluctuations via Hubbard–Stratonovich Legendre transform S_HS[ψ] to select κ_ψ = ℏc ℓ_Pl/(12π) = 2.173 × 10⁻²¹ GeV⁻¹ at ψ_vac = 0.'
-  },
-  {
-    id: 11,
-    roman: 'XI',
-    anchorId: 'plate-11',
-    chapterAnchor: 'chapter-5',
-    afterSubsectionAnchor: 'sec-5-3',
-    imagePath: plate11BkmImg,
-    title: 'Carlen–Maas KMS Detailed-Balance BKM Flow vs. General CPTP Spohn Cone',
-    caption:
-      'Illustration Plate XI. Contrasting the exact relaxation-weighted Bogoliubov–Kubo–Mori (BKM) steepest-descent gradient trajectory (d/dτ) S_Araki = −g̃_ij^BKM θ̇^i θ̇^j strictly confined to KMS detailed-balance quantum Markov semigroups against the wider dissipative cone of non-detailed-balance CPTP channels obeying Spohn’s monotonicity bound (d/dτ) S_Araki ≤ 0.'
-  },
-  {
-    id: 12,
-    roman: 'XII',
-    anchorId: 'plate-12',
-    chapterAnchor: 'chapter-6',
-    afterSubsectionAnchor: 'sec-6-2',
-    imagePath: plate12BfvImg,
-    title: '3+1 BFV–BRST Nilpotent Hypersurface Algebra & WKB Hayward Echo Cavity',
-    caption:
-      'Illustration Plate XII. Dual UV–strong-field mechanism linking off-shell 3+1 Batalin–Fradkin–Vilkovisky ghost cohomology ({Ω_BFV, Ω_BFV} = 0) along Picard–Lefschetz thimbles with WKB barrier tunneling across the Hayward–Tortoise effective potential near r_+ + δr, yielding reflectivity K_echo = |R_eff| = 0.184 and interior unitary storage |T_int| = 0.9829 preserving |H|² = 1.'
-  },
-  {
-    id: 13,
-    roman: 'XIII',
-    anchorId: 'plate-13',
-    chapterAnchor: 'chapter-7',
-    afterSubsectionAnchor: 'sec-7-1',
-    imagePath: plate13H0Img,
-    title: 'Early-Braiding Acoustic Shrinkage (H_0 = 70.77 ± 0.72) vs. Planck, SH0ES & DESI DR2',
-    caption:
-      'Illustration Plate XIII. 5D marginalized posterior topography in (H_0, Ω_m, S_8) illustrating transient pre-recombination Horndeski early braiding (f_EDE = 0.148, r_s/r_s^{ΛCDM} = 0.9518), which shifts H_0 to 70.77 ± 0.72 km s⁻¹ Mpc⁻¹ (easing Planck–SH0ES tension from 4.8σ to 1.8σ while candidly exhibiting 2.6σ tension with DESI DR2) at net weak-to-positive ΔAIC = −1.84, Δln Z = +1.42.'
-  },
-  {
-    id: 14,
-    roman: 'XIV',
-    anchorId: 'plate-14',
-    chapterAnchor: 'chapter-7',
-    afterSubsectionAnchor: 'sec-7-3',
-    imagePath: plate14LabImg,
-    title: 'Coordinated Benchtop & 3G Probe Array: P2 1.028 μm Nanosphere & P5 CANNEX Chamber',
-    caption:
-      'Illustration Plate XIV. Engineering schematic pairing Protocol P2 cryo-UHV optical levitation of a 1.028 μm silica sphere (P < 10⁻¹³ mbar, T_env < 4 K) with Protocol P5 CANNEX parallel-plate Chameleon metrology (d ∈ [5, 30] μm slope discrimination isolating φ_Ch from Vainshtein-screened Galileon Z_ψ = 7.05 × 10¹⁴) under the locked H11 SHA-256 preregistration protocol.'
-  }
-];
 
 function sampleBounceSvgPaths(): {
   igrtPath: string;
@@ -461,11 +284,11 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
     anchorId: 'fig-1',
     chapterAnchor: 'chapter-1',
     afterSubsectionAnchor: 'sec-1-4',
-    title: 'Logical Architecture and Chapter Roadmap of the IGRT Monograph',
+    title: 'Logical Architecture and Chapter Roadmap of the IGRT Research Article',
     caption:
-      'Figure 1. Logical architecture connecting the historical foundation, HL-LHC spectral test, emerging technologies, and seven postulates (Chapter 1) to trivial bookkeeping principal PU(H) and split-included associated E_stat = P ×_{PU(H)} S(N) bundles (Chapter 2), luminal Type Ia five-scalar Horndeski gravity and Type III₁ Jacobson–CHM Araki dynamics (Chapter 3), Tomita–Takesaki MT-variational Theorem 4.1 synchronization α_mod, background-independence closure §4.1.1, and WKB Krein correspondences (Chapter 4), canonical BFV–BRST unfreezing and detailed-balance BKM dissipation (Chapter 5), explicit L_UV bounce and WKB K_echo = 0.184 / mass-inflation regularity (Chapter 6), observational protocols P1–P6 & Core Falsifier (Chapter 7), and Minimal Core / A_F^{H11} closure synthesis with Table 8.3–8.4 (k_eff = 2, ΔAIC = −1.84) and Appendices A–P (Chapter 8).',
+      'Figure 1. Logical architecture connecting the historical foundation, HL-LHC spectral test, emerging technologies, and seven postulates (Chapter 1) to trivial bookkeeping principal PU(H) and split-included associated E_stat = P ×_{PU(H)} S(N) bundles (Chapter 2), luminal Type Ia five-scalar Horndeski gravity and Type III₁ Jacobson–CHM Araki dynamics (Chapter 3), Calibration Postulate Eq. (4.1) synchronization α_mod, GR vs. IGRT proper-time deviation (§4.2), and single-mode dispersion invariance Proposition 4.1 (§4.3) (Chapter 4), canonical BFV–BRST unfreezing and detailed-balance BKM dissipation (Chapter 5), explicit L_UV bounce and WKB K_echo = 0.184 / mass-inflation regularity (Chapter 6), observational protocols P1–P6 & Core Falsifier (Chapter 7), and Minimal Core / A_F^{H11} closure synthesis with Table 8.3–8.4 (k_eff = 2, ΔAIC = −1.84), limitations (§8.3), and Appendices A–P (Chapter 8).',
     isSchematic: true,
-    svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="Chapter roadmap of the IGRT monograph">
+    svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="Chapter roadmap of the IGRT research article">
   <defs>
     <linearGradient id="fig1Bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FCFBF7"/>
@@ -486,7 +309,7 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   <rect x="0" y="0" width="860" height="390" fill="url(#fig1Bg)" stroke="#D6CABE" stroke-width="1"/>
   <rect x="0" y="0" width="860" height="4" fill="#9A3412"/>
   <text x="24" y="28" font-family="'DejaVu Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#9A3412" letter-spacing="0.9">SCHEMATIC ARCHITECTURE — LOGICAL DEPENDENCY MAP &amp; MINIMAL CORE SPLIT</text>
-  <text x="836" y="28" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#64748B">IGRT-2026-H11</text>
+  <text x="836" y="28" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#64748B">IGRT · CQG ARTICLE</text>
   <line x1="24" y1="39" x2="836" y2="39" stroke="#DFD5C3" stroke-width="1"/>
 
   <!-- Subtle Flow Band Annotations -->
@@ -505,21 +328,21 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   <rect x="230" y="62" width="5" height="80" rx="2" fill="#1D4ED8"/>
   <text x="326" y="86" text-anchor="middle" font-family="'DejaVu Serif', Georgia, serif" font-size="12.8" font-weight="700" fill="#0F172A">Ch. 2: PU(H) &amp; E_stat</text>
   <text x="326" y="106" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#475569">Bookkeeping δ(P)=0 · SLD QFI</text>
-  <text x="326" y="128" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#1D4ED8">Est. Res. 2.1 · Eqs. (2.1)–(2.3)</text>
+  <text x="326" y="128" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#1D4ED8">Cited Sec. 2.1–2.3 · Eqs. (2.1)–(2.3)</text>
 
   <rect x="441" y="65" width="189" height="80" rx="4" fill="#0F172A" opacity="0.06"/>
   <rect x="438" y="62" width="189" height="80" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="438" y="62" width="5" height="80" rx="2" fill="#15803D"/>
   <text x="535" y="86" text-anchor="middle" font-family="'DejaVu Serif', Georgia, serif" font-size="12.6" font-weight="700" fill="#0F172A">Ch. 3: Horndeski + Araki</text>
   <text x="535" y="106" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="9.6" fill="#475569">5-Scalar · κ_ψ=2.173×10^{−21} GeV^{−1}</text>
-  <text x="535" y="128" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#15803D">Thm 3.1 · Eqs. (3.1)–(3.3)</text>
+  <text x="535" y="128" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#15803D">Post. 3.2 · Eqs. (3.1)–(3.3)</text>
 
   <rect x="651" y="65" width="188" height="80" rx="4" fill="#0F172A" opacity="0.06"/>
   <rect x="648" y="62" width="188" height="80" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="648" y="62" width="5" height="80" rx="2" fill="#9A3412"/>
   <text x="744" y="86" text-anchor="middle" font-family="'DejaVu Serif', Georgia, serif" font-size="12.8" font-weight="700" fill="#0F172A">Ch. 4: Calibration</text>
-  <text x="744" y="106" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#475569">MT-saturated α_mod · §4.1.1</text>
-  <text x="744" y="128" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#9A3412">Thm 4.1 · Eqs. (4.1)–(4.3)</text>
+  <text x="744" y="106" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#475569">Postulate α_mod · §4.2 GR–IGRT</text>
+  <text x="744" y="128" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#9A3412">Post. 4.1 · Eqs. (4.1)–(4.3)</text>
 
   <!-- Connecting Row 1 Arrows -->
   <line x1="210" y1="102" x2="226" y2="102" stroke="#9A3412" stroke-width="1.6" marker-end="url(#fig1Arrow)"/>
@@ -536,14 +359,14 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   <rect x="22" y="194" width="5" height="82" rx="2" fill="#0F172A"/>
   <text x="118" y="218" text-anchor="middle" font-family="'DejaVu Serif', Georgia, serif" font-size="12.8" font-weight="700" fill="#0F172A">Ch. 5: WDW Unfreezing</text>
   <text x="118" y="238" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#475569">Rieffel S^1, O(ℏ) Dirac &amp; BKM</text>
-  <text x="118" y="260" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#9A3412">Est. Res. 5.1 · Eqs. (5.1)–(5.2)</text>
+  <text x="118" y="260" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#9A3412">Prop. 5.1 · Eqs. (5.1)–(5.2)</text>
 
   <rect x="233" y="197" width="188" height="82" rx="4" fill="#0F172A" opacity="0.06"/>
   <rect x="230" y="194" width="188" height="82" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="230" y="194" width="5" height="82" rx="2" fill="#1D4ED8"/>
   <text x="326" y="218" text-anchor="middle" font-family="'DejaVu Serif', Georgia, serif" font-size="12.8" font-weight="700" fill="#0F172A">Ch. 6: Regularity</text>
   <text x="326" y="238" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#475569">L_UV, Red n_T &amp; ξ_0 = 2^{−1/4}</text>
-  <text x="326" y="260" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#1D4ED8">Thm 6.1 · Eqs. (6.1)–(6.3)</text>
+  <text x="326" y="260" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.6" fill="#1D4ED8">Prop. 6.1 · Eqs. (6.1)–(6.3)</text>
 
   <rect x="441" y="197" width="189" height="82" rx="4" fill="#0F172A" opacity="0.06"/>
   <rect x="438" y="194" width="189" height="82" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
@@ -569,7 +392,7 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   <rect x="22" y="294" width="814" height="22" rx="4" fill="#EFE8DA"/>
   <text x="430" y="309" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#9A3412" letter-spacing="0.5">TECHNICAL APPENDICES A–P &amp; EPISTEMIC SEPARATION ARCHITECTURE</text>
   <text x="430" y="335" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="11.3" fill="#0F172A">Minimal Core (Paper I): Ch. 2, Ch. 4–5, App. B, D, M, N, O.1–3 (0 Free Params) | Extensions (Paper II): Ch. 3, Ch. 6–7, App. A, C, E–L, P</text>
-  <text x="430" y="356" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="10.8" fill="#475569">Program Closure: Bookkeeping P(M, PU(H)) &amp; E_stat(N) → Covariant Field Equations → Status Table M.1 &amp; Appendix P H11 Closures</text>
+  <text x="430" y="356" text-anchor="middle" font-family="'DejaVu Sans', Arial, sans-serif" font-size="10.8" fill="#475569">Program Closure: Bookkeeping P(M, PU(H)) &amp; E_stat(N) → Covariant Field Equations → Status Table M.1 &amp; Appendix P Spectral Closures</text>
 </svg>`
   },
   {
@@ -1206,7 +1029,7 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
     afterSubsectionAnchor: 'sec-3-4',
     title: 'Wetterich FRG UV Fixed Point (g_*, λ_*), CDT Spectral Dimension d_s, and Causal TOV Neutron Stars',
     caption:
-      'Figure 9. UV-to-astrophysics closure in Edition IGRT-2026-H11: Left panel shows the 1-loop Litim–Wetterich FRG trajectory converging from the non-Gaussian UV fixed point (g_* = 1.3105, λ_* = 0.1440) toward g_IR = 3.78×10^{−5}, paired with CDT spectral-dimension flow d_s: 3.989 → 2.002 and Gromov–Hausdorff convergence d_GH = O(N^{−1/4}). Right panel shows the causal SLy4-matched Type Ia Horndeski TOV mass–radius relation (M_max = 2.35 M_⊙, R_{1.4} = 11.57 km, Λ_{1.4} = 339 < 580) satisfying NICER PSR J0740+6620 and GW170817 bounds.',
+      'Figure 9. UV-to-astrophysics phenomenological extensions: Left panel shows the 1-loop Litim–Wetterich FRG trajectory converging from the non-Gaussian UV fixed point (g_* = 1.3105, λ_* = 0.1440) toward g_IR = 3.78×10^{−5}, paired with CDT spectral-dimension flow d_s: 3.989 → 2.002 and Gromov–Hausdorff convergence d_GH = O(N^{−1/4}). Right panel shows the causal SLy4-matched Type Ia Horndeski TOV mass–radius relation (M_max = 2.35 M_⊙, R_{1.4} = 11.57 km, Λ_{1.4} = 339 < 580) satisfying NICER PSR J0740+6620 and GW170817 bounds.',
     isSchematic: false,
     svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="Wetterich FRG flow and causal Type Ia Horndeski TOV neutron star mass-radius chart">
   <defs>
@@ -1222,7 +1045,7 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   <rect x="0" y="0" width="860" height="390" fill="url(#fig9Bg)" stroke="#D6CABE" stroke-width="1"/>
   <rect x="0" y="0" width="860" height="4" fill="#9A3412"/>
   <text x="22" y="28" font-family="'DejaVu Sans', Arial, sans-serif" font-size="13.2" font-weight="600" fill="#9A3412" letter-spacing="0.5">QUANTUM GRAVITY UV COMPLETION &amp; STRONG-FIELD COMPACT OBJECTS</text>
-  <text x="838" y="28" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#15803D">App. L &amp; §3.4 · H11 DERIVED</text>
+  <text x="838" y="28" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#15803D">App. L &amp; §3.4 · MODEL EXT.</text>
   <line x1="22" y1="40" x2="838" y2="40" stroke="#DFD5C3" stroke-width="1"/>
 
   <!-- Left panel: FRG & CDT Spectral Dimension -->
@@ -1280,7 +1103,7 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
     afterSubsectionAnchor: 'sec-6-3',
     title: 'WKB Hayward–Tortoise Tunneling Barrier (|R_eff| = 0.184), Kerr–Hayward Horizon Stability & IMR Echo Train',
     caption:
-      'Figure 10. Strong-field regular compact-object closures in H11: Left panel plots the effective Regge–Wheeler potential V_l(r_*) across the derived Hayward–de Sitter core (ξ_0 = 2^{−1/4}), deriving the reflectivity K_echo = |R_eff| = exp(−S_WKB) = 0.184 from first principles (no free echo input) alongside axisymmetric Kerr–Hayward Cauchy bound κ_− ℓ_0 ≤ 0.6639 and net superradiance gain 0.2048 < 1. Right panel traces the 30+30 M_⊙ IMR gravitational-wave ringdown h_{22}(t) followed by the damped post-merger echo pulse train (Δt_echo = 17.8 ms at 10 M_⊙).',
+      'Figure 10. Strong-field regular compact-object ansatz & WKB analysis: Left panel plots the effective Regge–Wheeler potential V_l(r_*) across the adopted Hayward–de Sitter core ansatz (ξ_0 = 2^{−1/4}), giving the WKB reflectivity K_echo = |R_eff| = exp(−S_WKB) = 0.184 alongside axisymmetric Kerr–Hayward Cauchy bound κ_− ℓ_0 ≤ 0.6639 and net superradiance gain 0.2048 < 1. Right panel traces the 30+30 M_⊙ IMR gravitational-wave ringdown h_{22}(t) followed by the damped post-merger echo pulse train (Δt_echo = 17.8 ms at 10 M_⊙).',
     isSchematic: false,
     svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="WKB Regge-Wheeler tunneling barrier and regular Kerr-Hayward IMR ringdown echo waveform">
   <defs>
@@ -1295,8 +1118,8 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   </defs>
   <rect x="0" y="0" width="860" height="390" fill="url(#fig10Bg)" stroke="#D6CABE" stroke-width="1"/>
   <rect x="0" y="0" width="860" height="4" fill="#9A3412"/>
-  <text x="22" y="28" font-family="'DejaVu Sans', Arial, sans-serif" font-size="13.2" font-weight="600" fill="#9A3412" letter-spacing="0.5">STRONG-FIELD HAYWARD–KERR INTERIORS &amp; WKB ECHO DERIVATION</text>
-  <text x="838" y="28" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#15803D">App. E &amp; O · WKB DERIVED</text>
+  <text x="22" y="28" font-family="'DejaVu Sans', Arial, sans-serif" font-size="13.2" font-weight="600" fill="#9A3412" letter-spacing="0.5">STRONG-FIELD HAYWARD–KERR INTERIORS &amp; WKB ECHO ANALYSIS</text>
+  <text x="838" y="28" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#15803D">App. E &amp; O · WKB ANSATZ</text>
   <line x1="22" y1="40" x2="838" y2="40" stroke="#DFD5C3" stroke-width="1"/>
 
   <!-- Left panel: Regge-Wheeler + Hayward Cavity -->
@@ -1340,11 +1163,11 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
     anchorId: 'fig-11',
     chapterAnchor: 'chapter-7',
     afterSubsectionAnchor: 'sec-7-1',
-    title: 'Cosmological Joint MCMC Posterior: Early-Braiding H_0 = 70.77 km/s/Mpc, ULDM T(k) & Spectral ΔAIC = −1.84',
+    title: 'Cosmological Joint MCMC Posterior: Early-Braiding H_0, ULDM T(k) & Spectral ΔAIC = −1.84',
     caption:
-      'Figure 11. Quantitative cosmological suite closures in H11 (scripts/igrt-cosmology-suite.mjs): Left panel plots the 8,000-sample Metropolis–Hastings 5D MCMC posterior (R̂ − 1 = 0.0053 < 0.01) along the transient early-braiding branch (f_EDE = 0.148, r_s compression = 0.9518), lifting H_0 to 70.77 ± 0.72 km/s/Mpc (1.8σ vs. SH0ES, 3.8σ vs. Planck 2018, 2.6σ vs. DESI DR2) with coupled DESI DR2 parameters w_0^eff = −0.831, w_a^eff = −0.542. Right panel shows Eisenstein–Hu + 2% ULDM suppression ΔP/P = −3.96% at k = 10 h/Mpc, spherical collapse δ_c = 1.6862, halo breathing |h_b/h_+| = 1.9×10^{−13}, and spectral compression ΔAIC = −1.84 (ΛCDM retains Δ_i &lt; 2 substantial support; Δln Z = +1.42).',
+      'Figure 11. Quantitative cosmological suite outputs (scripts/igrt-cosmology-suite.mjs): Left panel plots the 8,000-sample Metropolis–Hastings 5D MCMC posterior (R̂ − 1 = 0.0053 < 0.01) along the transient early-braiding branch (tuned f_EDE = 0.148, r_s compression = 0.9518), lifting H_0 to 70.74 ± 0.70 km/s/Mpc (fiducial benchmark 70.77 ± 0.72; 1.8σ vs. SH0ES, 3.8σ vs. Planck 2018, 2.6σ vs. DESI DR2) with coupled DESI DR2 parameters w_0^eff = −0.831, w_a^eff = −0.542. Right panel shows Eisenstein–Hu + 2% ULDM suppression ΔP/P = −3.96% at k = 10 h/Mpc, spherical collapse δ_c = 1.6862, halo breathing |h_b/h_+| = 1.9×10^{−13}, and spectral compression ΔAIC = −1.84 (ΛCDM retains Δ_i &lt; 2 substantial support; Δln Z = +1.42).',
     isSchematic: false,
-    svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="H11 cosmological MCMC H_0 resolution and ULDM transfer function chart">
+    svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="Cosmological MCMC H_0 posterior and ULDM transfer function chart">
   <defs>
     <linearGradient id="fig11Bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FCFBF7"/>
@@ -1373,10 +1196,10 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
   <!-- Planck dot -->
   <ellipse cx="145" cy="170" rx="22" ry="26" fill="#64748B" opacity="0.22" stroke="#475569" stroke-width="1.2"/>
   <text x="145" y="138" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">ΛCDM (3.8σ)</text>
-  <!-- IGRT-H11 contour -->
+  <!-- IGRT contour -->
   <ellipse cx="268" cy="196" rx="44" ry="38" fill="url(#fig11Mcmc)" stroke="#15803D" stroke-width="2"/>
   <circle cx="268" cy="196" r="4.5" fill="#15803D"/>
-  <text x="268" y="250" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.0" fill="#15803D">IGRT-H11: 70.77 ± 0.72 (1.8σ SH0ES)</text>
+  <text x="268" y="250" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.0" fill="#15803D">IGRT MCMC: 70.74 ± 0.70 (1.8σ SH0ES)</text>
   <text x="62" y="112" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">0.86</text>
   <text x="62" y="198" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">0.82</text>
   <text x="62" y="297" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">0.76</text>
@@ -1416,7 +1239,7 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
     afterSubsectionAnchor: 'sec-7-3',
     title: 'Zero-Parameter Qubit R_mod(T) Curve, BMV Witness Phase (1.055 rad), and Five-Channel Orthogonal Rival Rejection',
     caption:
-      'Figure 12. Degeneracy-breaking laboratory and astrophysical discrimination in H11: Left panel plots the exact zero-free-parameter superconducting qubit modular ratio R_mod(T) = [2 sinh(x/2)]/x (x = ℏω/k_B T, ω/(2π) = 5 GHz), yielding R_mod(200 mK) = 1.0611 and R_mod(50 mK) = 2.2771 as an α_mod-free falsifier, alongside the BMV entanglement witness phase Δφ_BMV = 1.055 rad (|G_eff/G − 1| = 2.73×10^{−15}). Right panel compares the joint 5-channel Mahalanobis exclusion significance (> 7.4σ) separating IGRT-2026-H11 from ΛCDM, quintessence, quadratic ULDM, Brans–Dicke, Diósi–Penrose, and kinematical Page–Wootters.',
+      'Figure 12. Degeneracy-breaking laboratory and astrophysical discrimination: Left panel plots the zero-free-parameter superconducting qubit modular ratio R_mod(T) = [2 sinh(x/2)]/x (x = ℏω/k_B T, ω/(2π) = 5 GHz), yielding R_mod(200 mK) = 1.0611 and R_mod(50 mK) = 2.2771 as an α_mod-free falsifier, alongside the BMV entanglement witness phase Δφ_BMV = 1.055 rad (|G_eff/G − 1| = 2.73×10^{−15}). Right panel compares the joint 5-channel Mahalanobis exclusion significance (> 7.4σ) separating the extended IGRT model from ΛCDM, quintessence, quadratic ULDM, Brans–Dicke, Diósi–Penrose, and kinematical Page–Wootters.',
     isSchematic: false,
     svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="Zero-parameter R_mod(T) curve and 5-channel rival rejection comparison chart">
   <defs>
@@ -1491,36 +1314,6 @@ export const PAPER_FIGURES: PaperFigureSpec[] = [
 </svg>`
   }
 ];
-
-export const HarmonizedPaperIllustration: React.FC<{ illustration: PaperIllustrationSpec }> = ({ illustration }) => {
-  return (
-    <figure
-      id={illustration.anchorId}
-      className="igrt-keep-together my-10 rounded-xl border border-[#D6CABE] dark:border-[#334155] bg-[#FAF8F3] dark:bg-[#0B1530] p-6 scroll-mt-32 shadow-sm"
-    >
-      <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#E2D9C8] dark:border-[#1E293B]">
-        <span className="font-cinzel text-[11px] uppercase tracking-[0.16em] text-[#8B4513] dark:text-[#FB923C]">
-          Archival Editorial Plate {illustration.roman}
-        </span>
-        <span className="font-['Playfair_Display'] text-[14.5px] text-[#0F172A] dark:text-[#F8FAFC] truncate">
-          <MathText text={illustration.title} />
-        </span>
-      </div>
-      <div className="w-full overflow-hidden rounded-lg border border-[#E2D9C8] dark:border-[#334155] bg-[#FAF8F3]">
-        <img
-          src={illustration.imagePath}
-          alt={illustration.title}
-          referrerPolicy="no-referrer"
-          className="w-full h-auto block object-cover"
-          loading="lazy"
-        />
-      </div>
-      <figcaption className="mt-9 pt-6 border-t border-[#E2D9C8] dark:border-[#1E293B] text-[14.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] italic">
-        <MathText text={illustration.caption} />
-      </figcaption>
-    </figure>
-  );
-};
 
 export const HarmonizedPaperFigure: React.FC<{ figure: PaperFigureSpec }> = ({ figure }) => {
   const formattedSvg = React.useMemo(() => formatSvgMathMarkup(figure.svgMarkup), [figure.svgMarkup]);

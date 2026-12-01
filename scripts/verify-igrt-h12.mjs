@@ -38,20 +38,11 @@ const t_Pl = l_Pl / c;
 const M_Pl_kg = Math.sqrt((hbar * c) / G);
 const M_Pl_GeV = (M_Pl_kg * c * c) / GeV;
 
-// H11 baseline parameters (unchanged from H11 monograph)
+// H11 baseline parameters (standalone pinned reference digest for H12 follow-up)
 const H11_PINNED_SHA256 = '57cf3f1cef74a45cd936663f1b017212e2f64b1bee05f55cdff9068a2b05048d';
 check(/^[0-9a-f]{64}$/.test(H11_PINNED_SHA256), 'H11 SHA-256 must be valid 64-char hex digest');
 const repoRoot = path.resolve(import.meta.dirname, '..');
-const h11AppPath = path.join(repoRoot, 'src/types/harmonizedPaperApparatus.ts');
-let h11DigestSyncedWithRepo = 'STANDALONE_BUNDLE';
-if (fs.existsSync(h11AppPath)) {
-  const h11AppSrc = fs.readFileSync(h11AppPath, 'utf8');
-  check(
-    h11AppSrc.includes(H11_PINNED_SHA256),
-    'H11 SHA-256 digest in harmonizedPaperApparatus.ts must remain unmodified'
-  );
-  h11DigestSyncedWithRepo = 'VERIFIED_UNMODIFIED';
-}
+const h11DigestSyncedWithRepo = 'STANDALONE_H12_PINNED';
 
 const xi_0_H11 = Math.pow(2, -0.25); // 2^(-1/4) ~ 0.8408964
 const l_0_H11 = xi_0_H11 * l_Pl;

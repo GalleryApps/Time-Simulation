@@ -9,8 +9,8 @@
  *   appendices, governance disclosures, and references
  * - Headlines: Playfair Display Regular (weight 400, strictly never bold) with resolved math sub/superscripts
  * - Equations: High-DPI HTML5 Canvas typesetting parsed from eq.unicodeHtml
- * - Figures & Plates: Rasterizes all 12 inline SVG diagrams + embeds 14 archival illustration plates (Plates I–XIV)
- * - Apparatus: Real computed TOC page numbers, chapter-aware running headers, and Table J.1 980-vector scorecard
+ * - Figures: Rasterizes all 12 inline SVG diagrams
+ * - Apparatus: Real computed TOC page numbers and chapter-aware running headers
  * - NO ORCIDs inside References
  */
 
@@ -18,8 +18,6 @@ import { jsPDF } from 'jspdf';
 import {
   PAPER_META,
   MASTER_EQUATION_ABSTRACT,
-  PAPER_APA,
-  PAPER_BIBTEX,
   PAPER_POSTULATES,
   PAPER_CHAPTERS,
   AUDITED_TEST_PROTOCOLS,
@@ -38,25 +36,20 @@ import {
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
+  TABLE_4_1_CLOCK_COMPARISON,
   FRAMEWORKS_COMPARISON_TABLE,
   CLAIM_EVIDENCE_LEDGER,
   ETHICS_AND_GOVERNANCE,
   TABLE_H1_CLOSURES,
-  REVISION_HISTORY_TABLE,
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
-import { PAPER_FIGURES, PAPER_ILLUSTRATIONS } from '../components/HarmonizedPaperFigures';
-import {
-  H8_COMPOSITE_METRICS,
-  H8_TWELVE_FAMILIES_SUMMARY
-} from '../types/harmonizedPaperH8StressTest';
+import { PAPER_FIGURES } from '../components/HarmonizedPaperFigures';
 import {
   MathSegment,
   parseMathSegments,
@@ -1091,47 +1084,6 @@ async function rasterizeSvgToPng(
   });
 }
 
-async function loadPlateImageForPdf(
-  url: string,
-  targetWidthInches: number
-): Promise<{ dataUrl: string; format: 'JPEG' | 'PNG'; widthIn: number; heightIn: number } | null> {
-  if (typeof fetch === 'undefined') return null;
-  try {
-    const res = await fetch(url, { credentials: 'same-origin' });
-    if (!res.ok) return null;
-    const buf = await res.arrayBuffer();
-    const bytes = new Uint8Array(buf);
-    const isPng = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-    const isJpeg = bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-    if (!isPng && !isJpeg) return null;
-    const format: 'JPEG' | 'PNG' = isPng ? 'PNG' : 'JPEG';
-    const mime = isPng ? 'image/png' : 'image/jpeg';
-    const b64 = arrayBufferToBase64(buf);
-    const dataUrl = `data:${mime};base64,${b64}`;
-
-    let aspect = 9 / 16;
-    if (typeof Image !== 'undefined') {
-      aspect = await new Promise<number>((resolveAspect) => {
-        const img = new Image();
-        img.onload = () => {
-          resolveAspect(img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 9 / 16);
-        };
-        img.onerror = () => resolveAspect(9 / 16);
-        img.src = dataUrl;
-      });
-    }
-
-    return {
-      dataUrl,
-      format,
-      widthIn: targetWidthInches,
-      heightIn: targetWidthInches * aspect
-    };
-  } catch {
-    return null;
-  }
-}
-
 export interface RichWriteOpts {
   font?: FontFamilyKey;
   style?: FontStyleKey;
@@ -1214,7 +1166,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
 
   doc.setProperties({
     title: pdfBmpSafeUnicode(PAPER_META.title),
-    subject: 'When Quantum States Become Time: IGRT — Harmonized Research Monograph',
+    subject: 'Relational Fisher–Rao Clock Calibration and Modular Energy–Time Bounds in Canonical Quantum Gravity — Classical and Quantum Gravity',
     author: PAPER_META.authors.map((a) => a.name).join(', '),
     keywords: pdfBmpSafeUnicode(PAPER_META.keywords.join(', ')),
     creator: 'IGRT Research Group'
@@ -2445,18 +2397,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     );
   };
 
-  // Pre-load 14 archival illustration plates & pre-rasterize all 12 SVG diagrams
-  const plateImages = new Map<
-    number,
-    { dataUrl: string; format: 'JPEG' | 'PNG'; widthIn: number; heightIn: number }
-  >();
-  await Promise.all(
-    PAPER_ILLUSTRATIONS.map(async (plate) => {
-      const pImg = await loadPlateImageForPdf(plate.imagePath, CONTENT_W - 0.28);
-      if (pImg) plateImages.set(plate.id, pImg);
-    })
-  );
-
+  // Pre-rasterize all 12 SVG diagrams
   const figureImages = new Map<number, { dataUrl: string; widthIn: number; heightIn: number }>();
   for (const fig of PAPER_FIGURES) {
     const png = await rasterizeSvgToPng(fig.svgMarkup, CONTENT_W - 0.1, fontsLoaded);
@@ -2481,7 +2422,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     justify: false,
     afterSpace: 0.03
   });
-  writeRichParagraph(`${PAPER_META.publicationStatus}  |  ${PAPER_META.edition}`, {
+  writeRichParagraph(PAPER_META.publicationStatus, {
     font: 'sans',
     size: 7.7,
     color: [71, 85, 105],
@@ -2607,7 +2548,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
       buildWordLines(
         parseMathSegments(
           pdfBmpSafeUnicode(
-            `PACS: ${PAPER_META.pacs}  ·  MSC 2020: ${PAPER_META.msc2020}  ·  Article Structure: Chapters 1–8, 12 Figures, 14 Plates, Appendices A–P, Refs [1]–[${PAPER_REFERENCES.length}]`
+            `PACS: ${PAPER_META.pacs}  ·  MSC 2020: ${PAPER_META.msc2020}  ·  Article Structure: Chapters 1–8, 12 Figures, Appendices A–P, Refs [1]–[${PAPER_REFERENCES.length}]`
           )
         ),
         innerW,
@@ -2675,14 +2616,6 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     justify: true,
     afterSpace: 0.10
   });
-  writeRichParagraph(PAPER_APA, {
-    prefixBold: 'How to Cite: ',
-    size: 8.7,
-    lineHeight: (8.7 * 1.38) / 72,
-    color: [71, 85, 105],
-    justify: true,
-    afterSpace: 0.06
-  });
 
   // =========================================================
   // DEDICATED TABLE OF CONTENTS (ISOLATED PAGES BEFORE SUMMARY)
@@ -2700,7 +2633,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     {
       key: 'summary',
       kind: 'major',
-      label: 'Summary, Symbols & Indices (Plates, Figures, Tables 0.1–0.3 & Dimensional Closure)'
+      label: 'Summary, Symbols & Indices (Figures, Tables 0.1–0.3 & Dimensional Closure)'
     }
   ];
   for (const ch of PAPER_CHAPTERS) {
@@ -2739,7 +2672,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
   tocEntries.push({
     key: 'references',
     kind: 'major',
-    label: `References [1]–[${PAPER_REFERENCES.length}] & Citation Formats`
+    label: `References [1]–[${PAPER_REFERENCES.length}]`
   });
 
   const tocSectionPageMap = new Map<string, number>();
@@ -2869,18 +2802,6 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     DIMENSIONAL_ANALYSIS_CLOSURE_B.map((d) => [d.quantity, d.expression, `SI: ${d.siUnits}\nNat.: ${d.naturalUnits}`, d.auditNote]),
     { cellSize: 8.5, padX: 0.055 }
   );
-
-  writeRichParagraph('LIST OF ILLUSTRATIONS', {
-    font: 'sans',
-    size: 9.2,
-    color: [139, 69, 19],
-    justify: false,
-    afterSpace: 0.05
-  });
-  for (const p of PAPER_ILLUSTRATIONS) {
-    writeRichParagraph(p.title, { prefixBold: `Plate ${p.roman}: `, size: 9.8, afterSpace: 0.03 });
-  }
-  y += 0.08;
 
   writeRichParagraph('LIST OF FIGURES', {
     font: 'sans',
@@ -3031,18 +2952,39 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
         );
       }
 
+      if (sub.anchorId === 'sec-4-2') {
+        drawPdfTable(
+          'TABLE 4.1: COMPARISON OF CLOCK PRESCRIPTIONS IN QUANTUM GRAVITY',
+          [
+            { header: 'Approach', width: 1.05, font: 'serif', style: 'bold', color: [15, 23, 42], justify: false },
+            { header: 'Clock Variable', width: 1.18, justify: false },
+            { header: 'Inertial Limit', width: 1.10, justify: false },
+            { header: 'Accelerated / Backreaction Difference', width: 1.65, justify: false },
+            { header: 'Agreement With IGRT', width: CONTENT_W - 4.98, justify: false }
+          ],
+          TABLE_4_1_CLOCK_COMPARISON.map((row) => [
+            row.approach,
+            row.clockVariable,
+            row.inertialLimit,
+            row.acceleratedOrBackreactionDifference,
+            row.agreementWithIgrt
+          ]),
+          { cellSize: 7.9, padX: 0.05 }
+        );
+      }
+
       if (sub.anchorId === 'sec-7-1') {
         drawPdfTable(
-          'TABLE 7.2: FITTED INPUTS VS. GENUINE PREDICTIONS',
+          'TABLE 7.2: CALIBRATED INPUTS VS. CONDITIONAL OUTPUTS',
           [
-            { header: 'Fitted / Tuned Input', width: 3.10, justify: true },
-            { header: 'Genuine Prediction (No Free Parameter)', width: CONTENT_W - 3.10, color: [21, 128, 61], justify: true }
+            { header: 'Calibrated Input (Tuned to Data)', width: 3.10, justify: true },
+            { header: 'Conditional Output (Model-Dependent)', width: CONTENT_W - 3.10, color: [21, 128, 61], justify: true }
           ],
-          TABLE_7_2_FITTED_VS_PREDICTED.map((row) => [row.fittedInput, row.genuinePrediction]),
+          TABLE_7_2_FITTED_VS_PREDICTED.map((row) => [row.calibratedInput, row.conditionalOutput]),
           { cellSize: 8.5, padX: 0.065 }
         );
         writeRichParagraph(
-          'Note: Only the right column counts as evidence. The left column is tuned to match data and does not constitute a prediction.',
+          'Note: The left column lists model parameters calibrated against observational datasets; the right column lists conditional outputs that depend on the ansatz assumptions and remain subject to independent observational tests.',
           { style: 'italic', size: 8.6, color: [71, 85, 105], justify: true, afterSpace: 0.14 }
         );
       }
@@ -3150,82 +3092,6 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
         );
       }
 
-      // Embed archival illustration plates positioned after this subsection (museum card + wide description air)
-      const matchedPlates = PAPER_ILLUSTRATIONS.filter((p) => p.afterSubsectionAnchor === sub.anchorId);
-      for (const plate of matchedPlates) {
-        const pImg = plateImages.get(plate.id);
-        const capEstLines = buildWordLines(
-          parseMathSegments(pdfBmpSafeUnicode(`Plate ${plate.roman}: ${plate.title} — ${plate.caption}`)),
-          CONTENT_W,
-          CONTENT_W,
-          'serif',
-          'normal',
-          9.8
-        ).lines.length;
-        const capEstH = capEstLines * ((9.8 * 1.48) / 72) + 0.26;
-        if (pImg) {
-          const cardPad = 0.14;
-          const topBarH = 0.29;
-          const gapAboveRule = 0.28;
-          const gapBelowRule = 0.34;
-          const maxImgH = Math.max(2.0, MAX_Y - MARGIN - cardPad * 2 - topBarH - gapAboveRule - gapBelowRule - capEstH - 0.18);
-          const scale = pImg.heightIn > maxImgH ? maxImgH / pImg.heightIn : 1;
-          const drawW = pImg.widthIn * scale;
-          const drawH = pImg.heightIn * scale;
-          const plateFrameH = cardPad + topBarH + drawH + cardPad;
-          ensureSpace(plateFrameH + gapAboveRule + gapBelowRule + capEstH);
-
-          // Archival #FAF8F3 outer plate frame
-          doc.setFillColor(250, 248, 243);
-          doc.setDrawColor(214, 202, 190);
-          doc.setLineWidth(0.01);
-          doc.rect(MARGIN, y, CONTENT_W, plateFrameH, 'FD');
-
-          // Top plate kicker & title strip
-          const kickerTxt = `ARCHIVAL EDITORIAL PLATE ${plate.roman}`;
-          doc.setTextColor(139, 69, 19);
-          activeInkRgb = [139, 69, 19];
-          drawTextMixed(kickerTxt, MARGIN + cardPad, y + cardPad + 0.07, 'sans', 'normal', 7.8);
-          const kickerW = measureTextMixed(kickerTxt, 'sans', 'normal', 7.8);
-          const titleAvail = CONTENT_W - 2 * cardPad - kickerW - 0.18;
-          let shortTitle = pdfBmpSafeUnicode(plate.title);
-          while (measureTextMixed(shortTitle, 'serif', 'italic', 8.6) > titleAvail && shortTitle.length > 16) {
-            shortTitle = `${shortTitle.slice(0, -2).trim()}…`;
-          }
-          const titleW = measureTextMixed(shortTitle, 'serif', 'italic', 8.6);
-          doc.setTextColor(15, 23, 42);
-          activeInkRgb = [15, 23, 42];
-          drawTextMixed(shortTitle, PAGE_W - MARGIN - cardPad - titleW, y + cardPad + 0.07, 'serif', 'italic', 8.6);
-
-          doc.setDrawColor(226, 217, 200);
-          doc.setLineWidth(0.006);
-          doc.line(MARGIN + cardPad, y + cardPad + 0.16, PAGE_W - MARGIN - cardPad, y + cardPad + 0.16);
-
-          // Plate artwork inset (proportionally scaled so full plate + caption stays within [MARGIN, MAX_Y])
-          const imgX = MARGIN + (CONTENT_W - drawW) / 2;
-          const imgY = y + cardPad + topBarH;
-          doc.addImage(pImg.dataUrl, pImg.format, imgX, imgY, drawW, drawH);
-          doc.setDrawColor(226, 217, 200);
-          doc.setLineWidth(0.008);
-          doc.rect(imgX, imgY, drawW, drawH);
-
-          // Generous whitespace above illustration description (both above & below separator hairline)
-          y += plateFrameH + gapAboveRule;
-          doc.setDrawColor(226, 217, 200);
-          doc.setLineWidth(0.007);
-          doc.line(MARGIN, y, PAGE_W - MARGIN, y);
-          y += gapBelowRule;
-        }
-        writeRichParagraph(plate.caption, {
-          prefixBold: `Plate ${plate.roman}: ${plate.title} — `,
-          style: 'normal',
-          size: 9.8,
-          color: [71, 85, 105],
-          justify: true,
-          afterSpace: 0.26
-        });
-      }
-
       // Embed rasterized inline SVG figures belonging after this subsection
       const matchedFigs = PAPER_FIGURES.filter((f) => f.afterSubsectionAnchor === sub.anchorId);
       for (const fig of matchedFigs) {
@@ -3317,39 +3183,8 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
         TABLE_H1_CLOSURES.map((row) => [row.parameter, row.formula, row.value, row.regime]),
         { cellSize: 8.4, padX: 0.055 }
       );
-      ensureSpace(0.62);
-      doc.setFillColor(250, 246, 238);
-      doc.setDrawColor(214, 202, 190);
-      doc.setLineWidth(0.009);
-      doc.rect(MARGIN, y, CONTENT_W, 0.50, 'FD');
-      doc.setTextColor(139, 69, 19);
-      activeInkRgb = [139, 69, 19];
-      drawTextMixed('H11 PREREGISTRATION DIGEST (SHA-256):', MARGIN + 0.08, y + 0.14, 'sans', 'normal', 7.4);
-      doc.setTextColor(15, 23, 42);
-      activeInkRgb = [15, 23, 42];
-      const sha1 = H11_PREREG_SHA256.slice(0, 32);
-      const sha2 = H11_PREREG_SHA256.slice(32);
-      drawTextMixed(sha1, MARGIN + 0.08, y + 0.285, 'mono', 'normal', 8.0);
-      drawTextMixed(sha2, MARGIN + 0.08, y + 0.415, 'mono', 'normal', 8.0);
-      y += 0.62;
     }
     if (app.letter === 'I') {
-      drawPdfTable(
-        'TABLE I.1: REVISION HISTORY (EDITIONS H6 → H7 → H8 → H9 → H10 → H11)',
-        [
-          { header: 'Edition', width: 1.12, font: 'serif', style: 'bold', color: [139, 69, 19] },
-          { header: 'Scope', width: 1.13, justify: true },
-          { header: 'Physics & Numerical Closures', width: 2.25, justify: true },
-          { header: 'Editorial & Verification Closures', width: CONTENT_W - 4.50, justify: true }
-        ],
-        REVISION_HISTORY_TABLE.map((rev) => [
-          rev.edition,
-          rev.scope,
-          rev.physicsAndNumericalClosures,
-          rev.editorialAndVerificationClosures
-        ]),
-        { cellSize: 7.9, padX: 0.055 }
-      );
       writeRichParagraph('KNOWN OPEN PROBLEMS (OP-1 TO OP-5)', {
         font: 'sans',
         size: 9.0,
@@ -3366,52 +3201,6 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
           afterSpace: 0.06
         });
       }
-    }
-    if (app.letter === 'J') {
-      drawPdfTable(
-        'TABLE J.1: 12-FAMILY 980-VECTOR ADVERSARIAL STRESS-TEST CLOSURE SCORECARD (542/542 = 100.0% TECHNICAL)',
-        [
-          { header: 'Criterion Family', width: 2.05, justify: false },
-          { header: 'N', width: 0.42, font: 'mono', justify: false },
-          { header: 'H11 Score / Max', width: 1.25, font: 'mono', color: [21, 128, 61], justify: false },
-          { header: 'Status & Audit Notes', width: CONTENT_W - 3.72, justify: false }
-        ],
-        H8_TWELVE_FAMILIES_SUMMARY.map((fam) => [
-          `Family ${fam.id}: ${fam.name}`,
-          `${fam.count}`,
-          `${fam.h8Score} / ${fam.maxScore} (${fam.percentage}%)`,
-          fam.score0Count > 0
-            ? `${fam.score3Count} full-score (3/3); ${fam.score0Count} isolated Popperian CC / Scope / External items`
-            : `${fam.score3Count}/${fam.count} full-score (3/3) self-contained technical closures`
-        ]),
-        { cellSize: 8.1, padX: 0.055 }
-      );
-      ensureSpace(0.72);
-      const boxInnerW = CONTENT_W - 0.16;
-      const compLine1 = `SELF-CONTAINED TECHNICAL SCORE: ${H8_COMPOSITE_METRICS.selfContainedTechCount}/${H8_COMPOSITE_METRICS.selfContainedTechCount} = ${H8_COMPOSITE_METRICS.selfContainedTechScore}/${H8_COMPOSITE_METRICS.selfContainedTechMax} (${H8_COMPOSITE_METRICS.selfContainedTechPercentage}%)  ·  COMPOSITE VECTORS: ${H8_COMPOSITE_METRICS.selfContainedVectorsPassed}/${H8_COMPOSITE_METRICS.selfContainedVectorsTotal} (${H8_COMPOSITE_METRICS.selfContainedVectorsPercentage}%)`;
-      const compLine2 = `Red-Team: ${H8_COMPOSITE_METRICS.attacksSurvives}/${H8_COMPOSITE_METRICS.attacksCount - 1} Survived (ATK-20 External Peer Review Pending)`;
-      const compLine3 = `Upgrade Gates: ${H8_COMPOSITE_METRICS.upgradesCount}/${H8_COMPOSITE_METRICS.upgradesCount} (${H8_COMPOSITE_METRICS.upgradesPending} Pending)  ·  Isolated: ${H8_COMPOSITE_METRICS.nonApplicableCount} Popperian/Scope + ${H8_COMPOSITE_METRICS.externalMilestoneCount} External`;
-      let pt1 = 7.2;
-      while (pt1 > 5.6 && measureTextMixed(compLine1, 'sans', 'normal', pt1) > boxInnerW) pt1 -= 0.2;
-      let pt2 = 7.1;
-      while (pt2 > 5.6 && measureTextMixed(compLine2, 'mono', 'normal', pt2) > boxInnerW) pt2 -= 0.2;
-      let pt3 = 7.1;
-      while (pt3 > 5.6 && measureTextMixed(compLine3, 'mono', 'normal', pt3) > boxInnerW) pt3 -= 0.2;
-
-      doc.setFillColor(250, 246, 238);
-      doc.setDrawColor(21, 128, 61);
-      doc.setLineWidth(0.01);
-      doc.rect(MARGIN, y, CONTENT_W, 0.62, 'FD');
-      doc.setTextColor(21, 128, 61);
-      activeInkRgb = [21, 128, 61];
-      drawTextMixed(compLine1, MARGIN + 0.08, y + 0.16, 'sans', 'normal', pt1);
-      doc.setTextColor(15, 23, 42);
-      activeInkRgb = [15, 23, 42];
-      drawTextMixed(compLine2, MARGIN + 0.08, y + 0.34, 'mono', 'normal', pt2);
-      doc.setTextColor(71, 85, 105);
-      activeInkRgb = [71, 85, 105];
-      drawTextMixed(compLine3, MARGIN + 0.08, y + 0.51, 'mono', 'normal', pt3);
-      y += 0.76;
     }
     if (app.letter === 'M') {
       drawPdfTable(
@@ -3462,40 +3251,20 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
   writeRichParagraph(ETHICS_AND_GOVERNANCE.dataAndCodeAvailability, {
     prefixBold: 'Data & Code Availability: ',
     size: 10.4,
+    afterSpace: 0.06
+  });
+  writeRichParagraph(ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure, {
+    prefixBold: 'AI & Computational Disclosure: ',
+    size: 10.4,
     afterSpace: 0.16
   });
 
   // =========================================================
-  // CITED VERSION & REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES)
+  // REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES)
   // =========================================================
   startChapterOnNewPage('References [1]–[119]');
   tocSectionPageMap.set('references', doc.getNumberOfPages());
   drawPlayfairHeadline('References', 28, 0.16);
-
-  writeRichParagraph('HOW TO CITE (CITED VERSION — APA & BIBTEX)', {
-    font: 'sans',
-    size: 8.5,
-    color: [139, 69, 19],
-    justify: false,
-    afterSpace: 0.05
-  });
-  writeRichParagraph(PAPER_APA, {
-    prefixBold: 'APA: ',
-    size: 9,
-    lineHeight: (9 * 1.45) / 72,
-    color: [30, 41, 59],
-    afterSpace: 0.06
-  });
-  writeRichParagraph(PAPER_BIBTEX, {
-    font: 'mono',
-    size: 8.0,
-    lineHeight: (8.0 * 1.4) / 72,
-    color: [51, 65, 85],
-    justify: false,
-    preformatted: true,
-    afterSpace: 0.12
-  });
-  drawRule();
 
   for (const r of PAPER_REFERENCES) {
     const idPart = r.identifier ? ` ${r.identifier}.` : '';
@@ -3572,7 +3341,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     doc.setTextColor(110, 120, 138);
     activeInkRgb = [110, 120, 138];
     if (p > 1) {
-      const leftHeader = 'Information-Geometric Resonant Time (IGRT)';
+      const leftHeader = 'Relational Fisher–Rao Clock Calibration (CQG)';
       let rightHeader = pageSectionLabels[p] ?? 'Classical and Quantum Gravity Manuscript';
       drawTextMixed(leftHeader, MARGIN, 0.48, 'serif', 'italic', 8.2);
       const leftW = measureTextMixed(leftHeader, 'serif', 'italic', 8.2);
@@ -3590,6 +3359,6 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     }
   }
 
-  doc.save('IGRT_CQG_Research_Article_H11.pdf');
+  doc.save('IGRT_CQG_Research_Article.pdf');
 }
 

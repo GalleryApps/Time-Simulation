@@ -1,0 +1,219 @@
+• M1 — a) Replace "resolves the Problem of Time" with "proposes a clock-calibration prescription" in the title, abstract and §8.3. b) State which facet (frozen formalism, multiple-choice, global time) is actually addressed.
+• M2 — a) Add a comparison table against Page–Wootters and Höhn–Smith–Lock showing where IGRT agrees and differs. b) Show the App. N toy model reproduces Page–Wootters conditional states.
+• M3 — a) Derive Eq. (5.1) from Eq. (1.1) line by line and state the Born–Oppenheimer validity regime. b) Quantify the first correction beyond leading BO order.
+• M4 — a) Specify the physical inner product and show the S¹ clock Hamiltonian is self-adjoint there. b) Justify the k > 0 branch projection without breaking unitarity (Pauli-theorem issue).
+• M5 — a) Move the open multi-clock operator-ordering issue (OP-2) into the main limitations section. b) Give the explicit 3+1 BFV–BRST algebra, not only a numerical Jacobiator < 10⁻¹⁵.
+• M6 — a) Prove τ is a Dirac observable (gauge invariant), not coordinate dependent. b) Treat clock back-reaction on the constraints explicitly.
+• M7 — a) State the lapse contour and Lorentzian/Euclidean status used in the Picard–Lefschetz section. b) Define what the "2.412" convergence figure measures.
+• M8 — a) Test beyond flat FLRW, for example Bianchi I with explicit clock readings. b) Give error bounds for recovering Schrödinger evolution in the semiclassical limit.
+• M9 — a) Strip "unification" language from the problem-of-time chapter and keep to precise propositions. b) Add an assumptions box listing every hypothesis used in Ch. 5.
+• M10 — a) Engage Kuchař, Isham and Anderson on the clock-ambiguity problem and show IGRT avoids it. b) Work an M = 2 QRF example proving independence of the clock partition.
+Panel 02 — Differential geometry and bundles (7/20)
+• M1 — a) Specify the topology of PU(H) (norm or strong) and the smooth structure used for the bundle. b) State the classifying data (Dixmier–Douady class) behind "δ(P)=0".
+• M2 — a) Explain why a trivial bundle with non-flat connection A_μ is geometrically meaningful rather than bookkeeping. b) Compute one holonomy explicitly with its physical reading.
+• M3 — a) Prove the Diff⁺(M) lift is well defined on the associated bundle E_stat. b) Give the cocycle condition for local trivializations.
+• M4 — a) Show gauge covariance of H_Fisher under PU(H) transformations in one worked example. b) Check that the Berry connection is a pu(H)-valued connection in the stated sense.
+• M5 — a) Demonstrate the Jacobi–Finsler interval (item 6) is well defined and non-degenerate across the null surface. b) Give signature analysis of the extended metric.
+• M6 — a) Clarify the relation between the bundle fiber metric and the base Lorentzian metric (which connection couples them). b) Show the field strength term L_fiber does not change the Horndeski sector's ghost-freedom.
+• M7 — a) Provide a finite-dimensional truncation (U(n)) with convergence as n grows. b) Quantify the truncation error on the S¹ clock spectrum.
+• M8 — a) State regularity assumptions for sections along worldlines of finite proper length. b) Handle worldlines that leave globally hyperbolic domains explicitly.
+• M9 — a) Remove "scalar-proliferation candor" style headings in favour of neutral technical titles. b) Define each geometric object once with its domain and codomain.
+• M10 — a) Add a diagram of the base, bundle and worldline lifts with every map labelled. b) Cite a standard reference for infinite-dimensional principal bundles and use its conventions.
+Panel 03 — Quantum information geometry (8/20)
+• M1 — a) Make clear the SLD metric is one monotone among Petz's family and justify that choice physically. b) Explain what changes if BKM replaces SLD for the clock.
+• M2 — a) Keep the rank-preserving restriction in the abstract, not only in Ch. 2. b) Say plainly that evaporation and decoherence lie outside the present prescription.
+• M3 — a) Show the ε-depolarization regularization error O(ε) in a full worked clock example, not only quoted. b) Give the limit ε→0 with the constant-rank restriction.
+• M4 — a) Prove the Uhlmann–Frobenius O(N⁻²) convergence for a general state family, not only the qubit. b) Report the constant and the regime where it fails.
+• M5 — a) Explain the factor in ‖R_AG − R_ES‖_F = ½ ds_QFI against a standard Bures-distance identity. b) State the normalization convention (4 g_Bures) in every formula.
+• M6 — a) Relate the Mandelstam–Tamm saturation claim to the known unitary-orbit speed bound with assumptions. b) Show what happens for mixed-state clocks where MT is not saturated.
+• M7 — a) Define "distinguishability arc length" operationally via an accessible measurement. b) Give the Cramér–Rao estimator that reads proper time off a clock.
+• M8 — a) Address the S2 circularity by showing a non-tautological prediction from the Fisher metric. b) Use a thermal-qubit example with σ₁ ≠ 1.
+• M9 — a) Cite the quantum-metrology literature on clock-time estimation bounds. b) Compare IGRT's τ with the Cramér–Rao-limited time estimate.
+• M10 — a) Check the claim that Amari dual-flatness holds only on commuting submanifolds against a standard counterexample. b) State which results use dual connections and which do not.
+Panel 04 — Algebraic QFT and modular theory (6/20)
+• M1 — a) Reproduce the CHM modular-integral coefficient 8π²r⁴/(15ħc) in full in Appendix C. b) State the field content and state for which it holds.
+• M2 — a) Replace the matching-based choice of ℓ_Pl with a derivation, or label it a postulate. b) Show ℓ_CG genuinely cancels rather than being absorbed into a free constant.
+• M3 — a) State what "Araki density" means for a Type III₁ algebra without a trace. b) Explain how the nonlocal S_Araki/Vol₃ becomes a local scalar field ψ(x).
+• M4 — a) Prove the Hubbard–Stratonovich step is legitimate when S_Araki is not quadratic in fields. b) State the truncation controlling the O(∂⁴) terms.
+• M5 — a) Justify the split inclusion N ⊂ A(O_ext) with a concrete net, not only nuclearity assumptions. b) Report the nuclearity constant instead of the "illustrative" 2×10⁻¹¹⁰.
+• M6 — a) Show the Buchholz–Wichmann bound < 10⁻³⁰ survives in curved backgrounds. b) State its dependence on cavity size and temperature.
+• M7 — a) Link the Type II∞ crossed-product construction to the clock rather than leaving it as an upgrade path. b) Define the observer-dependent trace used.
+• M8 — a) Prove Bisognano–Wichmann is invoked only within its wedge domain of validity. b) Clarify how T_U enters E_mod for a non-wedge worldline.
+• M9 — a) Show the Jacobson matching uses the entanglement first law with the same state as the Araki reference. b) Check the Neff = 1 benchmark against the Standard Model multiplicity claim.
+• M10 — a) Cite recent results on modular Hamiltonians and null-boundary entanglement for the diamond case. b) Show the vacuum subtraction ψ_vac = 0 survives curvature corrections.
+Panel 05 — Horndeski and scalar-tensor gravity (9/20)
+• M1 — a) Present the cubic Galileon with G₄,X = 0 as standard and cite the original stability analyses. b) Reproduce the four KYY inequalities explicitly for the background used.
+• M2 — a) Remove "all-orders" from the Bianchi consistency wording unless proven beyond the classical level. b) Show quantum-loop non-renormalization claims with a reference or calculation.
+• M3 — a) Give the radial Vainshtein ODE and its numerical solution in an appendix with convergence. b) Justify the sign choice that keeps solutions real inside the Vainshtein radius.
+• M4 — a) State plainly that luminal cubic Galileon screening depends on the coupling γ = 0.83 and report the range. b) Show the PPN γ-1 value scales as claimed with γ and β.
+• M5 — a) Reproduce Z_ψ = 7.05×10¹⁴ from stated inputs in a short derivation. b) State how Z_ψ lifts the cutoff to Λ_local = 4.67 μeV and where EFT breakdown begins.
+• M6 — a) Test the early-braiding branch against known Horndeski stability bounds at f_EDE = 0.148. b) Show positivity bounds hold in the screened region, not only quoted.
+• M7 — a) Report the TOV result with the full equation of state table and compare against GR with the same EOS. b) State the dependence of M_max = 2.35 M⊙ on EOS choice.
+• M8 — a) Cross-check the |γ_PPN − 1| = 1.77×10⁻¹¹ value with an independent solver. b) Present uncertainty from H0 and γ propagated.
+• M9 — a) Clarify the conformal coupling and Jordan-frame statements with a single frame convention. b) Show the Einstein-frame action for the ψ sector explicitly.
+• M10 — a) Describe the GW170817 speed-of-gravity constraint as the reason G₄,X = 0, not a derived feature. b) Check that the Type Ia choice does not break the bounce sector's stability.
+Panel 06 — Observational cosmology (6/20)
+• M1 — a) Run the early-braiding model through CLASS/hi_class against Planck PR4, ACT DR6 and SPT-3G before any H0 claim goes in the abstract. b) Report the full-likelihood Δχ² per dataset.
+• M2 — a) Compare f_EDE = 0.148 with published EDE bounds and explain the difference. b) Show the damping-tail (ℓ > 1500) fit explicitly.
+• M3 — a) Reconcile H0 = 70.74 ± 0.70 (§7.1 text) with 70.77 ± 0.72 (abstract, Thm 7.1). b) Generate every quoted cosmology number from one results file.
+• M4 — a) Reconcile (w0, wa) = (−0.908, −0.177) with the "coupled" (−0.831, −0.542) and say which enters the DESI comparison. b) Explain how a thawing PNGB with w ≥ −1 yields wa = −0.542.
+• M5 — a) Replace the compressed N_data = 64 summary with unbinned BAO, SN and CMB likelihoods. b) Include Pantheon+, Union3 and DES-Y5 separately, as the paper lists.
+• M6 — a) Report S8 = 0.819 against current weak-lensing results and state whether the model worsens the S8 tension. b) Add a growth-index and fS8 comparison.
+• M7 — a) Use the DESI DR2 value consistently, with its source and the dataset combination it comes from. b) Recompute the 2.6σ DESI tension using the correlated likelihood, not a quadrature of two numbers.
+• M8 — a) Recompute tension significances with non-Gaussian posteriors where appropriate. b) State the SH0ES calibration choice (Cepheid vs TRGB) behind the 73.04 value.
+• M9 — a) Show BBN, ΔN_eff and recombination-history constraints on the early-braiding sector. b) Include a reionization τ derivation consistent with Planck.
+• M10 — a) Move the "solved the Hubble tension" wording out of the title materials and abstract. b) Present H0 as one test of the model, with the alternative models it competes against.
+Panel 07 — Bayesian statistics (5/20)
+• M1 — a) Count the 1.84 TeV, 2.44 meV and 2.65×10⁻²³ eV choices as fitted or tuned parameters in the information criterion. b) Recompute ΔAIC and ΔlnZ with the honest parameter count.
+• M2 — a) Justify k_eff = 2 with a defined effective-dimension estimator, not a count by assertion. b) Compare with the Bayesian model dimensionality from the posterior.
+• M3 — a) Report priors, their widths and the prior-volume (Occam) factor for each parameter. b) Show ΔlnZ across a family of reasonable priors, not a single doubling.
+• M4 — a) Report the nested-sampling run with chains, live points and convergence diagnostics from a public sampler. b) Resolve the gap between the Savage–Dickey (+1.42) and nested (+1.38 ± 0.14) estimates.
+• M5 — a) Drop "genuine prediction" for H0 in Table 7.2 (S5). b) Define a pre-specified predicted quantity that was not used in any fit.
+• M6 — a) Explain how a Metropolis–Hastings run of 8,000 steps in 5D can claim R−1 = 0.0053. b) Provide chain files and autocorrelation lengths.
+• M7 — a) Replace the posterior-predictive p = 0.34 with a posterior-predictive check on held-out data. b) Report effective degrees of freedom of the compressed fit.
+• M8 — a) State the Jeffreys-scale reading and the Burnham–Anderson reading in one consistent sentence. b) Never headline an AIC difference the text calls inconclusive.
+• M9 — a) Add a look-elsewhere correction for six protocols and many tuned numbers. b) State the multiple-comparison treatment for the >7.4σ separation claim.
+• M10 — a) Explain how "7.4σ orthogonal posterior-predictive separation" is computed and from what noise model. b) Provide the underlying distributions for independent re-computation.
+Panel 08 — Black holes, regular cores and echoes (7/20)
+• M1 — a) State plainly that the Hayward core is an assumed regular metric and that ξ₀ = 2⁻¹/⁴ is a derivation within that assumption. b) Show the derivation steps for K_Hayward(0) = 24/ℓ₀⁴ = K_max.
+• M2 — a) Provide the Regge–Wheeler potential used for the WKB reflectivity and justify it for a Hayward interior. b) Compare with a numerical time-domain evolution.
+• M3 — a) Give the WKB integral, turning points and the exponent e⁻³·³⁸⁶ explicitly. b) State the validity condition for the WKB approximation at this barrier.
+• M4 — a) Explain why K_echo = 0.184 is a prediction rather than a property of the chosen potential. b) Show the sensitivity of K_echo to ℓ₀, spin and mass.
+• M5 — a) Quantify the 30+30 M⊙ echo delay Δt = 103.9 ms against the absence of echoes in current LVK data. b) Provide the injection-recovery test the paper leaves "queued".
+• M6 — a) Check the mass-inflation saturation ρ_infl/ρ_Pl = 0.4094 < 0.41 against the sensitivity of the bound to the form of the inflow. b) Show the Israel–Darmois junction calculation.
+• M7 — a) Provide the Kerr–Hayward stability analysis (κ⁻ ℓ₀ ≤ 0.6639) with the axisymmetric perturbation equations. b) State what is not covered for rotating cores.
+• M8 — a) Explain the QES island extremization with the full generalized-entropy function. b) Address the Giddings objection with a concrete resolution, not a pointer.
+• M9 — a) Reconcile the extremal-remnant picture and S_rem = 3π/√2 ≈ 6.66 nats with known remnant-information puzzles. b) Show the local QFC check beyond the spherical case.
+• M10 — a) Separate the black-hole results into their own paper (Paper C) with full derivations. b) Remove them from the CQG core manuscript.
+Panel 09 — Bounce and primordial cosmology (7/20)
+• M1 — a) Present the limiting-curvature bounce as a model and cite the LQC and mimetic-gravity versions it resembles. b) Show how ρ_max = 0.4094 ρ_Pl is fixed from γ_BI = 0.2375.
+• M2 — a) Prove stability of the pre-bounce ekpyrotic phase against anisotropy beyond the BKL shear 4.0×10⁻¹⁵ estimate. b) State the initial conditions needed.
+• M3 — a) Provide the Mukhanov–Sasaki transfer through the bounce with explicit matching conditions. b) Justify the matter-bounce k-space scaling used for n_s.
+• M4 — a) Explain c_w = 0.0030 and c_s = 0.08 as tuned inputs, since they fix n_s, r and f_NL. b) Mark those results as fitted, not predicted (Table 7.2).
+• M5 — a) Compare r = 0.0123 and n_T = −0.036 with current BICEP/Keck, Planck and ACT limits. b) Check consistency of the shared red tilt with the single-field consistency relation.
+• M6 — a) Resolve the matter-bounce tensor-to-scalar ratio problem with an explicit mechanism. b) Report the running α_s and its observational window.
+• M7 — a) Justify f_NL^eq = −35/8 for this exact setup and cite the origin of the number. b) State why DBI is excluded at >6σ.
+• M8 — a) Show the Landau–Zener suppression exp(−1020) claim derivation. b) Explain the physical meaning of such an extreme number.
+• M9 — a) Link the bounce sector to the PU(H) bundle or state plainly that it is an independent add-on. b) Make clear which results need the clock construction at all.
+• M10 — a) Move the bounce and primordial results to Paper B and keep only a short remark in Paper A. b) Cite it as a companion submission.
+Panel 10 — QG phenomenology and falsifiability (7/20)
+• M1 — a) For each protocol state what outcome would falsify the clock-time claim (Eq. 4.1) itself, separate from the scalar sectors. b) Remove protocols that cannot test that claim.
+• M2 — a) Prioritize one decisive experiment for Paper A and relegate the rest. b) Give its required sensitivity compared with state-of-the-art hardware.
+• M3 — a) Replace the claim that predictions are "deterministic, machine-readable" with a table of observables, values and uncertainties. b) Cite how each uncertainty arises.
+• M4 — a) Distinguish "model-independent" from "IGRT-specific" signals in the protocol table. b) Show competing models predicting the same P1–P6 outcomes.
+• M5 — a) Check the SNR figures (4.7–25.1) with an independent Fisher calculation. b) Provide the noise models and assumed integration times.
+• M6 — a) Give realistic timelines (2026–2041) with a funding and facility status for each protocol. b) Tag protocols as feasible now, near-term or speculative.
+• M7 — a) Replace "preregistration" by an actual registry deposit (OSF) with a time stamp, or drop the term. b) State the analysis plan locked at deposit.
+• M8 — a) Add a null-result section: which results exclude IGRT, and which merely constrain parameters. b) Say how many parameters can absorb a null result.
+• M9 — a) Show the 2:1 clock–PTA harmonic correlation survives realistic red noise. b) Provide the joint noise budget in a reproducible notebook.
+• M10 — a) Avoid combining independent protocols into a single headline significance. b) Present each protocol's separation and its model dependence.
+Panel 11 — Clock metrology and pulsar timing (8/20)
+• M1 — a) Specify the clock species, transition and stability (Allan deviation) assumed in P1. b) Show the predicted dual-clock differential against current optical-lattice-clock noise floors.
+• M2 — a) Derive the 6.4 nHz monopole signal and its 2:1 harmonic from the field equations with explicit coupling. b) State the amplitude as a function of f_DM.
+• M3 — a) Provide the PTA red-noise budget with intrinsic pulsar noise, dispersion and solar-system ephemeris errors (DE440). b) Compare with NANOGrav and EPTA/IPTA current sensitivity.
+• M4 — a) Explain how a monopole signal is separated from clock-error and ephemeris monopoles in PTAs. b) Give the discrimination test with simulated data.
+• M5 — a) Report TT(BIPM) versus TAI differences and how the dual-clock design cancels them. b) State the cadence and duration needed.
+• M6 — a) Show the ULDM mass 2.65×10⁻²³ eV and f_DM ≤ 0.02 against current Lyman-α and halo constraints. b) Reconcile with the DM budget Ω_rem h² + Ω_osc h² = 0.1194.
+• M7 — a) Define the Fisher-matrix SNR calculation for P1 with all nuisance parameters. b) Release the calculation as a notebook.
+• M8 — a) Describe local-position-invariance constraints on the ULDM-clock coupling and compare with the Vainshtein suppression claim. b) Show the annual-modulation argument numerically.
+• M9 — a) State plainly what P1 tests: the scalar coupling, the clock calibration, or both. b) Separate the two in the protocol design.
+• M10 — a) Provide the systematic error table (temperature, blackbody radiation, link noise). b) Mark the entries that are estimated rather than measured.
+Panel 12 — Optomechanics and collapse models (8/20)
+• M1 — a) Show the derivation of Γ_Araki = (4/3)Γ_DP and justify the 4/3 factor from the theory, not by choice. b) Say whether η_Araki = 4/3 is a free parameter.
+• M2 — a) Cite Diosi–Penrose rate experimental bounds and place the 1.18 s⁻¹ prediction against them. b) State what existing experiments already exclude.
+• M3 — a) Provide the exact overlapping-sphere integral and numerical check for R₀ = 1.028 μm, Δx = 180 nm. b) Give uncertainty on silica density and radius.
+• M4 — a) Show the thermal and gas decoherence budget at the stated 4 K and 10⁻¹³ mbar. b) Explain how Γ = 1.18 s⁻¹ is distinguished from 0.05 s⁻¹ background.
+• M5 — a) Describe the interferometer scheme and delocalization Δx = 180 nm achievability. b) Provide the required coherence time.
+• M6 — a) Explain how a modulus-field decoherence differs observably from standard collapse models (CSL, DP). b) Give a discriminating observable.
+• M7 — a) Report the BMV entanglement-witness phase of 1.055 rad with the setup parameters. b) Explain the relation to the IGRT sectors.
+• M8 — a) Add the effect of gravitational self-interaction and Casimir–Polder forces on the spheres. b) Quantify patch-potential noise.
+• M9 — a) State the integration time giving SNR 23.5 and the assumptions. b) Show scaling with sphere mass and temperature.
+• M10 — a) Move P2 to Paper D with its full noise budget. b) Keep only a short outlook in Paper A.
+Panel 13 — Particle phenomenology and EFT (5/20)
+• M1 — a) Derive the 1.84 TeV Higgs-portal mass from the stated ansatz rather than asserting it. b) State the portal coupling λ_mix and the decay channels.
+• M2 — a) Recast the HL-LHC reach with real projections (ATLAS/CMS HL-LHC yellow report) and cross sections. b) State the integrated luminosity needed for 5σ.
+• M3 — a) Check the Higgs-coupling shift δσ_Zh against current global fits. b) Provide the Warsaw-basis matching explicitly.
+• M4 — a) Show the 5×5 S-wave unitarity check with the coupled-channel matrix. b) State the unitarity bound on the portal coupling.
+• M5 — a) Explain reheating T_reh = 3.40×10¹⁰ GeV and η_B = 6.13×10⁻¹⁰ with the CP-violating phases as inputs or outputs. b) Check against the observed baryon asymmetry as a fitted or predicted value.
+• M6 — a) Provide the stability analysis of the Higgs potential with the portal. b) Justify the Kaloper–Padilla sequestering protection claim with the technical conditions.
+• M7 — a) Show the radiative stability of the ℤ₂ protection with a one-loop estimate of ε_{ψ,Ch} = 4.42×10⁻¹⁶. b) State the sensitivity to UV completions.
+• M8 — a) Check the 4.2 cm EFT cutoff against sub-mm gravity tests and the Eot–Wash results. b) Show consistency of Λ_local with the Chameleon range.
+• M9 — a) Cite constraints on heavy scalars at 1.8 TeV from current LHC resonance searches. b) State the region left allowed.
+• M10 — a) Separate particle phenomenology from the gravity paper and treat it as an outlook. b) Remove the Standard Model unification claim from the abstract.
+Panel 14 — Noncommutative geometry and spectral triples (5/20)
+• M1 — a) State whether A_F^H11 satisfies the first-order condition, with the explicit commutator, rather than "explicitly tracking" it. b) List the conditions it fails.
+• M2 — a) Give the finite Dirac operator D_F matrix in the main text or one appendix with entries and units. b) State which entries are free.
+• M3 — a) Show the Seeley–DeWitt a₀, a₂, a₄ calibration producing the 12 "locked" ratios. b) State the assumptions on the cutoff function.
+• M4 — a) Explain the Krein-space (Lorentzian) spectral triple used and cite the convergence result. b) State what is proved for the smeared poset Dirac limit.
+• M5 — a) Address fermion doubling and the 170 GeV Higgs-threshold issue, which the paper concedes. b) Show whether these invalidate the five-scalar compression.
+• M6 — a) Explain how k_eff = 2 follows from trace invariants rather than selection. b) Show the independence count of moduli.
+• M7 — a) Relate the ansatz to Connes–Chamseddine's Standard Model triple and say what is new. b) Report predictions the original triple does not make.
+• M8 — a) Prove the functorial link to Connes–Rovelli thermal time or state it as a conjecture. b) Show it for a worked example.
+• M9 — a) Make the NCG section self-contained or cut it and cite a separate preprint. b) Do not use the ansatz to claim "unification of gravity and the Standard Model".
+• M10 — a) Give the explicit ℤ₂ grading and real structure J used. b) Check KO-dimension consistency.
+Panel 15 — Nonequilibrium thermodynamics (9/20)
+• M1 — a) Keep the Carlen–Maas equality statement with its KMS hypotheses prominent. b) Provide the explicit Lindbladian example confirming the entropy-production identity.
+• M2 — a) Show how the relaxation time τ_rel = Γ_KMS⁻¹ is defined for multi-mode systems. b) Provide its units check inside the identity.
+• M3 — a) Justify the identification of the thermodynamic arrow with BKM dissipation for macroscopic systems, with a worked example. b) State where the identification fails.
+• M4 — a) Resolve the McTaggart claim with a precise statement, or move it to discussion. b) Link the A-series/B-series language to a formal result.
+• M5 — a) Prove the log-Sobolev decay rate α_LSI applies to the model's semigroup. b) Show a numerical check.
+• M6 — a) Explain the connection between BKM-metric dissipation and the SLD-metric clock (two different monotone metrics). b) Show they are compatible.
+• M7 — a) Clarify the generalized second law statement and its QFC/QNEC conditions. b) Show where the Hayward interior GSL check succeeds.
+• M8 — a) Add the quantum Carnot and Lloyd bounds with their sources and hypotheses. b) Show they hold for the modular clock.
+• M9 — a) Give the Spohn inequality statement for non-detailed-balance maps with a counterexample to equality. b) Provide a reference page.
+• M10 — a) Make this chapter the second pillar of Paper A with full derivations. b) Cut its connection to cosmology and bounce.
+Panel 16 — Numerics and reproducibility (5/20)
+• M1 — a) Remove the claim that a 5.55×10⁻¹⁷ residual "proves" Theorem 4.1; roundoff on a computed zero verifies nothing about the algebra (S1). b) Replace it with a symbolic derivation checked by a CAS.
+• M2 — a) Deposit scripts/verify-igrt-monograph.mjs and scripts/igrt-cosmology-suite.mjs on Zenodo with a DOI and pinned versions. b) Add a container or lockfile so results rebuild bit-for-bit.
+• M3 — a) Port the cosmology suite to a standard stack (CLASS, Cobaya, or similar) and compare outputs. b) Report any difference between the home-made and standard results.
+• M4 — a) Have an author-independent group re-run each headline number. b) List which numbers were independently reproduced.
+• M5 — a) Provide convergence tests (step size, resolution) for the ODE solvers (RK2 Klein–Gordon, RK4 growth). b) Show results are insensitive to the solver order.
+• M6 — a) Provide the Regge–CDT run configuration and statistics behind d_GH = [0.142, 0.045, 0.0142]. b) Explain how an O(N⁻¹/⁴) rate is extracted from three points.
+• M7 — a) Replace the 980-vector "542/542 = 100%" self-scorecard with named tests and failure cases. b) Show at least one test designed to fail.
+• M8 — a) State the random seeds and sample sizes for every Monte Carlo quantity. b) Give confidence intervals instead of bare values.
+• M9 — a) Give the FRG fixed-point (g* = 1.3105, λ* = 0.1440) with the truncation and regulator and show stability against both. b) Present the ±15–20% band as the main result.
+• M10 — a) Cut the "machine-readable JSON bundle" claim unless the JSON schema and files are public. b) Add a README mapping each table to the script that creates it.
+Panel 17 — Units and dimensional analysis (11/20)
+• M1 — a) Keep Tables 0.2a/b and add a column giving the equation number each row is used in. b) Add dimensional checks for Eq. (0.1) in the main text.
+• M2 — a) Fix the notation for exponents lost in extraction or typesetting (for example the Landau–Zener exponent and some 10⁻⁴⁸ forms) so each can be read unambiguously. b) Run a pass checking every power of ten.
+• M3 — a) State SI and natural-unit conversions consistently, including the ħ = c = 1 convention when mixing GeV⁻¹ and m. b) Use one convention per section.
+• M4 — a) Resolve the two Planck-mass conventions (M_Pl vs reduced) with distinct symbols throughout. b) Check each formula for the right one.
+• M5 — a) Give the unit of ψ and ψ² once, with the derivation chain from κ_ψ. b) Verify the J/m dimension with the field normalization in the action.
+• M6 — a) Double-check item 10 (entropy production in s⁻¹) against the identity with τ_rel. b) State what "natural units: GeV" means for dS/dτ.
+• M7 — a) Provide CODATA 2022 values with uncertainties propagated (G at 22 ppm to ℓ_Pl). b) Check that 11 ppm claims for ℓ_Pl and κ_ψ follow.
+• M8 — a) Make the Table 0.2 notes shorter and consistent. b) Remove claims like "verified in script" from the table and say how it is verified.
+• M9 — a) Check numerical values such as τ₀ = 5.39125×10⁻⁴⁴ s and ρ_Pl against CODATA. b) Show ρ_max = 0.4094 ρ_Pl numerically.
+• M10 — a) Provide a one-page units glossary at the front of Paper A. b) Remove units that are never used.
+Panel 18 — Scientific writing and structure (5/20)
+• M1 — a) Cut the manuscript to CQG-typical length (35–45 pages for Paper A). b) Move derivations to a supplementary file where needed.
+• M2 — a) Replace marketing language ("complete", "closed", "solved", "unifying", "rigorous") with measured statements. b) Remove superlatives from headings.
+• M3 — a) Delete revision history H6→H11, plates, "archival editorial" captions and companion-paper harmonization. b) Put version history in a cover letter if needed.
+• M4 — a) Rewrite the abstract to under 250 words with one clear claim. b) State what is new, what is cited and what is assumed.
+• M5 — a) Replace status badges with prose scoped to each result (proved, numerically checked, assumed). b) Use a single consistent vocabulary.
+• M6 — a) Make the introduction a literature-driven argument with a clear gap statement. b) Cite a broad range of problem-of-time literature, not mainly the authors' own preprints.
+• M7 — a) Make each theorem box carry hypotheses, statement and proof location. b) Number all equations and refer to them correctly.
+• M8 — a) Cut repeated restatement of numbers (the same values appear in the abstract, summary, §8 and App. I). b) Give each number one authoritative location.
+• M9 — a) Make the figure captions self-contained and drop decorative plates. b) Ensure every figure is readable in greyscale.
+• M10 — a) Provide a short plain-language significance paragraph. b) Provide a one-page notation table for Paper A only.
+Panel 19 — Research integrity and epistemic claims (9/20)
+• M1 — a) Keep the open-problem list and candid caveats; they are the paper's strongest integrity feature. b) Move the most important caveats into the abstract.
+• M2 — a) Remove "genuine prediction (no free parameter)" from the H0 row (S5). b) Audit every other "prediction" label against Table 7.2's own rule.
+• M3 — a) Replace the SHA-256 "preregistration" with a real registered report or delete the term (S7). b) If kept, deposit on OSF before any new analysis.
+• M4 — a) Make any AI-assistance and computational-tool use transparent in the acknowledgements, in line with IOP policy. b) Describe human verification of derivations.
+• M5 — a) Confirm each author's role through CRediT and written consent, including affiliated authors. b) Check that affiliations and emails are accurate.
+• M6 — a) State plainly that [1]–[3] are not peer reviewed and mark which results depend on them. b) Seek peer review of the foundational claims separately.
+• M7 — a) Remove the "Established" label from results that are known theorems used in a new setting. b) Mark the new application as Derived only where proved.
+• M8 — a) Declare the number of model parameters and tuned numbers up front, in one table. b) Include the ones set by "ansatz".
+• M9 — a) Avoid language implying external validation ("audited", "stress-test scorecard") for internal checks. b) Say who audited what.
+• M10 — a) Add a limitations section as long as the results section for the core claim. b) State what would make the authors abandon the programme.
+Panel 20 — CQG editorial fit and production (4/20)
+• M1 — a) Choose one topic and one paper type (Paper) for CQG and align the title with the actual result. b) Drop "Unifying" from the title.
+• M2 — a) Check CQG's scope against each retained section; move cosmology, particle and experimental material to journals that fit. b) Cross-reference the companion submissions in the cover letter.
+• M3 — a) Use the IOP LaTeX template with embedded fonts and vector figures. b) Fix the jsPDF output (non-embedded Helvetica/Courier) and the title mismatch with metadata.
+• M4 — a) Post to arXiv under gr-qc/quant-ph before submission and invite feedback. b) Record community comments in the revision.
+• M5 — a) Suggest realistic referees and exclude conflicts. b) Prepare a response-to-referees template in advance.
+• M6 — a) Rebuild the reference list against peer-reviewed sources and give DOIs. b) Check all 119 references for accuracy and relevance.
+• M7 — a) Add a data-availability statement with persistent identifiers instead of "queued" deposits. b) Add a code-availability statement with licence.
+• M8 — a) Remove "How to Cite" and BibTeX blocks from the manuscript body. b) Remove the "Manuscript Identifier" and edition banners from every page header.
+• M9 — a) Plan a staged programme: Paper A now, Papers B–D after independent checks. b) Do not submit all four simultaneously.
+• M10 — a) Before submission, obtain two independent pre-submission readings from experts in canonical QG. b) Resolve S1 with them first.

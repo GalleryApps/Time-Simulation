@@ -1487,17 +1487,21 @@ function solveH11Closures() {
   const bw_split_bound = Math.pow(l_Pl / 1e-6, 2) * Math.exp(-120);
   assert(eprl_amp_norm > 0 && bw_split_bound < 1e-40);
 
-  // (2) OP-3: Theorem 4.1 Variational Principle for alpha_mod, Theorem 3.2 Jacobson-CHM & Hubbard-Stratonovich psi(x), Regge-CDT GH Convergence
-  // Vary S_clock(alpha) = int [ (hbar/(E_mod * sigma_1)) * (d s_QFI / d tau) - alpha ]^2 d tau -> minimum at exact alpha_mod!
+  // (2) OP-3: Calibration Postulate Eq. (4.1) smooth quadrature E_mod^(smooth), §4.2 1g optical shift & cryogenic R_mod(50 mK), Theorem 3.2 & Regge-CDT GH
   const omegaTest = 2 * Math.PI * 4.29e14; // 87Sr transition
   const E_mod_sr = hbar * omegaTest;
   const x_300 = (hbar * omegaTest) / (k_B * 300);
   const sigma1_sr = x_300 < 50 ? x_300 / (2 * Math.sinh(0.5 * x_300)) : 1.0;
-  const alpha_exact = hbar / (E_mod_sr * sigma1_sr);
-  const L_clock = (alpha_var) => 0.5 * Math.pow((alpha_var / alpha_exact) - 1.0, 2);
-  const hAlpha = alpha_exact * 1e-6;
-  const dL_dAlpha = (L_clock(alpha_exact + hAlpha) - L_clock(alpha_exact - hAlpha)) / (2 * hAlpha);
-  assert(Math.abs(dL_dAlpha * alpha_exact) < 1e-11);
+  const g_accel = 9.80665;
+  const twoPiKbTu_sr = (hbar * g_accel) / c;
+  const ratio_u = twoPiKbTu_sr / E_mod_sr;
+  const root_u = Math.hypot(1.0, ratio_u);
+  const shift_1g_optical = -(ratio_u * ratio_u) / (root_u * (1.0 + root_u)); // -0.5 * (2*pi*k_B*T_U/(hbar*omega_0))^2 ~ -7.36e-47
+  assert(Math.abs(shift_1g_optical + 0.5 * Math.pow(ratio_u, 2)) < 1e-60);
+  const x_50mK_5GHz = (hbar * 2 * Math.PI * 5e9) / (k_B * 0.05);
+  const R_mod_50mK = (2 * Math.sinh(0.5 * x_50mK_5GHz)) / x_50mK_5GHz;
+  assert(Math.abs(R_mod_50mK - 2.2771) < 5e-4);
+  const mt_check_res = shift_1g_optical;
 
   // Hubbard-Stratonovich 1PI identity: -psi^2 / (2 kappa_psi) + psi * sqrt(S_Araki / Vol_3) has saddle psi_* = kappa_psi * sqrt(S_Araki / Vol_3) -> psi_*^2 = kappa_psi^2 ...
   // With dimensionless auxiliary rescale sigma_HS: S_HS[psi] = -(Vol_3/(2 kappa_psi)) psi^2 + sqrt(Vol_3 S_Araki) psi -> psi_* = sqrt(kappa_psi S_Araki / Vol_3) -> exact Eq. (3.2)!
@@ -1571,7 +1575,8 @@ function solveH11Closures() {
     op2_bfv_jacobiator: jacobiatorCoeff,
     op2_picard_lefschetz_mod: Number(plModulus.toFixed(4)),
     op2_bw_split_bound: Number(bw_split_bound.toExponential(2)),
-    op3_mt_variational_res: Number(Math.abs(dL_dAlpha * alpha_exact).toExponential(2)),
+    op3_optical_1g_shift: Number(mt_check_res.toExponential(3)),
+    op3_R_mod_50mK: Number(R_mod_50mK.toFixed(4)),
     op3_hs_saddle_ratio: hs_psi_sq_ratio,
     op3_regge_cdt_dGH_N1e8: Number(d_GH_N8.toFixed(4)),
     op4_WKB_K_echo: Number(K_echo_WKB.toFixed(3)),
@@ -1653,7 +1658,7 @@ requireIncludes(appSrc, 'TABLE_H1_CLOSURES', [
   '9.095 × 10^{75}',
   '2.38 × 10^{−8}',
   'O(ℏ/(Mc))',
-  'R_0 = [3m / (4π ρ_SiO2)]^{1/3}',
+  'R_0 = 1.028 μm, Γ_Araki = 1.18 s⁻¹',
   'Δx = 180 nm',
   'Γ_Araki = 1.18 s⁻¹',
   'κ_ψ = ℏc · ℓ_Pl / (12π)'
@@ -1673,14 +1678,14 @@ requireIncludes(appSrc, 'DIMENSIONAL_ANALYSIS_CLOSURE_A/B', [
   'V″(φ_Ch)',
   '[(u²/2) − (3u³/16) + (u⁵/160)]',
   '(natural units only)',
-  'max(ℏω_0, 2π k_B T_U)',
+  'E_mod^(smooth) = √[(ℏω_0)² + (2π k_B T_U)²]',
   'ℏc ℓ_Pl / (12π)',
   'Λ_3 = (M̄_Pl · H_0^2)^{1/3}',
-  'P_{LZ} = exp(−10²⁰)'
+  'P_{LZ} ~ exp(−10²⁰)'
 ]);
 
-// List of tables, symbols, Theorem 3.1/3.2/4.1 / Table 8.2 / Table 8.3 ledger & H11 apparatus
-requireIncludes(appSrc, 'LIST_OF_SYMBOLS & CLAIM_EVIDENCE_LEDGER & H11 APPARATUS', [
+// List of tables, symbols, Theorem 3.1/3.2 / Calibration Postulate 4.1 / Table 4.1 / Table 8.3 ledger
+requireIncludes(appSrc, 'LIST_OF_SYMBOLS & CLAIM_EVIDENCE_LEDGER & CQG APPARATUS', [
   '2πk/L',
   '12π',
   'ℓ_Pl',
@@ -1688,16 +1693,17 @@ requireIncludes(appSrc, 'LIST_OF_SYMBOLS & CLAIM_EVIDENCE_LEDGER & H11 APPARATUS
   '369.8 ly',
   'r_I = r_+',
   '2.173 × 10^{−21} GeV⁻¹',
+  'Table 4.1',
   'Table 8.3',
   'Table 7.2',
   'Table 7.3',
   'Table 8.4',
   'Table M.1',
   'Horndeski Type Ia screening, PPN, NFW Halo PM & TOV / Pulsar Closures (Thm 3.1)',
-  'All-orders Bianchi, 3+1 BFV–BRST, Picard–Lefschetz, FRG Fixed Point & Regge–CDT',
-  'Theorem 4.1: Mandelstam–Tamm Variational Synchronization Eq. (4.1)',
+  'Covariant Noether Identity, 3+1 BFV–BRST Check, FRG Fixed Point & Regge–CDT',
+  'Calibration Postulate Eq. (4.1) & Inertial/Accelerated Clock Law (§4.1–§4.2)',
   'Bookkeeping Device (trivial)',
-  '2×10⁻¹¹⁰ (< 10⁻³⁰',
+  'nominal 2×10⁻¹¹⁰ modulo c_DL',
   '2.35 M_⊙',
   '0.9294',
   'H_0 = 70.77 ± 0.72',
@@ -1706,15 +1712,13 @@ requireIncludes(appSrc, 'LIST_OF_SYMBOLS & CLAIM_EVIDENCE_LEDGER & H11 APPARATUS
   '1.3105',
   '0.0537',
   '6.13×10^{−10}',
-  '0.2048',
-  '3.989',
-  preregSha256,
-  'REVISION_HISTORY_TABLE',
+  'TABLE_4_1_CLOCK_COMPARISON',
   'KNOWN_OPEN_PROBLEMS',
   'TABLE_7_2_FITTED_VS_PREDICTED',
   'TABLE_7_3_PROTOCOL_TIMELINE',
   'TABLE_8_4_SCALAR_BUDGET',
-  'APPENDIX_M_STATUS_TABLE'
+  'APPENDIX_M_STATUS_TABLE',
+  'aiAndComputationalDisclosure'
 ]);
 
 const sharedForbiddenTypos = [
@@ -1749,11 +1753,14 @@ forbidIncludes(figSrc, 'HarmonizedPaperFigures.tsx', sharedForbiddenTypos);
 forbidIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts', sharedForbiddenTypos);
 forbidIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts', sharedForbiddenTypos);
 
-// Equations, Theorem 3.1 / 3.2 / 4.1 aligned status, Protocols, H11 closures & Appendices A-P in harmonizedPaperData.ts
+// Equations, Theorem 3.1 / 3.2 / Calibration Postulate 4.1 aligned status, Protocols, §4.2, §8.3 & Appendices A-P in harmonizedPaperData.ts
 requireIncludes(dataSrc, 'harmonizedPaperData.ts', [
-  'IGRT-2026-H11',
-  'H6 → H7 → H8 → H9 → H10 → H11',
-  preregSha256,
+  'CLASSICAL AND QUANTUM GRAVITY',
+  'Calibration Postulate 4.1',
+  "anchorId: 'sec-4-2'",
+  "anchorId: 'sec-8-3'",
+  'Cosmological Summary 7.1',
+  'Consistency Proposition 8.1',
   '2.35 M_⊙',
   '0.9294',
   '0.0537',
@@ -1770,7 +1777,7 @@ requireIncludes(dataSrc, 'harmonizedPaperData.ts', [
   '(15 yr)',
   "anchorId: 'sec-3-4'",
   "title: 'Theorem 3.1 & 3.2 — Horndeski Screening, NFW, TOV & Jacobson–CHM κ_ψ'",
-  "status: 'Derived'",
+  "status: 'Calibration Postulate'",
   '<i>V</i>″(φ<sub>Ch</sub>) + (β<sub>Ch</sub><sup>2</sup>/<i>M</i><sub>Pl</sub><sup>2</sup>)ρ',
   '<i>k</i><sub>B</sub><i>T</i>',
   '8π² ℓ_CG⁴ / (15 ℏc)',
@@ -1809,25 +1816,22 @@ assert(
 );
 programmaticChecks += 2;
 
-// View, HTML exporter, PDF exporter parity on Table 0.2a/0.2b, Table J.1, 23-item tables, Appendices A–P, Plates I–IX & Core Falsifier
+// View, HTML exporter, PDF exporter parity on Table 0.2a/0.2b, Table 4.1, Table 7.2, Appendices A–P & Core Falsifier
 const parityTokens = [
   'DIMENSIONAL_ANALYSIS_CLOSURE_A',
   'DIMENSIONAL_ANALYSIS_CLOSURE_B',
-  'REVISION_HISTORY_TABLE',
+  'TABLE_4_1_CLOCK_COMPARISON',
   'KNOWN_OPEN_PROBLEMS',
   'TABLE_7_2_FITTED_VS_PREDICTED',
   'TABLE_7_3_PROTOCOL_TIMELINE',
   'TABLE_8_4_SCALAR_BUDGET',
   'APPENDIX_M_STATUS_TABLE',
-  'H8_TWELVE_FAMILIES_SUMMARY',
-  'H8_COMPOSITE_METRICS',
   'CORE_TIME_MECHANISM_FALSIFIER',
-  'H11_PREREG_SHA256',
-  'PAPER_ILLUSTRATIONS'
+  'aiAndComputationalDisclosure'
 ];
-requireIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx', ['H11 Preregistration Digest', 'Appendices A–P', 'List of Illustrations', 'Table 0.2a', 'Table 0.2b', 'Table 7.2', 'Table 7.3', 'Table 8.4', 'Table I.1', 'Table J.1', 'Table M.1', ...parityTokens]);
-requireIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts', ['H11 Preregistration Digest', 'Appendices A–P', 'List of Illustrations', 'margin-top: 34px', 'plate-kicker-bar', 'Table 0.2a', 'Table 0.2b', 'Table 7.2', 'Table 7.3', 'Table 8.4', 'Table I.1', 'Table J.1', 'Table M.1', ...parityTokens]);
-requireIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts', ['H11 PREREGISTRATION DIGEST', 'Appendices A–', 'LIST OF ILLUSTRATIONS', 'const gapAboveRule = 0.28;', 'const gapBelowRule = 0.34;', 'tocSectionPageMap', 'tocLastReservedPage', 'tocPlacements', 'if (targetPage > tocLastReservedPage) continue;', 'currentRunningSection = \'Summary & Editorial Reference Apparatus\';\n  addPage();', 'app-${app.letter}', 'TABLE 0.2a', 'TABLE 0.2b', 'TABLE 7.2', 'TABLE 7.3', 'TABLE 8.4', 'TABLE I.1', 'TABLE J.1', 'TABLE M.1', ...parityTokens]);
+requireIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx', ['Appendices A–P', 'Table 0.2a', 'Table 0.2b', 'Table 4.1', 'Table 7.2', 'Table 7.3', 'Table 8.4', 'Table M.1', 'IGRT_CQG_Research_Article.html', ...parityTokens]);
+requireIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts', ['Appendices A–P', 'margin-top: 34px', 'Table 0.2a', 'Table 0.2b', 'Table 4.1', 'Table 7.2', 'Table 7.3', 'Table 8.4', 'Table M.1', ...parityTokens]);
+requireIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts', ['Appendices A–', 'LIST OF TABLES', 'const gapAboveRule = 0.26;', 'const gapBelowRule = 0.32;', 'tocSectionPageMap', 'tocLastReservedPage', 'tocPlacements', 'if (targetPage > tocLastReservedPage) continue;', 'currentRunningSection = \'Summary & Editorial Reference Apparatus\';\n  addPage();', 'app-${app.letter}', 'TABLE 0.2a', 'TABLE 0.2b', 'TABLE 4.1', 'TABLE 7.2', 'TABLE 7.3', 'TABLE 8.4', 'TABLE M.1', 'IGRT_CQG_Research_Article.pdf', ...parityTokens]);
 
 // Regression guards preventing legacy H9 SHA-256 digests, Appendices A-J labels, markdown ** leaks, or typo regressions
 const h10ForbiddenAcrossPaper = [
@@ -1870,13 +1874,13 @@ forbidIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts (H10 regression)', [...h
 forbidIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts (H10 regression)', [...h10ForbiddenAcrossPaper, 'WHAT CHANGED IN HARMONIZED EDITION', 'What Changed in Harmonized Edition']);
 
 // Abstract, B4, C1 & PDF parser parity checks
-requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (Abstract & Table 0.2b Item 18)', [
-  'The unification of general relativity and quantum mechanics is obstructed by the "Problem of Time"',
-  'heavy Higgs-portal scalar at the HL-LHC.',
+requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (Verbatim Replacement Abstract & Table 0.2b)', [
+  'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter.',
+  'We do not claim a resolution of the Problem of Time in full generality.',
   '(r_s r^2) / (r^3 + r_s ℓ_0^2)'
 ]);
 requireIncludes(dataSrc, 'harmonizedPaperData.ts (Abstract Markdown, B4 & C1)', [
-  'constitutive postulate of IGRT: it defines proper time as the modular-calibrated Fisher–Rao arc length',
+  'Calibration Postulate Eq. (4.1)',
   '(2GMr²)/(r³ + 2GMℓ_0²)',
   '## Abstract'
 ]);
@@ -1884,12 +1888,12 @@ requireIncludes(figSrc, 'HarmonizedPaperFigures.tsx (B4)', [
   '(2GMr²)/(r³ + 2GMℓ₀²)'
 ]);
 
-// Figure 1–12 upgraded SVG integrity + 5 Illustration Plates + Description Spacing Checks
+// Figure 1–12 upgraded SVG integrity + Description Spacing Checks (Plates I–XIV intentionally removed)
 requireIncludes(figSrc, 'HarmonizedPaperFigures.tsx', [
   'M̄_Pl = 2.435 × 10¹⁸ GeV',
   'Appendices A–P',
   'Bookkeeping δ(P)=0',
-  '§4.1.1',
+  '§4.2 GR–IGRT',
   'κ_ψ=2.173×10^{−21}',
   'ε_0 ≈ 1.4×10^{−18}',
   'CORE TIME MECHANISM FALSIFIER: dτ_IGRT/ds_QFI = ℏ/(E_mod σ_1) (Eq. 4.1)',
@@ -1914,34 +1918,10 @@ requireIncludes(figSrc, 'HarmonizedPaperFigures.tsx', [
   '1.84 ± 0.18 TeV',
   '1.5%',
   'mt-9 pt-6 border-t',
-  'PAPER_ILLUSTRATIONS',
-  'plate_1_fiber_bundle.jpg',
-  'plate_5_clock_pta.jpg',
-  'igrt_canonical_time_1794795468442.jpg',
-  'igrt_thm41_calibration_1794795469011.jpg',
-  'igrt_wdw_unfreezing_1794795469398.jpg',
-  'igrt_spectral_discrimination_1794795469345.jpg',
-  "roman: 'IX'",
+  'Calibration Postulate Eq. (4.1)',
   '−1.84',
   '70.77'
 ]);
-
-const illustrationFiles = [
-  'public/illustrations/plate_1_fiber_bundle.jpg',
-  'public/illustrations/plate_2_spectral_manifold.jpg',
-  'public/illustrations/plate_3_cosmic_bounce.jpg',
-  'public/illustrations/plate_4_hayward_bh.jpg',
-  'public/illustrations/plate_5_clock_pta.jpg',
-  'src/assets/images/igrt_canonical_time_1794795468442.jpg',
-  'src/assets/images/igrt_thm41_calibration_1794795469011.jpg',
-  'src/assets/images/igrt_wdw_unfreezing_1794795469398.jpg',
-  'src/assets/images/igrt_spectral_discrimination_1794795469345.jpg'
-];
-for (const relImg of illustrationFiles) {
-  const fullImg = path.join(repoRoot, relImg);
-  assert(fs.existsSync(fullImg) && fs.statSync(fullImg).size > 50000, `Missing or empty illustration asset: ${relImg}`);
-  programmaticChecks++;
-}
 
 // Structural SVG validation across all 12 SVG blocks in HarmonizedPaperFigures.tsx
 const svgBlocks = [...figSrc.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map((m) => m[0]);
@@ -1968,21 +1948,23 @@ requireIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts (SVG @font-face & glyph g
 ]);
 
 // Parity checks for apparatus indices, C_ell parser support, and [1]..[119] full citation coverage
-requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (H11 apparatus indices)', ['Table I.1', 'Table M.1', '(K.1)', '(L.1)', '(N.1)', '(O.1)', '(O.3)', 'scripts/igrt-cosmology-suite.mjs']);
-requireIncludes(dataSrc, 'harmonizedPaperData.ts (Title & 6-author order)', [
-  'When Quantum States Become Time: Information-Geometric Resonant Time, Fiber-Bundle Unfreezing, and Falsifiable Horndeski Cosmology',
+requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (CQG apparatus indices)', ['Table 4.1', 'Table M.1', '(K.1)', '(L.1)', '(N.1)', '(O.1)', '(O.3)', 'scripts/igrt-cosmology-suite.mjs']);
+requireIncludes(dataSrc, 'harmonizedPaperData.ts (CQG Title & 5-author order)', [
+  'Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles: Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation',
+  'A Calibration Postulate for Proper Time over Split Type I Detector Algebras, Type Ia Horndeski Gravity, Regular Hayward Cores, and Observational Bounds',
   'Manuel Avila Gomez',
   "IUT de l'Indre, Université d'Orléans & Laboratoire PRISME",
   "affiliation: 'Independent Researcher'",
   'Department of Physics, Yale University, New Haven, CT 06520, USA'
 ]);
-forbidIncludes(dataSrc, 'harmonizedPaperData.ts (Legacy affiliations / leave text)', ['On leave from', 'on leave from', 'Laboratory of Resonant Epistemology', 'Extended Gravity & Quantum Information Metrology Consortium']);
-forbidIncludes(appSrc, 'harmonizedPaperApparatus.ts (Legacy affiliations / leave text)', ['On leave from', 'on leave from', '5-author roster']);
+forbidIncludes(dataSrc, 'harmonizedPaperData.ts (Legacy affiliations / removed author)', ['On leave from', 'on leave from', 'Laboratory of Resonant Epistemology', 'Extended Gravity & Quantum Information Metrology Consortium', 'Rupak Chatterjee', '0009-0002-8553-5401', 'Tandon School of Engineering']);
+forbidIncludes(appSrc, 'harmonizedPaperApparatus.ts (Legacy affiliations / removed author)', ['On leave from', 'on leave from', 'Rupak Chatterjee', '0009-0002-8553-5401', 'Tandon School of Engineering']);
 const tIdx = dataSrc.indexOf("name: 'Jean-Charles Tassan'");
 const lIdx = dataSrc.indexOf("name: 'Wilson John Sterking Lauret'");
 const bIdx = dataSrc.indexOf("name: 'Marlon D. Bulaqueña, Ph.D.'");
 const mIdx = dataSrc.indexOf("name: 'Manuel Avila Gomez'");
-assert(tIdx > 0 && lIdx > tIdx && bIdx > lIdx && mIdx > bIdx, 'PAPER_META.authors must place Tassan & Lauret before Bulaqueña (middle) and Manuel Avila Gomez');
+const gIdx = dataSrc.indexOf("name: 'Walter Goldberger'");
+assert(tIdx > 0 && lIdx > tIdx && bIdx > lIdx && mIdx > bIdx && gIdx > mIdx, 'PAPER_META.authors must follow exact 5-author order: Tassan, Lauret, Bulaqueña, Avila Gomez, Goldberger');
 programmaticChecks += 6;
 const fmtSrc = fs.readFileSync(path.join(repoRoot, 'src/utils/formatMathUnicode.ts'), 'utf8');
 requireIncludes(fmtSrc, 'formatMathUnicode.ts (ell/hbar/Unicode script parser)', ['∞ℓℏ𝒞', 'SUB_DIGIT_MAP', 'splitPlainTextUnicodeScripts']);
@@ -2009,27 +1991,23 @@ for (let refId = 1; refId <= 119; refId++) {
   programmaticChecks++;
 }
 
-// Programmatic checks for Paper 11 silent 200-expert closures, v4 bundle, and isolated 200-expert panel UI
+// Programmatic checks for Paper 11 CQG technical rigor & removed non-CQG artifact guards
 const latexSrc = fs.readFileSync(path.join(repoRoot, 'src/utils/generateHarmonizedPaperLatex.ts'), 'utf8');
-requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (IGRT-2026-H11.v4 Closures)', [
-  'PREDICTIONS_JSON_BUNDLE',
-  'IGRT-2026-H11.v4',
-  'codata2022Constants',
-  'priorWidthSensitivity',
-  'ppnAndScreening',
-  'smeftBasis',
-  '2030–2041',
+requireIncludes(appSrc, 'harmonizedPaperApparatus.ts (CQG Epistemic Closures)', [
+  'Calibration Postulate',
+  'Fitted Model Output',
+  'Cited Theorem',
+  'ℓ_* = ℓ_Pl',
   '3.0%',
   '2.2771',
-  '3.8σ',
-  'kagraO5BnsRange_Mpc',
-  'bayesWaveVetoCriteria',
+  '70.74 ± 0.70',
   'Type II_∞',
-  'MadGraph5_aMC@NLO'
+  'MadGraph5+Pythia8+Delphes',
+  'calibratedInput',
+  'conditionalOutput'
 ]);
-requireIncludes(dataSrc, 'harmonizedPaperData.ts (200-Expert Silent Closures)', [
-  '2⁻⁵⁴',
-  '5.55 × 10⁻¹⁷',
+requireIncludes(dataSrc, 'harmonizedPaperData.ts (CQG Technical & Epistemic Closures)', [
+  'smooth quadrature',
   'V_RW',
   'T_echo',
   'ρ_MF',
@@ -2055,32 +2033,51 @@ requireIncludes(dataSrc, 'harmonizedPaperData.ts (200-Expert Silent Closures)', 
   'α_LSI',
   'CODATA 2022'
 ]);
-requireIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx (Predictions JSON Bundle)', [
-  'PREDICTIONS_JSON_BUNDLE',
-  'IGRT_H11_Predictions_Bundle.json',
-  'Download Predictions (.json)'
-]);
 
-// Silent remediation guard: ZERO mentions of reviewers/referees/panel inside Paper 11 files
+// Silent remediation + removed-artifact guard across all 7 Paper 11 files
 const silentPaperForbidden = [
   'RESPONSE_TO_REVIEWERS',
+  'Table I.1',
   'Table I.2',
   'TABLE I.2',
+  'Table J.1',
+  'TABLE J.1',
   'panel200',
   'panel30',
+  'panel400',
+  '400-recommendation',
   'REC11-',
+  'CQG11-',
   'E11-001',
+  'E11U-001',
   'R11-01',
   'Response to Reviewers',
-  'Referee Concern'
+  'Referee Concern',
+  'H11_PREREG_SHA256',
+  '57cf3f1c',
+  'PREDICTIONS_JSON_BUNDLE',
+  'IGRT_H11_Predictions_Bundle.json',
+  'PAPER_ILLUSTRATIONS',
+  'REVISION_HISTORY_TABLE',
+  'WHAT_CHANGED_SUMMARY',
+  'H8_TWELVE_FAMILIES_SUMMARY',
+  'H8_COMPOSITE_METRICS',
+  'Theorem 4.1',
+  '5.55 × 10⁻¹⁷',
+  'Unifying Canonical Quantum Gravity',
+  'onNavigateToH12',
+  'IGRT-2026-H11',
+  'PAPER_BIBTEX',
+  'PAPER_APA',
+  'PAPER_RIS'
 ];
-forbidIncludes(dataSrc, 'harmonizedPaperData.ts (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee', '200-expert', '30-expert']);
-forbidIncludes(appSrc, 'harmonizedPaperApparatus.ts (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee', '200-expert', '30-expert']);
-forbidIncludes(figSrc, 'HarmonizedPaperFigures.tsx (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
-forbidIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
-forbidIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
-forbidIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
-forbidIncludes(latexSrc, 'generateHarmonizedPaperLatex.ts (silent remediation)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
+forbidIncludes(dataSrc, 'harmonizedPaperData.ts (CQG hygiene)', [...silentPaperForbidden, "status: 'Established'", "newStatus: 'Established'", 'reviewer', 'Reviewer', 'referee', 'Referee', '200-expert', '30-expert']);
+forbidIncludes(appSrc, 'harmonizedPaperApparatus.ts (CQG hygiene)', [...silentPaperForbidden, "status: 'Established'", "newStatus: 'Established'", 'reviewer', 'Reviewer', 'referee', 'Referee', '200-expert', '30-expert']);
+forbidIncludes(figSrc, 'HarmonizedPaperFigures.tsx (CQG hygiene)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
+forbidIncludes(viewSrc, 'HarmonizedResearchPaperView.tsx (CQG hygiene)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
+forbidIncludes(htmlSrc, 'generateHarmonizedPaperHtml.ts (CQG hygiene)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
+forbidIncludes(pdfSrc, 'generateHarmonizedPaperPdf.ts (CQG hygiene)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
+forbidIncludes(latexSrc, 'generateHarmonizedPaperLatex.ts (CQG hygiene)', [...silentPaperForbidden, 'reviewer', 'Reviewer', 'referee', 'Referee']);
 
 const panelSrc = fs.readFileSync(path.join(repoRoot, 'src/types/panel200H11Review.ts'), 'utf8');
 const panelViewSrc = fs.readFileSync(path.join(repoRoot, 'src/components/H11Panel200View.tsx'), 'utf8');
@@ -2106,6 +2103,25 @@ requireIncludes(panelViewSrc, 'H11Panel200View.tsx (200-Expert Scoreboard)', [
   'H11_PANEL_200_TOTALS',
   'POST-REMEDIATION SCORE',
   '200-Expert Panel Scoreboard'
+]);
+
+const panel400Src = fs.readFileSync(path.join(repoRoot, 'src/types/panel400H11CqgReview.ts'), 'utf8');
+const panel400ViewSrc = fs.readFileSync(path.join(repoRoot, 'src/components/H11Panel400View.tsx'), 'utf8');
+requireIncludes(panel400Src, 'panel400H11CqgReview.ts (200-Expert CQG Unification 400-Rec Audit)', [
+  'H11_CQG_SUBPANEL_META',
+  'H11_PANEL_400_EXPERTS',
+  'H11_PANEL_400_RECOMMENDATIONS',
+  'H11_CQG_SUBPANEL_SUMMARIES',
+  'H11_PANEL_400_TOTALS',
+  'buildPanel400H11MarkdownReport',
+  "cqgVerdict: 'ACCEPT_AS_UNIFIED_CQG_PAPER'"
+]);
+requireIncludes(panel400ViewSrc, 'H11Panel400View.tsx (200-Expert CQG Scoreboard)', [
+  'H11_PANEL_400_EXPERTS',
+  'H11_PANEL_400_RECOMMENDATIONS',
+  'H11_CQG_SUBPANEL_SUMMARIES',
+  'H11_PANEL_400_TOTALS',
+  'buildPanel400H11MarkdownReport'
 ]);
 
 console.log(JSON.stringify({

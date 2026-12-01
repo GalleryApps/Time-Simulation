@@ -65,6 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
         { id: 'mind-panel-30', name: '30-Expert Stress Test · Paper 17 (200 Recs)', badge: '200 Recs' },
         { id: 'mind-panel-25', name: '25-Expert Panel · Paper 17 (100 Recs)', badge: '100 Recs' },
         { id: 'mind-graphics-panel-20', name: '20-Expert Graphics Panel · Paper 17 (12 Plates)', badge: '12 Plates' },
+        { id: 'h11-panel-400', name: '200-Expert CQG Unification Panel · Paper 11 (400 Recs)', badge: '400 Recs' },
         { id: 'h11-panel-200', name: '200-Expert Panel · Paper 11 (H11)', badge: '200 Recs' },
         { id: 'h13-panel-150', name: '200-Expert Panel · Paper 13 (H13)', badge: '200 Recs' },
         { id: 'p14-panel-200', name: '200-Expert Panel · Paper 14 (Clock)', badge: '200 Recs' },
@@ -142,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className="flex items-center gap-1.5 hover:text-[#081026] dark:hover:text-[#FDFBF7] transition-colors whitespace-nowrap shrink-0 font-medium py-1"
             >
-              <span>Explore All 30 Modules</span>
+              <span>Explore All 31 Modules</span>
               <span className="text-[10px] transform transition-transform" style={{ transform: dropdownOpen ? 'rotate(180deg)' : 'none' }}>▼</span>
             </button>
 

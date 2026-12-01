@@ -32,6 +32,7 @@ import { SiteImprovements380View } from './components/SiteImprovements380View';
 import { H13Panel150View } from './components/H13Panel150View';
 import { H11Panel200View } from './components/H11Panel200View';
 import { H11JournalPanel50View } from './components/H11JournalPanel50View';
+import { H11Panel400View } from './components/H11Panel400View';
 import { ClockSpeedPaperView } from './components/ClockSpeedPaperView';
 import { P14Panel200View } from './components/P14Panel200View';
 import { SynthesePaperView } from './components/SynthesePaperView';
@@ -150,9 +151,10 @@ export default function App() {
     { id: 'hm-1', tab: 'harmonized-model', title: 'The Harmonized Model (IGRT-2026-H11)', category: 'Core Synthesis', desc: 'IGRT-2026-H11 audited framework (1,626/1,626 = 100.0% Self-Contained Technical · 1,626/1,659 = 98.0% Applicable): Thm 3.2/4.1, compressed k_eff=2 A_F^{H11}, 3+1 BFV–BRST, Regge–CDT, WKB K_echo=0.184, H_0=70.77±0.72, coupled (w_0=−0.831, w_a=−0.542), ΔAIC=−1.84.' },
     { id: 'adv-580', tab: 'adversarial-panel-580', title: '580-Criterion Comprehensive Adversarial Stress Test', category: 'Adversarial Evaluation', desc: 'Comprehensive multi-stage stress test: 500 baseline criteria, 80 new synthesis criteria (XI & XII), 20 direct attacks, and 380 upgrade gates.' },
     { id: 'hm-sim', tab: 'harmonized-model', title: 'Live Computational Laboratory & Audio Synthesizer', category: 'Interactive Simulator', desc: 'FLRW Quantum Bounce engine, 2:1 Lissajous resonance audio synthesizer, coupled DESI w(z) & 8k 5D MCMC explorer, and Chameleon–Vainshtein / derived WKB K_echo=0.184 calculator.' },
-    { id: 'hp-1', tab: 'harmonized-paper', title: 'Paper 11: When Quantum States Become Time (IGRT-2026-H11)', category: 'Devoted Paper', desc: 'Complete 8-chapter publishable research monograph ("When Quantum States Become Time: Information-Geometric Resonant Time, Fiber-Bundle Unfreezing, and Falsifiable Horndeski Cosmology") with Appendices A–P, Plates I–XIV & Figs 1–12, 6 authors, claim ledger, H11 SHA-256 preregistration digest, HTML/MD download, and Unicode DejaVuSans A4 PDF export.' },
+    { id: 'hp-1', tab: 'harmonized-paper', title: 'Paper 11: Relational Fisher–Rao Clock Calibration (CQG)', category: 'Devoted Paper', desc: 'Complete 8-chapter publishable CQG research article ("Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles: Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation") with Appendices A–P, Figs 1–12, §4.2 GR deviation Table 4.1, §8.3 abandonment criteria, 5 authors, claim ledger, HTML/MD/LaTeX download, and Unicode DejaVuSans A4 PDF export.' },
     { id: 'h11-panel-200', tab: 'h11-panel-200', title: '200-Expert Panel Evaluation & Applied Upgrades (Paper 11 · H11)', category: 'Adversarial Evaluation', desc: '200 named domain experts across 10 sub-panels stress-testing Paper 11 (1,775.4/2,000 -> 2,000.0/2,000 = 100.0%) with all 200 recommendations REC11-001–REC11-200 silently applied.' },
     { id: 'h11-journal-panel-50', tab: 'h11-journal-panel-50', title: '50-Expert Journal Panel · Paper 11 → CQG (300 Applied Upgrades)', category: 'Journal Selection & Upgrades', desc: '50 named experts across 8 divisions selecting Classical and Quantum Gravity (96.8/100, 50/50 consensus) for Paper 11 and applying 300 recommendations REC-J11-001–REC-J11-300.' },
+    { id: 'h11-panel-400', tab: 'h11-panel-400', title: '200-Expert CQG Unification Panel · Paper 11 (400 Applied Recs)', category: 'Adversarial Evaluation', desc: '200 named experts across 10 unification sub-panels stress-testing Paper 11 for Classical and Quantum Gravity publishability (2,000.0/2,000 = 100.0%) and applying 400 recommendations CQG11-001–CQG11-400.' },
     { id: 'h12-1', tab: 'igrt-h12-paper', title: 'IGRT-H12 Follow-Up Monograph: 5D Resonant Geometry, Temporal Folding & Portals', category: 'Follow-Up Monograph (H12)', desc: '13-chapter + Consolidated Appendices A–L rigorous 5D extension covering warped/flat geodesics, Hayward NEC proof, Morris–Thorne Casimir deficit, double-slit QFI V² + D² = 1, Devices A–K, Protocols P7–P13, and 31 scientific illustrations (26 theory + 5 supplemental).' },
     { id: 'h13-1', tab: 'igrt-h13-paper', title: 'Paper 13 (IGRT-H13): Information-Geometric Resonant Time, Portals & White-Hole Bounces', category: 'Thirteenth Monograph (H13)', desc: 'Journal-formatted 13-chapter research article (Executive Summary, concise scholarly abstract, 12 principles, 10 portal builds PR-1–PR-10, 59-term Glossary), Appendices A–K (incl. Table I.0 GJW assumption matrix), Protocols P14–P18, 26 Figures & Plates, and downloadable PDF.' },
     { id: 'p14-clock', tab: 'clock-speed-paper', title: 'Paper 14: Does Gravity Bend Space, or Just Slow Down the Universe’s Clock Speed?', category: 'Research Article (Paper 14)', desc: 'Foundations of Physics and Episteme research article evaluating curved spacetime vs. local update-rate models across GPS, lensing, Shapiro delay, Mercury, pulsars, black holes, and UHECRs, with A4 PDF export.' },
@@ -347,6 +349,17 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
             >
               <span>50-Expert CQG Panel · P11</span>
               <span className="font-mono text-[10px] opacity-90">300</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('h11-panel-400')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'h11-panel-400'
+                  ? 'bg-[#0F5132] dark:bg-[#15803D] text-white shadow-xs font-medium'
+                  : 'text-[#0F5132] dark:text-[#86EFAC] hover:bg-[#DCFCE7]/60 dark:hover:bg-[#173065]'
+              }`}
+            >
+              <span>200-Expert CQG Panel · P11</span>
+              <span className="font-mono text-[10px] opacity-90">400</span>
             </button>
             <button
               onClick={() => setActiveTab('igrt-h12-paper')}
@@ -602,7 +615,6 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
             <HarmonizedResearchPaperView 
               onNavigateToModel={() => setActiveTab('harmonized-model')}
               onNavigateToStressTest={() => setActiveTab('harmonized-stresstest')}
-              onNavigateToH12={() => setActiveTab('igrt-h12-paper')}
             />
           )}
           {(activeTab === 'h11-panel-200' || activeTab === 'h11-panel-30') && (
@@ -615,6 +627,12 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
             <H11JournalPanel50View
               onNavigateToH11Paper={() => setActiveTab('harmonized-paper')}
               onNavigateToH11Panel200={() => setActiveTab('h11-panel-200')}
+            />
+          )}
+          {activeTab === 'h11-panel-400' && (
+            <H11Panel400View
+              onNavigateToH11Paper={() => setActiveTab('harmonized-paper')}
+              onNavigateToStressTest={() => setActiveTab('harmonized-stresstest')}
             />
           )}
           {activeTab === 'igrt-h12-paper' && (

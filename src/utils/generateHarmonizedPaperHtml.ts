@@ -5,15 +5,13 @@
  * Single Self-Contained HTML Research Article Exporter (Print-to-PDF Ready, A4 25mm margins)
  * - Zero LaTeX: pure Unicode/HTML typography
  * - CSS variables scaling body typography cleanly with Playfair Display Regular (weight 400) headings
- * - Clean inline SVG figures (Figures 1–12) & archival Plates (Plates I–XIV) embedded natively
+ * - Clean inline SVG figures (Figures 1–12) embedded natively
  * - Strict orphan/widow & heading keep-with-next pagination rules
  */
 
 import {
   PAPER_META,
   MASTER_EQUATION_ABSTRACT,
-  PAPER_APA,
-  PAPER_BIBTEX,
   PAPER_POSTULATES,
   PAPER_CHAPTERS,
   AUDITED_TEST_PROTOCOLS,
@@ -30,6 +28,7 @@ import {
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
+  TABLE_4_1_CLOCK_COMPARISON,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
@@ -37,21 +36,15 @@ import {
   CLAIM_EVIDENCE_LEDGER,
   ETHICS_AND_GOVERNANCE,
   TABLE_H1_CLOSURES,
-  REVISION_HISTORY_TABLE,
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
-import { PAPER_FIGURES, PAPER_ILLUSTRATIONS } from '../components/HarmonizedPaperFigures';
-import {
-  H8_COMPOSITE_METRICS,
-  H8_TWELVE_FAMILIES_SUMMARY
-} from '../types/harmonizedPaperH8StressTest';
+import { PAPER_FIGURES } from '../components/HarmonizedPaperFigures';
 import { formatMathToHtml, formatSvgMathMarkup } from './formatMathUnicode';
 
 function esc(s: string): string {
@@ -75,40 +68,11 @@ function equationBoxHtml(eq: PaperEquation): string {
 </div>`;
 }
 
-async function loadPlatesAsDataUrls(): Promise<Record<number, string>> {
-  const out: Record<number, string> = {};
-  if (typeof fetch === 'undefined') return out;
-  await Promise.all(
-    PAPER_ILLUSTRATIONS.map(async (plate) => {
-      try {
-        const res = await fetch(plate.imagePath);
-        if (!res.ok) return;
-        const buf = await res.arrayBuffer();
-        const bytes = new Uint8Array(buf);
-        const isPng = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-        const isJpeg = bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-        if (!isPng && !isJpeg) return;
-        const parts: string[] = [];
-        const chunkSize = 0x8000;
-        for (let i = 0; i < bytes.length; i += chunkSize) {
-          parts.push(String.fromCharCode(...bytes.subarray(i, Math.min(i + chunkSize, bytes.length))));
-        }
-        const mime = isPng ? 'image/png' : 'image/jpeg';
-        out[plate.id] = `data:${mime};base64,${btoa(parts.join(''))}`;
-      } catch {
-        // Fallback to relative path
-      }
-    })
-  );
-  return out;
-}
-
 export async function buildSelfContainedMonographHtmlAsync(): Promise<string> {
-  const embeddedPlates = await loadPlatesAsDataUrls();
-  return buildSelfContainedMonographHtml(embeddedPlates);
+  return buildSelfContainedMonographHtml();
 }
 
-export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, string>): string {
+export function buildSelfContainedMonographHtml(): string {
   const chaptersHtml = PAPER_CHAPTERS.map((ch) => {
     const subsectionsHtml = ch.subsections
       .map((sub) => {
@@ -154,15 +118,26 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
 </table>`;
         }
 
+        if (sub.anchorId === 'sec-4-2') {
+          specialTables += `<table class="data-table">
+  <caption>Table 4.1: Comparison With Relational and Canonical Quantum-Gravity Clocks</caption>
+  <thead><tr><th>Approach</th><th>Clock Variable</th><th>Inertial / Static Limit</th><th>Accelerated / Backreaction Behavior</th><th>Relation to Present Prescription</th></tr></thead>
+  <tbody>${TABLE_4_1_CLOCK_COMPARISON.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.approach)}</strong></td><td>${fmt(r.clockVariable)}</td><td>${fmt(r.inertialLimit)}</td><td>${fmt(r.acceleratedOrBackreactionDifference)}</td><td>${fmt(r.agreementWithIgrt)}</td></tr>`
+  ).join('')}</tbody>
+</table>`;
+        }
+
         if (sub.anchorId === 'sec-7-1') {
           specialTables += `<table class="data-table">
-  <caption>Table 7.2: Fitted Inputs vs. Genuine Predictions</caption>
-  <thead><tr><th>Fitted / Tuned Input</th><th>Genuine Prediction (No Free Parameter)</th></tr></thead>
+  <caption>Table 7.2: Fitted / Calibrated Inputs &amp; Ansätze vs. Conditional / Fitted Model Outputs</caption>
+  <thead><tr><th>Calibrated Input / Tuned Ansatz</th><th>Conditional / Fitted Model Output</th></tr></thead>
   <tbody>${TABLE_7_2_FITTED_VS_PREDICTED.map(
     (r) =>
-      `<tr><td>${fmt(r.fittedInput)}</td><td style="color:#15803D;">${fmt(r.genuinePrediction)}</td></tr>`
+      `<tr><td>${fmt(r.calibratedInput)}</td><td style="color:#15803D;">${fmt(r.conditionalOutput)}</td></tr>`
   ).join('')}</tbody>
-  <tfoot><tr><td colspan="2" style="font-style:italic;font-size:0.9em;color:#475569;background:#FAF6EE;">Note: Only the right column counts as evidence. The left column is tuned to match data and does not constitute a prediction.</td></tr></tfoot>
+  <tfoot><tr><td colspan="2" style="font-style:italic;font-size:0.9em;color:#475569;background:#FAF6EE;">Note: The left column specifies tuned parameters, external priors, or geometric ansätze; the right column summarizes outputs conditional on those inputs rather than parameter-free ab initio predictions.</td></tr></tfoot>
 </table>`;
         }
 
@@ -230,22 +205,6 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
 </table>`;
         }
 
-        const matchedPlates = PAPER_ILLUSTRATIONS.filter(
-          (p) => p.afterSubsectionAnchor === sub.anchorId
-        )
-          .map((plate) => {
-            const src = embeddedPlates?.[plate.id] || plate.imagePath;
-            return `<figure id="${plate.anchorId}" class="plate-figure">
-  <div class="plate-kicker-bar">
-    <span class="plate-kicker-label">Archival Editorial Plate ${esc(plate.roman)}</span>
-    <span class="plate-kicker-title">${fmt(plate.title)}</span>
-  </div>
-  <img src="${src}" alt="${esc(plate.title)}" referrerPolicy="no-referrer" />
-  <figcaption><strong>Plate ${esc(plate.roman)}: ${fmt(plate.title)}</strong> — ${fmt(plate.caption)}</figcaption>
-</figure>`;
-          })
-          .join('\n');
-
         const matchedFigs = PAPER_FIGURES.filter(
           (f) => f.afterSubsectionAnchor === sub.anchorId
         )
@@ -270,7 +229,6 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
   ${worked}
   ${bullets}
   ${specialTables}
-  ${matchedPlates}
   ${matchedFigs}
 </section>`;
       })
@@ -297,45 +255,19 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
   ${
     app.letter === 'H'
       ? `<table class="data-table">
-  <caption>Table H.1: Complete Numerical &amp; Parameter Closure Summary</caption>
+  <caption>Table H.1: Reproducible Numerical &amp; Parameter Register</caption>
   <thead><tr><th>Parameter / Scale</th><th>Defining Relation</th><th>Numerical Value (Units Shown)</th><th>Regime / Protocol</th></tr></thead>
   <tbody>${TABLE_H1_CLOSURES.map(
     (row) =>
       `<tr><td>${fmt(row.parameter)}</td><td>${fmt(row.formula)}</td><td>${fmt(row.value)}</td><td>${fmt(row.regime)}</td></tr>`
   ).join('')}</tbody>
-  <tfoot><tr><td colspan="4" style="font-family:var(--paper-font-mono);font-size:11.5px;background:#FAF6EE;"><div><strong style="color:#8B4513;">H11 Preregistration Digest (SHA-256):</strong></div><div style="overflow-wrap:anywhere;word-break:break-all;margin-top:2px;">${H11_PREREG_SHA256}</div></td></tr></tfoot>
 </table>`
       : ''
   }
   ${
     app.letter === 'I'
-      ? `<table class="data-table">
-  <caption>Table I.1: Revision History (Editions H6 → H7 → H8 → H9 → H10 → H11)</caption>
-  <thead><tr><th>Edition</th><th>Scope</th><th>Physics &amp; Numerical Closures</th><th>Editorial &amp; Verification Closures</th></tr></thead>
-  <tbody>${REVISION_HISTORY_TABLE.map(
-    (rev) =>
-      `<tr><td><strong>${fmt(rev.edition)}</strong></td><td>${fmt(rev.scope)}</td><td>${fmt(rev.physicsAndNumericalClosures)}</td><td>${fmt(rev.editorialAndVerificationClosures)}</td></tr>`
-  ).join('')}</tbody>
-</table>
-<h4>Known Open Problems (OP-1 to OP-5)</h4>
+      ? `<h4>Known Open Problems (OP-1 to OP-5)</h4>
 <ul>${KNOWN_OPEN_PROBLEMS.map((op) => `<li><strong>${esc(op.code)} — ${fmt(op.topic)}:</strong> ${fmt(op.description)}</li>`).join('')}</ul>`
-      : ''
-  }
-  ${
-    app.letter === 'J'
-      ? `<table class="data-table">
-  <caption>Table J.1: Complete 12-Family 980-Vector Adversarial Stress-Test Closure Scorecard (542/542 = 100.0% Technical)</caption>
-  <thead><tr><th>Family</th><th>Criteria</th><th>H11 Score / Max</th><th>Status &amp; Audit Notes</th></tr></thead>
-  <tbody>${H8_TWELVE_FAMILIES_SUMMARY.map(
-    (fam) =>
-      `<tr><td><strong>Family ${fam.id}:</strong> ${fmt(fam.name)}</td><td style="font-family:var(--paper-font-mono);">${fam.count}</td><td style="font-family:var(--paper-font-mono);color:#15803D;"><strong>${fam.h8Score} / ${fam.maxScore}</strong> (${fam.percentage}%)</td><td>${
-        fam.score0Count > 0
-          ? `${fam.score3Count} full-score (3/3); ${fam.score0Count} isolated Popperian CC / Scope / External items`
-          : `${fam.score3Count}/${fam.count} full-score (3/3) self-contained technical closures`
-      }</td></tr>`
-  ).join('')}</tbody>
-  <tfoot><tr><td colspan="4" style="font-family:var(--paper-font-mono);font-size:11.5px;background:#FAF6EE;color:#0F172A;">Self-Contained Technical Closure: ${H8_COMPOSITE_METRICS.selfContainedTechCount}/${H8_COMPOSITE_METRICS.selfContainedTechCount} = ${H8_COMPOSITE_METRICS.selfContainedTechScore}/${H8_COMPOSITE_METRICS.selfContainedTechMax} pts (${H8_COMPOSITE_METRICS.selfContainedTechPercentage}%) &nbsp;|&nbsp; Structural Attacks: ${H8_COMPOSITE_METRICS.attacksSurvives}/${H8_COMPOSITE_METRICS.attacksCount - 1} Survived (ATK-20 External Peer Review) &nbsp;|&nbsp; Upgrade Gates: ${H8_COMPOSITE_METRICS.upgradesCount}/${H8_COMPOSITE_METRICS.upgradesCount} (${H8_COMPOSITE_METRICS.upgradesPending} Pending) &nbsp;|&nbsp; Composite Vectors: ${H8_COMPOSITE_METRICS.selfContainedVectorsPassed}/${H8_COMPOSITE_METRICS.selfContainedVectorsTotal} (${H8_COMPOSITE_METRICS.selfContainedVectorsPercentage}%) &nbsp;|&nbsp; Isolated Non-Applicable: ${H8_COMPOSITE_METRICS.nonApplicableCount} Popperian/Scope + ${H8_COMPOSITE_METRICS.externalMilestoneCount} External Milestones</td></tr></tfoot>
-</table>`
       : ''
   }
   ${
@@ -417,7 +349,7 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
     size: A4 portrait;
     margin: 25mm;
     @top-center {
-      content: "When Quantum States Become Time — Classical and Quantum Gravity Submission";
+      content: "Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles — CQG";
       font-family: Georgia, serif;
       font-size: 9pt;
       color: #64748B;
@@ -805,7 +737,7 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
   <!-- PAGE 1: MASTHEAD, TITLE, AUTHORS & ABSTRACT -->
   <header class="page-break-after">
     <div class="masthead-meta">
-      ${esc(PAPER_META.publicationStatus)} &nbsp;·&nbsp; ${esc(PAPER_META.edition)}
+      ${esc(PAPER_META.publicationStatus)}
     </div>
     <h1>${fmt(PAPER_META.title)}</h1>
     <p class="paper-subtitle">${fmt(PAPER_META.subtitle)}</p>
@@ -851,8 +783,8 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
             <ul>${ch.subsections.map((s) => `<li>${esc(s.number)} ${fmt(s.title)}</li>`).join('')}</ul>
           </li>`
       ).join('')}
-      <li><strong>Appendices A–P:</strong> Formal Theorems, CODATA Constants, Numerical Derivations, Status Audit, Toy Model, Revision Registry &amp; H11 Closures</li>
-      <li><strong>Backmatter:</strong> Governance Disclosures (CRediT, COI, Data, Funding) · References [1]–[${PAPER_REFERENCES.length}]</li>
+      <li><strong>Appendices A–P:</strong> Formal Theorems, CODATA Constants, Numerical Derivations, Status Audit, Toy Model &amp; Verification Registry</li>
+      <li><strong>Backmatter:</strong> Governance Disclosures (CRediT, COI, Data, Funding, Computational Disclosure) · References [1]–[${PAPER_REFERENCES.length}]</li>
     </ul>
   </nav>
 
@@ -866,9 +798,6 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
 
     <h3>Scope &amp; Architectural Closures</h3>
     <ul>${SCOPE_AND_NON_CLAIMS.map((s) => `<li><strong>${fmt(s.title)}:</strong> ${fmt(s.detail)}</li>`).join('')}</ul>
-
-    <h3>List of Illustrations</h3>
-    <ul>${PAPER_ILLUSTRATIONS.map((p) => `<li><strong>Plate ${esc(p.roman)}:</strong> ${fmt(p.title)}</li>`).join('')}</ul>
 
     <h3>List of Figures</h3>
     <ul>${PAPER_FIGURES.map((f) => `<li><strong>Figure ${f.id}:</strong> ${fmt(f.title)}</li>`).join('')}</ul>
@@ -974,16 +903,15 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
 
     <h3>Data and Code Availability</h3>
     <p>${fmt(ETHICS_AND_GOVERNANCE.dataAndCodeAvailability)}</p>
+
+    <h3>AI and Computational Disclosure</h3>
+    <p>${fmt(ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure)}</p>
   </section>
 
-  <!-- COMPREHENSIVE REFERENCES [1]–[119] & CITED VERSION (NO ORCIDs IN REFERENCES) -->
+  <!-- COMPREHENSIVE REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES) -->
   <section id="references" class="chapter-start">
     <div class="chapter-kicker">Bibliography</div>
     <h2>References</h2>
-    <div class="cited-version-box">
-      <strong>Cited Version (APA):</strong> ${fmt(PAPER_APA)}
-      <pre>${esc(PAPER_BIBTEX)}</pre>
-    </div>
     <ol class="refs-list">
       ${referencesHtml}
     </ol>

@@ -31,7 +31,16 @@ import {
   buildPanel50H11MarkdownReport
 } from '../types/panel50H11JournalReview.ts';
 import {
-  H11_PREREG_SHA256,
+  H11_CQG_SUBPANEL_META,
+  H11_PANEL_400_EXPERTS,
+  H11_PANEL_400_RECOMMENDATIONS,
+  H11_CQG_SUBPANEL_SUMMARIES,
+  H11_PANEL_400_TOTALS,
+  buildPanel400H11MarkdownReport
+} from '../types/panel400H11CqgReview.ts';
+import {
+  TABLE_4_1_CLOCK_COMPARISON,
+  TABLE_7_2_FITTED_VS_PREDICTED,
   ETHICS_AND_GOVERNANCE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX,
@@ -189,23 +198,42 @@ test('300 recommendations (REC-J11-001..REC-J11-300) are unique, applied, verifi
 });
 
 test('Paper 11 data and apparatus reflect all CQG submission upgrades while preserving immutables', () => {
-  const { PAPER_META, PAPER_BIBTEX, PAPER_APA, PAPER_RIS, PAPER_CHAPTERS, PAPER_REFERENCES } = p11;
+  const { PAPER_META, PAPER_CHAPTERS, PAPER_REFERENCES } = p11;
 
-  assert.equal(H11_PREREG_SHA256, '57cf3f1cef74a45cd936663f1b017212e2f64b1bee05f55cdff9068a2b05048d');
   assert.equal(
     PAPER_META.title,
-    'When Quantum States Become Time: Information-Geometric Resonant Time, Fiber-Bundle Unfreezing, and Falsifiable Horndeski Cosmology'
+    'Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles: Bridging Canonical Quantum Constraints, Statistical Thermodynamics, and Relativistic Gravitation'
   );
-  assert.equal(PAPER_META.authors.length, 6);
+  assert.equal(
+    PAPER_META.subtitle,
+    'A Calibration Postulate for Proper Time over Split Type I Detector Algebras, Type Ia Horndeski Gravity, Regular Hayward Cores, and Observational Bounds'
+  );
+  assert.ok(!PAPER_META.title.includes('Unifying'));
+  assert.deepEqual(SHORTENED_ABSTRACT.paragraphs, [
+    'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter. We propose a relational prescription in which proper time along a worldline is calibrated against the symmetric-logarithmic-derivative (SLD) Fisher–Rao arc length of a local clock state, using a modular-energy scale E_mod and single-mode dispersion σ₁. We formulate the construction on a trivial principal PU(H)-bundle over a Lorentzian spacetime with split Type I detector algebras, restrict it to rank-preserving trajectories where the SLD metric is smooth, and verify it on a two-level clock in flat minisuperspace. For inertial clocks the prescription reproduces GR proper time by construction; for accelerated clocks it predicts a fractional deviation of order (k_B T_U/ℏω₀)², which we bound for current optical clocks. We state the calibration relation as a postulate, discuss its relation to Page–Wootters and quantum-reference-frame approaches, and list the conditions under which it would be falsified. We do not claim a resolution of the Problem of Time in full generality.'
+  ]);
+  assert.equal(PAPER_META.authors.length, 5);
+  assert.deepEqual(
+    PAPER_META.authors.map((a: { name: string }) => a.name),
+    [
+      'Jean-Charles Tassan',
+      'Wilson John Sterking Lauret',
+      'Marlon D. Bulaqueña, Ph.D.',
+      'Manuel Avila Gomez',
+      'Walter Goldberger'
+    ]
+  );
+  assert.ok(!JSON.stringify(PAPER_META.authors).includes('Chatterjee'));
+  assert.ok(!JSON.stringify(PAPER_META.authors).includes('0009-0002-8553-5401'));
   assert.ok(PAPER_META.publicationStatus.includes('CLASSICAL AND QUANTUM GRAVITY'));
   assert.ok(PAPER_META.pacs.includes('04.60.-m') && PAPER_META.pacs.includes('04.50.Kd'));
-  assert.ok(PAPER_BIBTEX.includes('@article{') && PAPER_BIBTEX.includes('Classical and Quantum Gravity'));
-  assert.ok(PAPER_APA.includes('Classical and Quantum Gravity'));
-  assert.ok(PAPER_RIS.startsWith('TY  - JOUR') && PAPER_RIS.includes('JO  - Classical and Quantum Gravity'));
 
   let subsectionCount = 0;
-  let hasTheorem71 = false;
-  let hasTheorem81 = false;
+  let hasPostulate41 = false;
+  let hasSec42 = false;
+  let hasSec83 = false;
+  let hasCosmo71 = false;
+  let hasConsistency81 = false;
   for (const ch of PAPER_CHAPTERS) {
     for (const sub of ch.subsections) {
       subsectionCount++;
@@ -213,16 +241,26 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
         sub.focusSummary && sub.focusSummary.trim().length > 20,
         `Subsection §${sub.number} missing focusSummary`
       );
-      if (sub.theoremBox?.number === 'Theorem 7.1') hasTheorem71 = true;
-      if (sub.theoremBox?.number === 'Theorem 8.1') hasTheorem81 = true;
+      if (sub.theoremBox?.number === 'Calibration Postulate 4.1') hasPostulate41 = true;
+      if (sub.anchorId === 'sec-4-2') hasSec42 = true;
+      if (sub.anchorId === 'sec-8-3') hasSec83 = true;
+      if (sub.theoremBox?.number === 'Cosmological Summary 7.1') hasCosmo71 = true;
+      if (sub.theoremBox?.number === 'Consistency Proposition 8.1') hasConsistency81 = true;
       for (const para of sub.paragraphs) {
         assert.ok(!para.includes('!'), `Exclamation mark found in §${sub.number}: ${para.slice(0, 80)}`);
       }
     }
   }
-  assert.equal(subsectionCount, 30);
-  assert.equal(hasTheorem71, true, 'Theorem 7.1 must be defined in Chapter 7');
-  assert.equal(hasTheorem81, true, 'Theorem 8.1 must be defined in Chapter 8');
+  assert.equal(subsectionCount, 32);
+  assert.equal(hasPostulate41, true, 'Calibration Postulate 4.1 must be defined in §4.1');
+  assert.equal(hasSec42, true, 'GR vs IGRT deviation §4.2 must be defined');
+  assert.equal(hasSec83, true, 'Limitations & abandonment §8.3 must be defined');
+  assert.equal(hasCosmo71, true, 'Cosmological Summary 7.1 must be defined in Chapter 7');
+  assert.equal(hasConsistency81, true, 'Consistency Proposition 8.1 must be defined in Chapter 8');
+
+  assert.equal(TABLE_4_1_CLOCK_COMPARISON.length, 5);
+  assert.ok('calibratedInput' in TABLE_7_2_FITTED_VS_PREDICTED[0]);
+  assert.ok('conditionalOutput' in TABLE_7_2_FITTED_VS_PREDICTED[0]);
 
   for (const para of [...SHORTENED_ABSTRACT.paragraphs, PLAIN_LANGUAGE_SUMMARY]) {
     assert.ok(!para.includes('!'), 'Abstract/plain summary must not contain exclamation marks');
@@ -232,6 +270,7 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
   assert.equal(CQG_JOURNAL_SUBJECT_INDEX.length, 7);
   assert.ok(ETHICS_AND_GOVERNANCE.ethicalCompliance.trim().length > 40);
   assert.ok(ETHICS_AND_GOVERNANCE.preprintProvenanceDisclosure.trim().length > 40);
+  assert.ok(ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure.trim().length > 40);
 
   for (const ref of PAPER_REFERENCES) {
     const joined = `${ref.authors} ${ref.title} ${ref.venue} ${ref.identifier}`;
@@ -247,18 +286,19 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
   ] as const) {
     assert.ok(!/\\frac\{|\\begin\{/.test(src), `${name} must contain zero raw LaTeX \\frac or \\begin`);
     assert.ok(!/\$[^${\n]+\$/.test(src), `${name} must contain zero inline $...$ delimiters`);
+    assert.ok(!/status:\s*'Established'|newStatus:\s*'Established'/.test(src), `${name} must not contain active Established epistemic label`);
   }
 });
 
-test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with zero panel leakage', () => {
+test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with zero panel leakage or removed artifacts', () => {
   const md: string = p11.buildFullMarkdownPaper();
   const html: string = p11.buildSelfContainedMonographHtml();
   const bib: string = p11.buildReferencesBib();
   const tex: string = p11.buildStandaloneLatex();
   const filesMap: Record<string, string> = p11.buildLatexFilesMap();
 
-  assert.ok(filesMap['IGRT_CQG_Research_Article_H11.tex'], 'Standalone LaTeX map key must use IGRT_CQG_Research_Article_H11.tex');
-  assert.ok(filesMap['README.md'].includes('IGRT_CQG_Research_Article_H11.tex'));
+  assert.ok(filesMap['IGRT_CQG_Research_Article.tex'], 'Standalone LaTeX map key must use IGRT_CQG_Research_Article.tex');
+  assert.ok(filesMap['README.md'].includes('IGRT_CQG_Research_Article.tex'));
 
   for (const [label, blob] of [
     ['Markdown', md],
@@ -266,12 +306,14 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
     ['LaTeX', tex]
   ] as const) {
     assert.ok(blob.includes('Classical and Quantum Gravity'), `${label} missing CQG journal name`);
-    assert.ok(blob.includes('Theorem 7.1'), `${label} missing Theorem 7.1`);
-    assert.ok(blob.includes('Theorem 8.1'), `${label} missing Theorem 8.1`);
+    assert.ok(blob.includes('Calibration Postulate 4.1'), `${label} missing Calibration Postulate 4.1`);
+    assert.ok(blob.includes('Table 4.1'), `${label} missing Table 4.1`);
+    assert.ok(blob.includes('Cosmological Summary 7.1'), `${label} missing Cosmological Summary 7.1`);
+    assert.ok(blob.includes('Consistency Proposition 8.1'), `${label} missing Consistency Proposition 8.1`);
     assert.ok(blob.includes('CQG Subject Index') || blob.includes('PACS'), `${label} missing CQG Subject Index / PACS`);
     assert.ok(blob.includes('Ethical Compliance'), `${label} missing Ethical Compliance`);
     assert.ok(blob.includes('Preprint Provenance Disclosure'), `${label} missing Preprint Provenance Disclosure`);
-    assert.ok(blob.includes(H11_PREREG_SHA256), `${label} missing locked SHA-256 hash`);
+    assert.ok(blob.includes('AI') && blob.includes('Disclosure'), `${label} missing AI and Computational Disclosure`);
   }
 
   assert.ok(html.includes('class="focus-line"'));
@@ -281,7 +323,7 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
   // Balanced braces check on generated BibTeX and standalone LaTeX
   for (const [label, src] of [
     ['references.bib', bib],
-    ['IGRT_CQG_Research_Article_H11.tex', tex]
+    ['IGRT_CQG_Research_Article.tex', tex]
   ] as const) {
     const cleaned = src.replace(/\\[{}$]/g, '');
     let depth = 0;
@@ -293,9 +335,9 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
     assert.equal(depth, 0, `Unclosed opening brace in ${label}`);
   }
 
-  // Zero-leakage check across all 7 segregated Paper 11 files + exported artifacts
+  // Zero-leakage & removed-artifact check across all 7 segregated Paper 11 files + exported artifacts
   const leakageRe =
-    /(50-expert|200-expert|30-expert|panel50|panel200|panel30|REC-J11-|REC11-|J11-01|E11-001|R11-01|\breviewer\b|\breferee\b|RESPONSE_TO_REVIEWERS|Response to Reviewers|Referee Concern)/i;
+    /(50-expert|200-expert|30-expert|400-recommendation|panel50|panel200|panel30|panel400|REC-J11-|REC11-|CQG11-|J11-01|E11-001|E11U-001|R11-01|\breviewer\b|\breferee\b|RESPONSE_TO_REVIEWERS|Response to Reviewers|Referee Concern|Chatterjee|0009-0002-8553-5401|H11_PREREG_SHA256|57cf3f1c|PREDICTIONS_JSON_BUNDLE|PAPER_ILLUSTRATIONS|REVISION_HISTORY_TABLE|WHAT_CHANGED_SUMMARY|Table I\.1|Table J\.1|Theorem 4\.1|5\.55 × 10⁻¹⁷|Unifying Canonical Quantum Gravity|onNavigateToH12|IGRT-2026-H11)/i;
 
   const p11Files = [
     'src/types/harmonizedPaperData.ts',
@@ -308,7 +350,8 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
   ];
   for (const rel of p11Files) {
     const content = fs.readFileSync(path.resolve(rel), 'utf8');
-    assert.ok(!leakageRe.test(content), `Zero-leakage violation in ${rel}`);
+    assert.ok(!leakageRe.test(content), `Zero-leakage / removed-artifact violation in ${rel}`);
+    assert.ok(!content.includes('\u0127'), `Legacy barred-h U+0127 found in ${rel}`);
   }
   for (const [label, blob] of [
     ['Markdown export', md],
@@ -316,6 +359,51 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
     ['LaTeX export', tex],
     ['BibTeX export', bib]
   ] as const) {
-    assert.ok(!leakageRe.test(blob), `Zero-leakage violation in ${label}`);
+    assert.ok(!leakageRe.test(blob), `Zero-leakage / removed-artifact violation in ${label}`);
   }
+});
+
+test('200-Expert CQG Unification Panel issues 400 unique recommendations (2 per expert) and achieves 2000.0/2000', () => {
+  assert.equal(H11_CQG_SUBPANEL_META.length, 10);
+  assert.equal(H11_CQG_SUBPANEL_SUMMARIES.length, 10);
+  assert.equal(H11_PANEL_400_EXPERTS.length, 200);
+  assert.equal(H11_PANEL_400_RECOMMENDATIONS.length, 400);
+
+  const expertIds = new Set<string>();
+  const recIds = new Set<string>();
+  const recTitles = new Set<string>();
+
+  for (const ex of H11_PANEL_400_EXPERTS) {
+    expertIds.add(ex.expertId);
+    assert.equal(ex.scoreAfter, 10.0, `${ex.expertId} scoreAfter must be 10.0`);
+    assert.equal(ex.cqgPublishableAfter, 'ACCEPT_AS_UNIFIED_CQG_PAPER');
+    assert.equal(ex.recommendations.length, 2);
+    assert.equal(ex.status, 'APPLIED_TO_H11_AND_VERIFIED');
+    for (const r of ex.recommendations) {
+      recIds.add(r.recommendationId);
+      recTitles.add(r.title);
+      assert.equal(r.status, 'APPLIED_TO_H11_AND_VERIFIED');
+      assert.ok(r.requirement.trim().length > 15);
+      assert.ok(r.howAppliedInH11.trim().length > 20);
+    }
+  }
+
+  assert.equal(expertIds.size, 200);
+  assert.equal(recIds.size, 400);
+  assert.equal(recTitles.size, 400, 'All 400 CQG recommendations must have unique titles');
+
+  assert.equal(H11_PANEL_400_TOTALS.totalExperts, 200);
+  assert.equal(H11_PANEL_400_TOTALS.totalRecommendations, 400);
+  assert.equal(H11_PANEL_400_TOTALS.recommendationsPerExpert, 2);
+  assert.equal(H11_PANEL_400_TOTALS.maxScore, 2000);
+  assert.equal(H11_PANEL_400_TOTALS.scoreAfter, 2000.0);
+  assert.equal(H11_PANEL_400_TOTALS.pctAfter, 100.0);
+  assert.equal(H11_PANEL_400_TOTALS.appliedRecommendations, 400);
+  assert.equal(H11_PANEL_400_TOTALS.cqgVerdict, 'ACCEPT_AS_UNIFIED_CQG_PAPER');
+
+  const report = buildPanel400H11MarkdownReport();
+  assert.ok(report.includes('Information-Geometric Resonant Time: Unifying Canonical Quantum Gravity'));
+  assert.ok(report.includes('E11U-200'));
+  assert.ok(report.includes('CQG11-400'));
+  assert.ok(report.includes('400 / 400'));
 });

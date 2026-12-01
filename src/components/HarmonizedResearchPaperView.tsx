@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Devoted Audited Research Article Page (Classical and Quantum Gravity Submission):
- * "Information-Geometric Resonant Time (IGRT): A Diffeomorphism-Invariant
- *  Principal Fiber Bundle Framework for the Canonical Problem of Time"
+ * "Relational Fisher–Rao Clock Calibration on Principal PU(H) Bundles:
+ *  Bridging Canonical Quantum Constraints, Statistical Thermodynamics,
+ *  and Relativistic Gravitation"
  *
  * - Zero LaTeX: pure Unicode & HTML <sup>/<sub> typography
  * - Refined museum-editorial scale (.igrt-monograph: 18.5px body, 32px H1, 26px H2, 20.5px H3, 1.66 line-height)
@@ -16,9 +17,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   PAPER_META,
   MASTER_EQUATION_ABSTRACT,
-  PAPER_BIBTEX,
-  PAPER_APA,
-  PAPER_RIS,
   PAPER_POSTULATES,
   PAPER_CHAPTERS,
   AUDITED_TEST_PROTOCOLS,
@@ -36,6 +34,7 @@ import {
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
+  TABLE_4_1_CLOCK_COMPARISON,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
@@ -43,27 +42,18 @@ import {
   CLAIM_EVIDENCE_LEDGER,
   ETHICS_AND_GOVERNANCE,
   TABLE_H1_CLOSURES,
-  REVISION_HISTORY_TABLE,
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256,
-  PREDICTIONS_JSON_BUNDLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
 import {
   PAPER_FIGURES,
-  HarmonizedPaperFigure,
-  PAPER_ILLUSTRATIONS,
-  HarmonizedPaperIllustration
+  HarmonizedPaperFigure
 } from './HarmonizedPaperFigures';
-import {
-  H8_COMPOSITE_METRICS,
-  H8_TWELVE_FAMILIES_SUMMARY
-} from '../types/harmonizedPaperH8StressTest';
 import { MathText } from './MathText';
 import {
   buildSelfContainedMonographHtml,
@@ -79,7 +69,6 @@ import verifyScriptSource from '../../scripts/verify-igrt-monograph.mjs?raw';
 interface HarmonizedResearchPaperViewProps {
   onNavigateToModel?: () => void;
   onNavigateToStressTest?: () => void;
-  onNavigateToH12?: () => void;
 }
 
 const UnicodeEquationBox: React.FC<{ eq: PaperEquation }> = ({ eq }) => (
@@ -106,15 +95,12 @@ const UnicodeEquationBox: React.FC<{ eq: PaperEquation }> = ({ eq }) => (
 
 export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewProps> = ({
   onNavigateToModel,
-  onNavigateToStressTest,
-  onNavigateToH12
+  onNavigateToStressTest
 }) => {
   const [readingMode, setReadingMode] = useState<'continuous' | 'chapter'>('continuous');
   const [focusedAnchor, setFocusedAnchor] = useState<string>('chapter-1');
   const [activeSubAnchor, setActiveSubAnchor] = useState<string>('');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [showCiteModal, setShowCiteModal] = useState<boolean>(false);
-  const [copySuccess, setCopySuccess] = useState<string | null>(null);
   const [pdfDownloading, setPdfDownloading] = useState<boolean>(false);
   const [latexDownloading, setLatexDownloading] = useState<boolean>(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
@@ -203,13 +189,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
     }
   };
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopySuccess(label);
-      setTimeout(() => setCopySuccess(null), 2500);
-    });
-  };
-
   const downloadTextAsset = (content: string, filename: string, mime: string) => {
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
@@ -230,7 +209,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'IGRT_CQG_Article_H11_LaTeX.zip';
+      a.download = 'IGRT_CQG_Article_LaTeX.zip';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -292,7 +271,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
               );
               downloadTextAsset(
                 html,
-                'IGRT_CQG_Research_Article_H11.html',
+                'IGRT_CQG_Research_Article.html',
                 'text/html;charset=utf-8'
               );
             }}
@@ -329,7 +308,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             onClick={() =>
               downloadTextAsset(
                 buildStandaloneLatex(),
-                'IGRT_CQG_Research_Article_H11.tex',
+                'IGRT_CQG_Research_Article.tex',
                 'application/x-tex;charset=utf-8'
               )
             }
@@ -341,7 +320,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             onClick={() =>
               downloadTextAsset(
                 buildFullMarkdownPaper(),
-                'IGRT_CQG_Research_Article_H11.md',
+                'IGRT_CQG_Research_Article.md',
                 'text/markdown;charset=utf-8'
               )
             }
@@ -360,24 +339,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             className="px-3.5 py-2 rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#081026] text-[#0C1836] dark:text-[#CBD5E1] hover:border-[#8B4513] transition-colors whitespace-nowrap shrink-0"
           >
             Verification Script (.mjs)
-          </button>
-          <button
-            onClick={() =>
-              downloadTextAsset(
-                JSON.stringify(PREDICTIONS_JSON_BUNDLE, null, 2),
-                'IGRT_H11_Predictions_Bundle.json',
-                'application/json;charset=utf-8'
-              )
-            }
-            className="px-3.5 py-2 rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#081026] text-[#0C1836] dark:text-[#CBD5E1] hover:border-[#8B4513] transition-colors whitespace-nowrap shrink-0"
-          >
-            Download Predictions (.json)
-          </button>
-          <button
-            onClick={() => setShowCiteModal(true)}
-            className="px-3.5 py-2 rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#081026] text-[#0C1836] dark:text-[#CBD5E1] hover:border-[#8B4513] transition-colors whitespace-nowrap shrink-0"
-          >
-            Cite This Article
           </button>
         </div>
 
@@ -418,14 +379,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
               className="px-3 py-1.5 rounded-lg bg-[#15803D] text-white text-[12px] hover:bg-[#166534]"
             >
               Stress-Test Matrix ↗
-            </button>
-          )}
-          {onNavigateToH12 && (
-            <button
-              onClick={onNavigateToH12}
-              className="px-3 py-1.5 rounded-lg bg-[#EA580C] text-white text-[12px] font-medium hover:bg-[#C2410C] whitespace-nowrap shrink-0"
-            >
-              Follow-Up Article (IGRT-H12) ↗
             </button>
           )}
         </div>
@@ -569,7 +522,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 className="font-cinzel uppercase tracking-wider text-[#8B4513] dark:text-[#FDBA74]"
                 style={{ fontSize: 'var(--igrt-meta-size)', lineHeight: 1.35 }}
               >
-                {PAPER_META.publicationStatus} · {PAPER_META.edition}
+                {PAPER_META.publicationStatus}
               </div>
               <div
                 className="font-mono text-[#64748B] dark:text-[#94A3B8] break-words"
@@ -709,23 +662,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                     ))}
                   </div>
                 </div>
-
-              {/* List of Illustrations (Plates I–XIV) */}
-              <div className="p-5 rounded-xl border border-[#D6CABE] dark:border-[#334155] bg-[#FAF8F3] dark:bg-[#081026] space-y-3">
-                <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>List of Illustrations</h3>
-                <ul className="space-y-2 list-disc pl-6" style={{ fontSize: '16px', lineHeight: 1.5 }}>
-                  {PAPER_ILLUSTRATIONS.map((p) => (
-                    <li key={p.id}>
-                      <button
-                        onClick={() => jumpToSection(p.anchorId, p.chapterAnchor)}
-                        className="text-left hover:underline text-[#8B4513] dark:text-[#FB923C]"
-                      >
-                        Plate {p.roman}: <MathText text={p.title} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
 
               {/* List of Figures & Tables */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -992,9 +928,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
 
                 <div className="space-y-12">
                   {chapter.subsections.map((sub, subIdx) => {
-                    const subPlates = PAPER_ILLUSTRATIONS.filter(
-                      (p) => p.afterSubsectionAnchor === sub.anchorId
-                    );
                     const subFigs = PAPER_FIGURES.filter(
                       (f) => f.afterSubsectionAnchor === sub.anchorId
                     );
@@ -1128,31 +1061,62 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                         </div>
                       )}
 
-                      {/* §7.1 Table 7.2 Fitted Inputs vs. Genuine Predictions */}
+                      {/* §4.2 Table 4.1 Relational Clock Comparison */}
+                      {sub.anchorId === 'sec-4-2' && (
+                        <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] my-6">
+                          <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
+                            <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
+                              Table 4.1: Comparison With Relational and Canonical Quantum-Gravity Clocks
+                            </caption>
+                            <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                              <tr>
+                                <th className="p-3 font-normal">Approach</th>
+                                <th className="p-3 font-normal">Clock Variable</th>
+                                <th className="p-3 font-normal">Inertial / Static Limit</th>
+                                <th className="p-3 font-normal">Accelerated / Backreaction Behavior</th>
+                                <th className="p-3 font-normal">Relation to Present Prescription</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                              {TABLE_4_1_CLOCK_COMPARISON.map((row) => (
+                                <tr key={row.approach}>
+                                  <td className="p-3 font-medium"><MathText text={row.approach} /></td>
+                                  <td className="p-3"><MathText text={row.clockVariable} /></td>
+                                  <td className="p-3"><MathText text={row.inertialLimit} /></td>
+                                  <td className="p-3"><MathText text={row.acceleratedOrBackreactionDifference} /></td>
+                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={row.agreementWithIgrt} /></td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+
+                      {/* §7.1 Table 7.2 Calibrated Inputs vs. Conditional Model Outputs */}
                       {sub.anchorId === 'sec-7-1' && (
                         <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] my-6">
                           <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
                             <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
-                              Table 7.2: Fitted Inputs vs. Genuine Predictions
+                              Table 7.2: Fitted / Calibrated Inputs &amp; Ansätze vs. Conditional / Fitted Model Outputs
                             </caption>
                             <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
                               <tr>
-                                <th className="p-3 font-normal">Fitted / Tuned Input</th>
-                                <th className="p-3 font-normal">Genuine Prediction (No Free Parameter)</th>
+                                <th className="p-3 font-normal">Calibrated Input / Tuned Ansatz</th>
+                                <th className="p-3 font-normal">Conditional / Fitted Model Output</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
                               {TABLE_7_2_FITTED_VS_PREDICTED.map((row) => (
-                                <tr key={row.fittedInput}>
-                                  <td className="p-3"><MathText text={row.fittedInput} /></td>
-                                  <td className="p-3 text-[#15803D] dark:text-[#4ADE80]"><MathText text={row.genuinePrediction} /></td>
+                                <tr key={row.calibratedInput}>
+                                  <td className="p-3"><MathText text={row.calibratedInput} /></td>
+                                  <td className="p-3 text-[#15803D] dark:text-[#4ADE80]"><MathText text={row.conditionalOutput} /></td>
                                 </tr>
                               ))}
                             </tbody>
                             <tfoot className="bg-[#FAF6EE] dark:bg-[#081026] border-t border-[#D6CABE] dark:border-[#334155]">
                               <tr>
                                 <td colSpan={2} className="p-3 italic text-[13px] text-[#475569] dark:text-[#94A3B8]">
-                                  Note: Only the right column counts as evidence. The left column is tuned to match data and does not constitute a prediction.
+                                  Note: The left column specifies tuned parameters, external priors, or geometric ansätze; the right column summarizes outputs conditional on those inputs rather than parameter-free ab initio predictions.
                                 </td>
                               </tr>
                             </tfoot>
@@ -1361,11 +1325,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                         </div>
                       )}
 
-                      {/* Render archival illustration plates positioned after this subsection */}
-                      {subPlates.map((plate) => (
-                        <HarmonizedPaperIllustration key={plate.id} illustration={plate} />
-                      ))}
-
                       {/* Render inline SVG figures positioned after this subsection */}
                       {subFigs.map((fig) => (
                         <HarmonizedPaperFigure key={fig.id} figure={fig} />
@@ -1464,49 +1423,11 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                               </tr>
                             ))}
                           </tbody>
-                          <tfoot className="bg-[#FAF6EE] dark:bg-[#081026] border-t border-[#D6CABE] dark:border-[#334155]">
-                            <tr>
-                              <td colSpan={4} className="p-3 font-mono text-[12px] text-[#0F172A] dark:text-[#F8FAFC]">
-                                <div className="font-sans text-[#8B4513] dark:text-[#FB923C] font-semibold">
-                                  H11 Preregistration Digest (SHA-256):
-                                </div>
-                                <div className="mt-0.5 text-[11.5px] break-all tracking-tight">
-                                  {H11_PREREG_SHA256}
-                                </div>
-                              </td>
-                            </tr>
-                          </tfoot>
                         </table>
                       </div>
                     )}
                     {app.letter === 'I' && (
                       <div className="space-y-6 mt-4">
-                        <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#0B1530]">
-                          <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
-                            <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
-                              Table I.1: Revision History (H6 → H7 → H8 → H9 → H10 → H11)
-                            </caption>
-                            <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
-                              <tr>
-                                <th className="p-3 font-normal">Edition</th>
-                                <th className="p-3 font-normal">Scope</th>
-                                <th className="p-3 font-normal">Physics &amp; Numerical Closures</th>
-                                <th className="p-3 font-normal">Editorial &amp; Script Verification</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
-                              {REVISION_HISTORY_TABLE.map((rev) => (
-                                <tr key={rev.edition}>
-                                  <td className="p-3 font-medium whitespace-nowrap"><MathText text={rev.edition} /></td>
-                                  <td className="p-3"><MathText text={rev.scope} /></td>
-                                  <td className="p-3"><MathText text={rev.physicsAndNumericalClosures} /></td>
-                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]"><MathText text={rev.editorialAndVerificationClosures} /></td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-
                         <div className="rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#0B1530] p-4 space-y-2.5">
                           <div className="font-['Playfair_Display'] text-[17px] text-[#0F172A] dark:text-[#F8FAFC]">
                             Known Open Problems (OP-1 to OP-5)
@@ -1524,47 +1445,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                     )}
                     {app.letter === 'J' && (
                       <div className="space-y-4 mt-3">
-                        <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#0B1530]">
-                          <table className="w-full text-left igrt-tabular" style={{ fontSize: '13.5px', lineHeight: 1.5 }}>
-                            <caption className="p-3 text-left font-['Playfair_Display'] text-[17px] bg-[#FAF6EE] dark:bg-[#081026] text-[#0F172A] dark:text-[#F8FAFC] border-b border-[#D6CABE] dark:border-[#334155]">
-                              Table J.1: Complete 12-Family 980-Vector Adversarial Stress-Test Closure Scorecard (542/542 = 100.0% Technical)
-                            </caption>
-                            <thead className="bg-[#FAF8F3] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
-                              <tr>
-                                <th className="p-3 font-normal">Family</th>
-                                <th className="p-3 font-normal">Criteria</th>
-                                <th className="p-3 font-normal">H11 Score / Max</th>
-                                <th className="p-3 font-normal">Status &amp; Audit Notes</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
-                              {H8_TWELVE_FAMILIES_SUMMARY.map((fam) => (
-                                <tr key={fam.id}>
-                                  <td className="p-3 font-medium">
-                                    Family {fam.id}: <MathText text={fam.name} />
-                                  </td>
-                                  <td className="p-3 font-mono tabular-nums">{fam.count}</td>
-                                  <td className="p-3 font-mono text-[#15803D] dark:text-[#4ADE80] whitespace-nowrap tabular-nums">
-                                    <strong>{fam.h8Score} / {fam.maxScore}</strong> ({fam.percentage}%)
-                                  </td>
-                                  <td className="p-3 text-[#475569] dark:text-[#94A3B8]">
-                                    {fam.score0Count > 0
-                                      ? `${fam.score3Count} full-score (3/3); ${fam.score0Count} isolated Popperian CC / Scope / External items`
-                                      : `${fam.score3Count}/${fam.count} full-score (3/3) self-contained technical closures`}
-                                  </td>
-                                </tr>
-                              ))}
-                            </tbody>
-                            <tfoot className="bg-[#FAF6EE] dark:bg-[#081026] border-t border-[#D6CABE] dark:border-[#334155]">
-                              <tr>
-                                <td colSpan={4} className="p-3 font-mono text-[12px] text-[#0F172A] dark:text-[#F8FAFC]">
-                                  Self-Contained Technical Closure: {H8_COMPOSITE_METRICS.selfContainedTechCount}/{H8_COMPOSITE_METRICS.selfContainedTechCount} = {H8_COMPOSITE_METRICS.selfContainedTechScore}/{H8_COMPOSITE_METRICS.selfContainedTechMax} pts ({H8_COMPOSITE_METRICS.selfContainedTechPercentage}%) &nbsp;|&nbsp; Structural Attacks: {H8_COMPOSITE_METRICS.attacksSurvives}/{H8_COMPOSITE_METRICS.attacksCount - 1} Survived (ATK-20 External Peer Review) &nbsp;|&nbsp; Upgrade Gates: {H8_COMPOSITE_METRICS.upgradesCount}/{H8_COMPOSITE_METRICS.upgradesCount} ({H8_COMPOSITE_METRICS.upgradesPending} Pending) &nbsp;|&nbsp; Composite Vectors: {H8_COMPOSITE_METRICS.selfContainedVectorsPassed}/{H8_COMPOSITE_METRICS.selfContainedVectorsTotal} ({H8_COMPOSITE_METRICS.selfContainedVectorsPercentage}%) &nbsp;|&nbsp; Isolated Non-Applicable: {H8_COMPOSITE_METRICS.nonApplicableCount} Popperian/Scope + {H8_COMPOSITE_METRICS.externalMilestoneCount} External Milestones
-                                </td>
-                              </tr>
-                            </tfoot>
-                          </table>
-                        </div>
-
                         <div className="print:hidden rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#0B1530] p-4 flex flex-wrap items-center justify-between gap-3 text-[13.5px] font-['Poppins']">
                           <div>
                             <div className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">
@@ -1672,12 +1552,15 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
 
                   <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Data &amp; Code Availability</h3>
                   <p>{ETHICS_AND_GOVERNANCE.dataAndCodeAvailability}</p>
+
+                  <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>AI &amp; Computational Disclosure</h3>
+                  <p><MathText text={ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure} /></p>
                 </div>
               </section>
             </>
           )}
 
-          {/* CITED VERSION & REFERENCES [1]–[106] (SLIGHTLY SMALLER FONT; NO ORCIDs IN REFERENCES) */}
+          {/* REFERENCES [1]–[119] (SLIGHTLY SMALLER FONT; NO ORCIDs IN REFERENCES) */}
           {showReferences && (
             <>
               {readingMode === 'continuous' && (
@@ -1701,25 +1584,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                     References
                   </h2>
                 </div>
-
-              {/* Cited Version Box */}
-              <div
-                className="rounded-xl border border-[#D6CABE] dark:border-[#334155] bg-[#FAF8F3] dark:bg-[#081026] p-4 sm:p-5 space-y-3"
-                style={{ fontSize: '15px', lineHeight: 1.5 }}
-              >
-                <div className="font-cinzel text-[12px] uppercase tracking-wider text-[#8B4513] dark:text-[#FDBA74]">
-                  How to Cite This Article (Cited Version)
-                </div>
-                <p className="mb-0 text-[#334155] dark:text-[#CBD5E1]" style={{ marginBottom: 0, fontSize: '15px' }}>
-                  <strong>APA:</strong> {PAPER_APA}
-                </p>
-                <pre
-                  className="p-3 rounded-lg bg-[#081026] text-[#FDFBF7] font-mono whitespace-pre-wrap break-words"
-                  style={{ fontSize: '12px', lineHeight: 1.45 }}
-                >
-                  {PAPER_BIBTEX}
-                </pre>
-              </div>
 
               <ol className="space-y-2.5 list-none pl-0" style={{ fontSize: '15px', lineHeight: 1.5 }}>
                 {PAPER_REFERENCES.map((ref) => (
@@ -1746,82 +1610,6 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
           )}
         </div>
       </div>
-
-      {/* CITATION EXPORT MODAL */}
-      {showCiteModal && (
-        <div
-          className="fixed inset-0 z-50 bg-[#081026]/70 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-2xl rounded-2xl border border-[#D6CABE] dark:border-[#1E293B] bg-white dark:bg-[#0B1530] p-6 space-y-5 shadow-2xl font-['Poppins']">
-            <div className="flex items-center justify-between border-b border-[#D6CABE] dark:border-[#1E293B] pb-3">
-              <h3 className="font-['Playfair_Display'] font-normal text-2xl text-[#081026] dark:text-white">
-                Cite This Article
-              </h3>
-              <button
-                onClick={() => setShowCiteModal(false)}
-                className="px-2.5 py-1 rounded-md text-xs text-[#64748B] hover:text-[#081026] dark:hover:text-white"
-              >
-                Close ✕
-              </button>
-            </div>
-
-            {copySuccess && (
-              <div className="px-3 py-2 rounded-lg bg-[#15803D]/10 text-[#15803D] dark:text-[#4ADE80] text-xs font-mono">
-                Copied {copySuccess} to clipboard.
-              </div>
-            )}
-
-            <div className="space-y-4 text-xs">
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-cinzel uppercase tracking-wider text-[#64748B]">APA Style (Cited Version)</span>
-                  <button
-                    onClick={() => copyToClipboard(PAPER_APA, 'APA citation')}
-                    className="text-[#8B4513] hover:underline"
-                  >
-                    Copy APA
-                  </button>
-                </div>
-                <p className="p-3 rounded-lg bg-[#FAF8F3] dark:bg-[#081026] border border-[#D6CABE] dark:border-[#1E293B] text-[#334155] dark:text-[#CBD5E1] text-[12px] leading-relaxed">
-                  {PAPER_APA}
-                </p>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-cinzel uppercase tracking-wider text-[#64748B]">BibTeX (@article)</span>
-                  <button
-                    onClick={() => copyToClipboard(PAPER_BIBTEX, 'BibTeX entry')}
-                    className="text-[#8B4513] hover:underline"
-                  >
-                    Copy BibTeX
-                  </button>
-                </div>
-                <pre className="p-3 rounded-lg bg-[#081026] text-[#FDFBF7] font-mono text-[11px] whitespace-pre-wrap break-words leading-relaxed">
-                  {PAPER_BIBTEX}
-                </pre>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-cinzel uppercase tracking-wider text-[#64748B]">RIS (EndNote / Zotero)</span>
-                  <button
-                    onClick={() => copyToClipboard(PAPER_RIS, 'RIS record')}
-                    className="text-[#8B4513] hover:underline"
-                  >
-                    Copy RIS
-                  </button>
-                </div>
-                <pre className="p-3 rounded-lg bg-[#FAF8F3] dark:bg-[#081026] border border-[#D6CABE] dark:border-[#1E293B] text-[#334155] dark:text-[#CBD5E1] font-mono text-[11px] whitespace-pre-wrap break-words">
-                  {PAPER_RIS}
-                </pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

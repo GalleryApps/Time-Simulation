@@ -2,10 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Publication-Grade LaTeX Source Distribution Generator for the IGRT Research Article (IGRT-2026-H11)
+ * Publication-Grade LaTeX Source Distribution Generator for the IGRT Research Article
  * - Generates modular multi-file LaTeX project (main.tex, preamble.tex, sections/*.tex,
- *   references.bib, figures/*.svg/.png, illustrations/*.jpg, Makefile, README.md)
- * - Generates single-file standalone LaTeX (IGRT_CQG_Research_Article_H11.tex)
+ *   references.bib, figures/*.svg/.png, Makefile, README.md)
+ * - Generates single-file standalone LaTeX (IGRT_CQG_Research_Article.tex)
  * - Packages complete project into a standard UTF-8 ZIP archive (STORE method, zero dependencies)
  * - Compatible with both pdflatex + bibtex and xelatex/lualatex + bibtex
  */
@@ -13,7 +13,6 @@
 import {
   PAPER_META,
   MASTER_EQUATION_ABSTRACT,
-  PAPER_BIBTEX,
   PAPER_POSTULATES,
   PAPER_CHAPTERS,
   AUDITED_TEST_PROTOCOLS,
@@ -34,25 +33,20 @@ import {
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
+  TABLE_4_1_CLOCK_COMPARISON,
   FRAMEWORKS_COMPARISON_TABLE,
   CLAIM_EVIDENCE_LEDGER,
   ETHICS_AND_GOVERNANCE,
   TABLE_H1_CLOSURES,
-  REVISION_HISTORY_TABLE,
   KNOWN_OPEN_PROBLEMS,
   TABLE_7_2_FITTED_VS_PREDICTED,
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
-import { PAPER_FIGURES, PAPER_ILLUSTRATIONS } from '../components/HarmonizedPaperFigures';
-import {
-  H8_COMPOSITE_METRICS,
-  H8_TWELVE_FAMILIES_SUMMARY
-} from '../types/harmonizedPaperH8StressTest';
+import { PAPER_FIGURES } from '../components/HarmonizedPaperFigures';
 import {
   parseMathSegments,
   parseHtmlMathSegments,
@@ -938,10 +932,6 @@ function renderParagraphListLatex(paragraphs: string[]): string {
   return out.join('\n');
 }
 
-function plateFilename(id: number): string {
-  return `plate_${String(id).padStart(2, '0')}.jpg`;
-}
-
 function figureBaseName(id: number): string {
   return `fig_${String(id).padStart(2, '0')}`;
 }
@@ -952,7 +942,7 @@ function figureBaseName(id: number): string {
 
 function buildPreambleTex(): string {
   return `% ===========================================================================
-% IGRT Research Article (Submission IGRT-2026-H11) -- Shared Preamble
+% IGRT Research Article -- Shared Preamble
 % Supports both pdflatex + bibtex and xelatex/lualatex + bibtex
 % ===========================================================================
 \\documentclass[11pt,a4paper]{report}
@@ -998,7 +988,7 @@ function buildPreambleTex(): string {
 
 \\pagestyle{fancy}
 \\fancyhf{}
-\\fancyhead[L]{\\small\\itshape When Quantum States Become Time | IGRT-H11 CQG Submission}
+\\fancyhead[L]{\\small\\itshape Relational Fisher--Rao Clock Calibration | Classical and Quantum Gravity}
 \\fancyhead[R]{\\small\\color{igrtslate}\\leftmark}
 \\fancyfoot[C]{\\small\\thepage}
 \\renewcommand{\\headrulewidth}{0.4pt}
@@ -1060,25 +1050,6 @@ function buildPreambleTex(): string {
   \\hfill\\textnormal{\\scriptsize\\ttfamily\\color{igrtaccent}[Status: #1]}%
 }
 
-% Portable Plate macro (uses illustrations/plate_XX.jpg when present)
-\\newcommand{\\igrtplate}[4]{%
-  \\begin{figure}[htbp]
-    \\centering
-    \\begin{tcolorbox}[colback=igrtcream,colframe=igrtborder,boxrule=0.5pt,arc=3pt,left=6pt,right=6pt,top=6pt,bottom=6pt]
-      \\noindent{\\scriptsize\\scshape\\color{igrtaccent} Archival Editorial Plate #2}\\quad{\\small\\bfseries\\color{igrtnavy} #3}\\\\[4pt]
-      \\centering
-      \\IfFileExists{illustrations/#1}{%
-        \\includegraphics[width=0.94\\textwidth]{illustrations/#1}%
-      }{%
-        \\fbox{\\parbox{0.9\\textwidth}{\\centering\\vspace{1.2em}\\small\\ttfamily Missing illustrations/#1\\vspace{1.2em}}}%
-      }
-    \\end{tcolorbox}
-    \\vspace{4pt}
-    \\caption{\\textbf{Plate #2: #3} --- #4}
-    \\label{plate:#2}
-  \\end{figure}
-}
-
 % Portable Figure macro (prefers vector PDF, falls back to bundled PNG, then informational frame)
 \\newcommand{\\igrtfigure}[4]{%
   \\begin{figure}[htbp]
@@ -1122,7 +1093,7 @@ function buildTitleAndAbstractTex(): string {
 
   return `\\begin{titlepage}
 \\thispagestyle{empty}
-\\noindent{\\scriptsize\\scshape\\color{igrtaccent} ${proseToLatex(PAPER_META.publicationStatus)} \\quad|\\quad ${proseToLatex(PAPER_META.edition)}}\\\\[4pt]
+\\noindent{\\scriptsize\\scshape\\color{igrtaccent} ${proseToLatex(PAPER_META.publicationStatus)}}\\\\[4pt]
 {\\color{igrtnavy}\\hrule height 1.5pt}
 \\vspace{1.1em}
 
@@ -1176,13 +1147,6 @@ function buildFrontmatterTex(): string {
     lines.push(proseToLatex(sc.detail));
     lines.push(`\\end{scopebox}\n`);
   }
-
-  lines.push(`\\section*{List of Illustrations (Plates I--XIV)}`);
-  lines.push(`\\begin{itemize}[leftmargin=1.5em]`);
-  for (const pl of PAPER_ILLUSTRATIONS) {
-    lines.push(`  \\item \\textbf{Plate ${pl.roman}:} ${proseToLatex(pl.title)}`);
-  }
-  lines.push(`\\end{itemize}\n`);
 
   lines.push(`\\section*{List of Tables}`);
   lines.push(
@@ -1372,17 +1336,34 @@ function buildChapterTex(chapterIndex: number): string {
       );
     }
 
+    if (sub.anchorId === 'sec-4-2') {
+      out.push(
+        makeLongTable(
+          'Table 4.1: Comparison of Clock Prescriptions in Quantum Gravity',
+          'L{0.17\\textwidth} L{0.19\\textwidth} L{0.17\\textwidth} L{0.21\\textwidth} L{0.16\\textwidth}',
+          ['Approach', 'Clock Variable', 'Inertial Limit', 'Accelerated / Backreaction Difference', 'Agreement With IGRT'],
+          TABLE_4_1_CLOCK_COMPARISON.map((row) => [
+            `\\textbf{${proseToLatex(row.approach)}}`,
+            proseToLatex(row.clockVariable),
+            proseToLatex(row.inertialLimit),
+            proseToLatex(row.acceleratedOrBackreactionDifference),
+            proseToLatex(row.agreementWithIgrt)
+          ])
+        )
+      );
+    }
+
     if (sub.anchorId === 'sec-7-1') {
       out.push(
         makeLongTable(
-          'Table 7.2: Fitted Inputs vs. Genuine Predictions',
+          'Table 7.2: Calibrated Inputs vs. Conditional Outputs',
           'L{0.44\\textwidth} L{0.46\\textwidth}',
-          ['Fitted / Tuned Input', 'Genuine Prediction (No Free Parameter)'],
+          ['Calibrated Input (Tuned to Data)', 'Conditional Output (Model-Dependent)'],
           TABLE_7_2_FITTED_VS_PREDICTED.map((r) => [
-            proseToLatex(r.fittedInput),
-            proseToLatex(r.genuinePrediction)
+            proseToLatex(r.calibratedInput),
+            proseToLatex(r.conditionalOutput)
           ]),
-          'Note: Only the right column counts as evidence. The left column is tuned to match data and does not constitute a prediction.'
+          'Note: The left column lists model parameters calibrated against observational datasets; the right column lists conditional outputs that depend on the ansatz assumptions and remain subject to independent observational tests.'
         )
       );
     }
@@ -1484,12 +1465,7 @@ function buildChapterTex(chapterIndex: number): string {
       );
     }
 
-    // Plates and Figures placed right after their assigned subsection
-    for (const plate of PAPER_ILLUSTRATIONS.filter((p) => p.afterSubsectionAnchor === sub.anchorId)) {
-      out.push(
-        `\\igrtplate{${plateFilename(plate.id)}}{${plate.roman}}{${proseToLatex(plate.title)}}{${proseToLatex(plate.caption)}}\n`
-      );
-    }
+    // Figures placed right after their assigned subsection
     for (const fig of PAPER_FIGURES.filter((f) => f.afterSubsectionAnchor === sub.anchorId)) {
       out.push(
         `\\igrtfigure{${figureBaseName(fig.id)}}{${fig.id}}{${proseToLatex(fig.title)}}{${proseToLatex(fig.caption)}}\n`
@@ -1513,7 +1489,6 @@ function buildAppendixLatex(app: PaperAppendix): string {
   }
 
   if (app.letter === 'H') {
-    const wrappedSha = H11_PREREG_SHA256.match(/.{1,8}/g)?.join('\\allowbreak ') ?? H11_PREREG_SHA256;
     out.push(
       makeLongTable(
         'Table H.1: Complete Numerical & Parameter Closure Summary',
@@ -1524,53 +1499,18 @@ function buildAppendixLatex(app: PaperAppendix): string {
           proseToLatex(row.formula),
           proseToLatex(row.value),
           proseToLatex(row.regime)
-        ]),
-        `H11 Preregistration Digest (SHA-256): \\texttt{${wrappedSha}}`
+        ])
       )
     );
   }
 
   if (app.letter === 'I') {
-    out.push(
-      makeLongTable(
-        'Table I.1: Revision History (Editions H6 -> H7 -> H8 -> H9 -> H10 -> H11)',
-        'L{0.12\\textwidth} L{0.20\\textwidth} L{0.31\\textwidth} L{0.25\\textwidth}',
-        ['Edition', 'Scope', 'Physics & Numerical Closures', 'Editorial & Verification Closures'],
-        REVISION_HISTORY_TABLE.map((rev) => [
-          `\\textbf{${proseToLatex(rev.edition)}}`,
-          proseToLatex(rev.scope),
-          proseToLatex(rev.physicsAndNumericalClosures),
-          proseToLatex(rev.editorialAndVerificationClosures)
-        ])
-      )
-    );
     out.push(`\\subsection*{Known Open Problems (OP-1 to OP-5)}`);
     out.push(`\\begin{itemize}[leftmargin=1.5em,itemsep=3pt]`);
     for (const op of KNOWN_OPEN_PROBLEMS) {
       out.push(`  \\item \\textbf{${escapeRawText(op.code)} --- ${proseToLatex(op.topic)}:} ${proseToLatex(op.description)}`);
     }
     out.push(`\\end{itemize}\n`);
-  }
-
-  if (app.letter === 'J') {
-    const tfoot = `Self-Contained Technical Closure: ${H8_COMPOSITE_METRICS.selfContainedTechCount}/${H8_COMPOSITE_METRICS.selfContainedTechCount} = ${H8_COMPOSITE_METRICS.selfContainedTechScore}/${H8_COMPOSITE_METRICS.selfContainedTechMax} pts (${H8_COMPOSITE_METRICS.selfContainedTechPercentage}\\%) | Structural Attacks: ${H8_COMPOSITE_METRICS.attacksSurvives}/${H8_COMPOSITE_METRICS.attacksCount - 1} Survived (ATK-20 External Peer Review) | Upgrade Gates: ${H8_COMPOSITE_METRICS.upgradesCount}/${H8_COMPOSITE_METRICS.upgradesCount} (${H8_COMPOSITE_METRICS.upgradesPending} Pending) | Composite Vectors: ${H8_COMPOSITE_METRICS.selfContainedVectorsPassed}/${H8_COMPOSITE_METRICS.selfContainedVectorsTotal} (${H8_COMPOSITE_METRICS.selfContainedVectorsPercentage}\\%) | Non-Applicable: ${H8_COMPOSITE_METRICS.nonApplicableCount} Popperian/Scope + ${H8_COMPOSITE_METRICS.externalMilestoneCount} External Milestones.`;
-
-    out.push(
-      makeLongTable(
-        'Table J.1: Complete 12-Family 980-Vector Adversarial Stress-Test Closure Scorecard (542/542 = 100.0% Technical)',
-        'L{0.28\\textwidth} L{0.09\\textwidth} L{0.18\\textwidth} L{0.33\\textwidth}',
-        ['Family', 'Criteria', 'H11 Score / Max', 'Status & Audit Notes'],
-        H8_TWELVE_FAMILIES_SUMMARY.map((fam) => [
-          `\\textbf{Family ${fam.id}:} ${proseToLatex(fam.name)}`,
-          `\\texttt{${fam.count}}`,
-          `\\textbf{${fam.h8Score} / ${fam.maxScore}} (${fam.percentage}\\%)`,
-          fam.score0Count > 0
-            ? `${fam.score3Count} full-score (3/3); ${fam.score0Count} isolated Popperian CC / Scope / External items`
-            : `${fam.score3Count}/${fam.count} full-score (3/3) self-contained technical closures`
-        ]),
-        tfoot
-      )
-    );
   }
 
   if (app.letter === 'M') {
@@ -1625,14 +1565,15 @@ function buildGovernanceTex(): string {
   out.push(`\\section*{Data and Code Availability}`);
   out.push(proseToLatex(ETHICS_AND_GOVERNANCE.dataAndCodeAvailability) + '\n');
 
+  out.push(`\\section*{AI and Computational Disclosure}`);
+  out.push(proseToLatex(ETHICS_AND_GOVERNANCE.aiAndComputationalDisclosure) + '\n');
+
   return out.join('\n');
 }
 
 export function buildReferencesBib(): string {
   const entries: string[] = [
-    `% Complete Bibliography for IGRT Research Article (IGRT-2026-H11)`,
-    `% Self-citation of this article:`,
-    PAPER_BIBTEX,
+    `% Complete Bibliography for IGRT Classical and Quantum Gravity Research Article`,
     ''
   ];
 
@@ -1692,8 +1633,8 @@ ${items.join('\n')}
 
 function buildMainTex(): string {
   return `% ===========================================================================
-% Master LaTeX Driver: When Quantum States Become Time (IGRT)
-% Edition: ${PAPER_META.edition.replace(/·/g, '|')} (${PAPER_META.eprint})
+% Master LaTeX Driver: ${PAPER_META.title}
+% Article: ${PAPER_META.eprint}
 % Compile with:
 %   pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 % or:
@@ -1727,24 +1668,23 @@ function buildMainTex(): string {
 }
 
 function buildReadmeMd(): string {
-  return `# IGRT Classical and Quantum Gravity Submission — LaTeX Source Distribution (${PAPER_META.edition})
+  return `# IGRT Classical and Quantum Gravity Submission — LaTeX Source Distribution
 
 **Title:** ${PAPER_META.title}  
 **Authors:** ${PAPER_META.authors.map((a) => a.orcid ? `${a.name} (ORCID: ${a.orcid})` : a.email ? `${a.name} (Email: ${a.email})` : a.name).join('; ')}  
-**Edition:** ${PAPER_META.edition} · ${PAPER_META.eprint}
+**Classification:** ${PAPER_META.eprint}
 
 ## Directory Contents
 - \`main.tex\` — Master modular LaTeX driver (compiles full article + TOC + bibliography)
-- \`preamble.tex\` — Package configuration, theorem/worked-example boxes, plate/figure macros
+- \`preamble.tex\` — Package configuration, theorem/worked-example boxes, figure macros
 - \`sections/00_title_abstract.tex\` — Title page, Abstract, Eq. (0.1), TOC/LOF/LOT
-- \`sections/00_frontmatter.tex\` — Plain-language summary, Scope, List of Illustrations, Tables 0.1–0.3, Formal Theorem & CQG Subject Indices, Acronyms
-- \`sections/01_chapter1.tex\` … \`sections/08_chapter8.tex\` — Chapters 1–8 with all inline tables
-- \`sections/09_appendices.tex\` — Appendices A–P (including Tables H.1, I.1, J.1, M.1)
-- \`sections/10_governance.tex\` — Ethical Compliance, Preprint Provenance, CRediT, COI, Funding, Reproducibility & Data/Code Availability
+- \`sections/00_frontmatter.tex\` — Plain-language summary, Scope, Tables 0.1–0.3, Formal Theorem & CQG Subject Indices, Acronyms
+- \`sections/01_chapter1.tex\` … \`sections/08_chapter8.tex\` — Chapters 1–8 with all inline tables (including Table 4.1)
+- \`sections/09_appendices.tex\` — Appendices A–P (including Tables H.1 and M.1)
+- \`sections/10_governance.tex\` — Ethical Compliance, Preprint Provenance, CRediT, COI, Funding, Reproducibility, Data/Code Availability & AI Disclosure
 - \`references.bib\` — Complete 119-entry BibTeX bibliography (\`ref1\`..\`ref119\`)
 - \`figures/fig_01.svg\` … \`fig_12.svg\` — Analytical vector SVG Figures 1–12 (plus \`fig_01.png\` … \`fig_12.png\`)
-- \`illustrations/plate_01.jpg\` … \`plate_14.jpg\` — Archival Editorial Plates I–XIV
-- \`IGRT_CQG_Research_Article_H11.tex\` — Single-file self-contained LaTeX version (embedded bibliography)
+- \`IGRT_CQG_Research_Article.tex\` — Single-file self-contained LaTeX version (embedded bibliography)
 - \`Makefile\` — Automated build targets
 
 ## Compilation
@@ -1826,7 +1766,7 @@ export function buildLatexFilesMap(): Record<string, string> {
     'Makefile': buildMakefile(),
     'preamble.tex': buildPreambleTex(),
     'main.tex': buildMainTex(),
-    'IGRT_CQG_Research_Article_H11.tex': buildStandaloneLatex(),
+    'IGRT_CQG_Research_Article.tex': buildStandaloneLatex(),
     'sections/00_title_abstract.tex': buildTitleAndAbstractTex(),
     'sections/00_frontmatter.tex': buildFrontmatterTex(),
     'sections/09_appendices.tex': buildAppendicesTex(),
@@ -1912,22 +1852,6 @@ async function rasterizeSvgToPngBytes(svgMarkup: string): Promise<Uint8Array | n
       resolve(null);
     }
   });
-}
-
-async function fetchPlateBytes(imagePath: string): Promise<Uint8Array | null> {
-  if (typeof fetch === 'undefined') return null;
-  try {
-    const res = await fetch(imagePath);
-    if (!res.ok) return null;
-    const ab = await res.arrayBuffer();
-    const bytes = new Uint8Array(ab);
-    const isJpeg = bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-    const isPng = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-    if (!isJpeg && !isPng) return null;
-    return bytes;
-  } catch {
-    return null;
-  }
 }
 
 const CRC32_TABLE = (() => {
@@ -2053,7 +1977,7 @@ export function buildZipArchive(entries: ZipEntryInput[]): Uint8Array {
 }
 
 /**
- * Generates the complete downloadable LaTeX bundle ZIP (all .tex, .bib, .svg, .png figures, and .jpg plates).
+ * Generates the complete downloadable LaTeX bundle ZIP (all .tex, .bib, .svg, and .png figures).
  */
 export async function buildLatexBundleZipBlob(): Promise<Blob> {
   const encoder = new TextEncoder();
@@ -2062,19 +1986,6 @@ export async function buildLatexBundleZipBlob(): Promise<Blob> {
     name,
     data: encoder.encode(content)
   }));
-
-  // Fetch all 14 archival JPEG plates
-  await Promise.all(
-    PAPER_ILLUSTRATIONS.map(async (plate) => {
-      const bytes = await fetchPlateBytes(plate.imagePath);
-      if (bytes) {
-        entries.push({
-          name: `illustrations/${plateFilename(plate.id)}`,
-          data: bytes
-        });
-      }
-    })
-  );
 
   // Rasterize all 12 vector SVG figures to PNG so pdflatex/Overleaf renders figures immediately
   for (const fig of PAPER_FIGURES) {

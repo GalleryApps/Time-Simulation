@@ -31,9 +31,9 @@ const appSrc = fs.readFileSync(path.join(repoRoot, 'src/App.tsx'), 'utf8');
 const advSrc = fs.readFileSync(path.join(repoRoot, 'src/physics/adversarial.ts'), 'utf8');
 const criteria500 = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src/types/criteria500.json'), 'utf8'));
 
-assert(paperDataSrc.includes('IGRT-2026-H11'), 'Paper edition must be IGRT-2026-H11');
-assert(paperDataSrc.includes('G_{4,X} = 0'), 'H11 must restrict Eq.(3.1) to Type Ia Horndeski (G_{4,X}=0)');
-assert(paperAppSrc.includes('57cf3f1cef74a45cd936663f1b017212e2f64b1bee05f55cdff9068a2b05048d'), 'H11 preregistration SHA-256 must match');
+assert(paperDataSrc.includes('CLASSICAL AND QUANTUM GRAVITY'), 'Paper 11 must target Classical and Quantum Gravity');
+assert(paperDataSrc.includes('G_{4,X} = 0'), 'Paper 11 must restrict Eq.(3.1) to Type Ia Horndeski (G_{4,X}=0)');
+assert(paperAppSrc.includes('TABLE_4_1_CLOCK_COMPARISON'), 'Paper 11 apparatus must include Table 4.1 clock comparison');
 assert(paperAppSrc.includes('H_0 = 70.77 ± 0.72'), 'H11 must contain early-braiding H_0 = 70.77 ± 0.72');
 assert(paperAppSrc.includes('w_0 = −0.831') && paperAppSrc.includes('w_a = −0.542'), 'H11 must contain coupled DESI DR2 trajectory');
 assert(paperAppSrc.includes('k_eff = 2') && paperAppSrc.includes('ΔAIC = −1.84') && paperAppSrc.includes('Δln Z = +1.42'), 'H11 must contain k_eff = 2 Bayesian evidence');
@@ -45,7 +45,7 @@ assert(paperDataSrc.includes('S_8 = 0.8216'), 'H11 must include RK4 linear growt
 assert(paperAppSrc.includes('4.0×10^{−15}'), 'H11 must include 2-stage ekpyrotic BKL shear 4.0×10^-15');
 assert(paperAppSrc.includes('A_F^{H11} = ℂ ⊕ ℍ ⊕ M_3(ℂ) ⊕ ℂ_hol ⊕ ℂ_Ch'), 'H11 must include 5-mode extended Krein-Connes A_F^{H11}');
 assert(paperAppSrc.includes('g_* = 1.3105') && paperAppSrc.includes('λ_* = 0.1440'), 'H11 must include Wetterich FRG UV fixed point');
-assert(paperAppSrc.includes('d_s: 3.989→2.002') || paperAppSrc.includes('d_s: 3.989 → 2.002'), 'H11 must include CDT spectral dimension flow');
+assert(paperDataSrc.includes('d_s: 3.989→2.002') || paperDataSrc.includes('d_s: 3.989 → 2.002'), 'Paper 11 must include CDT spectral dimension flow');
 assert(paperAppSrc.includes('d_GH = 0.0142'), 'H11 must include Regge-CDT Gromov-Hausdorff convergence');
 assert(paperAppSrc.includes('τ_re = 0.0537') && paperAppSrc.includes('η_B = 6.13×10⁻¹⁰'), 'H11 must include reionization and leptogenesis closures');
 assert(paperDataSrc.includes("letter: 'P'"), 'H11 must contain Appendix P technical closures');

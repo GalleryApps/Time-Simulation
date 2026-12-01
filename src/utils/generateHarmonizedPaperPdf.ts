@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Monograph Direct PDF Exporter (A4 Portrait, 25mm margins)
+ * Research Article Direct PDF Exporter (A4 Portrait, 25mm margins)
  * - Zero LaTeX: pure embedded Unicode TTF typography (DejaVuSerif, DejaVuSerif-Bold,
  *   NotoSerif-Italic, DejaVuSans fallback, DejaVuSansMono) with real inline sub/superscripts
  * - Edge-to-edge justified paragraphs across all prose, theorems, examples, captions,
@@ -48,7 +48,9 @@ import {
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256
+  H11_PREREG_SHA256,
+  CQG_JOURNAL_SUBJECT_INDEX,
+  FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
 import { PAPER_FIGURES, PAPER_ILLUSTRATIONS } from '../components/HarmonizedPaperFigures';
 import {
@@ -2605,7 +2607,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
       buildWordLines(
         parseMathSegments(
           pdfBmpSafeUnicode(
-            `MSC 2020: ${PAPER_META.msc2020}  ·  Monograph Structure: Chapters 1–8, 12 Figures, 14 Plates, Appendices A–P, Refs [1]–[${PAPER_REFERENCES.length}]`
+            `PACS: ${PAPER_META.pacs}  ·  MSC 2020: ${PAPER_META.msc2020}  ·  Article Structure: Chapters 1–8, 12 Figures, 14 Plates, Appendices A–P, Refs [1]–[${PAPER_REFERENCES.length}]`
           )
         ),
         innerW,
@@ -2914,6 +2916,29 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     { cellSize: 8.1, padX: 0.06 }
   );
 
+  drawPdfTable(
+    'INDEX OF FORMAL THEOREMS, RESULTS & CLOSURES',
+    [
+      { header: 'Statement', width: 1.35, font: 'serif', style: 'bold', color: [139, 69, 19] },
+      { header: 'Title', width: 2.95, justify: true },
+      { header: 'Status', width: 0.90, font: 'mono', color: [71, 85, 105] },
+      { header: 'Location', width: CONTENT_W - 5.20 }
+    ],
+    FORMAL_THEOREMS_INDEX.map((t) => [t.label, t.title, t.status, t.section]),
+    { cellSize: 8.2, padX: 0.06 }
+  );
+
+  drawPdfTable(
+    'CQG SUBJECT INDEX (PACS & MSC 2020 CROSS-REFERENCE)',
+    [
+      { header: 'Topic', width: 2.55, justify: true },
+      { header: 'Classification', width: 1.50, font: 'mono', color: [139, 69, 19] },
+      { header: 'Sections', width: CONTENT_W - 4.05 }
+    ],
+    CQG_JOURNAL_SUBJECT_INDEX.map((s) => [s.topic, s.pacsOrMsc, s.sections]),
+    { cellSize: 8.2, padX: 0.06 }
+  );
+
   // =========================================================
   // CHAPTERS 1 TO 8 (NEW PAGE PER CHAPTER + INLINE SVG PNGS)
   // =========================================================
@@ -2952,6 +2977,18 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
         afterSpace: 0.03
       });
       drawPlayfairHeadline(`${sub.number}  ${sub.title}`, 21, 0.16);
+
+      if (sub.focusSummary) {
+        writeRichParagraph(sub.focusSummary, {
+          prefixBold: 'Focus: ',
+          style: 'italic',
+          size: 9.8,
+          lineHeight: (9.8 * 1.45) / 72,
+          color: [71, 85, 105],
+          justify: true,
+          afterSpace: 0.12
+        });
+      }
 
       for (const p of sub.paragraphs) {
         writeRichParagraph(p, { size: BODY_PT, lineHeight: BODY_LINE_IN, afterSpace: 0.12 });
@@ -3406,6 +3443,14 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
   for (const c of ETHICS_AND_GOVERNANCE.creditRoles) {
     writeRichParagraph(c.roles, { prefixBold: `${c.author}: `, size: 10.4, afterSpace: 0.06 });
   }
+  writeRichParagraph(ETHICS_AND_GOVERNANCE.ethicalCompliance, {
+    prefixBold: 'Ethical Compliance: ',
+    size: 10.4
+  });
+  writeRichParagraph(ETHICS_AND_GOVERNANCE.preprintProvenanceDisclosure, {
+    prefixBold: 'Preprint Provenance Disclosure: ',
+    size: 10.4
+  });
   writeRichParagraph(ETHICS_AND_GOVERNANCE.conflictsOfInterest, {
     prefixBold: 'Conflicts of Interest: ',
     size: 10.4
@@ -3528,7 +3573,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     activeInkRgb = [110, 120, 138];
     if (p > 1) {
       const leftHeader = 'Information-Geometric Resonant Time (IGRT)';
-      let rightHeader = pageSectionLabels[p] ?? 'Harmonized Research Monograph';
+      let rightHeader = pageSectionLabels[p] ?? 'Classical and Quantum Gravity Manuscript';
       drawTextMixed(leftHeader, MARGIN, 0.48, 'serif', 'italic', 8.2);
       const leftW = measureTextMixed(leftHeader, 'serif', 'italic', 8.2);
       const maxRightW = Math.max(1.0, CONTENT_W - leftW - 0.25);
@@ -3545,6 +3590,6 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     }
   }
 
-  doc.save('IGRT_Harmonized_Monograph_H11_FiveAuthors.pdf');
+  doc.save('IGRT_CQG_Research_Article_H11.pdf');
 }
 

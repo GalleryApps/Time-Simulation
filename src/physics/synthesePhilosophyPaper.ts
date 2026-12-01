@@ -3,20 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Formal Philosophical Logic, Cross-Tradition Consistency Evaluators,
- * and 40-Shade Color System for Paper 15 (Synthese Journal):
+ * Allen Interval Temporal Logic, SIT Category Functors, No-Go Theorem 5.1,
+ * and 40-Shade Dark Blue / Slate / Muted Blue-Green Color System for Paper 15:
  * "Where or Who Is the Observer? The Observer in Phenomenology,
- *  Quantum Foundations, and Systems Theory"
+ *  Quantum Foundations, and Systems Theory" (*Synthese*)
  *
  * Zero DOM dependencies — deterministic logical proofs verified via node:test.
  */
 
+import type { SyntheseMatrixRow } from '../types/synthesePaperData';
+
 export type Palette40Family =
-  | 'Ecru'
-  | 'Orange'
-  | 'Dark Magenta'
-  | 'Dark Teal'
-  | 'Pine Green'
-  | 'Complementary';
+  | 'Dark Blue Core'
+  | 'Slate Blue'
+  | 'Slate Gray Blue'
+  | 'Deep Sea Blue-Green'
+  | 'Muted Blue-Green'
+  | 'Frost & Mist Slate';
 
 export interface Shade40Token {
   id: number;
@@ -28,61 +31,62 @@ export interface Shade40Token {
 }
 
 /**
- * Complete 40-Shade Editorial System:
- * Ecru (6) + Orange (7) + Dark Magenta (7) + Dark Teal (7) + Pine Green (6) + Complementary (7) = 40 shades.
+ * Complete 40-Shade Editorial & Scientific Vector Color System:
+ * Dark Blue Core (8) + Slate Blue (6) + Slate Gray Blue (6) +
+ * Deep Sea Blue-Green (6) + Muted Blue-Green (7) + Frost & Mist Slate (7) = 40 shades.
  */
 export const PALETTE_40_SHADES: Shade40Token[] = [
-  // 1. Ecru (6 shades: IDs 1–6)
-  { id: 1, family: 'Ecru', name: 'Archival Ecru Paper', hex: '#FDFBF7', rgb: [253, 251, 247], role: 'Primary broadsheet reading surface' },
-  { id: 2, family: 'Ecru', name: 'Warm Ecru Folio', hex: '#FAF6EC', rgb: [250, 246, 236], role: 'Monograph spread & sidebar ground' },
-  { id: 3, family: 'Ecru', name: 'Vellum Cream', hex: '#F4EFE6', rgb: [244, 239, 230], role: 'Alternating table stripe & margin rail' },
-  { id: 4, family: 'Ecru', name: 'Linen Ecru', hex: '#EDE5D5', rgb: [237, 229, 213], role: 'Abstract & dossier backdrop' },
-  { id: 5, family: 'Ecru', name: 'Antique Parchment', hex: '#E2D6C1', rgb: [226, 214, 193], role: 'Inset rule accent & light border' },
-  { id: 6, family: 'Ecru', name: 'Deep Ecru Hairline', hex: '#CBBBA0', rgb: [203, 187, 160], role: 'Editorial column rules & dividers' },
+  // 1. Dark Blue Core (8 shades: IDs 1–8)
+  { id: 1, family: 'Dark Blue Core', name: 'Abyssal Midnight Blue', hex: '#040C17', rgb: [4, 12, 23], role: 'Deepest nocturnal vignette & plate shadow' },
+  { id: 2, family: 'Dark Blue Core', name: 'Obsidian Navy', hex: '#061223', rgb: [6, 18, 35], role: 'Dark-mode recessed frame background' },
+  { id: 3, family: 'Dark Blue Core', name: 'Dark Blue Core', hex: '#08182E', rgb: [8, 24, 46], role: 'Primary dark plate & vector figure ground' },
+  { id: 4, family: 'Dark Blue Core', name: 'Prussian Ink', hex: '#0B203B', rgb: [11, 32, 59], role: 'Primary archival serif ink & dark-mode cards' },
+  { id: 5, family: 'Dark Blue Core', name: 'Indigo Ink', hex: '#0F294A', rgb: [15, 41, 74], role: 'Monograph cover gradient & running anchor' },
+  { id: 6, family: 'Dark Blue Core', name: 'Royal Navy Blue', hex: '#14335A', rgb: [20, 51, 90], role: 'Schema borders, drop-caps & axiom headers' },
+  { id: 7, family: 'Dark Blue Core', name: 'Cobalt Accent', hex: '#1B3F6C', rgb: [27, 63, 108], role: 'Reductio warning rules & active controls' },
+  { id: 8, family: 'Dark Blue Core', name: 'Sapphire Link', hex: '#244D7E', rgb: [36, 77, 126], role: 'Cross-reference & interactive button ink' },
 
-  // 2. Orange (7 shades: IDs 7–13)
-  { id: 7, family: 'Orange', name: 'Apricot Glow Wash', hex: '#FFF4EB', rgb: [255, 244, 235], role: 'Subtle warm wash tint' },
-  { id: 8, family: 'Orange', name: 'Copper Peach', hex: '#F7C9A5', rgb: [247, 201, 165], role: 'Soft warm border accent' },
-  { id: 9, family: 'Orange', name: 'Terracotta Amber', hex: '#F08A43', rgb: [240, 138, 67], role: 'Dark-mode warm highlight' },
-  { id: 10, family: 'Orange', name: 'Burnished Orange', hex: '#EA580C', rgb: [234, 88, 12], role: 'Secondary warm rubric token' },
-  { id: 11, family: 'Orange', name: 'Burnt Sienna', hex: '#C2410C', rgb: [194, 65, 12], role: 'Drop-cap & warm divider accent' },
-  { id: 12, family: 'Orange', name: 'Rust Vermilion', hex: '#9A3412', rgb: [154, 52, 18], role: 'Readable warm ink on light ecru' },
-  { id: 13, family: 'Orange', name: 'Deep Umber Orange', hex: '#5C1D07', rgb: [92, 29, 7], role: 'High-contrast umber display ink' },
+  // 2. Slate Blue (6 shades: IDs 9–14)
+  { id: 9, family: 'Slate Blue', name: 'Deep Harbor Slate', hex: '#101D2D', rgb: [16, 29, 45], role: 'Dark figure subpanel & recessed shadow' },
+  { id: 10, family: 'Slate Blue', name: 'Midnight Slate Blue', hex: '#16263A', rgb: [22, 38, 58], role: 'Dark-mode reductio backdrop & diagram strata' },
+  { id: 11, family: 'Slate Blue', name: 'Slate Indigo Wash', hex: '#263B54', rgb: [38, 59, 84], role: 'Vector diagram node container fill' },
+  { id: 12, family: 'Slate Blue', name: 'Steel Horizon Blue', hex: '#2E4A6B', rgb: [46, 74, 107], role: 'Secondary schematic structural border' },
+  { id: 13, family: 'Slate Blue', name: 'Cerulean Slate', hex: '#3B5B80', rgb: [59, 91, 128], role: 'Coordinate axis linework' },
+  { id: 14, family: 'Slate Blue', name: 'Atlantic Mist Blue', hex: '#4A6E96', rgb: [74, 110, 150], role: 'Diagram arc & relational morphism stroke' },
 
-  // 3. Dark Magenta (7 shades: IDs 14–20)
-  { id: 14, family: 'Dark Magenta', name: 'Pale Magenta Wash', hex: '#F9EEF4', rgb: [249, 238, 244], role: 'Theorem & proof surface tint' },
-  { id: 15, family: 'Dark Magenta', name: 'Dusty Rose Magenta', hex: '#C974A6', rgb: [201, 116, 166], role: 'Dark-mode magenta accent & hairlines' },
-  { id: 16, family: 'Dark Magenta', name: 'Muted Tyrian Berry', hex: '#9E2D72', rgb: [158, 45, 114], role: 'Dialectical critique rule accent' },
-  { id: 17, family: 'Dark Magenta', name: 'Plum Magenta Accent', hex: '#831B5B', rgb: [131, 27, 91], role: 'Schema numbering & subheaders' },
-  { id: 18, family: 'Dark Magenta', name: 'Rich Magenta', hex: '#661447', rgb: [102, 20, 71], role: 'Restrained figure & chapter hairline' },
-  { id: 19, family: 'Dark Magenta', name: 'Dark Magenta Core', hex: '#4A0E33', rgb: [74, 14, 51], role: 'Primary display accent & pull quotes' },
-  { id: 20, family: 'Dark Magenta', name: 'Deep Aubergine Ink', hex: '#2E0820', rgb: [46, 8, 32], role: 'Display headlines & cover title ink' },
+  // 3. Slate Gray Blue (6 shades: IDs 15–20)
+  { id: 15, family: 'Slate Gray Blue', name: 'Basalt Slate', hex: '#253444', rgb: [37, 52, 68], role: 'Dark subtle hairline divider' },
+  { id: 16, family: 'Slate Gray Blue', name: 'Iron Slate', hex: '#35485B', rgb: [53, 72, 91], role: 'Muted secondary prose & tabular captions' },
+  { id: 17, family: 'Slate Gray Blue', name: 'Pewter Blue', hex: '#42576B', rgb: [66, 87, 107], role: 'Secondary running marginalia ink' },
+  { id: 18, family: 'Slate Gray Blue', name: 'Glacier Slate', hex: '#51677B', rgb: [81, 103, 123], role: 'Subtle rule strokes & vector annotations' },
+  { id: 19, family: 'Slate Gray Blue', name: 'Fjord Mist Gray', hex: '#6A8195', rgb: [106, 129, 149], role: 'Intermediate vector contour hatch' },
+  { id: 20, family: 'Slate Gray Blue', name: 'Silver Slate Fog', hex: '#8B9FAF', rgb: [139, 159, 175], role: 'Dark-canvas secondary typography & grid' },
 
-  // 4. Dark Teal (7 shades: IDs 21–27)
-  { id: 21, family: 'Dark Teal', name: 'Pale Teal Mist', hex: '#EDF5F6', rgb: [237, 245, 246], role: 'Logic schema box & table header tint' },
-  { id: 22, family: 'Dark Teal', name: 'Mist Teal', hex: '#6CB2BD', rgb: [108, 178, 189], role: 'Dark-mode secondary ink & grid ticks' },
-  { id: 23, family: 'Dark Teal', name: 'Slate Teal', hex: '#278594', rgb: [39, 133, 148], role: 'Running header ink & marginalia notes' },
-  { id: 24, family: 'Dark Teal', name: 'Oceanic Teal', hex: '#186876', rgb: [24, 104, 118], role: 'Interactive logic controls & frame rules' },
-  { id: 25, family: 'Dark Teal', name: 'Deep Petrol Teal', hex: '#11505C', rgb: [17, 80, 92], role: 'Table headers & primary schematic ink' },
-  { id: 26, family: 'Dark Teal', name: 'Dark Teal Core', hex: '#0B3942', rgb: [11, 57, 66], role: 'Subsection headers & dark-mode card base' },
-  { id: 27, family: 'Dark Teal', name: 'Abyssal Teal Ink', hex: '#062429', rgb: [6, 36, 41], role: 'Primary serif prose & deep dark surface' },
+  // 4. Deep Sea Blue-Green (6 shades: IDs 21–26)
+  { id: 21, family: 'Deep Sea Blue-Green', name: 'Trench Petrol', hex: '#0B2426', rgb: [11, 36, 38], role: 'Dark-mode autopoietic inset floor' },
+  { id: 22, family: 'Deep Sea Blue-Green', name: 'Abyssal Kelp Teal', hex: '#12373A', rgb: [18, 55, 58], role: 'Dark-mode consistent synthesis card fill' },
+  { id: 23, family: 'Deep Sea Blue-Green', name: 'Bathyal Teal', hex: '#13383B', rgb: [19, 56, 59], role: 'Dark-mode interactive witness panel ground' },
+  { id: 24, family: 'Deep Sea Blue-Green', name: 'Deep Pelagic Teal', hex: '#1A474B', rgb: [26, 71, 75], role: 'Boundary closure separator stroke' },
+  { id: 25, family: 'Deep Sea Blue-Green', name: 'Boreal Sea Teal', hex: '#21575B', rgb: [33, 87, 91], role: 'Axiom A3 demarcation ring ink' },
+  { id: 26, family: 'Deep Sea Blue-Green', name: 'Pelagic Blue-Green', hex: '#28676A', rgb: [40, 103, 106], role: 'Primary verification & concordance ink' },
 
-  // 5. Pine Green (6 shades: IDs 28–33)
-  { id: 28, family: 'Pine Green', name: 'Pale Pine Wash', hex: '#EEF5F1', rgb: [238, 245, 241], role: 'Systems closure & concordance wash' },
-  { id: 29, family: 'Pine Green', name: 'Soft Needle Green', hex: '#4A9374', rgb: [74, 147, 116], role: 'Dark-mode pine verification highlight' },
-  { id: 30, family: 'Pine Green', name: 'Forest Pine', hex: '#227252', rgb: [34, 114, 82], role: 'Operational closure accent' },
-  { id: 31, family: 'Pine Green', name: 'Deep Conifer', hex: '#17573E', rgb: [23, 87, 62], role: 'Methodological notes & chapter summary ink' },
-  { id: 32, family: 'Pine Green', name: 'Pine Green Core', hex: '#0F3D2B', rgb: [15, 61, 43], role: 'Consistent deduction indicator & citations' },
-  { id: 33, family: 'Pine Green', name: 'Midnight Pine', hex: '#082419', rgb: [8, 36, 25], role: 'Deep forest anchor' },
+  // 5. Muted Blue-Green (7 shades: IDs 27–33)
+  { id: 27, family: 'Muted Blue-Green', name: 'Deep Lichen Pine', hex: '#1D4342', rgb: [29, 67, 66], role: 'Dark surface semantic collar ring' },
+  { id: 28, family: 'Muted Blue-Green', name: 'Tidal Spruce', hex: '#25504F', rgb: [37, 80, 79], role: 'Structural morphism highlight' },
+  { id: 29, family: 'Muted Blue-Green', name: 'Lichen Sea Green', hex: '#2D5E5D', rgb: [45, 94, 93], role: 'Vector diagram secondary zone wash' },
+  { id: 30, family: 'Muted Blue-Green', name: 'Maritime Sage', hex: '#2E6966', rgb: [46, 105, 102], role: 'Anti-holism decoupling guard ink' },
+  { id: 31, family: 'Muted Blue-Green', name: 'Seamist Blue-Green', hex: '#48827E', rgb: [72, 130, 126], role: 'Active boundary vector contours & ticks' },
+  { id: 32, family: 'Muted Blue-Green', name: 'Celadon Sea Mist', hex: '#629E99', rgb: [98, 158, 153], role: 'Medium luminance schematic callouts' },
+  { id: 33, family: 'Muted Blue-Green', name: 'Aqua Frost Ink', hex: '#87B9B2', rgb: [135, 185, 178], role: 'High-legibility teal highlight on dark navy' },
 
-  // 6. Complementary Editorial Accents (7 shades: IDs 34–40)
-  { id: 34, family: 'Complementary', name: 'Prussian Indigo', hex: '#1E2D52', rgb: [30, 45, 82], role: 'Complementary invariant structural ink' },
-  { id: 35, family: 'Complementary', name: 'Slate Cerulean', hex: '#4D6B99', rgb: [77, 107, 153], role: 'Muted coordinate hairline' },
-  { id: 36, family: 'Complementary', name: 'Archival Brass Ochre', hex: '#A16207', rgb: [161, 98, 7], role: 'Muted brass divider hairline' },
-  { id: 37, family: 'Complementary', name: 'Antique Gold Foil', hex: '#FBF3D5', rgb: [251, 243, 213], role: 'Subtle parchment highlight' },
-  { id: 38, family: 'Complementary', name: 'Coral Vermilion', hex: '#C64334', rgb: [198, 67, 52], role: 'Contradiction / reductio warning ink' },
-  { id: 39, family: 'Complementary', name: 'Sage Olive', hex: '#4E6B48', rgb: [78, 107, 72], role: 'Naturalized realist balance' },
-  { id: 40, family: 'Complementary', name: 'Broadsheet Charcoal', hex: '#161A1D', rgb: [22, 26, 29], role: 'High-contrast archival serif reading ink' }
+  // 6. Frost & Mist Slate (7 shades: IDs 34–40)
+  { id: 34, family: 'Frost & Mist Slate', name: 'Pale Seafoam Mist', hex: '#7DA39D', rgb: [125, 163, 157], role: 'Soft dark-mode muted formula ink' },
+  { id: 35, family: 'Frost & Mist Slate', name: 'Frost Border Slate', hex: '#A6BCC8', rgb: [166, 188, 200], role: 'Editorial table & card border hairline' },
+  { id: 36, family: 'Frost & Mist Slate', name: 'Pale Ice Rule', hex: '#BFD0DA', rgb: [191, 208, 218], role: 'Light table dividers & secondary vector labels' },
+  { id: 37, family: 'Frost & Mist Slate', name: 'Cloud Mist Wash', hex: '#D5E2EA', rgb: [213, 226, 234], role: 'Subtle reductio highlight wash' },
+  { id: 38, family: 'Frost & Mist Slate', name: 'Slate Mist Wash', hex: '#E5EFF5', rgb: [229, 239, 245], role: 'Table stripe & formal box background' },
+  { id: 39, family: 'Frost & Mist Slate', name: 'Folio Frost Ice', hex: '#F0F6FA', rgb: [240, 246, 250], role: 'Primary white vector ink on #08182E plates' },
+  { id: 40, family: 'Frost & Mist Slate', name: 'Archival Ice Sheet', hex: '#F7FAFC', rgb: [247, 250, 252], role: 'Primary light-mode broadsheet reading ground' }
 ];
 
 export const SHADE_BY_ID: Record<number, Shade40Token> = Object.fromEntries(
@@ -95,11 +99,19 @@ export type TraditionKey =
   | 'quantum-foundations'
   | 'systems-enaction';
 
+export type SitSourceCategory = 'Phen' | 'Quant' | 'Sys';
+
 export interface PhilosophicalAxiomSet {
   perspectivalImmanence: boolean;   // A1: □(Obs(o) → ∃H_o Situated(o, H_o))
   relationalParity: boolean;        // A2: ∀o,o′ (Overlap(o, o′) → Compat(o, o′) ∧ Equiv_inv(o, o′))
   operationalBoundary: boolean;     // A3: ∀o,x (Discern(o, x) → ∃B_o Sep(B_o, Inside_o, Ext_o))
   asymmetricSelfAffection: boolean; // A4: ∀o (TemporalObs(o) → ∃S_o,I_now (S_o ≥ 0 ∧ Asym(S_o) ∧ |I_now| > 0))
+}
+
+export interface TriggeredReductioItem {
+  axiom: 'A1' | 'A2' | 'A3' | 'A4';
+  paradoxName: string;
+  reductioFormula: string;
 }
 
 export interface PhilosophicalConsistencyAudit {
@@ -114,6 +126,10 @@ export interface PhilosophicalConsistencyAudit {
     | 'Reductio: Unbounded Indistinction (Infinite Boundary Regress)'
     | 'Reductio: Punctual Freeze (Absence of Living Present)';
   missingAxioms: string[];
+  triggeredReductios: TriggeredReductioItem[];
+  matchingCountermodel: string;
+  violatesStratification: boolean;
+  stratificationNote: string;
   formalInferenceChain: string[];
   traditionResolution: string;
 }
@@ -167,19 +183,55 @@ export function evaluatePhilosophicalConsistency(
 ): PhilosophicalConsistencyAudit {
   const profile = TRADITION_PROFILES[tradition];
   const missingAxioms: string[] = [];
-  if (!axioms.perspectivalImmanence) missingAxioms.push('A1 (Perspectival Immanence)');
-  if (!axioms.relationalParity) missingAxioms.push('A2 (Egalitarian Frame Parity)');
-  if (!axioms.operationalBoundary) missingAxioms.push('A3 (Operational Demarcation Cut)');
-  if (!axioms.asymmetricSelfAffection) missingAxioms.push('A4 (Asymmetric Self-Relation)');
+  const triggeredReductios: TriggeredReductioItem[] = [];
+
+  if (!axioms.perspectivalImmanence) {
+    missingAxioms.push('A1 (Perspectival Immanence)');
+    triggeredReductios.push({
+      axiom: 'A1',
+      paradoxName: 'Archimedean Regress',
+      reductioFormula: '¬A1 ∧ R_obs ⊢ Rep(o_g, o_g) ∧ ¬Rep(o_g, o_g) → ⊥'
+    });
+  }
+  if (!axioms.relationalParity) {
+    missingAxioms.push('A2 (Egalitarian Frame Parity)');
+    triggeredReductios.push({
+      axiom: 'A2',
+      paradoxName: 'Solipsistic Privilege',
+      reductioFormula: '¬A2 ⊢ Objective(p) ∧ ¬Objective(p) → ⊥'
+    });
+  }
+  if (!axioms.operationalBoundary) {
+    missingAxioms.push('A3 (Operational Demarcation Cut)');
+    triggeredReductios.push({
+      axiom: 'A3',
+      paradoxName: 'Unbounded Indistinction',
+      reductioFormula: '¬A3 ⊢ Discern(o, x) ∧ ¬Discern(o, x) → ⊥'
+    });
+  }
+  if (!axioms.asymmetricSelfAffection) {
+    missingAxioms.push('A4 (Asymmetric Self-Relation)');
+    triggeredReductios.push({
+      axiom: 'A4',
+      paradoxName: 'Punctual Freeze',
+      reductioFormula: '¬A4 ⊢ ChangeObs(o) ∧ ¬ChangeObs(o) → ⊥'
+    });
+  }
 
   const count = 4 - missingAxioms.length;
+  const violatesStratification = axioms.asymmetricSelfAffection && !axioms.operationalBoundary;
+  const stratificationNote = violatesStratification
+    ? 'Stratification Warning (A4 ⊢ A3): Asserting temporal mineness S_o ≥ 0 and |I_now| > 0 while denying boundary Sep(B_o, Inside_o, Ext_o) violates stratified presupposition order (Fig. 7.1).'
+    : 'Stratification Preserved (A1 ∧ A2 ← A3 ← A4): Epistemic-relational strata support boundary demarcation and temporal self-affection without illicit inversion.';
 
   let paradoxStatus: PhilosophicalConsistencyAudit['paradoxStatus'] =
     'Resolved: Situated Perspective Without Global Privilege';
+  let matchingCountermodel = 'M* Canonical Four-Axiom Model (A1 ∧ A2 ∧ A3 ∧ A4)';
   const formalInferenceChain: string[] = [];
 
   if (!axioms.perspectivalImmanence) {
     paradoxStatus = 'Reductio: Archimedean Regress (Objectification Antinomy)';
+    matchingCountermodel = 'M_~A1 (God’s-Eye Global View Frame · Table 7.2)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio ¬A1] Over varying-domain S4 frame ⟨W, R, D(w)⟩ (blocking Barcan universalism), suppose ∃o_global ∀x Rep(o_global, x) without a situated horizon H_o.'
     );
@@ -194,6 +246,7 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.relationalParity) {
     paradoxStatus = 'Reductio: Solipsistic Privilege (Intersubjective Collapse)';
+    matchingCountermodel = 'M_~A2 (Monopolistic Privileged Frame o* · Table 7.2)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio A1 ∧ ¬A2] Suppose ∃o* ∀o≠o* Privileged(o*) ∧ ¬Equiv_inv(o*, o), granting one ego metaphysical monopoly over truth predicates.'
     );
@@ -208,11 +261,12 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.operationalBoundary) {
     paradoxStatus = 'Reductio: Unbounded Indistinction (Infinite Boundary Regress)';
+    matchingCountermodel = 'M_~A3 (Cut-Free Continuum Field · Table 7.2)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio A1 ∧ A2 ∧ ¬A3] Suppose ∃o,x [Discern(o, x) ∧ ¬∃B_o Sep(B_o, Inside_o, Ext_o)] with zero separation buffer.'
     );
     formalInferenceChain.push(
-      '2. [Rule — Topological Anti-Continuum Lemma / Split Property] ¬∃B_o Sep(B_o, Inside_o, Ext_o) → Inside_o = Continuum(W) → ∀r∈Σ_o [Blur(r, ¬r) ∧ ∀x,y Indistinguishable_o(x, y)].'
+      '2. [Rule — Lemma 35.1 Topological Anti-Continuum / Doplicher–Longo Split Property] ¬∃B_o Sep(B_o, Inside_o, Ext_o) → Inside_o = Continuum(W) → ∀r∈Σ_o [Blur(r, ¬r) ∧ ∀x,y Indistinguishable_o(x, y)].'
     );
     formalInferenceChain.push(
       '3. [Sigma-Algebra Collapse] Discrete memory records Σ_o diffuse globally into ambient noise, yielding Discern(o, x) ∧ ¬Discern(o, x) → ⊥.'
@@ -222,6 +276,7 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.asymmetricSelfAffection) {
     paradoxStatus = 'Reductio: Punctual Freeze (Absence of Living Present)';
+    matchingCountermodel = 'M_~A4 (Zero-Width Reversible Snapshot · Table 7.2)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio A1..A3 ∧ ¬A4] Suppose an observer maintains B_o purely at zero-width instant I₀ = [t, t] with full symmetric shift invariance T_c(S_o) ≡ T_{-c}(S_o).'
     );
@@ -256,6 +311,10 @@ export function evaluatePhilosophicalConsistency(
     consistentSynthesis: count === 4,
     paradoxStatus,
     missingAxioms,
+    triggeredReductios,
+    matchingCountermodel,
+    violatesStratification,
+    stratificationNote,
     formalInferenceChain,
     traditionResolution: `${profile.exemplars}: ${profile.primaryInsight} Structural alignment: ${profile.structuralCorrelate}`
   };
@@ -331,7 +390,6 @@ export function evaluateCrossTraditionBridge(
           'Every distinction marks an inside by leaving B_o unmarked; only second-order re-entry perturbations or counterfactual sensorimotor exploration reveal that prior cut.'
       };
     default:
-      // quantum-foundations :: systems-enaction
       return {
         from,
         to,
@@ -341,4 +399,235 @@ export function evaluateCrossTraditionBridge(
           'Unlike passive transducers undergoing improper decoherence mixtures, First Observers actively export entropy across B_o to sustain asymmetric memory records over time.'
       };
   }
+}
+
+export interface AllenThickPresentAudit {
+  retentionOverlapMs: number;
+  impressionNowMs: number;
+  protentionSpanMs: number;
+  overlapMs: number;
+  totalHorizonMs: number;
+  overlapsHolds: boolean;
+  meetsHolds: boolean;
+  isZeroWidthDegenerate: boolean;
+  isCoherentTemporalObservation: boolean;
+  bandClassification: string;
+  intervalNotation: string;
+  diagnosis: string;
+}
+
+export function evaluateAllenThickPresent(
+  retentionOverlapMs: number,
+  impressionNowMs: number,
+  protentionSpanMs: number
+): AllenThickPresentAudit {
+  const ret = Math.max(0, retentionOverlapMs);
+  const now = Math.max(0, impressionNowMs);
+  const prot = Math.max(0, protentionSpanMs);
+  const overlapMs = now > 0 ? ret : 0;
+  const totalHorizonMs = ret + now + prot;
+  const overlapsHolds = ret > 0 && now > 0;
+  const meetsHolds = now > 0 && prot > 0;
+  const isZeroWidthDegenerate = now <= 0;
+  const isCoherentTemporalObservation = !isZeroWidthDegenerate && overlapsHolds && meetsHolds;
+
+  let bandClassification = 'Broken Allen Transition (Disconnected Retention or Protention)';
+  let diagnosis =
+    'A positive primal impression exists, yet retention overlap or protentional anticipation vanishes, severing continuous synthesis across the living present.';
+
+  if (isZeroWidthDegenerate) {
+    bandClassification = 'Zero-Width Slice [t, t] (Temporal Freeze · ¬A4 Reductio)';
+    diagnosis =
+      'Punctual instant collapse (|I_now| = 0 ms): Overlaps(I_ret, [t, t]) = ∅ and Meets([t, t], I_prot) loses finite succession width, reproducing Zeno-style temporal freeze.';
+  } else if (isCoherentTemporalObservation) {
+    if (totalHorizonMs >= 100 && totalHorizonMs <= 3000) {
+      bandClassification = 'Varela–Pöppel Thick Present Band (100–3000 ms · A4 Satisfied)';
+      diagnosis =
+        'Overlaps(I_ret, I_now) and Meets(I_now, I_prot) jointly bind neural integration inside the ~100–3000 ms Temporal Binding Window without collapsing into a zero-width instant.';
+    } else if (totalHorizonMs < 100) {
+      bandClassification = 'Sub-Threshold Micro-Switch (< 100 ms · Pre-Conscious τ_min Band)';
+      diagnosis =
+        'Structurally connected Allen intervals inside the forced-choice sensory order range (τ_min ≈ 20–100 ms), below full phenomenological Temporal Binding Window integration.';
+    } else {
+      bandClassification = 'Extended Narrative Horizon (> 3000 ms · Secondary Memory Coupling)';
+      diagnosis =
+        'Allen succession holds continuously beyond the ~3000 ms primary binding window by recruiting working-memory / narrative retention scaffolding.';
+    }
+  }
+
+  return {
+    retentionOverlapMs: ret,
+    impressionNowMs: now,
+    protentionSpanMs: prot,
+    overlapMs,
+    totalHorizonMs,
+    overlapsHolds,
+    meetsHolds,
+    isZeroWidthDegenerate,
+    isCoherentTemporalObservation,
+    bandClassification,
+    intervalNotation: `I_ret=[-${ret + now > 0 ? 450 : 0}, ${overlapMs}] ms  |  I_now=[0, ${now}] ms  |  I_prot=[${now}, ${now + prot}] ms`,
+    diagnosis
+  };
+}
+
+export interface SitFunctorAudit {
+  sourceCategory: SitSourceCategory;
+  functorName: string;
+  targetSignature: string;
+  objectsDefinition: string;
+  morphismsDefinition: string;
+  axiomMappings: Array<{ axiom: 'A1' | 'A2' | 'A3' | 'A4'; imageText: string }>;
+  functorLaws: string[];
+  anomalousBoundaryNotes: string;
+}
+
+export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
+  switch (source) {
+    case 'Phen':
+      return {
+        sourceCategory: 'Phen',
+        functorName: 'F_Phen : Phen → Σ_Obs',
+        targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
+        objectsDefinition: 'Ob(Phen) = ⟨(M, ≺_H), H_o, B_act, I_ret-now-prot⟩ (Situated intentional horizons)',
+        morphismsDefinition: 'Hom(Phen): Horizon-preserving phenomenological reductions & Paarung concordance maps τ : o₁ → o₂',
+        axiomMappings: [
+          { axiom: 'A1', imageText: 'Transcendental apperception & unthematized horizon H_o ↦ ¬GlobalView(o)' },
+          { axiom: 'A2', imageText: 'Husserlian Paarung & intersubjective constitution ↦ Equiv_inv(o₁, o₂)' },
+          { axiom: 'A3', imageText: 'Noetic-noematic intentional cut & Flesh écart ↦ Sep(B_o, Inside_o, Ext_o)' },
+          { axiom: 'A4', imageText: 'Henry auto-affection & Husserlian Urstrom ↦ Asym(S_o) ∧ Dur(I_now) > 0' }
+        ],
+        functorLaws: [
+          'Identity: F_Phen(id_o) = id_{F_Phen(o)} (Epoché idempotence)',
+          'Composition: F_Phen(g ∘ f) = F_Phen(g) ∘ F_Phen(f) across nested passive syntheses'
+        ],
+        anomalousBoundaryNotes:
+          'Derridean différance and Marion’s saturated phenomenon operate at the limit boundary where A4a auto-affection resists full objectifying reflection without falsifying A1–A4.'
+      };
+    case 'Quant':
+      return {
+        sourceCategory: 'Quant',
+        functorName: 'F_RQM : Quant → Σ_Obs',
+        targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
+        objectsDefinition: 'Ob(Quant) = ⟨A(O), B_cut, ρ_S|o, ε_split⟩ (Local algebraic contexts & split collars)',
+        morphismsDefinition: 'Hom(Quant): Covariant CPTP transition & Adlam–Rovelli cross-perspective link maps T_{o₁→o₂}',
+        axiomMappings: [
+          { axiom: 'A1', imageText: 'Relativized quantum state ρ_S|o (Breuer theorem) ↦ Situated(o, H_o)' },
+          { axiom: 'A2', imageText: 'Cross-Perspective Links & ΔP_TV = 0 covariance ↦ Compat(o₁, o₂)' },
+          { axiom: 'A3', imageText: 'Doplicher–Longo split M(O₁) ⊊ N ⊊ M(O₂)′ & einselection ↦ Sep(B_o, Inside_o, Ext_o)' },
+          { axiom: 'A4', imageText: 'IGUS / First Observer dissipative entropy export ↦ S_o ≥ 0 ∧ Asym(S_o)' }
+        ],
+        functorLaws: [
+          'Identity: F_RQM(id_{A(O)}) = id_{Σ_Obs} (Frame covariance reflexivity)',
+          'Composition: F_RQM(T₂ ∘ T₁) = F_RQM(T₂) ∘ F_RQM(T₁) modulo Type I split factorization'
+        ],
+        anomalousBoundaryNotes:
+          'QBist radical subjectivity and Copenhagen classical-boundary stipulations are partial projections highlighting A1/A3 while leaving inter-agent bridge rules under-specified.'
+      };
+    case 'Sys':
+      return {
+        sourceCategory: 'Sys',
+        functorName: 'F_Bio : Sys → Σ_Obs',
+        targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
+        objectsDefinition: 'Ob(Sys) = ⟨(Ω_int, B_o, Ω_ext), Φ_closure, τ_TBW⟩ (Autopoietic & Markov-blanket systems)',
+        morphismsDefinition: 'Hom(Sys): Structural coupling & second-order distinction re-entry morphisms σ : Σ₁ → Σ₂',
+        axiomMappings: [
+          { axiom: 'A1', imageText: 'Luhmannian blind spot & second-order observation ↦ ¬GlobalView(o)' },
+          { axiom: 'A2', imageText: 'Double contingency & structural coupling ↦ Equiv_inv(o₁, o₂)' },
+          { axiom: 'A3', imageText: 'Autopoietic membrane & Markov blanket B_o ↦ Sep(B_o, Inside_o, Ext_o)' },
+          { axiom: 'A4', imageText: 'Varela–Pöppel 100–3000 ms binding & negentropy loop ↦ Asym(S_o) ∧ |I_now| > 0' }
+        ],
+        functorLaws: [
+          'Identity: F_Bio(id_Σ) = id_{F_Bio(Σ)} (Recursive autopoietic homeostatic invariance)',
+          'Composition: F_Bio(σ₂ ∘ σ₁) = F_Bio(σ₂) ∘ F_Bio(σ₁) across sensorimotor re-entry loops'
+        ],
+        anomalousBoundaryNotes:
+          'Strict behaviorist or eliminativist sub-positions (e.g., hyper-deflationary Dennett readings) challenge A4a intrinsic mineness while preserving A1–A3 functional closure.'
+      };
+  }
+}
+
+export interface NoGoTheorem51Audit {
+  channelFidelity: number;
+  crossCutVisibility: number;
+  statisticalLowerBound: number;
+  twoQubitTraceDistance: number;
+  statisticalClauseTriggered: boolean;
+  deterministicSatisfied: boolean;
+  doplicherLongoSplitRequired: boolean;
+  noSignallingHoldsOnMarginals: boolean;
+  verdict: string;
+}
+
+export function evaluateNoGoTheorem51(
+  channelFidelity: number,
+  crossCutVisibility: number
+): NoGoTheorem51Audit {
+  const f = Math.min(1, Math.max(0, channelFidelity));
+  const v = Math.min(1, Math.max(0, crossCutVisibility));
+  const statisticalLowerBound = f > 0.5 ? Math.max(0, 2 * f - 1) : 0;
+  const twoQubitTraceDistance = statisticalLowerBound;
+  const statisticalClauseTriggered = f > 0.5;
+  const deterministicSatisfied = f >= 1.0 - 1e-9 && v <= 0.05;
+  const doplicherLongoSplitRequired = statisticalClauseTriggered;
+  const noSignallingHoldsOnMarginals = true;
+
+  let verdict: string;
+  if (deterministicSatisfied) {
+    verdict =
+      'Deterministic Clause Triggered (r = m, F = 1.00): Global unitary reconstruction across both observers vanishes (V_coh → 0), enforcing a Type I Doplicher–Longo split cut separating internal records from external environment.';
+  } else if (statisticalClauseTriggered) {
+    verdict =
+      `Statistical Clause Triggered (F = ${f.toFixed(2)} > 1/2): By the Fidelity Lemma, P(r = m) ≥ ${statisticalLowerBound.toFixed(3)}, bounding cross-cut superobserver coherence V_coh ≤ ${(2 * Math.sqrt(f * (1 - f))).toFixed(3)} and requiring an operational split boundary.`;
+  } else {
+    verdict =
+      'Null Signalling Regime (F ≤ 1/2): Channel carries zero reliable message readout (P(r = m) lower bound = 0); note the Converse Fallacy guard—V_coh = 0 can occur from purely classical dephasing without message encoding.';
+  }
+
+  return {
+    channelFidelity: f,
+    crossCutVisibility: v,
+    statisticalLowerBound,
+    twoQubitTraceDistance,
+    statisticalClauseTriggered,
+    deterministicSatisfied,
+    doplicherLongoSplitRequired,
+    noSignallingHoldsOnMarginals,
+    verdict
+  };
+}
+
+export interface MatrixSummary {
+  totalPositions: number;
+  fullConvergenceCount: number;
+  axiomCounts: Record<'a1' | 'a2' | 'a3' | 'a4', { full: number; partial: number; anomaly: number }>;
+}
+
+export function computeMatrixSummary(rows: readonly SyntheseMatrixRow[]): MatrixSummary {
+  const axiomCounts: MatrixSummary['axiomCounts'] = {
+    a1: { full: 0, partial: 0, anomaly: 0 },
+    a2: { full: 0, partial: 0, anomaly: 0 },
+    a3: { full: 0, partial: 0, anomaly: 0 },
+    a4: { full: 0, partial: 0, anomaly: 0 }
+  };
+
+  let fullConvergenceCount = 0;
+
+  for (const r of rows) {
+    if (r.a1 === '✓' && r.a2 === '✓' && r.a3 === '✓' && r.a4 === '✓') {
+      fullConvergenceCount++;
+    }
+    for (const ak of ['a1', 'a2', 'a3', 'a4'] as const) {
+      const val = r[ak];
+      if (val === '✓') axiomCounts[ak].full++;
+      else if (val === 'partial') axiomCounts[ak].partial++;
+      else axiomCounts[ak].anomaly++;
+    }
+  }
+
+  return {
+    totalPositions: rows.length,
+    fullConvergenceCount,
+    axiomCounts
+  };
 }

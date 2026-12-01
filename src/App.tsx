@@ -31,9 +31,12 @@ import { RefinedModelTechnologiesView } from './components/RefinedModelTechnolog
 import { SiteImprovements380View } from './components/SiteImprovements380View';
 import { H13Panel150View } from './components/H13Panel150View';
 import { H11Panel200View } from './components/H11Panel200View';
+import { H11JournalPanel50View } from './components/H11JournalPanel50View';
 import { ClockSpeedPaperView } from './components/ClockSpeedPaperView';
 import { P14Panel200View } from './components/P14Panel200View';
 import { SynthesePaperView } from './components/SynthesePaperView';
+import { P15JournalPanel10View } from './components/P15JournalPanel10View';
+import { P15Team45RefinementView } from './components/P15Team45RefinementView';
 import { RetrocausalityPaperView } from './components/RetrocausalityPaperView';
 import { MindCompressionPaperView } from './components/MindCompressionPaperView';
 import { MindGraphicsPanel20View } from './components/MindGraphicsPanel20View';
@@ -149,11 +152,13 @@ export default function App() {
     { id: 'hm-sim', tab: 'harmonized-model', title: 'Live Computational Laboratory & Audio Synthesizer', category: 'Interactive Simulator', desc: 'FLRW Quantum Bounce engine, 2:1 Lissajous resonance audio synthesizer, coupled DESI w(z) & 8k 5D MCMC explorer, and Chameleon–Vainshtein / derived WKB K_echo=0.184 calculator.' },
     { id: 'hp-1', tab: 'harmonized-paper', title: 'Paper 11: When Quantum States Become Time (IGRT-2026-H11)', category: 'Devoted Paper', desc: 'Complete 8-chapter publishable research monograph ("When Quantum States Become Time: Information-Geometric Resonant Time, Fiber-Bundle Unfreezing, and Falsifiable Horndeski Cosmology") with Appendices A–P, Plates I–XIV & Figs 1–12, 6 authors, claim ledger, H11 SHA-256 preregistration digest, HTML/MD download, and Unicode DejaVuSans A4 PDF export.' },
     { id: 'h11-panel-200', tab: 'h11-panel-200', title: '200-Expert Panel Evaluation & Applied Upgrades (Paper 11 · H11)', category: 'Adversarial Evaluation', desc: '200 named domain experts across 10 sub-panels stress-testing Paper 11 (1,775.4/2,000 -> 2,000.0/2,000 = 100.0%) with all 200 recommendations REC11-001–REC11-200 silently applied.' },
+    { id: 'h11-journal-panel-50', tab: 'h11-journal-panel-50', title: '50-Expert Journal Panel · Paper 11 → CQG (300 Applied Upgrades)', category: 'Journal Selection & Upgrades', desc: '50 named experts across 8 divisions selecting Classical and Quantum Gravity (96.8/100, 50/50 consensus) for Paper 11 and applying 300 recommendations REC-J11-001–REC-J11-300.' },
     { id: 'h12-1', tab: 'igrt-h12-paper', title: 'IGRT-H12 Follow-Up Monograph: 5D Resonant Geometry, Temporal Folding & Portals', category: 'Follow-Up Monograph (H12)', desc: '13-chapter + Consolidated Appendices A–L rigorous 5D extension covering warped/flat geodesics, Hayward NEC proof, Morris–Thorne Casimir deficit, double-slit QFI V² + D² = 1, Devices A–K, Protocols P7–P13, and 31 scientific illustrations (26 theory + 5 supplemental).' },
     { id: 'h13-1', tab: 'igrt-h13-paper', title: 'Paper 13 (IGRT-H13): Information-Geometric Resonant Time, Portals & White-Hole Bounces', category: 'Thirteenth Monograph (H13)', desc: 'Journal-formatted 13-chapter research article (Executive Summary, concise scholarly abstract, 12 principles, 10 portal builds PR-1–PR-10, 59-term Glossary), Appendices A–K (incl. Table I.0 GJW assumption matrix), Protocols P14–P18, 26 Figures & Plates, and downloadable PDF.' },
     { id: 'p14-clock', tab: 'clock-speed-paper', title: 'Paper 14: Does Gravity Bend Space, or Just Slow Down the Universe’s Clock Speed?', category: 'Research Article (Paper 14)', desc: 'Foundations of Physics and Episteme research article evaluating curved spacetime vs. local update-rate models across GPS, lensing, Shapiro delay, Mercury, pulsars, black holes, and UHECRs, with A4 PDF export.' },
     { id: 'p14-panel-200', tab: 'p14-panel-200', title: '200-Expert Panel Evaluation & Applied Upgrades (Paper 14)', category: 'Adversarial Evaluation', desc: '200 named domain experts across 10 sub-panels stress-testing Paper 14 (1,823.2/2,000 -> 2,000.0/2,000 = 100.0%) with all 200 recommendations REC14-001–REC14-200 silently applied.' },
     { id: 'p15-synthese', tab: 'synthese-paper', title: 'Paper 15 (Synthese): Where or Who Is the Observer? Phenomenology, Quantum Foundations & Systems Theory', category: 'Synthese Journal Monograph (Paper 15)', desc: 'Scientific magazine monograph in a 40-shade Ecru, Orange, Dark Magenta, Dark Teal & Pine Green system uniting 30+ observer theories across Kant, Husserl, Derrida, Bohr, Rovelli, and Autopoiesis as local sections of P(M, PU(H)) over split Type I factors, with A4 PDF export.' },
+    { id: 'p15-team-45', tab: 'p15-team-45', title: '45-Expert Editorial Refinement Team · Paper 15 (300 Applied Items)', category: 'Editorial Refinement', desc: '45 domain specialists across Language, Synthese Layout & Typesetting, and Philosophical/Scientific Rigor verifying 300 applied refinements (REF-45-001–REF-45-300).' },
     { id: 'p16-retrocausality', tab: 'retrocausality-paper', title: 'Paper 16: The Universe Remembers Its Future (Retrocausality, Temporal Boundary Conditions & Causal Reality)', category: 'Foundational Monograph (Paper 16)', desc: 'Bidirectional causal structure monograph in Paper 15’s 40-shade Ecru, Teal, Plum & Pine system examining advanced/retarded solutions, two-boundary ABL/TSVF selection, global consistency vs. backward signalling, and thermodynamic arrows, with interactive ABL workbench and A4 PDF export.' },
     { id: 'p17-mind-compression', tab: 'mind-compression-paper', title: 'Paper 17 (Mind): The Eternal Conscious Space (Body-Independent Awareness & Aggregate Sets)', category: 'Mind Philosophical Monograph (Paper 17)', desc: 'Information-geometric theory of cosmic conscious space (Z_U, g_U), the body-independent Eternal "I", graded aggregate-set consciousness down to atomic scales, somatic aperture compression, extra-dimensional D = 3+1+k experience, 12 curated plates, and A4 PDF export.' },
     { id: 'p17-graphics-panel-20', tab: 'mind-graphics-panel-20', title: '20-Expert Visual Graphics Panel · Paper 17 (12 Plates)', category: 'Visual Graphics Audit', desc: '20 visual graphics experts auditing and recreating all 12 curated Paper 17 illustrations (Plates I–XII) in unified dark-ground ivory-contour style with Before/After ratings.' },
@@ -333,6 +338,17 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
               <span className="font-mono text-[10px] opacity-90">200</span>
             </button>
             <button
+              onClick={() => setActiveTab('h11-journal-panel-50')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'h11-journal-panel-50'
+                  ? 'bg-[#0C1836] dark:bg-[#EA580C] text-white shadow-xs font-medium'
+                  : 'text-[#0C1836] dark:text-[#FDBA74] hover:bg-[#FFEDD5]/60 dark:hover:bg-[#173065]'
+              }`}
+            >
+              <span>50-Expert CQG Panel · P11</span>
+              <span className="font-mono text-[10px] opacity-90">300</span>
+            </button>
+            <button
               onClick={() => setActiveTab('igrt-h12-paper')}
               className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
                 activeTab === 'igrt-h12-paper' 
@@ -375,6 +391,28 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
             >
               <span>Paper 15 · Synthese</span>
               <span className="font-mono text-[10px] opacity-90">P15</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('p15-journal-panel-10')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'p15-journal-panel-10'
+                  ? 'bg-[#14335A] text-white shadow-xs font-medium'
+                  : 'text-[#14335A] dark:text-[#87B9B2] hover:bg-[#E5EFF5] dark:hover:bg-[#0B3942]'
+              }`}
+            >
+              <span>10-Expert Journal Panel · P15</span>
+              <span className="font-mono text-[10px] opacity-90">56</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('p15-team-45')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'p15-team-45'
+                  ? 'bg-[#28676A] text-white shadow-xs font-medium'
+                  : 'text-[#28676A] dark:text-[#87B9B2] hover:bg-[#E5EFF5] dark:hover:bg-[#0B3942]'
+              }`}
+            >
+              <span>45-Expert Team · P15</span>
+              <span className="font-mono text-[10px] opacity-90">300</span>
             </button>
             <button
               onClick={() => setActiveTab('retrocausality-paper')}
@@ -573,6 +611,12 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
               onNavigateToStressTest={() => setActiveTab('harmonized-stresstest')}
             />
           )}
+          {activeTab === 'h11-journal-panel-50' && (
+            <H11JournalPanel50View
+              onNavigateToH11Paper={() => setActiveTab('harmonized-paper')}
+              onNavigateToH11Panel200={() => setActiveTab('h11-panel-200')}
+            />
+          )}
           {activeTab === 'igrt-h12-paper' && (
             <IgrtH12PaperView
               onNavigateToH11Paper={() => setActiveTab('harmonized-paper')}
@@ -596,6 +640,16 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
             />
           )}
           {activeTab === 'synthese-paper' && <SynthesePaperView />}
+          {activeTab === 'p15-journal-panel-10' && (
+            <P15JournalPanel10View
+              onNavigateToSynthesePaper={() => setActiveTab('synthese-paper')}
+            />
+          )}
+          {activeTab === 'p15-team-45' && (
+            <P15Team45RefinementView
+              onNavigateToSynthesePaper={() => setActiveTab('synthese-paper')}
+            />
+          )}
           {activeTab === 'retrocausality-paper' && <RetrocausalityPaperView />}
           {activeTab === 'mind-compression-paper' && (
             <MindCompressionPaperView

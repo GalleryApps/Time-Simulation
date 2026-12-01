@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Editorial & Theoretical Apparatus for the IGRT Research Monograph:
+ * Editorial & Theoretical Apparatus for the IGRT Research Article (Classical and Quantum Gravity Submission):
  * - Plain-Language Summary & Shortened Abstract
  * - Theoretical Scope, Scalar Proliferation Disclosure & Split Roadmap
  * - List of Symbols (collision-resolved) & Acronyms Glossary
@@ -66,7 +66,7 @@ export const SCOPE_AND_NON_CLAIMS: { title: string; detail: string }[] = [
   {
     title: '5. Split Architecture & External Post-Publication Scientific Process',
     detail:
-      'While all self-contained mathematical, cosmological, strong-field, and numerical closures (OP-1 through OP-5 technical deliverables) are closed inside this monograph (Appendices A–P) with machine-readable JSON prediction exports, external community processes necessarily stand outside a single paper: independent external journal peer review of [1]–[3], external Python/Julia CLASS + Planck PR4 + ACT DR6 + SPT-3G + unbinned DESI DR2 MCMC runs [113, 114], blinded LVK–KAGRA mock-data echo injection challenges [110, 111, 118], and 2026–2041 experimental measurements across Protocols P1–P6.'
+      'While all self-contained mathematical, cosmological, strong-field, and numerical closures (OP-1 through OP-5 technical deliverables) are closed inside this article (Appendices A–P) with machine-readable JSON prediction exports, external community processes necessarily stand outside a single paper: independent external journal peer review of [1]–[3], external Python/Julia CLASS + Planck PR4 + ACT DR6 + SPT-3G + unbinned DESI DR2 MCMC runs [113, 114], blinded LVK–KAGRA mock-data echo injection challenges [110, 111, 118], and 2026–2041 experimental measurements across Protocols P1–P6.'
   }
 ];
 
@@ -429,7 +429,7 @@ export const EQUATION_INDEX: { label: string; title: string; section: string; st
   { label: '(E.1)', title: 'Explicit L_UV Bounce, Hayward QES O(ℏ/(Mc)) Extremization & Local QFC', section: 'Appendix E', status: 'Hand-derived' },
   { label: '(F.1)', title: 'Dual-Clock Flicker/Drift, TT(BIPM)/DE440 & Monopole PTA σ_r Budget', section: 'Appendix F', status: 'Hand-derived' },
   { label: '(G.1)', title: 'CODATA 2022 Constants, Precision Rounding Register & H_0 Propagation', section: 'Appendix G', status: 'Established' },
-  { label: '(H.1)', title: 'Reproducible Numerical Closures Verified by Monograph Script', section: 'Appendix H', status: 'Computed' },
+  { label: '(H.1)', title: 'Reproducible Numerical Closures Verified by Verification Script', section: 'Appendix H', status: 'Computed' },
   { label: '(K.1)', title: 'Early-Braiding H_0 = 70.77, 8k MCMC, C_ℓ^{TT,TE,EE}, ΔAIC = −1.84, Δln Z = +1.42', section: 'Appendix K', status: 'Computed' },
   { label: '(L.1)', title: 'Wetterich FRG Fixed Point, CDT d_GH(N), Explicit D_F Entry Matrix & Kerr–Hayward Stability', section: 'Appendix L', status: 'Computed' },
   { label: '(N.1)', title: 'Complete Two-Level Clock + Flat FLRW Minisuperspace Toy Model', section: 'Appendix N', status: 'Hand-derived' },
@@ -451,7 +451,7 @@ export interface FrameworkComparisonRow {
 
 export const FRAMEWORKS_COMPARISON_TABLE: FrameworkComparisonRow[] = [
   {
-    framework: 'IGRT-2026-H11 (This Monograph)',
+    framework: 'IGRT-2026-H11 (This Article)',
     keyMechanism: 'P(M, PU(H)) + E_stat(N) + Thm 3.2/4.1 + Horndeski (Λ_3) + L_UV + A_F^{H11} (k_eff = 2)',
     preserves4DLorentzian: 'Yes on outer, Kerr/RN–Hayward & mass-inflation-saturated domains (ρ_infl < 0.41 ρ_Pl)',
     wdwUnfreezing: 'Unbounded S¹ H_Fisher (Landau–Zener k>0, BFV–BRST Ω²=0) + Picard–Lefschetz thimble',
@@ -632,11 +632,15 @@ export const ETHICS_AND_GOVERNANCE = {
     }
   ],
   conflictsOfInterest:
-    'The authors declare no commercial or financial competing interests. Citations [1], [2], and [3] reference non-peer-reviewed author-origin preprints/monographs by M. D. Bulaqueña and J.-C. Tassan from which the unified IGRT synthesis is developed.',
+    'The authors declare no commercial or financial competing interests. Citations [1], [2], and [3] reference non-peer-reviewed author-origin preprints by M. D. Bulaqueña and J.-C. Tassan from which the unified IGRT synthesis is developed.',
+  ethicalCompliance:
+    'In accordance with IOP Publishing and Classical and Quantum Gravity ethical standards, this manuscript represents original, unpublished research not currently under consideration at any other journal. The study involves purely theoretical mathematical physics, numerical simulation, and analysis of public empirical bounds, with zero human participants or animal subjects. All six co-authors satisfy ICMJE/CRediT authorship criteria and approve the final submission.',
+  preprintProvenanceDisclosure:
+    'Non-peer-reviewed author-origin working preprints [1]–[3] (IGEG and RES=RAG) are cited strictly for historical conceptual provenance and are non-load-bearing premises. Every theorem, Noether identity, ODE, strong-field solver, and likelihood calculation in this article proceeds ab initio from published peer-reviewed literature [4]–[119] and is deterministically verified by the companion scripts (§O.1, Appendix J).',
   fundingStatement:
     'This theoretical research was conducted independently without external commercial sponsorship.',
   dataAndCodeAvailability:
-    'All analytic derivations and internal numerical simulations (all 20 dimensional checks, RK2 Klein–Gordon & RK4 linear growth ODEs, early-braiding acoustic shrinkage H_0 = 70.77 ± 0.72, 8,000-step 5D cosmological MCMC & 4,000-step PSR/NICER chain, C_ℓ^{TT,TE,EE} transfer multipoles, bispectrum F_2 & trispectrum N_0/N_1, NFW spherical-collapse PM halo profile, 3+1 BFV–BRST {Ω_BFV, Ω_BFV}=0, Picard–Lefschetz thimble, Regge–CDT d_GH(N), Theorem 4.1 variational α_mod & Theorem 3.2 Hubbard–Stratonovich ψ(x), WKB K_echo = 0.184 & T_echo(ω), A_F^{H11} spectral compression ansatz k_eff = 2 / ΔAIC = −1.84 / Ω_DM h² = 0.1194, Israel–Darmois mass-inflation saturation, 30+30 M_⊙ IMR template, local QFC, and P1–P6 Fisher/matched-filter SNRs) are reproduced deterministically by scripts/verify-igrt-monograph.mjs and scripts/igrt-cosmology-suite.mjs and exported as a machine-readable JSON prediction bundle from the monograph toolbar.\nH11 internal integrity SHA-256 digest: 57cf3f1cef74a45cd936663f1b017212e2f64b1bee05f55cdff9068a2b05048d (independent external OSF/Zenodo archival deposit & third-party Python/Julia re-implementation queued alongside public CLASS/Bilby releases).'
+    'All analytic derivations and internal numerical simulations (all 20 dimensional checks, RK2 Klein–Gordon & RK4 linear growth ODEs, early-braiding acoustic shrinkage H_0 = 70.77 ± 0.72, 8,000-step 5D cosmological MCMC & 4,000-step PSR/NICER chain, C_ℓ^{TT,TE,EE} transfer multipoles, bispectrum F_2 & trispectrum N_0/N_1, NFW spherical-collapse PM halo profile, 3+1 BFV–BRST {Ω_BFV, Ω_BFV}=0, Picard–Lefschetz thimble, Regge–CDT d_GH(N), Theorem 4.1 variational α_mod & Theorem 3.2 Hubbard–Stratonovich ψ(x), WKB K_echo = 0.184 & T_echo(ω), A_F^{H11} spectral compression ansatz k_eff = 2 / ΔAIC = −1.84 / Ω_DM h² = 0.1194, Israel–Darmois mass-inflation saturation, 30+30 M_⊙ IMR template, local QFC, and P1–P6 Fisher/matched-filter SNRs) are reproduced deterministically by scripts/verify-igrt-monograph.mjs and scripts/igrt-cosmology-suite.mjs and exported as a machine-readable JSON prediction bundle from the article toolbar.\nH11 internal integrity SHA-256 digest: 57cf3f1cef74a45cd936663f1b017212e2f64b1bee05f55cdff9068a2b05048d (independent external OSF/Zenodo archival deposit & third-party Python/Julia re-implementation queued alongside public CLASS/Bilby releases).'
 };
 
 export interface ParameterClosureRow {
@@ -1032,3 +1036,130 @@ export const PREDICTIONS_JSON_BUNDLE = {
     bkmVsQfiGapNote: 'Mixed-state BKM monotone f_BKM(t) = (t-1)/ln(t) diverges measurably from SLD f_SLD(t) = (1+t)/2 under quantum thermometry & KAGRA 20 K QND speed-meter sidebands.'
   }
 };
+
+export interface SubjectIndexEntry {
+  topic: string;
+  pacsOrMsc: string;
+  sections: string;
+  anchorId: string;
+}
+
+export const CQG_JOURNAL_SUBJECT_INDEX: SubjectIndexEntry[] = [
+  {
+    topic: 'Problem of Time, ADM Constraint & Trivial Principal PU(H) Bundle',
+    pacsOrMsc: 'PACS 04.60.-m · MSC 83C45',
+    sections: '§1.1–§1.4, §2.1, §5.1–§5.2, App. N, P §P.1',
+    anchorId: 'sec-2-1'
+  },
+  {
+    topic: 'SLD Quantum Fisher Metric, Petz Thm 6 & Split KMS Modular Flow',
+    pacsOrMsc: 'PACS 03.65.Ta · MSC 53B12, 46L60',
+    sections: '§2.2–§2.3, §4.1–§4.2, §5.3, App. B, D',
+    anchorId: 'sec-4-1'
+  },
+  {
+    topic: 'Luminal Type Ia Horndeski Gravity, Vainshtein Screening & TOV Stars',
+    pacsOrMsc: 'PACS 04.50.Kd · MSC 83D05',
+    sections: '§3.1–§3.4, App. A, C, G',
+    anchorId: 'sec-3-1'
+  },
+  {
+    topic: 'Non-Singular L_UV Ekpyrotic Bounce & Primordial CMB Perturbations',
+    pacsOrMsc: 'PACS 98.80.-k · MSC 83F05',
+    sections: '§6.1–§6.2, §7.3 (P3), App. E, K, O §O.4',
+    anchorId: 'sec-6-1'
+  },
+  {
+    topic: 'Regular Kerr–Hayward Cores, Mass Inflation, WKB Echoes & QES Islands',
+    pacsOrMsc: 'PACS 04.70.-s · MSC 83C57',
+    sections: '§4.4, §6.3–§6.4, §7.3 (P4), App. E, L, P §P.3–P.4',
+    anchorId: 'sec-6-3'
+  },
+  {
+    topic: 'Early-Braiding H_0, DESI DR2, 8k MCMC & Spectral Ansatz A_F^{H11}',
+    pacsOrMsc: 'PACS 98.80.Es · MSC 58B34',
+    sections: '§7.1–§7.2, §8.2, App. K, L, P §P.4',
+    anchorId: 'sec-7-1'
+  },
+  {
+    topic: 'Falsifiable Protocols P1–P6, Qubit Thermometry & Preregistered Hash',
+    pacsOrMsc: 'PACS 04.80.Nn · MSC 81P45',
+    sections: '§1.3, §7.3, §8.1, §8.3, App. F, H, J, O §O.2',
+    anchorId: 'sec-7-3'
+  }
+];
+
+export interface FormalTheoremIndexEntry {
+  label: string;
+  title: string;
+  status: EpistemicStatus;
+  section: string;
+  anchorId: string;
+}
+
+export const FORMAL_THEOREMS_INDEX: FormalTheoremIndexEntry[] = [
+  {
+    label: 'Established Result 2.1',
+    title: 'CPTP Monotonicity and Uniqueness of the Bures–SLD Metric (Petz Thm 6)',
+    status: 'Established',
+    section: '§2.2',
+    anchorId: 'sec-2-2'
+  },
+  {
+    label: 'Theorem 3.1',
+    title: 'Luminal Horndeski Type Ia Propagation, Solar PPN & TOV Neutron-Star Closure',
+    status: 'Derived',
+    section: '§3.1',
+    anchorId: 'sec-3-1'
+  },
+  {
+    label: 'Theorem 3.2',
+    title: 'Jacobson–CHM Causal-Diamond Invariance & Hubbard–Stratonovich Araki Modulus κ_ψ',
+    status: 'Derived',
+    section: '§3.2',
+    anchorId: 'sec-3-2'
+  },
+  {
+    label: 'Theorem 4.1 (α_mod)',
+    title: 'Mandelstam–Tamm Variational Synchronization δS_clock/δα_mod = 0 & O(N⁻²) Limit',
+    status: 'Derived',
+    section: '§4.1',
+    anchorId: 'sec-4-1'
+  },
+  {
+    label: 'Theorem 4.1 (σ_1)',
+    title: 'Local Lorentz Invariance of Split-Included Single-Mode Dispersion σ_1(K_ξ)',
+    status: 'Derived',
+    section: '§4.2',
+    anchorId: 'sec-4-2'
+  },
+  {
+    label: 'Established Result 5.1',
+    title: 'BKM Gradient Flow Under KMS Detailed Balance vs. General CPTP Spohn Bound',
+    status: 'Established',
+    section: '§5.3',
+    anchorId: 'sec-5-3'
+  },
+  {
+    label: 'Theorem 6.1',
+    title: 'General-w FLRW Bounce Solution & Raychaudhuri Defocusing Under L_UV',
+    status: 'Derived',
+    section: '§6.1',
+    anchorId: 'sec-6-1'
+  },
+  {
+    label: 'Theorem 7.1',
+    title: 'Early-Braiding Acoustic Contraction, H_0 = 70.77 ± 0.72 & Joint DESI DR2 Likelihood',
+    status: 'Computed',
+    section: '§7.1',
+    anchorId: 'sec-7-1'
+  },
+  {
+    label: 'Theorem 8.1',
+    title: 'EFT Scale Decoupling, All-Orders Covariance & Preregistered P1–P6 Falsifiability',
+    status: 'Consistency',
+    section: '§8.3',
+    anchorId: 'sec-8-3'
+  }
+];
+

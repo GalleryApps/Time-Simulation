@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Devoted Audited Preprint Monograph Page:
+ * Devoted Audited Research Article Page (Classical and Quantum Gravity Submission):
  * "Information-Geometric Resonant Time (IGRT): A Diffeomorphism-Invariant
  *  Principal Fiber Bundle Framework for the Canonical Problem of Time"
  *
@@ -50,7 +50,9 @@ import {
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
   H11_PREREG_SHA256,
-  PREDICTIONS_JSON_BUNDLE
+  PREDICTIONS_JSON_BUNDLE,
+  CQG_JOURNAL_SUBJECT_INDEX,
+  FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
 import {
   PAPER_FIGURES,
@@ -228,7 +230,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'IGRT_Harmonized_Monograph_H11_LaTeX.zip';
+      a.download = 'IGRT_CQG_Article_H11_LaTeX.zip';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -275,7 +277,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
       {/* Hidden Print Iframe for isolated A4 Self-Contained HTML -> Print-to-PDF (no window.open) */}
       <iframe
         ref={printFrameRef}
-        title="Printable Monograph Frame"
+        title="Printable Article Frame"
         className="hidden"
         aria-hidden="true"
       />
@@ -290,7 +292,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
               );
               downloadTextAsset(
                 html,
-                'IGRT_Harmonized_Monograph_SelfContained.html',
+                'IGRT_CQG_Research_Article_H11.html',
                 'text/html;charset=utf-8'
               );
             }}
@@ -314,7 +316,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             onClick={handlePrintCleanHtml}
             className="px-3.5 py-2 rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#081026] text-[#0C1836] dark:text-[#CBD5E1] hover:border-[#8B4513] transition-colors whitespace-nowrap shrink-0"
           >
-            Print Monograph (A4 CSS)
+            Print Article (A4 CSS)
           </button>
           <button
             onClick={handleDownloadLatexBundle}
@@ -327,7 +329,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             onClick={() =>
               downloadTextAsset(
                 buildStandaloneLatex(),
-                'IGRT_Harmonized_Monograph_H11.tex',
+                'IGRT_CQG_Research_Article_H11.tex',
                 'application/x-tex;charset=utf-8'
               )
             }
@@ -339,7 +341,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             onClick={() =>
               downloadTextAsset(
                 buildFullMarkdownPaper(),
-                'IGRT_Harmonized_Monograph.md',
+                'IGRT_CQG_Research_Article_H11.md',
                 'text/markdown;charset=utf-8'
               )
             }
@@ -375,7 +377,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
             onClick={() => setShowCiteModal(true)}
             className="px-3.5 py-2 rounded-lg border border-[#D6CABE] dark:border-[#334155] bg-white dark:bg-[#081026] text-[#0C1836] dark:text-[#CBD5E1] hover:border-[#8B4513] transition-colors whitespace-nowrap shrink-0"
           >
-            Cite This Work
+            Cite This Article
           </button>
         </div>
 
@@ -389,7 +391,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                   : 'text-[#64748B] dark:text-[#94A3B8]'
               }`}
             >
-              Continuous Monograph
+              Continuous Article
             </button>
             <button
               onClick={() => setReadingMode('chapter')}
@@ -423,7 +425,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
               onClick={onNavigateToH12}
               className="px-3 py-1.5 rounded-lg bg-[#EA580C] text-white text-[12px] font-medium hover:bg-[#C2410C] whitespace-nowrap shrink-0"
             >
-              Follow-Up Monograph (IGRT-H12) ↗
+              Follow-Up Article (IGRT-H12) ↗
             </button>
           )}
         </div>
@@ -653,7 +655,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                   <strong>PhySH:</strong> {PAPER_META.physh}
                 </div>
                 <div className="font-mono text-[13px] text-[#64748B] dark:text-[#94A3B8]">
-                  MSC 2020: {PAPER_META.msc2020}
+                  PACS: {PAPER_META.pacs} · MSC 2020: {PAPER_META.msc2020}
                 </div>
               </div>
             </section>
@@ -892,6 +894,72 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                   </table>
                 </div>
               </div>
+
+              {/* Index of Formal Theorems, Results & Closures */}
+              <div className="space-y-3">
+                <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Index of Formal Theorems, Results &amp; Closures</h3>
+                <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
+                  <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                      <tr>
+                        <th className="p-3 font-normal">Statement</th>
+                        <th className="p-3 font-normal">Title</th>
+                        <th className="p-3 font-normal">Status</th>
+                        <th className="p-3 font-normal">Location</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                      {FORMAL_THEOREMS_INDEX.map((t) => (
+                        <tr key={t.label}>
+                          <td className="p-3 font-mono text-[#8B4513] dark:text-[#FB923C] whitespace-nowrap">
+                            <button
+                              onClick={() => jumpToSection(t.anchorId, `chapter-${t.anchorId.split('-')[1]}`)}
+                              className="text-left hover:underline"
+                            >
+                              {t.label}
+                            </button>
+                          </td>
+                          <td className="p-3"><MathText text={t.title} /></td>
+                          <td className="p-3 font-mono text-[12.5px] text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">{t.status}</td>
+                          <td className="p-3 whitespace-nowrap"><MathText text={t.section} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* CQG Subject Index (PACS & MSC 2020 Cross-Reference) */}
+              <div className="space-y-3">
+                <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>CQG Subject Index (PACS &amp; MSC 2020 Cross-Reference)</h3>
+                <div className="overflow-x-auto rounded-lg border border-[#D6CABE] dark:border-[#334155]">
+                  <table className="w-full text-left igrt-tabular" style={{ fontSize: '14px', lineHeight: 1.52 }}>
+                    <thead className="bg-[#FAF6EE] dark:bg-[#081026] border-b border-[#D6CABE] dark:border-[#334155]">
+                      <tr>
+                        <th className="p-3 font-normal">Topic</th>
+                        <th className="p-3 font-normal">Classification</th>
+                        <th className="p-3 font-normal">Sections</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2D9C8] dark:divide-[#1E293B]">
+                      {CQG_JOURNAL_SUBJECT_INDEX.map((item) => (
+                        <tr key={item.topic}>
+                          <td className="p-3 font-medium">
+                            <button
+                              onClick={() => jumpToSection(item.anchorId, `chapter-${item.anchorId.split('-')[1]}`)}
+                              className="text-left hover:underline text-[#8B4513] dark:text-[#FB923C]"
+                            >
+                              <MathText text={item.topic} />
+                            </button>
+                          </td>
+                          <td className="p-3 font-mono text-[12.5px] text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">{item.pacsOrMsc}</td>
+                          <td className="p-3"><MathText text={item.sections} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
               </section>
             </>
           )}
@@ -949,6 +1017,16 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                             [Status: {sub.epistemicStatus}]
                           </span>
                         </div>
+
+                        {sub.focusSummary && (
+                          <div
+                            className="pl-3.5 border-l-2 border-[#8B4513]/60 dark:border-[#EA580C]/70 italic text-[#475569] dark:text-[#94A3B8]"
+                            style={{ fontSize: '16px', lineHeight: 1.55 }}
+                          >
+                            <strong className="not-italic text-[#8B4513] dark:text-[#FDBA74]">Focus:</strong>{' '}
+                            <MathText text={sub.focusSummary} />
+                          </div>
+                        )}
 
                         {sub.paragraphs.map((p, idx) => (
                           <p key={idx} className="text-[#1E293B] dark:text-[#CBD5E1]">
@@ -1580,6 +1658,12 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                     ))}
                   </ul>
 
+                  <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Ethical Compliance</h3>
+                  <p><MathText text={ETHICS_AND_GOVERNANCE.ethicalCompliance} /></p>
+
+                  <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Preprint Provenance Disclosure</h3>
+                  <p><MathText text={ETHICS_AND_GOVERNANCE.preprintProvenanceDisclosure} /></p>
+
                   <h3 style={{ fontSize: 'var(--igrt-h3-size)' }}>Conflicts of Interest</h3>
                   <p>{ETHICS_AND_GOVERNANCE.conflictsOfInterest}</p>
 
@@ -1624,7 +1708,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
                 style={{ fontSize: '15px', lineHeight: 1.5 }}
               >
                 <div className="font-cinzel text-[12px] uppercase tracking-wider text-[#8B4513] dark:text-[#FDBA74]">
-                  How to Cite This Monograph (Cited Version)
+                  How to Cite This Article (Cited Version)
                 </div>
                 <p className="mb-0 text-[#334155] dark:text-[#CBD5E1]" style={{ marginBottom: 0, fontSize: '15px' }}>
                   <strong>APA:</strong> {PAPER_APA}
@@ -1673,7 +1757,7 @@ export const HarmonizedResearchPaperView: React.FC<HarmonizedResearchPaperViewPr
           <div className="w-full max-w-2xl rounded-2xl border border-[#D6CABE] dark:border-[#1E293B] bg-white dark:bg-[#0B1530] p-6 space-y-5 shadow-2xl font-['Poppins']">
             <div className="flex items-center justify-between border-b border-[#D6CABE] dark:border-[#1E293B] pb-3">
               <h3 className="font-['Playfair_Display'] font-normal text-2xl text-[#081026] dark:text-white">
-                Cite This Monograph
+                Cite This Article
               </h3>
               <button
                 onClick={() => setShowCiteModal(false)}

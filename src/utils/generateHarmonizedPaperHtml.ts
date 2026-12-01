@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Single Self-Contained HTML Monograph Exporter (Print-to-PDF Ready, A4 25mm margins)
+ * Single Self-Contained HTML Research Article Exporter (Print-to-PDF Ready, A4 25mm margins)
  * - Zero LaTeX: pure Unicode/HTML typography
- * - CSS variables scaling body to 30px (14px + 16px), headings Playfair Display Regular (weight 400)
+ * - CSS variables scaling body typography cleanly with Playfair Display Regular (weight 400) headings
  * - Clean inline SVG figures (Figures 1–12) & archival Plates (Plates I–XIV) embedded natively
  * - Strict orphan/widow & heading keep-with-next pagination rules
  */
@@ -43,7 +43,9 @@ import {
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256
+  H11_PREREG_SHA256,
+  CQG_JOURNAL_SUBJECT_INDEX,
+  FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
 import { PAPER_FIGURES, PAPER_ILLUSTRATIONS } from '../components/HarmonizedPaperFigures';
 import {
@@ -255,8 +257,13 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
           )
           .join('\n');
 
+        const focusHtml = sub.focusSummary
+          ? `<p class="focus-line"><strong>Focus:</strong> ${fmt(sub.focusSummary)}</p>`
+          : '';
+
         return `<section id="${sub.anchorId}" class="subsection">
   <h3 class="sub-head"><span>${esc(sub.number)} &nbsp; ${fmt(sub.title)}</span><span class="status-tag">[Status: ${esc(sub.epistemicStatus)}]</span></h3>
+  ${focusHtml}
   ${paras}
   ${thm}
   ${eq}
@@ -410,7 +417,7 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
     size: A4 portrait;
     margin: 25mm;
     @top-center {
-      content: "When Quantum States Become Time — IGRT Research Monograph";
+      content: "When Quantum States Become Time — Classical and Quantum Gravity Submission";
       font-family: Georgia, serif;
       font-size: 9pt;
       color: #64748B;
@@ -469,6 +476,17 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
   h2 { font-size: var(--paper-h2-size); line-height: 1.2; border-bottom: 1px solid var(--paper-rule); padding-bottom: 0.45em; margin-bottom: 0.85em; }
   h3 { font-size: var(--paper-h3-size); line-height: 1.28; margin-top: 1.6em; margin-bottom: 0.85em; }
   h3.sub-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .focus-line {
+    border-left: 2px solid var(--paper-accent);
+    padding-left: 12px;
+    font-style: italic;
+    font-size: 0.92em;
+    color: var(--paper-muted);
+    margin: 0 0 1.15em 0;
+    text-align: left;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
   .status-tag {
     font-family: var(--paper-font-mono);
     font-size: 11px;
@@ -793,7 +811,7 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
     <p class="paper-subtitle">${fmt(PAPER_META.subtitle)}</p>
     <div class="sub-meta">
       <strong>Identifiers:</strong> ${esc(PAPER_META.eprint)} &nbsp;|&nbsp; ${esc(PAPER_META.doi)}<br/>
-      <strong>PhySH:</strong> ${esc(PAPER_META.physh)} &nbsp;|&nbsp; <strong>MSC 2020:</strong> ${esc(PAPER_META.msc2020)}
+      <strong>PACS:</strong> ${esc(PAPER_META.pacs)} &nbsp;|&nbsp; <strong>PhySH:</strong> ${esc(PAPER_META.physh)} &nbsp;|&nbsp; <strong>MSC 2020:</strong> ${esc(PAPER_META.msc2020)}
     </div>
 
     <div class="authors-grid">
@@ -904,6 +922,24 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
           `<tr><td>${fmt(e.label)}</td><td>${fmt(e.title)}</td><td>${fmt(e.section)}</td><td>${fmt(e.status)}</td></tr>`
       ).join('')}</tbody>
     </table>
+
+    <table class="data-table">
+      <caption>Index of Formal Theorems, Results &amp; Closures</caption>
+      <thead><tr><th>Statement</th><th>Title</th><th>Status</th><th>Section</th></tr></thead>
+      <tbody>${FORMAL_THEOREMS_INDEX.map(
+        (t) =>
+          `<tr><td><strong>${fmt(t.label)}</strong></td><td>${fmt(t.title)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;">${esc(t.status)}</td><td>${fmt(t.section)}</td></tr>`
+      ).join('')}</tbody>
+    </table>
+
+    <table class="data-table">
+      <caption>CQG Subject Index (PACS &amp; MSC 2020 Cross-Reference)</caption>
+      <thead><tr><th>Topic</th><th>Classification</th><th>Sections</th></tr></thead>
+      <tbody>${CQG_JOURNAL_SUBJECT_INDEX.map(
+        (s) =>
+          `<tr><td><strong>${fmt(s.topic)}</strong></td><td style="font-family:var(--paper-font-mono);color:#475569;">${esc(s.pacsOrMsc)}</td><td>${fmt(s.sections)}</td></tr>`
+      ).join('')}</tbody>
+    </table>
   </section>
 
   <!-- CHAPTERS 1 TO 8 -->
@@ -923,6 +959,12 @@ export function buildSelfContainedMonographHtml(embeddedPlates?: Record<number, 
 
     <h3>CRediT Author Contributions</h3>
     <ul>${ETHICS_AND_GOVERNANCE.creditRoles.map((c) => `<li><strong>${esc(c.author)}:</strong> ${fmt(c.roles)}</li>`).join('')}</ul>
+
+    <h3>Ethical Compliance</h3>
+    <p>${fmt(ETHICS_AND_GOVERNANCE.ethicalCompliance)}</p>
+
+    <h3>Preprint Provenance Disclosure</h3>
+    <p>${fmt(ETHICS_AND_GOVERNANCE.preprintProvenanceDisclosure)}</p>
 
     <h3>Conflicts of Interest Disclosure</h3>
     <p>${fmt(ETHICS_AND_GOVERNANCE.conflictsOfInterest)}</p>

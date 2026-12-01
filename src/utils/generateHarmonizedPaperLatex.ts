@@ -2,10 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Publication-Grade LaTeX Source Distribution Generator for the IGRT Monograph (Edition H11)
+ * Publication-Grade LaTeX Source Distribution Generator for the IGRT Research Article (IGRT-2026-H11)
  * - Generates modular multi-file LaTeX project (main.tex, preamble.tex, sections/*.tex,
  *   references.bib, figures/*.svg/.png, illustrations/*.jpg, Makefile, README.md)
- * - Generates single-file standalone LaTeX (IGRT_Harmonized_Monograph_H11.tex)
+ * - Generates single-file standalone LaTeX (IGRT_CQG_Research_Article_H11.tex)
  * - Packages complete project into a standard UTF-8 ZIP archive (STORE method, zero dependencies)
  * - Compatible with both pdflatex + bibtex and xelatex/lualatex + bibtex
  */
@@ -44,7 +44,9 @@ import {
   TABLE_7_3_PROTOCOL_TIMELINE,
   TABLE_8_4_SCALAR_BUDGET,
   APPENDIX_M_STATUS_TABLE,
-  H11_PREREG_SHA256
+  H11_PREREG_SHA256,
+  CQG_JOURNAL_SUBJECT_INDEX,
+  FORMAL_THEOREMS_INDEX
 } from '../types/harmonizedPaperApparatus';
 import { PAPER_FIGURES, PAPER_ILLUSTRATIONS } from '../components/HarmonizedPaperFigures';
 import {
@@ -950,7 +952,7 @@ function figureBaseName(id: number): string {
 
 function buildPreambleTex(): string {
   return `% ===========================================================================
-% IGRT Harmonized Monograph (Edition IGRT-2026-H11) -- Shared Preamble
+% IGRT Research Article (Submission IGRT-2026-H11) -- Shared Preamble
 % Supports both pdflatex + bibtex and xelatex/lualatex + bibtex
 % ===========================================================================
 \\documentclass[11pt,a4paper]{report}
@@ -996,7 +998,7 @@ function buildPreambleTex(): string {
 
 \\pagestyle{fancy}
 \\fancyhf{}
-\\fancyhead[L]{\\small\\itshape When Quantum States Become Time: IGRT}
+\\fancyhead[L]{\\small\\itshape When Quantum States Become Time | IGRT-H11 CQG Submission}
 \\fancyhead[R]{\\small\\color{igrtslate}\\leftmark}
 \\fancyfoot[C]{\\small\\thepage}
 \\renewcommand{\\headrulewidth}{0.4pt}
@@ -1008,6 +1010,11 @@ function buildPreambleTex(): string {
   {4pt}
   {\\LARGE\\normalfont\\color{igrtnavy}}
 \\titlespacing*{\\chapter}{0pt}{-10pt}{14pt}
+
+\\newtheorem{theorem}{Theorem}[chapter]
+\\newtheorem{proposition}[theorem]{Proposition}
+\\newtheorem{lemma}[theorem]{Lemma}
+\\newtheorem{remark}[theorem]{Remark}
 
 \\newtcolorbox{theorembox}[2][]{
   enhanced,
@@ -1127,7 +1134,7 @@ function buildTitleAndAbstractTex(): string {
 
 {\\small\\color{igrtslate}
 \\textbf{Identifier:} ${proseToLatex(PAPER_META.eprint)} \\quad|\\quad ${proseToLatex(PAPER_META.doi)} \\\\
-\\textbf{PhySH:} ${proseToLatex(PAPER_META.physh)} \\quad|\\quad \\textbf{MSC 2020:} ${proseToLatex(PAPER_META.msc2020)}
+\\textbf{PACS:} ${proseToLatex(PAPER_META.pacs)} \\quad|\\quad \\textbf{PhySH:} ${proseToLatex(PAPER_META.physh)} \\quad|\\quad \\textbf{MSC 2020:} ${proseToLatex(PAPER_META.msc2020)}
 }
 
 \\vspace{1.2em}
@@ -1180,7 +1187,7 @@ function buildFrontmatterTex(): string {
   lines.push(`\\section*{List of Tables}`);
   lines.push(
     makeLongTable(
-      'Index of Monograph Tables',
+      'Index of Article Tables',
       'L{0.11\\textwidth} L{0.56\\textwidth} L{0.23\\textwidth}',
       ['Table', 'Title', 'Location'],
       LIST_OF_TABLES.map((t) => [proseToLatex(t.number), proseToLatex(t.title), proseToLatex(t.location)])
@@ -1262,6 +1269,35 @@ function buildFrontmatterTex(): string {
     )
   );
 
+  lines.push(`\\section*{Index of Formal Theorems, Results \\& Closures}`);
+  lines.push(
+    makeLongTable(
+      'Index of Formal Theorems, Results & Closures',
+      'L{0.22\\textwidth} L{0.44\\textwidth} L{0.12\\textwidth} L{0.10\\textwidth}',
+      ['Statement', 'Title', 'Status', 'Section'],
+      FORMAL_THEOREMS_INDEX.map((t) => [
+        `\\textbf{${proseToLatex(t.label)}}`,
+        proseToLatex(t.title),
+        `\\textbf{${proseToLatex(t.status)}}`,
+        proseToLatex(t.section)
+      ])
+    )
+  );
+
+  lines.push(`\\section*{CQG Subject Index}`);
+  lines.push(
+    makeLongTable(
+      'CQG Subject Index (PACS & MSC 2020 Cross-Reference)',
+      'L{0.40\\textwidth} L{0.24\\textwidth} L{0.24\\textwidth}',
+      ['Topic', 'Classification', 'Sections'],
+      CQG_JOURNAL_SUBJECT_INDEX.map((s) => [
+        `\\textbf{${proseToLatex(s.topic)}}`,
+        proseToLatex(s.pacsOrMsc),
+        proseToLatex(s.sections)
+      ])
+    )
+  );
+
   return lines.join('\n');
 }
 
@@ -1276,6 +1312,9 @@ function buildChapterTex(chapterIndex: number): string {
     out.push(`\\section*{${sub.number}\\quad ${cleanSubTitle}}\\label{${sub.anchorId}}`);
     out.push(`\\addcontentsline{toc}{section}{${sub.number}\\quad ${cleanSubTitle}}`);
     out.push(`\\noindent{\\scriptsize\\ttfamily\\color{igrtaccent}[Status: ${escapeRawText(sub.epistemicStatus)}]}\\par\\smallskip`);
+    if (sub.focusSummary) {
+      out.push(`\\noindent{\\small\\itshape\\color{igrtslate}\\textbf{Focus:} ${proseToLatex(sub.focusSummary)}}\\par\\smallskip`);
+    }
     out.push(renderParagraphListLatex(sub.paragraphs));
 
     if (sub.theoremBox) {
@@ -1571,6 +1610,12 @@ function buildGovernanceTex(): string {
   }
   out.push(`\\end{itemize}\n`);
 
+  out.push(`\\section*{Ethical Compliance}`);
+  out.push(proseToLatex(ETHICS_AND_GOVERNANCE.ethicalCompliance) + '\n');
+
+  out.push(`\\section*{Preprint Provenance Disclosure}`);
+  out.push(proseToLatex(ETHICS_AND_GOVERNANCE.preprintProvenanceDisclosure) + '\n');
+
   out.push(`\\section*{Conflicts of Interest Disclosure}`);
   out.push(proseToLatex(ETHICS_AND_GOVERNANCE.conflictsOfInterest) + '\n');
 
@@ -1585,8 +1630,8 @@ function buildGovernanceTex(): string {
 
 export function buildReferencesBib(): string {
   const entries: string[] = [
-    `% Complete Bibliography for IGRT Harmonized Research Monograph (IGRT-2026-H11)`,
-    `% Self-citation of this monograph:`,
+    `% Complete Bibliography for IGRT Research Article (IGRT-2026-H11)`,
+    `% Self-citation of this article:`,
     PAPER_BIBTEX,
     ''
   ];
@@ -1594,21 +1639,39 @@ export function buildReferencesBib(): string {
   for (const r of PAPER_REFERENCES) {
     const hasDoi = r.identifier.startsWith('DOI:');
     const hasArxiv = r.identifier.startsWith('arXiv:');
+    const hasIsbn = /ISBN:/i.test(r.identifier);
+    const isbnMatch = r.identifier.match(/ISBN:\s*([^\s;,]+)/i);
     const doiLine = hasDoi ? `,\n  doi          = {${r.identifier.slice(4).trim()}}` : '';
+    const isbnLine = isbnMatch ? `,\n  isbn         = {${escapeBibtexText(isbnMatch[1].trim())}}` : '';
     const arxivLine = hasArxiv
       ? `,\n  eprint       = {${r.identifier.slice(6).trim()}},\n  archivePrefix = {arXiv}`
       : '';
     const extraNote =
-      !hasDoi && !hasArxiv && r.identifier
+      !hasDoi && !hasArxiv && !hasIsbn && r.identifier
         ? `,\n  note         = {${escapeBibtexText(r.identifier)}}`
         : '';
 
-    const entryType = hasDoi && !/Preprint|Manuscript|Monograph/i.test(r.venue) ? 'article' : 'misc';
+    const isPreprint = /Preprint|Manuscript|Survey Release|Working Paper/i.test(r.venue);
+    const isBook =
+      !isPreprint &&
+      (hasIsbn ||
+        /University Press|Springer-Verlag|Academic Press|Elsevier|Wiley|Handbuch der Physik/i.test(r.venue));
+    const isIncollection = !isBook && !isPreprint && /Lectures on|Proc\.|Symposium|World Scientific/i.test(r.venue);
+
+    const entryType = isBook ? 'book' : isIncollection ? 'incollection' : isPreprint || (!hasDoi && hasArxiv && !/\d/.test(r.venue)) ? 'misc' : 'article';
+    const venueField = isBook
+      ? `publisher    = {${escapeBibtexText(r.venue)}}`
+      : isIncollection
+        ? `booktitle    = {${escapeBibtexText(r.venue)}}`
+        : entryType === 'misc'
+          ? `howpublished = {${escapeBibtexText(r.venue)}}`
+          : `journal      = {${escapeBibtexText(r.venue)}}`;
+
     entries.push(`@${entryType}{ref${r.id},
   author       = {${escapeBibtexText(r.authors)}},
   title        = {{${escapeBibtexText(r.title)}}},
   year         = {${r.year}},
-  journal      = {${escapeBibtexText(r.venue)}}${doiLine}${arxivLine}${extraNote}
+  ${venueField}${doiLine}${isbnLine}${arxivLine}${extraNote}
 }`);
   }
 
@@ -1664,24 +1727,24 @@ function buildMainTex(): string {
 }
 
 function buildReadmeMd(): string {
-  return `# IGRT Harmonized Research Monograph — LaTeX Source Distribution (${PAPER_META.edition})
+  return `# IGRT Classical and Quantum Gravity Submission — LaTeX Source Distribution (${PAPER_META.edition})
 
 **Title:** ${PAPER_META.title}  
 **Authors:** ${PAPER_META.authors.map((a) => a.orcid ? `${a.name} (ORCID: ${a.orcid})` : a.email ? `${a.name} (Email: ${a.email})` : a.name).join('; ')}  
 **Edition:** ${PAPER_META.edition} · ${PAPER_META.eprint}
 
 ## Directory Contents
-- \`main.tex\` — Master modular LaTeX driver (compiles full monograph + TOC + bibliography)
+- \`main.tex\` — Master modular LaTeX driver (compiles full article + TOC + bibliography)
 - \`preamble.tex\` — Package configuration, theorem/worked-example boxes, plate/figure macros
 - \`sections/00_title_abstract.tex\` — Title page, Abstract, Eq. (0.1), TOC/LOF/LOT
-- \`sections/00_frontmatter.tex\` — Plain-language summary, Scope, List of Illustrations, Tables 0.1–0.3, Acronyms
+- \`sections/00_frontmatter.tex\` — Plain-language summary, Scope, List of Illustrations, Tables 0.1–0.3, Formal Theorem & CQG Subject Indices, Acronyms
 - \`sections/01_chapter1.tex\` … \`sections/08_chapter8.tex\` — Chapters 1–8 with all inline tables
 - \`sections/09_appendices.tex\` — Appendices A–P (including Tables H.1, I.1, J.1, M.1)
-- \`sections/10_governance.tex\` — CRediT, COI, Funding, Reproducibility & Data/Code Availability
+- \`sections/10_governance.tex\` — Ethical Compliance, Preprint Provenance, CRediT, COI, Funding, Reproducibility & Data/Code Availability
 - \`references.bib\` — Complete 119-entry BibTeX bibliography (\`ref1\`..\`ref119\`)
 - \`figures/fig_01.svg\` … \`fig_12.svg\` — Analytical vector SVG Figures 1–12 (plus \`fig_01.png\` … \`fig_12.png\`)
 - \`illustrations/plate_01.jpg\` … \`plate_14.jpg\` — Archival Editorial Plates I–XIV
-- \`IGRT_Harmonized_Monograph_H11.tex\` — Single-file self-contained LaTeX version (embedded bibliography)
+- \`IGRT_CQG_Research_Article_H11.tex\` — Single-file self-contained LaTeX version (embedded bibliography)
 - \`Makefile\` — Automated build targets
 
 ## Compilation
@@ -1763,7 +1826,7 @@ export function buildLatexFilesMap(): Record<string, string> {
     'Makefile': buildMakefile(),
     'preamble.tex': buildPreambleTex(),
     'main.tex': buildMainTex(),
-    'IGRT_Harmonized_Monograph_H11.tex': buildStandaloneLatex(),
+    'IGRT_CQG_Research_Article_H11.tex': buildStandaloneLatex(),
     'sections/00_title_abstract.tex': buildTitleAndAbstractTex(),
     'sections/00_frontmatter.tex': buildFrontmatterTex(),
     'sections/09_appendices.tex': buildAppendicesTex(),

@@ -745,11 +745,11 @@ const PLATE_META_MAP = new Map(MIND_PLATES_META.map((p) => [p.id, p]));
 export const MIND_PLATE_30_REVIEWS: MindPlateReviewEntry[] = RAW_PLATE_REVIEWS.map((seed) => {
   const expert = MIND_GRAPHICS_20_EXPERTS_SEED.find((e) => e.expertId === seed.leadExpertId)!;
   const sp = SUBPANEL_META[seed.subPanelId];
-  const plateMeta = PLATE_META_MAP.get(seed.plateId)!;
+  const plateMeta = PLATE_META_MAP.get(seed.plateId);
   return {
     ...seed,
-    plateNumber: plateMeta.plateNumber,
-    plateTitle: plateMeta.title,
+    plateNumber: plateMeta?.plateNumber ?? seed.plateNumber ?? seed.plateId,
+    plateTitle: plateMeta?.title ?? seed.plateTitle ?? seed.scientificConcept.split(':')[0],
     subPanelName: sp.name,
     leadExpertName: expert.name,
     leadExpertAffiliation: expert.affiliation,

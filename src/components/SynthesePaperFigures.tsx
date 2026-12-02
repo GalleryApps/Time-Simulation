@@ -102,7 +102,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 1
   {
     id: 'synthese-plate-1',
-    plateNumber: 'Plate I',
+    plateNumber: 'Figure 3',
     anchorChapter: 1,
     title: 'Kant & Husserl: Situated Astronomical Horizon, Armillary Sphere & Modal S4 ⟨W, R, D(w)⟩',
     imagePath: plate01Img,
@@ -111,7 +111,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-2',
-    plateNumber: 'Plate II',
+    plateNumber: 'Figure 4',
     anchorChapter: 1,
     title: 'Aristotle, Dignāga & Leibniz: Non-Monotonic Domains D(w₀) ⊈ D(w₁) & Breuer’s Diagonal Limit',
     imagePath: plate02Img,
@@ -121,7 +121,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 2
   {
     id: 'synthese-plate-3',
-    plateNumber: 'Plate III',
+    plateNumber: 'Figure 7',
     anchorChapter: 2,
     title: 'Humans Experiencing Lived Time: Musical Melody Unfolded Across Husserl’s Bernau Zeitdiagramm',
     imagePath: plate03Img,
@@ -130,7 +130,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-4',
-    plateNumber: 'Plate IV',
+    plateNumber: 'Figure 8',
     anchorChapter: 2,
     title: 'Heidegger, Merleau-Ponty, Henry & Levinas: Chiasmic Écart, Clearing Cone & Ethical Face',
     imagePath: plate04Img,
@@ -140,7 +140,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 3
   {
     id: 'synthese-plate-5',
-    plateNumber: 'Plate V',
+    plateNumber: 'Figure 10',
     anchorChapter: 3,
     title: 'Derrida, Foucault & Lacan: Möbius Trace, Barred Subject ($) & Panopticon Dispositif',
     imagePath: plate05Img,
@@ -150,7 +150,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-6',
-    plateNumber: 'Plate VI',
+    plateNumber: 'Figure 11',
     anchorChapter: 3,
     title: 'Deleuze, Nancy & Marion: Bergsonian Memory Cones, Le Pli & Saturated Aperture Overflow',
     imagePath: plate06Img,
@@ -160,7 +160,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 4
   {
     id: 'synthese-plate-7',
-    plateNumber: 'Plate VII',
+    plateNumber: 'Figure 15',
     anchorChapter: 4,
     title: 'Bohr, Von Neumann & Heisenberg: Solvay Photon-Box & Covariant Movable Cuts c₁, c₂',
     imagePath: plate07Img,
@@ -169,7 +169,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-8',
-    plateNumber: 'Plate VIII',
+    plateNumber: 'Figure 16',
     anchorChapter: 4,
     title: 'Everett, Wigner & Wheeler: Wigner’s Friend Interferometer & Cosmic Participatory U-Eye',
     imagePath: plate08Img,
@@ -179,7 +179,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 5
   {
     id: 'synthese-plate-9',
-    plateNumber: 'Plate IX',
+    plateNumber: 'Figure 20',
     anchorChapter: 5,
     title: 'Rovelli, Fuchs & Zurek: Doplicher–Longo Type I Split Collar & No-Go Theorem 5.1 Circuit',
     imagePath: plate09Img,
@@ -188,7 +188,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-10',
-    plateNumber: 'Plate X',
+    plateNumber: 'Figure 21',
     anchorChapter: 5,
     title: 'Cramer, Griffiths & Hartle: Bilateral Spacetime Handshake, History Lattice & IGUS Engine',
     imagePath: plate10Img,
@@ -198,7 +198,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 6
   {
     id: 'synthese-plate-11',
-    plateNumber: 'Plate XI',
+    plateNumber: 'Figure 24',
     anchorChapter: 6,
     title: 'Maturana, Varela & Friston: Embodied Human Brain–Torso & Markov Blanket Closure (S/A)',
     imagePath: plate11Img,
@@ -207,7 +207,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-12',
-    plateNumber: 'Plate XII',
+    plateNumber: 'Figure 25',
     anchorChapter: 6,
     title: 'Von Foerster, Luhmann, Metzinger & Dennett: Eigenbehavior Fixed Point & Retinal Blind Spot',
     imagePath: plate12Img,
@@ -217,7 +217,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 7
   {
     id: 'synthese-plate-13',
-    plateNumber: 'Plate XIII',
+    plateNumber: 'Figure 28',
     anchorChapter: 7,
     title: 'The Thick Living Now: Human Subject in EEG Cap & Stratified Allen Intervals (I_ret, I_now, I_prot)',
     imagePath: plate13Img,
@@ -226,7 +226,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-14',
-    plateNumber: 'Plate XIV',
+    plateNumber: 'Figure 29',
     anchorChapter: 7,
     title: 'Four Separating Countermodels (M_~A1..M_~A4) & Stratified Four-Axiom Logic Architecture',
     imagePath: plate14Img,
@@ -236,7 +236,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 8
   {
     id: 'synthese-plate-15',
-    plateNumber: 'Plate XV',
+    plateNumber: 'Figure 34',
     anchorChapter: 8,
     title: 'Faithful Functorial Embedding (FFE): Functors Phen, Quant, Sys Converging on Σ_Obs',
     imagePath: plate15Img,
@@ -245,7 +245,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-16',
-    plateNumber: 'Plate XVI',
+    plateNumber: 'Figure 35',
     anchorChapter: 8,
     title: 'Anti-Holism Crucibles: Interferometer, Lipid Vesicle Calorimeter, EEG Masking & Pulsar Timing',
     imagePath: plate16Img,
@@ -255,7 +255,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   // Chapter 9
   {
     id: 'synthese-plate-17',
-    plateNumber: 'Plate XVII',
+    plateNumber: 'Figure 40',
     anchorChapter: 9,
     title: 'Resolution of Constitutive Absence: Interlocked Celestial Meridian & Optical Retina Prism',
     imagePath: plate17Img,
@@ -264,17 +264,17 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-18',
-    plateNumber: 'Plate XVIII',
+    plateNumber: 'Figure 41',
     anchorChapter: 9,
     title: 'Nāgārjuna, Haraway & Kant: Svasaṃvedana Mirror-Eye & Situated Standpoint Reticle',
     imagePath: plate18Img,
     caption:
       'Nāgārjuna (emptiness/interdependence), Donna Haraway (situated partial knowledges against the "god trick"), and Immanuel Kant converging on Dignāga’s reflexive svasaṃvedana mirror-eye and multi-perspective parity without Eurocentric privilege (§§42–43).'
   },
-  // Additional Specialized Plates (XIX–XXII)
+  // Additional Specialized Figures (formerly Plates XIX–XXII)
   {
     id: 'synthese-plate-19',
-    plateNumber: 'Plate XIX',
+    plateNumber: 'Figure 30',
     anchorChapter: 7,
     title: 'Existence Predicate E(x) and Non-Monotonic Varying Domains D(w₀) ⊈ D(w₁)',
     imagePath: plate19Img,
@@ -283,7 +283,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-20',
-    plateNumber: 'Plate XX',
+    plateNumber: 'Figure 17',
     anchorChapter: 4,
     title: 'Quantum Measurement-Cut Taxonomy: Bohr, Von Neumann, Heisenberg & Rovelli',
     imagePath: plate20Img,
@@ -292,7 +292,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-21',
-    plateNumber: 'Plate XXI',
+    plateNumber: 'Figure 12',
     anchorChapter: 3,
     title: 'The Levinas–Marion Anomaly Zone: Ethical Asymmetry & Saturated Aperture Overflow',
     imagePath: plate21Img,
@@ -301,7 +301,7 @@ export const SYNTHESE_PLATES: SynthesePlateSpec[] = [
   },
   {
     id: 'synthese-plate-22',
-    plateNumber: 'Plate XXII',
+    plateNumber: 'Figure 36',
     anchorChapter: 8,
     title: 'Operationalized Empirical Falsification Protocol Matrix Across Axioms A1–A4',
     imagePath: plate22Img,
@@ -320,7 +320,7 @@ export const SynthesePlateCard: React.FC<{ plate: SynthesePlateSpec }> = ({ plat
           {plate.plateNumber} · Chapter {plate.anchorChapter}
         </span>
         <span className="text-[#87B9B2] tracking-wider uppercase">
-          Full-Page A4 Scientific Plate
+          Full-Page A4 Scientific Figure
         </span>
       </div>
 
@@ -367,7 +367,7 @@ export const SyntheseFigureCard: React.FC<{ fig: SyntheseFigureSpec }> = ({ fig 
           {fig.figureNumber} · {fig.anchorChapter === 0 ? 'Abstract' : `Chapter ${fig.anchorChapter}`}
         </span>
         <span className="text-[#87B9B2] tracking-wider uppercase">
-          {figurePlate && !imgError ? 'Full-Page A4 Scientific Plate' : 'Full-Page A4 Vector Diagram'}
+          {figurePlate && !imgError ? 'Full-Page A4 Scientific Figure' : 'Full-Page A4 Vector Diagram'}
         </span>
       </div>
 

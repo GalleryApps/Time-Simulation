@@ -16,7 +16,6 @@ import {
   SYNTHESE_SORT_SIGNATURE,
   SYNTHESE_ROADMAP,
   SYNTHESE_NOTATION_TABLE,
-  SYNTHESE_HOW_TO_READ,
   SYNTHESE_ARGUMENT_MAP,
   SYNTHESE_32_MATRIX,
   SYNTHESE_CHAPTERS,
@@ -42,6 +41,11 @@ import {
 } from '../types/synthesePaperData';
 import { SYNTHESE_FIGURES } from '../types/synthesePaperFigures';
 import { formatMathToHtml, formatSvgMathMarkup } from './formatMathUnicode';
+
+function parseIllustrationNum(label: string): number {
+  const m = label.match(/(\d+)/);
+  return m ? Number(m[1]) : 9999;
+}
 
 function escapeHtml(raw: string): string {
   return raw
@@ -149,7 +153,7 @@ function renderHtmlWorkedExample(wx: SyntheseWorkedExample): string {
 function renderHtmlChapterTable(chapterNum: number): string {
   if (chapterNum === 1) {
     return `
-      <h3>Table 1.1 · Comprehensive Taxonomy of the Observer, Observation, Ontology &amp; Derived Philosophies (§1)</h3>
+      <h3>Table 1 · Comprehensive Taxonomy of the Observer, Observation, Ontology &amp; Derived Philosophies (§1)</h3>
       <table>
         <thead><tr><th>Philosophical Tradition</th><th>Key Thinkers</th><th>Observer Ontology</th><th>Observation Episteme</th><th>Derived Philosophies</th><th>Axiom Profile (A1–A4)</th></tr></thead>
         <tbody>${TABLE_1_1_OBSERVER_TAXONOMY.map((r) => `<tr><td>${formatMathToHtml(r.school)}</td><td>${formatMathToHtml(r.keyThinkers)}</td><td>${formatMathToHtml(r.observerOntology)}</td><td>${formatMathToHtml(r.observationEpisteme)}</td><td>${formatMathToHtml(r.derivedPhilosophies)}</td><td>${formatMathToHtml(r.axiomProfile)}</td></tr>`).join('')}</tbody>
@@ -157,7 +161,7 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 2) {
     return `
-      <h3>Table 2.1 · Phenomenological &amp; Transcendental Genealogy Matrix (§§2–9)</h3>
+      <h3>Table 2 · Phenomenological &amp; Transcendental Genealogy Matrix (§§2–9)</h3>
       <table>
         <thead><tr><th>Theory</th><th>Core Structural Claim</th><th>Paradox Encountered</th><th>Logical Counterpart</th></tr></thead>
         <tbody>${TABLE_2_1_PHENOMENOLOGY.map((r) => `<tr><td>${formatMathToHtml(r.theory)}</td><td>${formatMathToHtml(r.coreClaim)}</td><td>${formatMathToHtml(r.paradoxEncountered)}</td><td>${formatMathToHtml(r.bundleCounterpart)}</td></tr>`).join('')}</tbody>
@@ -165,12 +169,12 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 3) {
     return `
-      <h3>Table 3.0 · Taxonomy of Six Post-Structuralist Ruptures of Presence (§§10–15)</h3>
+      <h3>Table 3 · Taxonomy of Six Post-Structuralist Ruptures of Presence (§§10–15)</h3>
       <table>
         <thead><tr><th>§</th><th>Thinker</th><th>Rupture Type</th><th>Mechanism</th><th>Axiom Stress</th></tr></thead>
         <tbody>${TABLE_3_0_RUPTURE_TYPES.map((r) => `<tr><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.thinker)}</td><td>${formatMathToHtml(r.ruptureType)}</td><td>${formatMathToHtml(r.mechanism)}</td><td>${formatMathToHtml(r.axiomStress)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 3.1 · Deconstructive &amp; Post-Structuralist Matrix (§§10–15a)</h3>
+      <h3>Table 4 · Deconstructive &amp; Post-Structuralist Matrix (§§10–15a)</h3>
       <table>
         <thead><tr><th>Theory</th><th>Core Claim</th><th>Structural Dissolution</th><th>Logical Counterpart</th></tr></thead>
         <tbody>${TABLE_3_1_DECONSTRUCTION.map((r) => `<tr><td>${formatMathToHtml(r.theory)}</td><td>${formatMathToHtml(r.coreClaim)}</td><td>${formatMathToHtml(r.structuralDissolution)}</td><td>${formatMathToHtml(r.bundleCounterpart)}</td></tr>`).join('')}</tbody>
@@ -178,12 +182,12 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 4) {
     return `
-      <h3>Table 4.0 · Measurement-Cut Taxonomy Across Quantum Foundations (§§16–21)</h3>
+      <h3>Table 5 · Measurement-Cut Taxonomy Across Quantum Foundations (§§16–21)</h3>
       <table>
         <thead><tr><th>§</th><th>Cut Type</th><th>Formal Seat</th><th>Mathematical Status</th><th>Axiom A3 Mapping</th></tr></thead>
         <tbody>${TABLE_4_0_CUT_TAXONOMY.map((r) => `<tr><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.cutType)}</td><td>${formatMathToHtml(r.formalSeat)}</td><td>${formatMathToHtml(r.mathematicalStatus)}</td><td>${formatMathToHtml(r.a3Mapping)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 4.1 · Orthodox Quantum Foundations Observer Models (§§16–20)</h3>
+      <h3>Table 6 · Orthodox Quantum Foundations Observer Models (§§16–20)</h3>
       <table>
         <thead><tr><th>Framework</th><th>Where Observer Sits</th><th>Cut / Collapse Status</th><th>Philosophical Mapping</th></tr></thead>
         <tbody>${TABLE_4_1_QUANTUM.slice(0, 5).map((r) => `<tr><td>${formatMathToHtml(r.theory)}</td><td>${formatMathToHtml(r.observerSeat)}</td><td>${formatMathToHtml(r.cutStatus)}</td><td>${formatMathToHtml(r.bundleMapping)}</td></tr>`).join('')}</tbody>
@@ -191,7 +195,7 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 5) {
     return `
-      <h3>Table 5.1 · Relational, Epistemic, Decoherent &amp; Dynamical Quantum Models (§§21–27)</h3>
+      <h3>Table 7 · Relational, Epistemic, Decoherent &amp; Dynamical Quantum Models (§§21–27)</h3>
       <table>
         <thead><tr><th>Framework</th><th>Where Observer Sits</th><th>Cut / Decoherence Status</th><th>Philosophical Mapping</th></tr></thead>
         <tbody>${TABLE_4_1_QUANTUM.slice(5).map((r) => `<tr><td>${formatMathToHtml(r.theory)}</td><td>${formatMathToHtml(r.observerSeat)}</td><td>${formatMathToHtml(r.cutStatus)}</td><td>${formatMathToHtml(r.bundleMapping)}</td></tr>`).join('')}</tbody>
@@ -199,7 +203,7 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 6) {
     return `
-      <h3>Table 6.1 · Systems-Theoretical &amp; Enactive Closure Matrix (§§28–33)</h3>
+      <h3>Table 8 · Systems-Theoretical &amp; Enactive Closure Matrix (§§28–33)</h3>
       <table>
         <thead><tr><th>Theory</th><th>Core Claim</th><th>Closure Mechanism</th><th>Logical Counterpart</th></tr></thead>
         <tbody>${TABLE_5_1_SYSTEMS.map((r) => `<tr><td>${formatMathToHtml(r.theory)}</td><td>${formatMathToHtml(r.coreClaim)}</td><td>${formatMathToHtml(r.closureMechanism)}</td><td>${formatMathToHtml(r.bundleCounterpart)}</td></tr>`).join('')}</tbody>
@@ -207,7 +211,7 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 7) {
     return `
-      <h3>Table A.0 · Canonical Statement, Modality Separation, Reductio &amp; Operationalized Falsifier for Axioms A1–A4 (§34)</h3>
+      <h3>Table 9 · Canonical Statement, Modality Separation, Reductio &amp; Operationalized Falsifier for Axioms A1–A4 (§34)</h3>
       <table>
         <thead><tr><th>Axiom</th><th>Canonical S4 Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Falsification Protocol (§40)</th></tr></thead>
         <tbody>${SYNTHESE_AXIOM_TABLE.map(
@@ -215,12 +219,12 @@ function renderHtmlChapterTable(chapterNum: number): string {
             `<tr><td>${escapeHtml(ax.code)} · ${escapeHtml(ax.name)}</td><td><code>${formatMathToHtml(ax.canonicalFormula)}</code></td><td><strong>Logical:</strong> ${formatMathToHtml(ax.logicalStatus)}<br/><small><strong>Constitutive:</strong> ${formatMathToHtml(ax.constitutiveStatus)}<br/><strong>Empirical:</strong> ${formatMathToHtml(ax.empiricalStatus)}</small></td><td>${formatMathToHtml(ax.reductioOnDenial)}</td><td>${formatMathToHtml(ax.falsificationTrigger)}<br/><small>${formatMathToHtml(ax.operationalFalsifierSpec)}</small></td></tr>`
         ).join('')}</tbody>
       </table>
-      <h3>Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)</h3>
+      <h3>Table 10 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)</h3>
       <table>
         <thead><tr><th>Logical Principle</th><th>Structural Role</th><th>Phenomenological Correlate</th><th>Antinomy Dissolved</th></tr></thead>
         <tbody>${TABLE_6_1_RESOLUTION.map((r) => `<tr><td>${formatMathToHtml(r.formalObject)}</td><td>${formatMathToHtml(r.mathematicalRole)}</td><td>${formatMathToHtml(r.phenomenologicalCorrelate)}</td><td>${formatMathToHtml(r.obstructionResolved)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 7.2 · Separating Countermodels &amp; Axiom Independence Matrix (M<sub>~A1</sub>..M<sub>~A4</sub>, §34A)</h3>
+      <h3>Table 11 · Separating Countermodels &amp; Axiom Independence Matrix (M<sub>~A1</sub>..M<sub>~A4</sub>, §34A)</h3>
       <table>
         <thead><tr><th>Model</th><th>Semantic Domain &amp; Structure</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>Independence Proof</th></tr></thead>
         <tbody>${SYNTHESE_INDEPENDENCE_MODELS.map((m) => `<tr><td>${formatMathToHtml(m.model)}</td><td>${formatMathToHtml(m.domainAndStructure)}</td><td>${escapeHtml(m.a1)}</td><td>${escapeHtml(m.a2)}</td><td>${escapeHtml(m.a3)}</td><td>${escapeHtml(m.a4)}</td><td>${formatMathToHtml(m.diagnosticProof)}</td></tr>`).join('')}</tbody>
@@ -228,22 +232,22 @@ function renderHtmlChapterTable(chapterNum: number): string {
   }
   if (chapterNum === 8) {
     return `
-      <h3>Table 8.1 · Master 32-Position Axiomatic Cross-Reference Matrix (§§2–33 × A1–A4)</h3>
+      <h3>Table 12 · Master 32-Position Axiomatic Cross-Reference Matrix (§§2–33 × A1–A4)</h3>
       <table>
         <thead><tr><th>§</th><th>Framework</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>Structural Synthesis &amp; Anomaly Note</th></tr></thead>
         <tbody>${SYNTHESE_32_MATRIX.map((r) => `<tr><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.framework)}</td><td>${escapeHtml(r.a1)}</td><td>${escapeHtml(r.a2)}</td><td>${escapeHtml(r.a3)}</td><td>${escapeHtml(r.a4)}</td><td>${formatMathToHtml(r.statusNote)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)</h3>
+      <h3>Table 13 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)</h3>
       <table>
         <thead><tr><th>Invariant Criterion</th><th>Husserl</th><th>Rovelli RQM</th><th>Autopoiesis</th><th>Four-Axiom Logic</th></tr></thead>
         <tbody>${TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => `<tr><td>${formatMathToHtml(r.structuralCriterion)}</td><td>${formatMathToHtml(r.husserlPhenom)}</td><td>${formatMathToHtml(r.rovelliRqm)}</td><td>${formatMathToHtml(r.autopoiesisBio)}</td><td>${formatMathToHtml(r.fiberBundleFormal)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 8.3 · Axiom-by-Axiom Empirical Falsification &amp; Anti-Holism Crucibles (§40)</h3>
+      <h3>Table 14 · Axiom-by-Axiom Empirical Falsification &amp; Anti-Holism Crucibles (§40)</h3>
       <table>
         <thead><tr><th>Domain</th><th>Target Observable</th><th>Philosophical Prediction</th><th>Null Consequence</th></tr></thead>
         <tbody>${TABLE_8_1_TESTABLE_CORRELATION.map((r) => `<tr><td>${formatMathToHtml(r.channel)}</td><td>${formatMathToHtml(r.targetObservable)}</td><td>${formatMathToHtml(r.predictedSignal)}</td><td>${formatMathToHtml(r.nullConsequence)}</td></tr>`).join('')}</tbody>
       </table>
-      <h3>Table 8.4 · Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (§40 · Duhem–Quine Defense)</h3>
+      <h3>Table 15 · Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (§40 · Duhem–Quine Defense)</h3>
       <table>
         <thead><tr><th>Experimental Crucible</th><th>Target Axiom</th><th>Isolated Auxiliary Assumptions</th><th>Anti-Holism Decoupling Guard</th><th>Interdependence &amp; Conditioning</th></tr></thead>
         <tbody>${TABLE_8_4_AUXILIARY_ASSUMPTIONS.map((r) => `<tr><td>${formatMathToHtml(r.crucible)}</td><td>${formatMathToHtml(r.targetAxiom)}</td><td>${formatMathToHtml(r.isolatedAuxiliaries)}</td><td>${formatMathToHtml(r.decouplingGuard)}</td><td>${formatMathToHtml(r.interdependenceNote)}</td></tr>`).join('')}</tbody>
@@ -253,7 +257,9 @@ function renderHtmlChapterTable(chapterNum: number): string {
 }
 
 export function buildSyntheseSelfContainedHtml(): string {
-  const graphicalAbstractHtml = SYNTHESE_FIGURES.filter((f) => f.anchorChapter === 0)
+  const graphicalAbstractHtml = [...SYNTHESE_FIGURES]
+    .filter((f) => f.anchorChapter === 0)
+    .sort((a, b) => parseIllustrationNum(a.figureNumber) - parseIllustrationNum(b.figureNumber))
     .map(
       (fg) => `
     <figure>
@@ -265,7 +271,9 @@ export function buildSyntheseSelfContainedHtml(): string {
     .join('\n');
 
   const chaptersHtml = SYNTHESE_CHAPTERS.map((ch) => {
-    const figs = SYNTHESE_FIGURES.filter((f) => f.anchorChapter === ch.number);
+    const figs = [...SYNTHESE_FIGURES]
+      .filter((f) => f.anchorChapter === ch.number)
+      .sort((a, b) => parseIllustrationNum(a.figureNumber) - parseIllustrationNum(b.figureNumber));
     const argMapHtml =
       ch.number === 7
         ? `<div class="worked-box">
@@ -370,7 +378,8 @@ export function buildSyntheseSelfContainedHtml(): string {
       }
       ${
         a.reproducibilityLedger?.length
-          ? `<table>
+          ? `<h4>${a.letter === 'A' ? 'Table 16 · Formal &amp; Dialectical Reproducibility Ledger (Appendix A)' : 'Table 17 · Methodological &amp; Empirical Pre-Specification Ledger (Appendix B)'}</h4>
+             <table>
                <thead><tr><th>Condition</th><th>Logical Rule</th><th>Tradition Grounds</th><th>Deductive Outcome</th></tr></thead>
                <tbody>${a.reproducibilityLedger
                  .map(
@@ -393,14 +402,14 @@ export function buildSyntheseSelfContainedHtml(): string {
       ${
         a.letter === 'B'
           ? `<div id="glossary">
-               <h4>Standardized Notation (Chapters 1–9)</h4>
+               <h4>Table 18 · Standardized Notation (Chapters 1–9)</h4>
                <table>
                  <thead><tr><th>Symbol</th><th>Formal Meaning</th><th>First Defined</th></tr></thead>
                  <tbody>${SYNTHESE_NOTATION_TABLE.map(
                    (n) => `<tr><td><code>${formatMathToHtml(n.symbol)}</code></td><td>${formatMathToHtml(n.role)}</td><td>${escapeHtml(n.firstDefined)}</td></tr>`
                  ).join('')}</tbody>
                </table>
-               <h4>Many-Sorted Hybrid S4 Domain &amp; Sort Signature</h4>
+               <h4>Table 19 · Many-Sorted Hybrid S4 Domain &amp; Sort Signature</h4>
                <table>
                  <thead><tr><th>Sort Symbol</th><th>Sort Name</th><th>Domain &amp; Quantification</th><th>Axiomatic Role</th></tr></thead>
                  <tbody>${SYNTHESE_SORT_SIGNATURE.map(
@@ -409,7 +418,7 @@ export function buildSyntheseSelfContainedHtml(): string {
                </table>
                <h4>Glossary: Philosophical &amp; Conceptual Lexicon</h4>
                ${SYNTHESE_GLOSSARY.map((g) => `<p><strong>${escapeHtml(g.term)}${g.acronym ? ` (${escapeHtml(g.acronym)})` : ''}:</strong> ${formatMathToHtml(g.definition)}</p>`).join('')}
-               <h4>Logical Symbols &amp; Axioms</h4>
+               <h4>Table 20 · Logical Symbols &amp; Axioms</h4>
                <table>
                  <thead><tr><th>Symbol</th><th>Concept</th><th>Domain</th><th>Logical Definition</th></tr></thead>
                  <tbody>${SYNTHESE_SYMBOL_GLOSSARY.map((s) => `<tr><td>${formatMathToHtml(s.symbol)}</td><td>${escapeHtml(s.name)}</td><td>${formatMathToHtml(s.domain)}</td><td>${formatMathToHtml(s.definition)}</td></tr>`).join('')}</tbody>
@@ -487,17 +496,14 @@ export function buildSyntheseSelfContainedHtml(): string {
         `${escapeHtml(a.name)} (${escapeHtml(a.affiliation)}${
           a.orcidUrl
             ? `; ORCID: <a href="${escapeHtml(a.orcidUrl)}">${escapeHtml(a.orcid ?? a.orcidUrl)}</a>`
-            : a.email
-            ? `; Email: ${escapeHtml(a.email)} (Corresponding Author)`
             : a.orcidNote
             ? `; ${escapeHtml(a.orcidNote)}`
             : ''
-        })`
+        }${a.email ? `; Email: ${escapeHtml(a.email)} (Corresponding Author)` : ''})`
     )
     .join('; ')}</p>
   <h2>Abstract</h2>
   ${SYNTHESE_ABSTRACT.map((p) => renderHtmlRichParagraph(p)).join('')}
-  ${graphicalAbstractHtml}
 
   <nav class="toc-nav" aria-label="Contents">
     <strong>Contents</strong>
@@ -517,19 +523,10 @@ export function buildSyntheseSelfContainedHtml(): string {
 
   <h2 id="roadmap">Article Roadmap (Chapters 1–9)</h2>
   <table>
-    <thead><tr><th>Chapter</th><th>Sections</th><th>Reading Time</th><th>Difficulty</th><th>Core Deductive &amp; Genealogy Contribution</th><th>Visual Anchor</th></tr></thead>
+    <thead><tr><th>Chapter</th><th>Sections</th><th>Core Deductive &amp; Genealogy Contribution</th><th>Visual Anchor</th></tr></thead>
     <tbody>${SYNTHESE_ROADMAP.map(
       (rm) =>
-        `<tr><td>${escapeHtml(rm.chapter)}</td><td><code>${escapeHtml(rm.sections)}</code></td><td>${escapeHtml(rm.readingTime ?? '')}</td><td>${escapeHtml(rm.difficulty ?? '')}</td><td>${formatMathToHtml(rm.centralMove)}</td><td>${formatMathToHtml(rm.visualAnchor)}</td></tr>`
-    ).join('')}</tbody>
-  </table>
-
-  <h2>How to Read This Treatise</h2>
-  <table>
-    <thead><tr><th>Audience</th><th>Essential Reading Path</th><th>Primary Focus</th></tr></thead>
-    <tbody>${SYNTHESE_HOW_TO_READ.map(
-      (tr) =>
-        `<tr><td>${escapeHtml(tr.audience)}</td><td><code>${escapeHtml(tr.essentialSections)}</code></td><td>${escapeHtml(tr.entryFocus)}</td></tr>`
+        `<tr><td>${escapeHtml(rm.chapter)}</td><td><code>${escapeHtml(rm.sections)}</code></td><td>${formatMathToHtml(rm.centralMove)}</td><td>${formatMathToHtml(rm.visualAnchor)}</td></tr>`
     ).join('')}</tbody>
   </table>
 
@@ -543,6 +540,8 @@ export function buildSyntheseSelfContainedHtml(): string {
       )
       .join('')}</tbody>
   </table>
+
+  ${graphicalAbstractHtml}
 
   ${chaptersHtml}
   <h2 id="appendices">Supplementary Appendices A–${escapeHtml(SYNTHESE_APPENDICES[SYNTHESE_APPENDICES.length - 1]?.letter ?? 'B')}</h2>
@@ -575,7 +574,7 @@ export function buildSyntheseMarkdown(): string {
     `**Authors:** ${SYNTHESE_META.authors
       .map(
         (a) =>
-          `${a.name} (${a.affiliation}${a.orcid ? `; ORCID ${a.orcid}` : a.email ? `; Email ${a.email} (Corresponding Author)` : a.orcidNote ? `; ${a.orcidNote}` : ''})`
+          `${a.name} (${a.affiliation}${a.orcid ? `; ORCID ${a.orcid}` : a.orcidNote ? `; ${a.orcidNote}` : ''}${a.email ? `; Email ${a.email} (Corresponding Author)` : ''})`
       )
       .join('; ')}`
   );
@@ -594,13 +593,7 @@ export function buildSyntheseMarkdown(): string {
 
   lines.push('## Article Roadmap (Chapters 1–9)');
   SYNTHESE_ROADMAP.forEach((rm) => {
-    lines.push(`- **${rm.chapter}** (\`${rm.sections}\`, ${rm.readingTime ?? ''} · ${rm.difficulty ?? ''}): ${rm.centralMove} — *${rm.visualAnchor}*`);
-  });
-  lines.push('');
-
-  lines.push('## How to Read This Treatise');
-  SYNTHESE_HOW_TO_READ.forEach((tr) => {
-    lines.push(`- **${tr.audience}** (\`${tr.essentialSections}\`): ${tr.entryFocus}`);
+    lines.push(`- **${rm.chapter}** (\`${rm.sections}\`): ${rm.centralMove} — *${rm.visualAnchor}*`);
   });
   lines.push('');
 
@@ -664,97 +657,97 @@ export function buildSyntheseMarkdown(): string {
     });
 
     if (ch.number === 1) {
-      lines.push('### Table 1.1 · Comprehensive Taxonomy of the Observer, Observation, Ontology & Derived Philosophies (§1)');
+      lines.push('### Table 1 · Comprehensive Taxonomy of the Observer, Observation, Ontology & Derived Philosophies (§1)');
       lines.push('| Philosophical Tradition | Key Thinkers | Observer Ontology | Observation Episteme | Derived Philosophies | Axiom Profile (A1–A4) |');
       lines.push('|---|---|---|---|---|---|');
       TABLE_1_1_OBSERVER_TAXONOMY.forEach((r) => lines.push(`| ${r.school} | ${r.keyThinkers} | ${r.observerOntology} | ${r.observationEpisteme} | ${r.derivedPhilosophies} | ${r.axiomProfile} |`));
       lines.push('');
     }
     if (ch.number === 2) {
-      lines.push('### Table 2.1 · Phenomenological & Transcendental Genealogy Matrix (§§2–9)');
+      lines.push('### Table 2 · Phenomenological & Transcendental Genealogy Matrix (§§2–9)');
       lines.push('| Theory | Core Structural Claim | Paradox Encountered | Logical Counterpart |');
       lines.push('|---|---|---|---|');
       TABLE_2_1_PHENOMENOLOGY.forEach((r) => lines.push(`| ${r.theory} | ${r.coreClaim} | ${r.paradoxEncountered} | ${r.bundleCounterpart} |`));
       lines.push('');
     }
     if (ch.number === 3) {
-      lines.push('### Table 3.0 · Taxonomy of Six Post-Structuralist Ruptures of Presence (§§10–15)');
+      lines.push('### Table 3 · Taxonomy of Six Post-Structuralist Ruptures of Presence (§§10–15)');
       lines.push('| § | Thinker | Rupture Type | Mechanism | Axiom Stress |');
       lines.push('|---|---|---|---|---|');
       TABLE_3_0_RUPTURE_TYPES.forEach((r) => lines.push(`| ${r.section} | ${r.thinker} | ${r.ruptureType} | ${r.mechanism} | ${r.axiomStress} |`));
       lines.push('');
-      lines.push('### Table 3.1 · Deconstructive & Post-Structuralist Matrix (§§10–15a)');
+      lines.push('### Table 4 · Deconstructive & Post-Structuralist Matrix (§§10–15a)');
       lines.push('| Theory | Core Claim | Structural Dissolution | Logical Counterpart |');
       lines.push('|---|---|---|---|');
       TABLE_3_1_DECONSTRUCTION.forEach((r) => lines.push(`| ${r.theory} | ${r.coreClaim} | ${r.structuralDissolution} | ${r.bundleCounterpart} |`));
       lines.push('');
     }
     if (ch.number === 4) {
-      lines.push('### Table 4.0 · Measurement-Cut Taxonomy Across Quantum Foundations (§§16–21)');
+      lines.push('### Table 5 · Measurement-Cut Taxonomy Across Quantum Foundations (§§16–21)');
       lines.push('| § | Cut Type | Formal Seat | Mathematical Status | Axiom A3 Mapping |');
       lines.push('|---|---|---|---|---|');
       TABLE_4_0_CUT_TAXONOMY.forEach((r) => lines.push(`| ${r.section} | ${r.cutType} | ${r.formalSeat} | ${r.mathematicalStatus} | ${r.a3Mapping} |`));
       lines.push('');
-      lines.push('### Table 4.1 · Orthodox Quantum Foundations Observer Models (§§16–20)');
+      lines.push('### Table 6 · Orthodox Quantum Foundations Observer Models (§§16–20)');
       lines.push('| Framework | Where Observer Sits | Cut / Collapse Status | Philosophical Mapping |');
       lines.push('|---|---|---|---|');
       TABLE_4_1_QUANTUM.slice(0, 5).forEach((r) => lines.push(`| ${r.theory} | ${r.observerSeat} | ${r.cutStatus} | ${r.bundleMapping} |`));
       lines.push('');
     }
     if (ch.number === 5) {
-      lines.push('### Table 5.1 · Relational, Epistemic, Decoherent & Dynamical Quantum Models (§§21–27)');
+      lines.push('### Table 7 · Relational, Epistemic, Decoherent & Dynamical Quantum Models (§§21–27)');
       lines.push('| Framework | Where Observer Sits | Cut / Decoherence Status | Philosophical Mapping |');
       lines.push('|---|---|---|---|');
       TABLE_4_1_QUANTUM.slice(5).forEach((r) => lines.push(`| ${r.theory} | ${r.observerSeat} | ${r.cutStatus} | ${r.bundleMapping} |`));
       lines.push('');
     }
     if (ch.number === 6) {
-      lines.push('### Table 6.1 · Systems-Theoretical & Enactive Closure Matrix (§§28–33)');
+      lines.push('### Table 8 · Systems-Theoretical & Enactive Closure Matrix (§§28–33)');
       lines.push('| Theory | Core Claim | Closure Mechanism | Logical Counterpart |');
       lines.push('|---|---|---|---|');
       TABLE_5_1_SYSTEMS.forEach((r) => lines.push(`| ${r.theory} | ${r.coreClaim} | ${r.closureMechanism} | ${r.bundleCounterpart} |`));
       lines.push('');
     }
     if (ch.number === 7) {
-      lines.push('### Table A.0 · Canonical Statement, Modality Separation, Reductio & Operationalized Falsifier (Axioms A1–A4, §34)');
+      lines.push('### Table 9 · Canonical Statement, Modality Separation, Reductio & Operationalized Falsifier (Axioms A1–A4, §34)');
       SYNTHESE_AXIOM_TABLE.forEach((ax) => {
         lines.push(`- **${ax.code} · ${ax.name}:** \`${ax.canonicalFormula}\` — Logical: ${ax.logicalStatus} Constitutive: ${ax.constitutiveStatus} Empirical: ${ax.empiricalStatus} Reductio: ${ax.reductioOnDenial}. Falsifier: ${ax.falsificationTrigger} (${ax.operationalFalsifierSpec})`);
       });
       lines.push('');
-      lines.push('### Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)');
+      lines.push('### Table 10 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)');
       lines.push('| Logical Principle | Structural Role | Phenomenological Correlate | Antinomy Dissolved |');
       lines.push('|---|---|---|---|');
       TABLE_6_1_RESOLUTION.forEach((r) => lines.push(`| ${r.formalObject} | ${r.mathematicalRole} | ${r.phenomenologicalCorrelate} | ${r.obstructionResolved} |`));
       lines.push('');
-      lines.push('### Table 7.2 · Separating Countermodels & Axiom Independence Matrix (M_~A1..M_~A4, §34A)');
+      lines.push('### Table 11 · Separating Countermodels & Axiom Independence Matrix (M_~A1..M_~A4, §34A)');
       lines.push('| Model | Semantic Domain & Structure | A1 | A2 | A3 | A4 | Independence Proof |');
       lines.push('|---|---|---|---|---|---|---|');
       SYNTHESE_INDEPENDENCE_MODELS.forEach((m) => lines.push(`| ${m.model} | ${m.domainAndStructure} | ${m.a1} | ${m.a2} | ${m.a3} | ${m.a4} | ${m.diagnosticProof} |`));
       lines.push('');
     }
     if (ch.number === 8) {
-      lines.push('### Table 8.1 · Master 32-Position Cross-Reference Matrix (§§2–33 × A1–A4)');
+      lines.push('### Table 12 · Master 32-Position Cross-Reference Matrix (§§2–33 × A1–A4)');
       lines.push('| § | Framework | A1 | A2 | A3 | A4 | Structural Synthesis Note |');
       lines.push('|---|---|---|---|---|---|---|');
       SYNTHESE_32_MATRIX.forEach((r) => {
         lines.push(`| ${r.section} | ${r.framework} | ${r.a1} | ${r.a2} | ${r.a3} | ${r.a4} | ${r.statusNote} |`);
       });
       lines.push('');
-      lines.push('### Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)');
+      lines.push('### Table 13 · Cross-Tradition Faithful Functorial Embedding Audit (§§38–39)');
       lines.push('| Invariant Criterion | Husserl | Rovelli RQM | Autopoiesis | Four-Axiom Logic |');
       lines.push('|---|---|---|---|---|');
       TABLE_7_1_IDENTITY_SYNTHESIS.forEach((r) => {
         lines.push(`| ${r.structuralCriterion} | ${r.husserlPhenom} | ${r.rovelliRqm} | ${r.autopoiesisBio} | ${r.fiberBundleFormal} |`);
       });
       lines.push('');
-      lines.push('### Table 8.3 · Axiom-by-Axiom Empirical Falsification & Anti-Holism Crucibles (§40)');
+      lines.push('### Table 14 · Axiom-by-Axiom Empirical Falsification & Anti-Holism Crucibles (§40)');
       lines.push('| Domain | Target Observable | Philosophical Prediction | Null Consequence |');
       lines.push('|---|---|---|---|');
       TABLE_8_1_TESTABLE_CORRELATION.forEach((r) => {
         lines.push(`| ${r.channel} | ${r.targetObservable} | ${r.predictedSignal} | ${r.nullConsequence} |`);
       });
       lines.push('');
-      lines.push('### Table 8.4 · Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (§40 · Duhem–Quine Defense)');
+      lines.push('### Table 15 · Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (§40 · Duhem–Quine Defense)');
       lines.push('| Experimental Crucible | Target Axiom | Isolated Auxiliary Assumptions | Anti-Holism Decoupling Guard | Interdependence & Conditioning |');
       lines.push('|---|---|---|---|---|');
       TABLE_8_4_AUXILIARY_ASSUMPTIONS.forEach((r) => {
@@ -789,6 +782,11 @@ export function buildSyntheseMarkdown(): string {
       lines.push('```lean', a.lean4Code, '```', '');
     }
     if (a.reproducibilityLedger?.length) {
+      lines.push(
+        a.letter === 'A'
+          ? '### Table 16 · Formal & Dialectical Reproducibility Ledger (Appendix A)'
+          : '### Table 17 · Methodological & Empirical Pre-Specification Ledger (Appendix B)'
+      );
       lines.push('| Condition | Logical Rule | Tradition Grounds | Deductive Outcome |');
       lines.push('|---|---|---|---|');
       a.reproducibilityLedger.forEach((r) => lines.push(`| ${r.checkpoint} | ${r.formula} | ${r.referenceConstants} | ${r.computedOutput} |`));
@@ -798,12 +796,12 @@ export function buildSyntheseMarkdown(): string {
       lines.push(`- **${o.objection}** ${o.reply}`);
     });
     if (a.letter === 'B') {
-      lines.push('### Standardized Notation (Chapters 1–9)');
+      lines.push('### Table 18 · Standardized Notation (Chapters 1–9)');
       SYNTHESE_NOTATION_TABLE.forEach((n) => {
         lines.push(`- \`${n.symbol}\` — ${n.role} (${n.firstDefined})`);
       });
       lines.push('');
-      lines.push('### Many-Sorted Hybrid S4 Domain & Sort Signature');
+      lines.push('### Table 19 · Many-Sorted Hybrid S4 Domain & Sort Signature');
       SYNTHESE_SORT_SIGNATURE.forEach((s) => {
         lines.push(`- \`${s.sortSymbol}\` (**${s.sortName}**): ${s.domainAndQuantification} — ${s.axiomaticRole}`);
       });
@@ -813,7 +811,7 @@ export function buildSyntheseMarkdown(): string {
         lines.push(`- **${g.term}${g.acronym ? ` (${g.acronym})` : ''}:** ${g.definition}`);
       });
       lines.push('');
-      lines.push('### Logical Symbols & Axioms');
+      lines.push('### Table 20 · Logical Symbols & Axioms');
       lines.push('| Symbol | Concept | Domain | Logical Definition |');
       lines.push('|---|---|---|---|');
       SYNTHESE_SYMBOL_GLOSSARY.forEach((s) => {
@@ -1275,7 +1273,7 @@ ${rowLines}
 function renderTexChapterTables(chapterNum: number): string {
   if (chapterNum === 1) {
     return makeLongTable(
-      'Table 1.1: Comprehensive Taxonomy of the Observer, Observation, Ontology and Derived Philosophies (Section 1)',
+      'Table 1: Comprehensive Taxonomy of the Observer, Observation, Ontology and Derived Philosophies (Section 1)',
       'L{0.14} L{0.14} L{0.16} L{0.16} L{0.14} L{0.14}',
       ['Tradition', 'Key Thinkers', 'Observer Ontology', 'Observation Episteme', 'Derived Philosophies', 'Axiom Profile'],
       TABLE_1_1_OBSERVER_TAXONOMY.map((r) => [r.school, r.keyThinkers, r.observerOntology, r.observationEpisteme, r.derivedPhilosophies, r.axiomProfile])
@@ -1283,7 +1281,7 @@ function renderTexChapterTables(chapterNum: number): string {
   }
   if (chapterNum === 2) {
     return makeLongTable(
-      'Table 2.1: Phenomenological and Transcendental Genealogy Matrix (Sections 2-9)',
+      'Table 2: Phenomenological and Transcendental Genealogy Matrix (Sections 2-9)',
       'L{0.20} L{0.22} L{0.24} L{0.22}',
       ['Theory', 'Core Structural Claim', 'Paradox Encountered', 'Logical Counterpart'],
       TABLE_2_1_PHENOMENOLOGY.map((r) => [r.theory, r.coreClaim, r.paradoxEncountered, r.bundleCounterpart])
@@ -1292,13 +1290,13 @@ function renderTexChapterTables(chapterNum: number): string {
   if (chapterNum === 3) {
     return [
       makeLongTable(
-        'Table 3.0: Taxonomy of Six Post-Structuralist Ruptures of Presence (Sections 10-15)',
+        'Table 3: Taxonomy of Six Post-Structuralist Ruptures of Presence (Sections 10-15)',
         'L{0.06} L{0.16} L{0.18} L{0.26} L{0.22}',
         ['Sec.', 'Thinker', 'Rupture Type', 'Mechanism', 'Axiom Stress'],
         TABLE_3_0_RUPTURE_TYPES.map((r) => [r.section, r.thinker, r.ruptureType, r.mechanism, r.axiomStress])
       ),
       makeLongTable(
-        'Table 3.1: Deconstructive and Post-Structuralist Matrix (Sections 10-15a)',
+        'Table 4: Deconstructive and Post-Structuralist Matrix (Sections 10-15a)',
         'L{0.20} L{0.22} L{0.24} L{0.22}',
         ['Theory', 'Core Claim', 'Structural Dissolution', 'Logical Counterpart'],
         TABLE_3_1_DECONSTRUCTION.map((r) => [r.theory, r.coreClaim, r.structuralDissolution, r.bundleCounterpart])
@@ -1308,13 +1306,13 @@ function renderTexChapterTables(chapterNum: number): string {
   if (chapterNum === 4) {
     return [
       makeLongTable(
-        'Table 4.0: Measurement-Cut Taxonomy Across Quantum Foundations (Sections 16-21)',
+        'Table 5: Measurement-Cut Taxonomy Across Quantum Foundations (Sections 16-21)',
         'L{0.06} L{0.18} L{0.20} L{0.22} L{0.22}',
         ['Sec.', 'Cut Type', 'Formal Seat', 'Mathematical Status', 'Axiom A3 Mapping'],
         TABLE_4_0_CUT_TAXONOMY.map((r) => [r.section, r.cutType, r.formalSeat, r.mathematicalStatus, r.a3Mapping])
       ),
       makeLongTable(
-        'Table 4.1: Orthodox Quantum Foundations Observer Models (Sections 16-20)',
+        'Table 6: Orthodox Quantum Foundations Observer Models (Sections 16-20)',
         'L{0.20} L{0.22} L{0.22} L{0.24}',
         ['Framework', 'Where Observer Sits', 'Cut / Collapse Status', 'Philosophical Mapping'],
         TABLE_4_1_QUANTUM.slice(0, 5).map((r) => [r.theory, r.observerSeat, r.cutStatus, r.bundleMapping])
@@ -1323,7 +1321,7 @@ function renderTexChapterTables(chapterNum: number): string {
   }
   if (chapterNum === 5) {
     return makeLongTable(
-      'Table 5.1: Relational, Epistemic, Decoherent and Dynamical Quantum Models (Sections 21-27)',
+      'Table 7: Relational, Epistemic, Decoherent and Dynamical Quantum Models (Sections 21-27)',
       'L{0.20} L{0.22} L{0.22} L{0.24}',
       ['Framework', 'Where Observer Sits', 'Cut / Decoherence Status', 'Philosophical Mapping'],
       TABLE_4_1_QUANTUM.slice(5).map((r) => [r.theory, r.observerSeat, r.cutStatus, r.bundleMapping])
@@ -1331,7 +1329,7 @@ function renderTexChapterTables(chapterNum: number): string {
   }
   if (chapterNum === 6) {
     return makeLongTable(
-      'Table 6.1: Systems-Theoretical and Enactive Closure Matrix (Sections 28-33)',
+      'Table 8: Systems-Theoretical and Enactive Closure Matrix (Sections 28-33)',
       'L{0.20} L{0.22} L{0.24} L{0.22}',
       ['Theory', 'Core Claim', 'Closure Mechanism', 'Logical Counterpart'],
       TABLE_5_1_SYSTEMS.map((r) => [r.theory, r.coreClaim, r.closureMechanism, r.bundleCounterpart])
@@ -1340,7 +1338,7 @@ function renderTexChapterTables(chapterNum: number): string {
   if (chapterNum === 7) {
     return [
       makeLongTable(
-        'Table A.0: Canonical Statement, Modality Separation, Reductio and Operationalized Falsifier (Axioms A1-A4, Section 34)',
+        'Table 9: Canonical Statement, Modality Separation, Reductio and Operationalized Falsifier (Axioms A1-A4, Section 34)',
         'L{0.12} L{0.18} L{0.20} L{0.16} L{0.22}',
         ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operationalized Falsifier'],
         SYNTHESE_AXIOM_TABLE.map((ax) => [
@@ -1352,13 +1350,13 @@ function renderTexChapterTables(chapterNum: number): string {
         ])
       ),
       makeLongTable(
-        'Table 7.1: Axiomatic Resolution of the Constitutive-Absence Paradox (Sections 34-37)',
+        'Table 10: Axiomatic Resolution of the Constitutive-Absence Paradox (Sections 34-37)',
         'L{0.20} L{0.22} L{0.23} L{0.23}',
         ['Logical Principle', 'Structural Role', 'Phenomenological Correlate', 'Antinomy Dissolved'],
         TABLE_6_1_RESOLUTION.map((r) => [r.formalObject, r.mathematicalRole, r.phenomenologicalCorrelate, r.obstructionResolved])
       ),
       makeLongTable(
-        'Table 7.2: Separating Countermodels and Axiom Independence Matrix (M_~A1..M_~A4, Section 34A)',
+        'Table 11: Separating Countermodels and Axiom Independence Matrix (M_~A1..M_~A4, Section 34A)',
         'L{0.16} L{0.28} L{0.05} L{0.05} L{0.05} L{0.05} L{0.24}',
         ['Model', 'Semantic Domain and Structure', 'A1', 'A2', 'A3', 'A4', 'Independence Proof'],
         SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.diagnosticProof])
@@ -1368,25 +1366,25 @@ function renderTexChapterTables(chapterNum: number): string {
   if (chapterNum === 8) {
     return [
       makeLongTable(
-        'Table 8.1: Master 32-Position Axiomatic Cross-Reference Matrix (Sections 2-33 x A1-A4)',
+        'Table 12: Master 32-Position Axiomatic Cross-Reference Matrix (Sections 2-33 x A1-A4)',
         'L{0.06} L{0.22} L{0.07} L{0.07} L{0.07} L{0.07} L{0.30}',
         ['Sec.', 'Framework', 'A1', 'A2', 'A3', 'A4', 'Structural Synthesis'],
         SYNTHESE_32_MATRIX.map((r) => [r.section, r.framework, r.a1, r.a2, r.a3, r.a4, r.statusNote])
       ),
       makeLongTable(
-        'Table 8.2: Cross-Tradition Faithful Functorial Embedding Audit (Sections 38-39)',
+        'Table 13: Cross-Tradition Faithful Functorial Embedding Audit (Sections 38-39)',
         'L{0.16} L{0.18} L{0.18} L{0.18} L{0.18}',
         ['Criterion', 'Husserl', 'Rovelli RQM', 'Autopoiesis', 'Four-Axiom Logic'],
         TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => [r.structuralCriterion, r.husserlPhenom, r.rovelliRqm, r.autopoiesisBio, r.fiberBundleFormal])
       ),
       makeLongTable(
-        'Table 8.3: Empirical Falsification and Methodological Crucibles (Section 40)',
+        'Table 14: Empirical Falsification and Methodological Crucibles (Section 40)',
         'L{0.20} L{0.22} L{0.24} L{0.22}',
         ['Domain', 'Target Observable', 'Philosophical Prediction', 'Null Consequence'],
         TABLE_8_1_TESTABLE_CORRELATION.map((r) => [r.channel, r.targetObservable, r.predictedSignal, r.nullConsequence])
       ),
       makeLongTable(
-        'Table 8.4: Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (Section 40, Duhem-Quine Defense)',
+        'Table 15: Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (Section 40, Duhem-Quine Defense)',
         'L{0.16} L{0.12} L{0.20} L{0.20} L{0.20}',
         ['Crucible', 'Axiom', 'Isolated Auxiliaries', 'Decoupling Guard', 'Interdependence'],
         TABLE_8_4_AUXILIARY_ASSUMPTIONS.map((r) => [r.crucible, r.targetAxiom, r.isolatedAuxiliaries, r.decouplingGuard, r.interdependenceNote])
@@ -1425,8 +1423,8 @@ export function buildSyntheseLatex(): string {
     .map(
       (a) =>
         `${texProse(a.name)} (${texProse(a.affiliation)}${
-          a.orcid ? `; ORCID ${a.orcid}` : a.email ? `; Email ${texProse(a.email)} (Corresponding Author)` : a.orcidNote ? `; ${texProse(a.orcidNote)}` : ''
-        })`
+          a.orcid ? `; ORCID ${a.orcid}` : a.orcidNote ? `; ${texProse(a.orcidNote)}` : ''
+        }${a.email ? `; Email ${texProse(a.email)} (Corresponding Author)` : ''})`
     )
     .join(' \\and ')}}
 \\date{2026}
@@ -1452,23 +1450,14 @@ ${SYNTHESE_PLAIN_SUMMARY.map((p) => texProse(p)).join('\n\n')}
 
 ${makeLongTable(
   'Article Roadmap (Chapters 1-9)',
-  'L{0.10} L{0.11} L{0.10} L{0.12} L{0.27} L{0.18}',
-  ['Chapter', 'Sections', 'Time', 'Difficulty', 'Core Deductive Contribution', 'Visual Anchor'],
+  'L{0.12} L{0.12} L{0.44} L{0.20}',
+  ['Chapter', 'Sections', 'Core Deductive Contribution', 'Visual Anchor'],
   SYNTHESE_ROADMAP.map((rm) => [
     rm.chapter,
     rm.sections,
-    rm.readingTime ?? '',
-    rm.difficulty ?? '',
     rm.centralMove,
     rm.visualAnchor
   ])
-)}
-
-${makeLongTable(
-  'How to Read This Treatise',
-  'L{0.22} L{0.26} L{0.40}',
-  ['Discipline / Audience', 'Essential Reading Path', 'Entry Focus'],
-  SYNTHESE_HOW_TO_READ.map((tr) => [tr.audience, tr.essentialSections, tr.entryFocus])
 )}
 
 ${makeLongTable(
@@ -1556,7 +1545,9 @@ ${
 ${
   a.reproducibilityLedger?.length
     ? makeLongTable(
-        'Logical and Dialectical Axiomatic Concordance',
+        a.letter === 'A'
+          ? 'Table 16: Formal and Dialectical Reproducibility Ledger (Appendix A)'
+          : 'Table 17: Methodological and Empirical Pre-Specification Ledger (Appendix B)',
         'L{0.20} L{0.22} L{0.22} L{0.24}',
         ['Condition', 'Logical Rule', 'Tradition Grounds', 'Deductive Outcome'],
         a.reproducibilityLedger.map((r) => [r.checkpoint, r.formula, r.referenceConstants, r.computedOutput])
@@ -1574,7 +1565,7 @@ ${
   a.letter === 'B'
     ? `\\subsection*{Standardized Notation (Chapters 1-9)}
 ${makeLongTable(
-  'Standardized Notation (Chapters 1-9)',
+  'Table 18: Standardized Notation (Chapters 1-9)',
   'L{0.20} L{0.50} L{0.18}',
   ['Symbol', 'Formal Meaning', 'First Defined'],
   SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined])
@@ -1582,7 +1573,7 @@ ${makeLongTable(
 
 \\subsection*{Many-Sorted Hybrid S4 Domain and Sort Signature}
 ${makeLongTable(
-  'Many-Sorted Hybrid S4 Domain and Sort Signature',
+  'Table 19: Many-Sorted Hybrid S4 Domain and Sort Signature',
   'L{0.18} L{0.20} L{0.28} L{0.22}',
   ['Sort Symbol', 'Sort Name', 'Domain & Quantification', 'Axiomatic Role'],
   SYNTHESE_SORT_SIGNATURE.map((s) => [s.sortSymbol, s.sortName, s.domainAndQuantification, s.axiomaticRole])
@@ -1594,7 +1585,7 @@ ${SYNTHESE_GLOSSARY.map((g) => `  \\item[${texProse(g.term)}] ${texProse(g.defin
 \\end{description}
 
 ${makeLongTable(
-  'Logical Symbols and Axioms',
+  'Table 20: Logical Symbols and Axioms',
   'L{0.16} L{0.20} L{0.18} L{0.34}',
   ['Symbol', 'Concept', 'Domain', 'Logical Definition'],
   SYNTHESE_SYMBOL_GLOSSARY.map((s) => [s.symbol, s.name, s.domain, s.definition])

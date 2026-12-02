@@ -38,7 +38,6 @@ import {
   SYNTHESE_INDEPENDENCE_MODELS,
   SYNTHESE_ROADMAP,
   SYNTHESE_NOTATION_TABLE,
-  SYNTHESE_HOW_TO_READ,
   SYNTHESE_ARGUMENT_MAP,
   SYNTHESE_32_MATRIX,
   SYNTHESE_CHAPTERS,
@@ -74,8 +73,14 @@ import {
 } from '../utils/generateSynthesePaperExports';
 import {
   generateSyntheseBlindReviewPdf,
-  generateSynthesePaperPdf
+  generateSynthesePaperPdf,
+  generateSyntheseTitlePagePdf
 } from '../utils/generateSynthesePaperPdf';
+
+function parseIllustrationNum(label: string): number {
+  const m = label.match(/(\d+)/);
+  return m ? Number(m[1]) : 9999;
+}
 
 const TRADITION_OPTIONS: Array<{ key: TraditionKey; label: string }> = [
   { key: 'phenomenology', label: 'Transcendental Phenomenology (§§2–9)' },
@@ -252,7 +257,7 @@ function LogicalSchemaCard({ eq }: { eq: SyntheseEquation }) {
 }
 
 export const SynthesePaperView: React.FC = () => {
-  const [pdfModeBusy, setPdfModeBusy] = useState<'full' | 'blind' | null>(null);
+  const [pdfModeBusy, setPdfModeBusy] = useState<'full' | 'blind' | 'title' | null>(null);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [showPaletteDrawer, setShowPaletteDrawer] = useState(false);
   const [glossaryFilter, setGlossaryFilter] = useState('');
@@ -363,6 +368,18 @@ export const SynthesePaperView: React.FC = () => {
     }
   };
 
+  const handleDownloadTitlePagePdf = async () => {
+    setPdfModeBusy('title');
+    setPdfError(null);
+    try {
+      await generateSyntheseTitlePagePdf();
+    } catch (err) {
+      setPdfError(err instanceof Error ? err.message : 'Unable to generate Synthese title page PDF');
+    } finally {
+      setPdfModeBusy(null);
+    }
+  };
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -449,6 +466,19 @@ export const SynthesePaperView: React.FC = () => {
               <EyeOff className="w-4 h-4" />
               <span>
                 {pdfModeBusy === 'blind' ? 'Compiling Blind Review PDF...' : 'Download Blind Review PDF (Synthese)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadTitlePagePdf}
+              disabled={pdfBusy}
+              title="Download separate 2-page Title Page and Declarations PDF for Synthese blind review"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1B3F6C] hover:bg-[#14335A] text-[#F7FAFC] text-xs font-mono tracking-wide border border-[#08182E] transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <FileText className="w-4 h-4" />
+              <span>
+                {pdfModeBusy === 'title' ? 'Compiling Title Page PDF...' : 'Download Title Page PDF (Synthese)'}
               </span>
             </button>
 
@@ -551,10 +581,6 @@ export const SynthesePaperView: React.FC = () => {
               <div className="mt-6 pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50 text-xs font-mono text-[#28676A] dark:text-[#87B9B2]">
                 Keywords: {SYNTHESE_META.keywords.join(' · ')}
               </div>
-
-              {SYNTHESE_FIGURES.filter((f) => f.anchorChapter === 0).map((fg) => (
-                <SyntheseFigureCard key={fg.id} fig={fg} />
-              ))}
             </section>
 
             {/* Roadmap & Positionality */}
@@ -590,8 +616,6 @@ export const SynthesePaperView: React.FC = () => {
                       <tr>
                         <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Chapter</th>
                         <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Sections</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Time</th>
-                        <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Difficulty</th>
                         <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Core Deductive &amp; Genealogy Contribution</th>
                         <th className="p-2 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Visual Anchor</th>
                       </tr>
@@ -601,32 +625,12 @@ export const SynthesePaperView: React.FC = () => {
                         <tr key={row.chapter} className="odd:bg-[#F7FAFC] even:bg-[#E5EFF5]/60 dark:odd:bg-[#0B203B] dark:even:bg-[#08182E]">
                           <td className="p-2 font-semibold text-[#14335A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50">{row.chapter}</td>
                           <td className="p-2 font-mono text-[#28676A] dark:text-[#87B9B2] border border-[#A6BCC8] dark:border-[#51677B]/50">{row.sections}</td>
-                          <td className="p-2 font-mono text-[11px] border border-[#A6BCC8] dark:border-[#51677B]/50 whitespace-nowrap">{row.readingTime ?? ''}</td>
-                          <td className="p-2 text-[11px] border border-[#A6BCC8] dark:border-[#51677B]/50">{row.difficulty ?? ''}</td>
                           <td className="p-2 border border-[#A6BCC8] dark:border-[#51677B]/50">{row.centralMove}</td>
                           <td className="p-2 font-mono text-[11px] text-[#35485B] dark:text-[#BFD0DA] border border-[#A6BCC8] dark:border-[#51677B]/50">{row.visualAnchor}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                </div>
-              </div>
-
-              <div id="how-to-read" className="pt-4 border-t border-[#BFD0DA] dark:border-[#51677B]/50">
-                <h3 className="font-['Playfair_Display'] font-normal text-xl text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                  How to Read This Treatise
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {SYNTHESE_HOW_TO_READ.map((track) => (
-                    <div
-                      key={track.audience}
-                      className="p-4 bg-[#E5EFF5]/70 dark:bg-[#08182E] border border-[#A6BCC8] dark:border-[#51677B]/50 space-y-2 text-xs"
-                    >
-                      <div className="font-semibold text-[#14335A] dark:text-[#87B9B2]">{track.audience}</div>
-                      <div className="font-mono text-[11px] text-[#28676A] dark:text-[#7DA39D]">{track.essentialSections}</div>
-                      <p className="text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed">{track.entryFocus}</p>
-                    </div>
-                  ))}
                 </div>
               </div>
 
@@ -670,6 +674,13 @@ export const SynthesePaperView: React.FC = () => {
                   ))}
                 </div>
               </div>
+
+              {[...SYNTHESE_FIGURES]
+                .filter((f) => f.anchorChapter === 0)
+                .sort((a, b) => parseIllustrationNum(a.figureNumber) - parseIllustrationNum(b.figureNumber))
+                .map((fg) => (
+                  <SyntheseFigureCard key={fg.id} fig={fg} />
+                ))}
             </section>
 
             {/* Interactive Philosophical Logic & Dialectical Consistency Evaluator */}
@@ -1198,8 +1209,18 @@ export const SynthesePaperView: React.FC = () => {
 
             {/* Chapters 1–9 (§§0.1–43) */}
             {SYNTHESE_CHAPTERS.map((ch) => {
-              const plates = SYNTHESE_PLATES.filter((p) => p.anchorChapter === ch.number);
-              const figs = SYNTHESE_FIGURES.filter((f) => f.anchorChapter === ch.number);
+              const sortedIllustrations = [
+                ...SYNTHESE_PLATES.filter((p) => p.anchorChapter === ch.number).map((plate) => ({
+                  kind: 'plate' as const,
+                  num: parseIllustrationNum(plate.plateNumber),
+                  plate
+                })),
+                ...SYNTHESE_FIGURES.filter((f) => f.anchorChapter === ch.number).map((fig) => ({
+                  kind: 'fig' as const,
+                  num: parseIllustrationNum(fig.figureNumber),
+                  fig
+                }))
+              ].sort((a, b) => a.num - b.num);
 
               return (
                 <section
@@ -1326,7 +1347,7 @@ export const SynthesePaperView: React.FC = () => {
                   {ch.number === 1 && (
                     <div className="mt-10 overflow-x-auto">
                       <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                        Table 1.1 · Comprehensive Taxonomy of the Observer, Observation, Ontology &amp; Derived Philosophies (§1)
+                        Table 1 · Comprehensive Taxonomy of the Observer, Observation, Ontology &amp; Derived Philosophies (§1)
                       </h4>
                       <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                         <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
@@ -1358,7 +1379,7 @@ export const SynthesePaperView: React.FC = () => {
                   {ch.number === 2 && (
                     <div className="mt-10 overflow-x-auto">
                       <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                        Table 2.1 · Comparative Synthesis of Phenomenological Observer Theories (§§2–9)
+                        Table 2 · Comparative Synthesis of Phenomenological Observer Theories (§§2–9)
                       </h4>
                       <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                         <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
@@ -1387,7 +1408,7 @@ export const SynthesePaperView: React.FC = () => {
                     <div className="mt-10 space-y-8">
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#28676A] dark:text-[#87B9B2] mb-2">
-                          Table 3.0 · Taxonomy of Six Post-Structuralist Ruptures of Presence (§§10–15)
+                          Table 3 · Taxonomy of Six Post-Structuralist Ruptures of Presence (§§10–15)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1415,7 +1436,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table 3.1 · Deconstructive &amp; Post-Structuralist Dissolution of the Sovereign Ego (§§10–15a)
+                          Table 4 · Deconstructive &amp; Post-Structuralist Dissolution of the Sovereign Ego (§§10–15a)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1445,7 +1466,7 @@ export const SynthesePaperView: React.FC = () => {
                     <div className="mt-10 space-y-8">
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#28676A] dark:text-[#87B9B2] mb-2">
-                          Table 4.0 · Measurement-Cut Taxonomy Across Quantum Foundations (§§16–21)
+                          Table 5 · Measurement-Cut Taxonomy Across Quantum Foundations (§§16–21)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1473,7 +1494,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table 4.1 · Orthodox Quantum Foundations Conceptions of the Observer (§§16–20)
+                          Table 6 · Orthodox Quantum Foundations Conceptions of the Observer (§§16–20)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1502,7 +1523,7 @@ export const SynthesePaperView: React.FC = () => {
                   {ch.number === 5 && (
                     <div className="mt-10 overflow-x-auto">
                       <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                        Table 5.1 · Relational, Epistemic, Decoherent, and Dynamical Quantum Observer Models (§§21–27)
+                        Table 7 · Relational, Epistemic, Decoherent, and Dynamical Quantum Observer Models (§§21–27)
                       </h4>
                       <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                         <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1530,7 +1551,7 @@ export const SynthesePaperView: React.FC = () => {
                   {ch.number === 6 && (
                     <div className="mt-10 overflow-x-auto">
                       <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                        Table 6.1 · Systems, Autopoietic, and Enactive Observer Theories (§§28–33)
+                        Table 8 · Systems, Autopoietic, and Enactive Observer Theories (§§28–33)
                       </h4>
                       <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                         <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1559,7 +1580,7 @@ export const SynthesePaperView: React.FC = () => {
                     <div className="mt-10 space-y-8">
                       <div id="table-a0" className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table A.0 · Canonical Statement, Modality Separation, Reductio &amp; Operationalized Falsifier for Axioms A1–A4 (§34)
+                          Table 9 · Canonical Statement, Modality Separation, Reductio &amp; Operationalized Falsifier for Axioms A1–A4 (§34)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
@@ -1604,7 +1625,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table 7.1 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)
+                          Table 10 · Axiomatic Resolution of the Constitutive-Absence Paradox (§§34–37)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1630,7 +1651,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#28676A] dark:text-[#87B9B2] mb-2">
-                          Table 7.2 · Separating Countermodels &amp; Axiom Independence Matrix (M_~A1..M_~A4, §34A)
+                          Table 11 · Separating Countermodels &amp; Axiom Independence Matrix (M_~A1..M_~A4, §34A)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1673,7 +1694,7 @@ export const SynthesePaperView: React.FC = () => {
                       <div className="overflow-x-auto space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2]">
-                            Table 8.1 · Master 32-Position Axiomatic Cross-Reference Matrix (§§2–33 × A1–A4)
+                            Table 12 · Master 32-Position Axiomatic Cross-Reference Matrix (§§2–33 × A1–A4)
                           </h4>
                           <span className="font-mono text-[11px] text-[#28676A] dark:text-[#7DA39D] tabular-nums">
                             {matrixSummary.totalPositions} Positions · {matrixSummary.fullConvergenceCount} Full (A1–A4) Convergence
@@ -1758,7 +1779,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table 8.2 · Cross-Tradition Faithful Functorial Embedding Audit Across Phenomenology, RQM, Autopoiesis &amp; Four-Axiom Logic (§§38–39)
+                          Table 13 · Cross-Tradition Faithful Functorial Embedding Audit Across Phenomenology, RQM, Autopoiesis &amp; Four-Axiom Logic (§§38–39)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1786,7 +1807,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                          Table 8.3 · Axiom-by-Axiom Empirical Falsification Channels &amp; Methodological Crucibles (§40)
+                          Table 14 · Axiom-by-Axiom Empirical Falsification Channels &amp; Methodological Crucibles (§40)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1812,7 +1833,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div className="overflow-x-auto">
                         <h4 className="font-mono text-xs text-[#28676A] dark:text-[#87B9B2] mb-2">
-                          Table 8.4 · Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (§40 · Duhem–Quine Defense)
+                          Table 15 · Auxiliary Assumptions Isolated Across Disjoint Experimental Crucibles (§40 · Duhem–Quine Defense)
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -1840,12 +1861,13 @@ export const SynthesePaperView: React.FC = () => {
                     </div>
                   )}
 
-                  {plates.map((pl) => (
-                    <SynthesePlateCard key={pl.id} plate={pl} />
-                  ))}
-                  {figs.map((fg) => (
-                    <SyntheseFigureCard key={fg.id} fig={fg} />
-                  ))}
+                  {sortedIllustrations.map((item) =>
+                    item.kind === 'plate' ? (
+                      <SynthesePlateCard key={item.plate.id} plate={item.plate} />
+                    ) : (
+                      <SyntheseFigureCard key={item.fig.id} fig={item.fig} />
+                    )
+                  )}
                 </section>
               );
             })}
@@ -1928,6 +1950,11 @@ export const SynthesePaperView: React.FC = () => {
 
                   {app.reproducibilityLedger && (
                     <div className="mt-6 overflow-x-auto">
+                      <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
+                        {app.letter === 'A'
+                          ? 'Table 16 · Formal & Dialectical Reproducibility Ledger (Appendix A)'
+                          : 'Table 17 · Methodological & Empirical Pre-Specification Ledger (Appendix B)'}
+                      </h4>
                       <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                         <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
                           <tr>
@@ -1973,7 +2000,7 @@ export const SynthesePaperView: React.FC = () => {
                     <div id="glossary" className="mt-8 pt-6 border-t border-[#BFD0DA] dark:border-[#51677B]/50 space-y-8">
                       <div>
                         <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                          Standardized Notation Index (Chapters 1–9)
+                          Table 18 · Standardized Notation Index (Chapters 1–9)
                         </h4>
                         <div className="overflow-x-auto">
                           <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
@@ -1999,7 +2026,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div>
                         <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                          Many-Sorted Hybrid S4 Domain &amp; Sort Signature
+                          Table 19 · Many-Sorted Hybrid S4 Domain &amp; Sort Signature
                         </h4>
                         <div className="overflow-x-auto">
                           <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
@@ -2062,7 +2089,7 @@ export const SynthesePaperView: React.FC = () => {
 
                       <div>
                         <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                          Logical Symbols &amp; Axioms
+                          Table 20 · Logical Symbols &amp; Axioms
                         </h4>
                         <div className="overflow-x-auto">
                           <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
@@ -2185,13 +2212,6 @@ export const SynthesePaperView: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('how-to-read')}
-                  className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
-                >
-                  How to Read This Treatise
-                </button>
-                <button
-                  type="button"
                   onClick={() => scrollToSection('theorem-index')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
@@ -2202,7 +2222,7 @@ export const SynthesePaperView: React.FC = () => {
                   onClick={() => scrollToSection('table-a0')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
-                  Table A.0 (Axioms A1–A4) · Ch. 7
+                  Table 9 (Axioms A1–A4) · Ch. 7
                 </button>
                 <button
                   type="button"

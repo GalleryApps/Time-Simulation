@@ -20,7 +20,7 @@ export interface SyntheseFigureSpec {
 export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   {
     id: 'fig-0-1',
-    figureNumber: 'Figure 0.1',
+    figureNumber: 'Figure 1',
     anchorChapter: 0,
     title: 'Four-Tradition Scientific & Philosophical Convergence Toward Invariant Σ_Obs',
     caption:
@@ -194,12 +194,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="84" y="940" text-anchor="start" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#87B9B2">A4 Thick Now  :</text>
   <text x="228" y="940" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12.5" fill="#E5EFF5">Bernau Retention  ≡  Asymmetric Record S_o  ≡  Varela 100–3000 ms</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 0.1 · SHARED OBSERVER INVARIANT Σ_OBS (§0.1–§1)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 1 · SHARED OBSERVER INVARIANT Σ_OBS (§0.1–§1)</text>
 </svg>`
   },
   {
     id: 'fig-1-1',
-    figureNumber: 'Figure 1.1',
+    figureNumber: 'Figure 5',
     anchorChapter: 1,
     title: 'Varying-Domain S4 Semantics (W, R, D), Barcan Blocking & Archimedean ω-Regress',
     caption:
@@ -346,12 +346,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="444" y="898" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#E5EFF5">across finite or transfinite observer state spaces.</text>
   <text x="444" y="934" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" fill="#BFD0DA">∴ ∃W₁ ≠ W₂ : Record_o(W₁) ≡ Record_o(W₂)  ⊢  A1 Mandatory</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 1.1 · HYBRID S4 SEMANTICS &amp; BREUER DIAGONAL (§1)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 5 · HYBRID S4 SEMANTICS &amp; BREUER DIAGONAL (§1)</text>
 </svg>`
   },
   {
     id: 'fig-2-1',
-    figureNumber: 'Figure 2.1',
+    figureNumber: 'Figure 9',
     anchorChapter: 2,
     title: 'Husserl’s 1905/Bernau Time Diagram & Human Audition of a Living Melody',
     caption:
@@ -488,12 +488,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="533" y="906" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" fill="#BFD0DA">~100 – 3000 ms Binding Band</text>
   <text x="533" y="934" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#E5EFF5">A4a Auto-Affection Drives Flow</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 2.1 · HUSSERL, MERLEAU-PONTY, HENRY &amp; LIVING TEMPORALITY</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 9 · HUSSERL, MERLEAU-PONTY, HENRY &amp; LIVING TEMPORALITY</text>
 </svg>`
   },
   {
     id: 'fig-3-1',
-    figureNumber: 'Figure 3.1',
+    figureNumber: 'Figure 13',
     anchorChapter: 3,
     title: 'Post-Structuralist Rupture & §15a Commutative Bridge to Quantum Measurement Cuts',
     caption:
@@ -602,12 +602,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="86" y="948" text-anchor="start" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#F0F6FA">MARION (§15) SATURATION</text>
   <text x="366" y="948" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">⟶  Channel Capacity Overflow (Excl_Sat)</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 3.1 · CONTINENTAL CRITIQUE AS CUT TOPOLOGY (§§10–15a)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 13 · CONTINENTAL CRITIQUE AS CUT TOPOLOGY (§§10–15a)</text>
 </svg>`
   },
   {
     id: 'fig-4-1',
-    figureNumber: 'Figure 4.1',
+    figureNumber: 'Figure 18',
     anchorChapter: 4,
     title: 'Bohr’s Solvay Complementarity, Sliding Cut Covariance & Wigner’s Friend No-Go',
     caption:
@@ -716,12 +716,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="370" y="890" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13.5" fill="#E5EFF5">Everett Branch Parity (§19) + Wheeler It-from-Bit (§20) require no 5th axiom:</text>
   <text x="370" y="926" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" fill="#BFD0DA">Contextual Facts Fact(x | o) Preserve Covariance Without Global Collapse</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 4.1 · COPENHAGEN, VON NEUMANN CHAIN &amp; LOCAL FRIENDLINESS</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 18 · COPENHAGEN, VON NEUMANN CHAIN &amp; LOCAL FRIENDLINESS</text>
 </svg>`
   },
   {
     id: 'fig-5-1',
-    figureNumber: 'Figure 5.1',
+    figureNumber: 'Figure 22',
     anchorChapter: 5,
     title: 'No-Go Theorem 5.1 Two-Qubit Fidelity, Doplicher–Longo Split Collar (O₁ ⊂ O₂) & Darwinism',
     caption:
@@ -817,12 +817,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="533" y="898" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Adlam–Rovelli Links + FOH IGUS</text>
   <text x="533" y="926" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#BFD0DA">Negentropic Collar Sustains Memory</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 5.1 · NO-GO THEOREM 5.1, SPLIT PROPERTY &amp; RQM (§§21–27)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 22 · NO-GO THEOREM 5.1, SPLIT PROPERTY &amp; RQM (§§21–27)</text>
 </svg>`
   },
   {
     id: 'fig-6-1',
-    figureNumber: 'Figure 6.1',
+    figureNumber: 'Figure 26',
     anchorChapter: 6,
     title: 'Embodied Enaction, Markov Blanket (μ ⊥ η | B) & Autopoietic Re-Entry',
     caption:
@@ -917,12 +917,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="528" y="874" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#E5EFF5">sub-personal representation cuts.</text>
   <text x="528" y="924" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#BFD0DA">Pre-Reflective A4a Anchors Experience</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 6.1 · ENACTIVE SENSORIMOTOR LOOP &amp; CLOSURE (§§28–33)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 26 · ENACTIVE SENSORIMOTOR LOOP &amp; CLOSURE (§§28–33)</text>
 </svg>`
   },
   {
     id: 'fig-7-1',
-    figureNumber: 'Figure 7.1',
+    figureNumber: 'Figure 31',
     anchorChapter: 7,
     title: 'Varying-Domain Modal S4 Kripke Frame, Stratification (A4 ⊢ A3) & Countermodels',
     caption:
@@ -1031,12 +1031,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="90" y="838" text-anchor="start" font-family="ui-monospace,monospace" font-size="12.5" fill="#BFD0DA">3. Cut-free continuum field (M_~A3) loses Doplicher–Longo split factor N.</text>
   <text x="90" y="876" text-anchor="start" font-family="ui-monospace,monospace" font-size="12.5" fill="#F0F6FA">4. Contradiction: □(TemporalObs(o) → Asym(S_o)) entails ∃Sep(B_o, Inside_o, Ext_o).</text>
   <text x="370" y="928" text-anchor="middle" font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="#87B9B2">∴ {A1, A2, A3} Independent · A4 Strictly Entails A3 Across Finite Observers</text>
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 7.1 · MODAL S4 INDEPENDENCE MATRIX &amp; COUNTERMODELS (§37)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 31 · MODAL S4 INDEPENDENCE MATRIX &amp; COUNTERMODELS (§37)</text>
 </svg>`
   },
   {
     id: 'fig-7-2',
-    figureNumber: 'Figure 7.2',
+    figureNumber: 'Figure 32',
     anchorChapter: 7,
     title: 'Psychophysical Lived Time: Human EEG Horizon, Allen Intervals & Point Freeze',
     caption:
@@ -1115,12 +1115,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="510" y="810" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#6A8195">∅ Open Future</text>
   <text x="370" y="906" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" fill="#BFD0DA">Instantaneous Slice [t, t] · Zero Overlap · Zero Auditory/Motion Binding</text>
   <text x="370" y="936" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12.5" fill="#E5EFF5">Falsifier (§40): Sub-threshold τ_min ≤ 20 ms empirical integration disproves A4.</text>
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 7.2 · WORKED EXAMPLE 7.1 &amp; PSYCHOPHYSICAL CRUCIBLE (§37 &amp; §40)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 32 · WORKED EXAMPLE 7.1 &amp; PSYCHOPHYSICAL CRUCIBLE (§37 &amp; §40)</text>
 </svg>`
   },
   {
     id: 'fig-8-1',
-    figureNumber: 'Figure 8.1',
+    figureNumber: 'Figure 37',
     anchorChapter: 8,
     title: 'Faithful Functorial Embedding (FFE) Functors (Phen, Quant, Sys → Σ_Obs) & Empirical Crucibles',
     caption:
@@ -1195,12 +1195,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="523" y="890" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">Varela 100–3000 ms + Clock Null</text>
   <text x="523" y="922" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Defeats Duhem–Quine Holistic Evasion</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 8.1 · FAITHFUL FUNCTORIAL EMBEDDINGS &amp; TESTBENCH (§§38–40)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 37 · FAITHFUL FUNCTORIAL EMBEDDINGS &amp; TESTBENCH (§§38–40)</text>
 </svg>`
   },
   {
     id: 'fig-9-1',
-    figureNumber: 'Figure 9.1',
+    figureNumber: 'Figure 42',
     anchorChapter: 9,
     title: 'Comprehensive Synthesis Ledger: Resolving the Five Disciplinary Questions of §§0.1–1',
     caption:
@@ -1327,12 +1327,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="200" y="900" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#E5EFF5">Honors Levinasian ethical overflow (¬A2 ∧ ¬A3) &amp; Marion saturation (¬A3) as limits</text>
   <text x="200" y="932" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#BFD0DA">Resolution: Egalitarian Parity + Unmarked Alterity Convergence (Nāgārjuna &amp; Haraway)</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 9.1 · COMPREHENSIVE FIVE-DISCIPLINE CONCLUSION (§§41–43)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 42 · COMPREHENSIVE FIVE-DISCIPLINE CONCLUSION (§§41–43)</text>
 </svg>`
   },
   {
     id: 'fig-3-2',
-    figureNumber: 'Figure 3.2',
+    figureNumber: 'Figure 14',
     anchorChapter: 3,
     title: 'The Six Post-Structuralist Rupture-Types Mapped to Axiom Stress Vectors',
     caption:
@@ -1449,18 +1449,18 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <circle cx="534" cy="734" r="10" fill="#F0F6FA" stroke="#08182E" stroke-width="1.5"/>
   <text x="534" y="806" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">I(Phenomenon : B_o) ≫ C(B_o)</text>
   <text x="534" y="834" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Channel-Capacity Overflow (✗ A3)</text>
-  <text x="534" y="862" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Scoped Anomaly Zone (Plate XXI)</text>
+  <text x="534" y="862" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Scoped Anomaly Zone (Figure 12)</text>
 
   <!-- Structural Rule Plaque -->
   <rect x="54" y="900" width="632" height="68" fill="#16263A" stroke="#48827E" stroke-width="1.4"/>
   <text x="370" y="928" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#F0F6FA">Structural Rule (§15a): §§10–14 form role-preserving cut constraints inside Role(Obs);</text>
   <text x="370" y="952" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">§15 Saturation demarcates the upper capacity limit C(B_o) of bounded cognition.</text>
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 3.2 · SIX RUPTURE-TYPES &amp; AXIOM STRESS MATRIX (§§10–15a)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 14 · SIX RUPTURE-TYPES &amp; AXIOM STRESS MATRIX (§§10–15a)</text>
 </svg>`
   },
   {
     id: 'fig-5-2',
-    figureNumber: 'Figure 5.2',
+    figureNumber: 'Figure 23',
     anchorChapter: 5,
     title: 'No-Go Theorem 5.1 Circuit Diagram & Fidelity–Visibility Trade-Off Bounds',
     caption:
@@ -1576,12 +1576,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="84" y="902" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#E5EFF5">1. Statistical Clause (F &gt; 1/2): P(r = m) ≥ 2F − 1 &gt; 0 forces split boundary B_o.</text>
   <text x="84" y="926" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#E5EFF5">2. Deterministic Clause (r = m, F = 1): V_coh = 0 branch-relatively; marginals no-signaling.</text>
   <text x="84" y="950" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">3. Converse Fallacy Guard: Pure dephasing gives V_coh = 0 with F = 0.50 (V = 0 ⇏ F &gt; 1/2).</text>
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 5.2 · NO-GO THEOREM 5.1 WITNESS &amp; COHERENCE BOUNDS (§21)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 23 · NO-GO THEOREM 5.1 WITNESS &amp; COHERENCE BOUNDS (§21)</text>
 </svg>`
   },
   {
     id: 'fig-6-2',
-    figureNumber: 'Figure 6.2',
+    figureNumber: 'Figure 27',
     anchorChapter: 6,
     title: 'Autopoiesis vs. Active Inference: Component Closure and Markov Blanket Topology',
     caption:
@@ -1685,12 +1685,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="84" y="878" width="572" height="60" fill="#08182E" stroke="#48827E" stroke-width="1.3"/>
   <text x="370" y="914" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">Collar Screen I(μ : η | B_o) &lt; ε Isolates A3 ; τ_coh(Act) ≫ τ_coh(Pas) Tests §27 FOH</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 6.2 · AUTOPOIESIS VS. MARKOV BLANKET RECONSTRUCTION (§30)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 27 · AUTOPOIESIS VS. MARKOV BLANKET RECONSTRUCTION (§30)</text>
 </svg>`
   },
   {
     id: 'fig-7-3',
-    figureNumber: 'Figure 7.3',
+    figureNumber: 'Figure 33',
     anchorChapter: 7,
     title: 'Four Separating Countermodels (M_~A1..M_~A4) as Explicit Kripke World Diagrams',
     caption:
@@ -1790,12 +1790,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="534" y="876" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#87B9B2">⊢ A1,A2,A3 ⊭ A4 (Strict Stratification)</text>
 
   <text x="370" y="952" text-anchor="middle" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#F0F6FA">Minimal Stratified Independence Proven: No Weaker Proper Subset Entails {A1..A4}</text>
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 7.3 · KRIPKE SEPARATING COUNTERMODELS (§34A &amp; §37)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 33 · KRIPKE SEPARATING COUNTERMODELS (§34A &amp; §37)</text>
 </svg>`
   },
   {
     id: 'fig-8-2',
-    figureNumber: 'Figure 8.2',
+    figureNumber: 'Figure 38',
     anchorChapter: 8,
     title: 'Faithful Functorial Embedding (FFE) as Explicit Commutative Diagrams',
     caption:
@@ -1894,12 +1894,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="86" y="926" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#BFD0DA">• Identity Preservation:</text>
   <text x="270" y="926" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#F0F6FA">F(id_X) = id_{F(X)} checked explicitly across all 3 poles.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 8.2 · COMMUTATIVE FUNCTORS &amp; FAITHFULNESS PROOF (§§38.1–38.4)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 38 · COMMUTATIVE FUNCTORS &amp; FAITHFULNESS PROOF (§§38.1–38.4)</text>
 </svg>`
   },
   {
     id: 'fig-9-2',
-    figureNumber: 'Figure 9.2',
+    figureNumber: 'Figure 43',
     anchorChapter: 9,
     title: 'Constitutive-Absence Resolution as a Topological Vanishing-Point Diagram',
     caption:
@@ -1944,12 +1944,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="98" y="934" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">3. 2nd-Order Visibility:</text>
   <text x="272" y="934" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Peer frame o′ (A2 parity) witnesses o’s cut B_o by installing its own blind spot.</text>
 
-  <text x="370" y="1000" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 9.2 · CONSTITUTIVE-ABSENCE VANISHING-POINT TOPOLOGY (§43)</text>
+  <text x="370" y="1000" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 43 · CONSTITUTIVE-ABSENCE VANISHING-POINT TOPOLOGY (§43)</text>
 </svg>`
   },
   {
     id: 'fig-0-2',
-    figureNumber: 'Figure 0.2',
+    figureNumber: 'Figure 2',
     anchorChapter: 0,
     title: 'Two-Stage Methodological Architecture: Dialectical Genealogy vs. Non-Circular Deductive Proof',
     caption:
@@ -2004,12 +2004,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="414" y="468" width="244" height="86" fill="#263B54" stroke="#E5EFF5" stroke-width="1.5"/>
   <text x="536" y="496" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#F0F6FA">3. Faithful FFE Functors</text>
   <text x="536" y="520" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#87B9B2">Phen, Quant, Sys ↪ Σ_Obs (§38)</text>
-  <text x="536" y="540" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Non-A1–A4 Axes (Table 8.1, Fig 8.3)</text>
+  <text x="536" y="540" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Non-A1–A4 Axes (Table 12, Fig 39)</text>
 
   <rect x="414" y="574" width="244" height="86" fill="#263B54" stroke="#87B9B2" stroke-width="1.6"/>
   <text x="536" y="602" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#F0F6FA">4. Calibrated Empirical Crucibles</text>
   <text x="536" y="626" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#87B9B2">χ_PM · ΔP_TV · I(μ:η|B_o) · TBW/PTA</text>
-  <text x="536" y="646" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Disjoint Auxiliaries (Table 8.4)</text>
+  <text x="536" y="646" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#BFD0DA">Disjoint Auxiliaries (Table 15)</text>
 
   <line x1="350" y1="418" x2="390" y2="418" stroke="#F0F6FA" stroke-width="2.4"/>
   <polygon points="384,412 394,418 384,424" fill="#F0F6FA"/>
@@ -2026,12 +2026,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="90" y="904" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#BFD0DA">Circularity blocked: historical synthesis discovers the candidate constraints;</text>
   <text x="90" y="926" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#BFD0DA">semantic Kripke models (§34A) and disjoint apparatus (§40) test them independently.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 0.2 · DISCOVERY VS. NON-CIRCULAR JUSTIFICATION (§0.1 &amp; §34A)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 2 · DISCOVERY VS. NON-CIRCULAR JUSTIFICATION (§0.1 &amp; §34A)</text>
 </svg>`
   },
   {
     id: 'fig-1a-1',
-    figureNumber: 'Figure 1a.1',
+    figureNumber: 'Figure 6',
     anchorChapter: 1,
     title: 'Hybrid Modal Indexicals (@_i, ↓x) and Fichte’s Anstoß Horizon Boundary',
     caption:
@@ -2090,14 +2090,14 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="92" y="908" text-anchor="start" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">• Non-Rigid =_w:</text>
   <text x="236" y="908" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Composite observers persist via world-indexed equivalence without S5 rigid necessity.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 1a.1 · ESSENTIAL INDEXICALS &amp; FICHTE ANSTOß LIMIT (§1.1)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="#8B9FAF">FIG. 6 · ESSENTIAL INDEXICALS &amp; FICHTE ANSTOß LIMIT (§1.1)</text>
 </svg>`
   },
   {
     id: 'fig-4-2',
-    figureNumber: 'Figure 4.2',
+    figureNumber: 'Figure 19',
     anchorChapter: 4,
-    title: 'Fourfold Quantum Measurement-Cut Taxonomy Mapped to Table 4.0 & Axiom A3',
+    title: 'Fourfold Quantum Measurement-Cut Taxonomy Mapped to Table 5 & Axiom A3',
     caption:
       'Comparative structural diagram contrasting Bohr’s epistemic–pragmatic setup cut (§16), von Neumann’s Hilbert Process I/II partition (§17), Heisenberg’s movable cut (Eq. 4.1 covariance), and Rovelli’s bipartite relational interaction cut (§21) under Axiom A3.',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fourfold Quantum Measurement Cut Taxonomy Engraving">
@@ -2120,7 +2120,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <rect x="28" y="28" width="684" height="990" fill="none" stroke="#51677B" stroke-width="1.4"/>
   <path d="M 28 54 A 26 26 0 0 0 54 28 M 686 28 A 26 26 0 0 0 712 54 M 28 992 A 26 26 0 0 1 54 1018 M 686 1018 A 26 26 0 0 1 712 992" fill="none" stroke="#87B9B2" stroke-width="1.3"/>
 
-  <text x="370" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3.2" fill="#87B9B2">CHAPTER 4 · TABLE 4.0 CUT TAXONOMY (§§16–21)</text>
+  <text x="370" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3.2" fill="#87B9B2">CHAPTER 4 · TABLE 5 CUT TAXONOMY (§§16–21)</text>
   <text x="370" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F0F6FA">FOURFOLD QUANTUM CUT ARCHITECTURE</text>
   <line x1="92" y1="122" x2="354" y2="122" stroke="#48827E" stroke-width="1.3"/>
   <polygon points="370,116 378,122 370,128 362,122" fill="#87B9B2"/>
@@ -2220,16 +2220,16 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="370" y="896" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#F0F6FA">Unified Synthesis: Cut-shift covariance holds precisely when Doplicher–Longo–Buchholz</text>
   <text x="370" y="924" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#87B9B2">proper split M(O₁) ⊊ N ⊊ M(O₂)′ secures a discrete non-trivial Boolean record algebra Σ_o.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 4.2 · QUANTUM MEASUREMENT-CUT TAXONOMY (TABLE 4.0, §§16–21)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 19 · QUANTUM MEASUREMENT-CUT TAXONOMY (TABLE 5, §§16–21)</text>
 </svg>`
   },
   {
     id: 'fig-8-3',
-    figureNumber: 'Figure 8.3',
+    figureNumber: 'Figure 39',
     anchorChapter: 8,
     title: 'Three Independent Non-A1–A4 Clustering Axes Auditing the 32-Position Matrix',
     caption:
-      'Orthogonal classification grid mapping all 32 historical observer-frameworks along (i) primary textual genre, (ii) historical epoch (1781–2023), and (iii) native formal/empirical apparatus independently of Axioms A1–A4, proving non-circular convergence into Σ_Obs (§38 & Table 8.1).',
+      'Orthogonal classification grid mapping all 32 historical observer-frameworks along (i) primary textual genre, (ii) historical epoch (1781–2023), and (iii) native formal/empirical apparatus independently of Axioms A1–A4, proving non-circular convergence into Σ_Obs (§38 & Table 12).',
     svgMarkup: `<svg viewBox="0 0 740 1046" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three Independent Non-A1-A4 Clustering Axes Engraving">
   <defs>
     <radialGradient id="f83-bg" cx="50%" cy="38%" r="68%">
@@ -2278,7 +2278,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="122" y="518" text-anchor="start" font-family="ui-sans-serif,sans-serif" font-size="12.5" fill="#87B9B2">Hilbert Factor Cuts &amp; LF Photons  |  Eigenbehavior Fixed Points &amp; Markov Graphs</text>
 
   <rect x="54" y="564" width="632" height="394" fill="#14335A" stroke="#48827E" stroke-width="1.9"/>
-  <text x="370" y="598" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#F0F6FA">NON-CIRCULAR CONVERGENCE ONTO Σ_Obs (TABLE 8.1 AUDIT)</text>
+  <text x="370" y="598" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#F0F6FA">NON-CIRCULAR CONVERGENCE ONTO Σ_Obs (TABLE 12 AUDIT)</text>
   <line x1="88" y1="614" x2="652" y2="614" stroke="#51677B" stroke-width="1"/>
 
   <rect x="86" y="638" width="264" height="68" fill="#0B203B" stroke="#8B9FAF" stroke-width="1.5"/>
@@ -2304,12 +2304,12 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <text x="370" y="914" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#E5EFF5">Because Axes 1–3 partition thinkers independently of {A1–A4}, shared projection onto Σ_Obs</text>
   <text x="370" y="936" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#87B9B2">is an empirical-structural invariant across traditions rather than circular clustering.</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 8.3 · THREE NON-A1–A4 CLUSTERING AXES (§38 &amp; TABLE 8.1)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 39 · THREE NON-A1–A4 CLUSTERING AXES (§38 &amp; TABLE 12)</text>
 </svg>`
   },
   {
     id: 'fig-9-3',
-    figureNumber: 'Figure 9.3',
+    figureNumber: 'Figure 44',
     anchorChapter: 9,
     title: 'Five-Discipline Transformation Architecture Closing the Observer Monograph',
     caption:
@@ -2373,7 +2373,7 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
   <line x1="82" y1="894" x2="658" y2="894" stroke="#48827E" stroke-width="1"/>
   <text x="370" y="924" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#87B9B2">Obs(o) ≡ Situated Horizon H_o (A1) + Parity (A2) + Split Collar B_o (A3) + Thick Now I_now (A4)</text>
 
-  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 9.3 · FIVE-DISCIPLINE VERDICT &amp; RESEARCH PROGRAM (§43)</text>
+  <text x="370" y="998" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="2" fill="#8B9FAF">FIG. 44 · FIVE-DISCIPLINE VERDICT &amp; RESEARCH PROGRAM (§43)</text>
 </svg>`
   }
 ];

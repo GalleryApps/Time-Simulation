@@ -221,7 +221,7 @@ export function evaluatePhilosophicalConsistency(
   const count = 4 - missingAxioms.length;
   const violatesStratification = axioms.asymmetricSelfAffection && !axioms.operationalBoundary;
   const stratificationNote = violatesStratification
-    ? 'Stratification Warning (A4 ⊢ A3): Asserting temporal mineness S_o ≥ 0 and |I_now| > 0 while denying boundary Sep(B_o, Inside_o, Ext_o) violates stratified presupposition order (Fig. 7.1).'
+    ? 'Stratification Warning (A4 ⊢ A3): Asserting temporal mineness S_o ≥ 0 and |I_now| > 0 while denying boundary Sep(B_o, Inside_o, Ext_o) violates stratified presupposition order (Figure 31).'
     : 'Stratification Preserved (A1 ∧ A2 ← A3 ← A4): Epistemic-relational strata support boundary demarcation and temporal self-affection without illicit inversion.';
 
   let paradoxStatus: PhilosophicalConsistencyAudit['paradoxStatus'] =
@@ -231,7 +231,7 @@ export function evaluatePhilosophicalConsistency(
 
   if (!axioms.perspectivalImmanence) {
     paradoxStatus = 'Reductio: Archimedean Regress (Objectification Antinomy)';
-    matchingCountermodel = 'M_~A1 (God’s-Eye Global View Frame · Table 7.2)';
+    matchingCountermodel = 'M_~A1 (God’s-Eye Global View Frame · Table 11)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio ¬A1] Over varying-domain S4 frame ⟨W, R, D(w)⟩ (blocking Barcan universalism), suppose ∃o_global ∀x Rep(o_global, x) without a situated horizon H_o.'
     );
@@ -246,7 +246,7 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.relationalParity) {
     paradoxStatus = 'Reductio: Solipsistic Privilege (Intersubjective Collapse)';
-    matchingCountermodel = 'M_~A2 (Monopolistic Privileged Frame o* · Table 7.2)';
+    matchingCountermodel = 'M_~A2 (Monopolistic Privileged Frame o* · Table 11)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio A1 ∧ ¬A2] Suppose ∃o* ∀o≠o* Privileged(o*) ∧ ¬Equiv_inv(o*, o), granting one ego metaphysical monopoly over truth predicates.'
     );
@@ -261,7 +261,7 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.operationalBoundary) {
     paradoxStatus = 'Reductio: Unbounded Indistinction (Infinite Boundary Regress)';
-    matchingCountermodel = 'M_~A3 (Cut-Free Continuum Field · Table 7.2)';
+    matchingCountermodel = 'M_~A3 (Cut-Free Continuum Field · Table 11)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio A1 ∧ A2 ∧ ¬A3] Suppose ∃o,x [Discern(o, x) ∧ ¬∃B_o Sep(B_o, Inside_o, Ext_o)] with zero separation buffer.'
     );
@@ -276,7 +276,7 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.asymmetricSelfAffection) {
     paradoxStatus = 'Reductio: Punctual Freeze (Absence of Living Present)';
-    matchingCountermodel = 'M_~A4 (Zero-Width Reversible Snapshot · Table 7.2)';
+    matchingCountermodel = 'M_~A4 (Zero-Width Reversible Snapshot · Table 11)';
     formalInferenceChain.push(
       '1. [Assumption for Reductio A1..A3 ∧ ¬A4] Suppose an observer maintains B_o purely at zero-width instant I₀ = [t, t] with full symmetric shift invariance T_c(S_o) ≡ T_{-c}(S_o).'
     );

@@ -9,7 +9,7 @@
  *   appendices, governance disclosures, and references
  * - Headlines: Playfair Display Regular (weight 400, strictly never bold) with resolved math sub/superscripts
  * - Equations: High-DPI HTML5 Canvas typesetting parsed from eq.unicodeHtml
- * - Figures: Rasterizes all 12 inline SVG diagrams
+ * - Figures: Rasterizes all 17 inline SVG diagrams
  * - Apparatus: Real computed TOC page numbers and chapter-aware running headers
  * - NO ORCIDs inside References
  */
@@ -29,13 +29,16 @@ import {
 import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
+  STATEMENT_OF_NOVELTY,
   SCOPE_AND_NON_CLAIMS,
+  APP_N_CONVERGENCE_TABLE,
   PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
   TABLE_2_1_SPLIT_BOUND_CDL,
   TABLE_3_1_CT_CONSTRAINTS,
+  HORNDESKI_LUV_MATRIX_TABLE,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
@@ -52,6 +55,7 @@ import {
   TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
   TABLE_8_5_OPEN_PROBLEMS,
+  NUMBER_ORIGIN_REGISTER,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -2679,7 +2683,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
   tocEntries.push({
     key: 'footnotes',
     kind: 'major',
-    label: 'Explanatory Footnotes ([fn. 1], [fn. 2])'
+    label: 'Explanatory Footnotes ([fn. 1], [fn. 2], [fn. 3])'
   });
   tocEntries.push({
     key: 'references',
@@ -2754,6 +2758,18 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     afterSpace: 0.08
   });
   writeRichParagraph(PLAIN_LANGUAGE_SUMMARY, { size: BODY_PT, lineHeight: BODY_LINE_IN, afterSpace: 0.16 });
+
+  if (y > MARGIN + 0.2) y += 0.12;
+  writeRichParagraph(STATEMENT_OF_NOVELTY.heading.toUpperCase(), {
+    font: 'sans',
+    size: 9.2,
+    color: [139, 69, 19],
+    justify: false,
+    afterSpace: 0.08
+  });
+  for (const b of STATEMENT_OF_NOVELTY.bullets) {
+    writeRichParagraph(b.text, { prefixBold: `${b.label}: `, size: 10.2, afterSpace: 0.08 });
+  }
 
   if (y > MARGIN + 0.2) y += 0.14;
   writeRichParagraph('SCOPE & ARCHITECTURAL CLOSURES', {
@@ -2847,6 +2863,18 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
     ],
     EQUATION_INDEX.map((e) => [e.label, e.title, e.section, e.status]),
     { cellSize: 8.1, padX: 0.06 }
+  );
+
+  drawPdfTable(
+    'TABLE 0.4: NUMBER ORIGIN & PROVENANCE REGISTER',
+    [
+      { header: 'Quantity', width: 1.45, font: 'serif', style: 'bold', justify: false },
+      { header: 'Value', width: 1.65, font: 'mono', justify: false },
+      { header: 'Origin', width: 0.85, font: 'mono', color: [139, 69, 19], justify: false },
+      { header: 'Source / Script Note', width: CONTENT_W - 3.95, justify: false }
+    ],
+    NUMBER_ORIGIN_REGISTER.map((r) => [r.quantity, r.value, r.originTag, r.sourceOrScriptNote]),
+    { cellSize: 8.0, padX: 0.055 }
   );
 
   drawPdfTable(
@@ -2999,6 +3027,22 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
             row.quantitativeLimit
           ]),
           { cellSize: 8.1, padX: 0.055 }
+        );
+        drawPdfTable(
+          'TABLE 3.2: EXTENDED ACTION SECTORS, HORNDESKI MAP & STABILITY AUDIT',
+          [
+            { header: 'Sector', width: 1.32, font: 'serif', style: 'bold', justify: false },
+            { header: 'Lagrangian Term', width: 1.56, font: 'serif', justify: false },
+            { header: 'Horndeski Map', width: 1.48, font: 'mono', color: [139, 69, 19], justify: false },
+            { header: 'Stability & Ghost Audit', width: CONTENT_W - 4.36, justify: false }
+          ],
+          HORNDESKI_LUV_MATRIX_TABLE.map((row) => [
+            row.sector,
+            row.lagrangianTerm,
+            row.horndeskiMap,
+            row.stabilityAndGhostAudit
+          ]),
+          { cellSize: 7.9, padX: 0.055 }
         );
       }
 
@@ -3294,7 +3338,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
       );
     }
     if (app.letter === 'I') {
-      writeRichParagraph('KNOWN OPEN PROBLEMS (OP-1 TO OP-5)', {
+      writeRichParagraph('KNOWN OPEN PROBLEMS (OP-1 TO OP-6)', {
         font: 'sans',
         size: 9.0,
         color: [139, 69, 19],
@@ -3311,7 +3355,7 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
         });
       }
       drawPdfTable(
-        'TABLE 8.5: OPEN PROBLEMS (OP-1 TO OP-5) & EXTERNAL VALIDATION ROADMAP',
+        'TABLE 8.5: OPEN PROBLEMS (OP-1 TO OP-6) & EXTERNAL VALIDATION ROADMAP',
         [
           { header: 'Code', width: 0.56, font: 'mono', color: [139, 69, 19] },
           { header: 'Sector / Scope', width: 1.32, font: 'serif', style: 'bold', justify: false },
@@ -3343,6 +3387,24 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
           row.justification
         ]),
         { cellSize: 8.2, padX: 0.055 }
+      );
+    }
+    if (app.letter === 'N') {
+      drawPdfTable(
+        'TABLE N.1: DISCRETE UHLMANN–FROBENIUS CONVERGENCE TOWARD π/4',
+        [
+          { header: 'Steps N', width: 0.95, font: 'mono', justify: false },
+          { header: 'Discrete Sum S_N', width: 1.45, font: 'mono', color: [139, 69, 19], justify: false },
+          { header: 'Absolute Residual', width: 1.45, font: 'mono', justify: false },
+          { header: 'Asymptotic Bound', width: CONTENT_W - 3.85, justify: false }
+        ],
+        APP_N_CONVERGENCE_TABLE.map((row) => [
+          row.stepsN,
+          row.discreteSum,
+          row.absResidual,
+          row.asymptoticBound
+        ]),
+        { cellSize: 8.1, padX: 0.055 }
       );
     }
     y += 0.12;
@@ -3403,9 +3465,9 @@ export async function generateHarmonizedPaperPdf(): Promise<void> {
   }
 
   // =========================================================
-  // REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES)
+  // REFERENCES [1]–[138] (NO ORCIDs IN REFERENCES)
   // =========================================================
-  startChapterOnNewPage('References [1]–[119]');
+  startChapterOnNewPage('References [1]–[138]');
   tocSectionPageMap.set('references', doc.getNumberOfPages());
   drawPlayfairHeadline('References', 28, 0.16);
 

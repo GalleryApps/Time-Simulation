@@ -26,13 +26,16 @@ import {
 import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
+  STATEMENT_OF_NOVELTY,
   SCOPE_AND_NON_CLAIMS,
+  APP_N_CONVERGENCE_TABLE,
   PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
   TABLE_2_1_SPLIT_BOUND_CDL,
   TABLE_3_1_CT_CONSTRAINTS,
+  HORNDESKI_LUV_MATRIX_TABLE,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
   DIMENSIONAL_ANALYSIS_CLOSURE_B,
   EQUATION_INDEX,
@@ -49,6 +52,7 @@ import {
   TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
   TABLE_8_5_OPEN_PROBLEMS,
+  NUMBER_ORIGIN_REGISTER,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -1148,6 +1152,13 @@ function buildFrontmatterTex(): string {
   lines.push(`\\section*{Plain-Language Summary}`);
   lines.push(proseToLatex(PLAIN_LANGUAGE_SUMMARY) + '\n');
 
+  lines.push(`\\section*{${proseToLatex(STATEMENT_OF_NOVELTY.heading)}}`);
+  lines.push(`\\begin{itemize}[leftmargin=1.5em,itemsep=4pt]`);
+  for (const b of STATEMENT_OF_NOVELTY.bullets) {
+    lines.push(`  \\item \\textbf{${proseToLatex(b.label)}:} ${proseToLatex(b.text)}`);
+  }
+  lines.push(`\\end{itemize}\n`);
+
   lines.push(`\\section*{Scope \\& Architectural Closures}`);
   for (const sc of SCOPE_AND_NON_CLAIMS) {
     lines.push(`\\begin{scopebox}{${proseToLatex(sc.title)}}`);
@@ -1236,6 +1247,21 @@ function buildFrontmatterTex(): string {
         proseToLatex(e.title),
         proseToLatex(e.section),
         `\\textbf{${proseToLatex(e.status)}}`
+      ])
+    )
+  );
+
+  lines.push(`\\section*{Table 0.4: Number Origin \\& Provenance Register}`);
+  lines.push(
+    makeLongTable(
+      'Table 0.4: Number Origin & Provenance Register',
+      'L{0.21\\textwidth} L{0.24\\textwidth} L{0.13\\textwidth} L{0.30\\textwidth}',
+      ['Quantity', 'Value', 'Origin', 'Source / Script Note'],
+      NUMBER_ORIGIN_REGISTER.map((r) => [
+        `\\textbf{${proseToLatex(r.quantity)}}`,
+        proseToLatex(r.value, { allowCitations: false }),
+        `\\texttt{${escapeCodeText(r.originTag)}}`,
+        proseToLatex(r.sourceOrScriptNote)
       ])
     )
   );
@@ -1370,6 +1396,19 @@ function buildChapterTex(chapterIndex: number): string {
             proseToLatex(row.constraintInEq31),
             proseToLatex(row.observationalChannel),
             proseToLatex(row.quantitativeLimit)
+          ])
+        )
+      );
+      out.push(
+        makeLongTable(
+          'Table 3.2: Extended Action Sectors, Horndeski Map & Stability Audit',
+          'L{0.19\\textwidth} L{0.22\\textwidth} L{0.22\\textwidth} L{0.25\\textwidth}',
+          ['Sector', 'Lagrangian Term', 'Horndeski Map', 'Stability & Ghost Audit'],
+          HORNDESKI_LUV_MATRIX_TABLE.map((row) => [
+            `\\textbf{${proseToLatex(row.sector)}}`,
+            proseToLatex(row.lagrangianTerm, { allowCitations: false }),
+            proseToLatex(row.horndeskiMap, { allowCitations: false }),
+            proseToLatex(row.stabilityAndGhostAudit)
           ])
         )
       );
@@ -1590,7 +1629,7 @@ function buildAppendixLatex(app: PaperAppendix): string {
   }
 
   if (app.letter === 'I') {
-    out.push(`\\subsection*{Known Open Problems (OP-1 to OP-5)}`);
+    out.push(`\\subsection*{Known Open Problems (OP-1 to OP-6)}`);
     out.push(`\\begin{itemize}[leftmargin=1.5em,itemsep=3pt]`);
     for (const op of KNOWN_OPEN_PROBLEMS) {
       out.push(`  \\item \\textbf{${escapeRawText(op.code)} --- ${proseToLatex(op.topic)}:} ${proseToLatex(op.description)}`);
@@ -1598,7 +1637,7 @@ function buildAppendixLatex(app: PaperAppendix): string {
     out.push(`\\end{itemize}\n`);
     out.push(
       makeLongTable(
-        'Table 8.5: Open Problems (OP-1 to OP-5) & External Validation Roadmap',
+        'Table 8.5: Open Problems (OP-1 to OP-6) & External Validation Roadmap',
         'L{0.08\\textwidth} L{0.19\\textwidth} L{0.30\\textwidth} L{0.31\\textwidth}',
         ['Code', 'Sector / Scope', 'Current Limitation', 'External Validation Roadmap'],
         TABLE_8_5_OPEN_PROBLEMS.map((row) => [
@@ -1622,6 +1661,22 @@ function buildAppendixLatex(app: PaperAppendix): string {
           `\\texttt{${escapeCodeText(row.oldStatus)}}`,
           `\\textbf{\\texttt{${escapeCodeText(row.newStatus)}}}`,
           proseToLatex(row.justification)
+        ])
+      )
+    );
+  }
+
+  if (app.letter === 'N') {
+    out.push(
+      makeLongTable(
+        'Table N.1: Discrete Uhlmann–Frobenius SLD Step Convergence Toward Exact Geodesic Distance pi/4',
+        'L{0.14\\textwidth} L{0.20\\textwidth} L{0.22\\textwidth} L{0.32\\textwidth}',
+        ['Steps N', 'Discrete Sum S_N', 'Absolute Residual', 'Asymptotic Bound'],
+        APP_N_CONVERGENCE_TABLE.map((row) => [
+          proseToLatex(row.stepsN),
+          `\\textbf{\\texttt{${escapeCodeText(row.discreteSum)}}}`,
+          proseToLatex(row.absResidual),
+          proseToLatex(row.asymptoticBound)
         ])
       )
     );
@@ -1729,7 +1784,7 @@ function buildInlineTheBibliography(): string {
     const idStr = r.identifier ? ` \\texttt{${escapeCodeText(r.identifier)}}.` : '';
     return `  \\bibitem{ref${r.id}} \\textbf{${proseToLatex(r.authors)}} (${escapeRawText(r.year)}). \\textit{${proseToLatex(r.title)}}. ${proseToLatex(r.venue)}.${idStr}`;
   });
-  return `\\begin{thebibliography}{119}
+  return `\\begin{thebibliography}{138}
 \\addcontentsline{toc}{chapter}{References}
 ${items.join('\n')}
 \\end{thebibliography}
@@ -1783,12 +1838,12 @@ function buildReadmeMd(): string {
 - \`main.tex\` — Master modular LaTeX driver (compiles full article + TOC + bibliography)
 - \`preamble.tex\` — Package configuration, theorem/worked-example boxes, figure macros
 - \`sections/00_title_abstract.tex\` — Title page, Abstract, Eq. (0.1), TOC/LOF/LOT
-- \`sections/00_frontmatter.tex\` — Plain-language summary, Scope, Tables 0.1–0.3, Formal Theorem & CQG Subject Indices, Acronyms
-- \`sections/01_chapter1.tex\` … \`sections/08_chapter8.tex\` — Chapters 1–8 with all inline tables (including Table 4.1)
-- \`sections/09_appendices.tex\` — Appendices A–P (including Tables H.1 and M.1)
+- \`sections/00_frontmatter.tex\` — Plain-language summary, Statement of Novelty, Scope, Tables 0.1–0.4, Formal Theorem & CQG Subject Indices, Acronyms
+- \`sections/01_chapter1.tex\` … \`sections/08_chapter8.tex\` — Chapters 1–8 with all inline tables (including Tables 3.1–3.2, 4.1–4.2)
+- \`sections/09_appendices.tex\` — Appendices A–P (including Tables H.1, M.1, and N.1)
 - \`sections/10_governance.tex\` — Ethical Compliance, Preprint Provenance, CRediT, COI, Funding, Reproducibility, Data/Code Availability & AI Disclosure
-- \`references.bib\` — Complete 119-entry BibTeX bibliography (\`ref1\`..\`ref119\`)
-- \`figures/fig_01.svg\` … \`fig_12.svg\` — Analytical vector SVG Figures 1–12 (plus \`fig_01.png\` … \`fig_12.png\`)
+- \`references.bib\` — Complete 138-entry BibTeX bibliography (\`ref1\`..\`ref138\`)
+- \`figures/fig_01.svg\` … \`fig_17.svg\` — Analytical vector SVG Figures 1–17 (plus \`fig_01.png\` … \`fig_17.png\`)
 - \`IGRT_CQG_Research_Article.tex\` — Single-file self-contained LaTeX version (embedded bibliography)
 - \`Makefile\` — Automated build targets
 

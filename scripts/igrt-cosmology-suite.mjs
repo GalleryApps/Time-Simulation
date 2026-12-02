@@ -517,7 +517,7 @@ export function runCompleteCosmologySuite() {
   //     TRISPECTRUM, BISPECTRUM, NFW SPHERICAL-COLLAPSE PM, & METROPOLIS MCMC
   // =========================================================================
 
-  // 11a. Early-Braiding Conformal Acoustic Shrinkage Branch (solves H_0 tension & DESI DR2)
+  // 11a. Early-Braiding Conformal Acoustic Shrinkage Branch (compressed N_data=64 fit; Planck 3.8sigma & DESI DR2 2.6sigma tensions remain)
   // Transient Type Ia Horndeski braiding near matter-radiation equality (z_c ~ 3400 -> 1089)
   // peaks at fractional energy f_EDE = 0.1145, shrinking r_s by ~5.3% while conserving theta_* = r_s / D_M(z_*).
   const H0_planck = 67.36;

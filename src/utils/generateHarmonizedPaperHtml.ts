@@ -5,7 +5,7 @@
  * Single Self-Contained HTML Research Article Exporter (Print-to-PDF Ready, A4 25mm margins)
  * - Zero LaTeX: pure Unicode/HTML typography
  * - CSS variables scaling body typography cleanly with Playfair Display Regular (weight 400) headings
- * - Clean inline SVG figures (Figures 1–12) embedded natively
+ * - Clean inline SVG figures (Figures 1–17) embedded natively
  * - Strict orphan/widow & heading keep-with-next pagination rules
  */
 
@@ -24,13 +24,16 @@ import {
 import {
   PLAIN_LANGUAGE_SUMMARY,
   SHORTENED_ABSTRACT,
+  STATEMENT_OF_NOVELTY,
   SCOPE_AND_NON_CLAIMS,
+  APP_N_CONVERGENCE_TABLE,
   PAPER_FOOTNOTES,
   LIST_OF_SYMBOLS,
   ACRONYMS_GLOSSARY,
   LIST_OF_TABLES,
   TABLE_2_1_SPLIT_BOUND_CDL,
   TABLE_3_1_CT_CONSTRAINTS,
+  HORNDESKI_LUV_MATRIX_TABLE,
   TABLE_4_1_CLOCK_COMPARISON,
   TABLE_4_2_ACCEL_CLOCK_BOUNDS,
   DIMENSIONAL_ANALYSIS_CLOSURE_A,
@@ -47,6 +50,7 @@ import {
   TABLE_7_5_PROTOCOL_INDEPENDENCE,
   TABLE_8_4_SCALAR_BUDGET,
   TABLE_8_5_OPEN_PROBLEMS,
+  NUMBER_ORIGIN_REGISTER,
   APPENDIX_M_STATUS_TABLE,
   CQG_JOURNAL_SUBJECT_INDEX,
   FORMAL_THEOREMS_INDEX
@@ -143,6 +147,14 @@ export function buildSelfContainedMonographHtml(): string {
   <tbody>${TABLE_3_1_CT_CONSTRAINTS.map(
     (r) =>
       `<tr><td><strong>${fmt(r.quantity)}</strong></td><td>${fmt(r.constraintInEq31)}</td><td>${fmt(r.observationalChannel)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;">${fmt(r.quantitativeLimit)}</td></tr>`
+  ).join('')}</tbody>
+</table>
+<table class="data-table">
+  <caption>Table 3.2: Extended Action Sectors, Horndeski Map &amp; Stability Audit</caption>
+  <thead><tr><th>Sector</th><th>Lagrangian Term</th><th>Horndeski Map</th><th>Stability &amp; Ghost Audit</th></tr></thead>
+  <tbody>${HORNDESKI_LUV_MATRIX_TABLE.map(
+    (r) =>
+      `<tr><td><strong>${fmt(r.sector)}</strong></td><td>${fmt(r.lagrangianTerm)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;">${fmt(r.horndeskiMap)}</td><td>${fmt(r.stabilityAndGhostAudit)}</td></tr>`
   ).join('')}</tbody>
 </table>`;
         }
@@ -323,10 +335,10 @@ export function buildSelfContainedMonographHtml(): string {
   }
   ${
     app.letter === 'I'
-      ? `<h4>Known Open Problems (OP-1 to OP-5)</h4>
+      ? `<h4>Known Open Problems (OP-1 to OP-6)</h4>
 <ul>${KNOWN_OPEN_PROBLEMS.map((op) => `<li><strong>${esc(op.code)} — ${fmt(op.topic)}:</strong> ${fmt(op.description)}</li>`).join('')}</ul>
 <table class="data-table">
-  <caption>Table 8.5: Open Problems (OP-1 to OP-5) &amp; External Validation Roadmap</caption>
+  <caption>Table 8.5: Open Problems (OP-1 to OP-6) &amp; External Validation Roadmap</caption>
   <thead><tr><th>Code</th><th>Sector / Scope</th><th>Current Limitation</th><th>External Validation Roadmap</th></tr></thead>
   <tbody>${TABLE_8_5_OPEN_PROBLEMS.map(
     (row) =>
@@ -343,6 +355,18 @@ export function buildSelfContainedMonographHtml(): string {
   <tbody>${APPENDIX_M_STATUS_TABLE.map(
     (row) =>
       `<tr><td>${fmt(row.equation)}</td><td style="font-family:var(--paper-font-mono);color:#475569;">${esc(row.oldStatus)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;"><strong>${esc(row.newStatus)}</strong></td><td>${fmt(row.justification)}</td></tr>`
+  ).join('')}</tbody>
+</table>`
+      : ''
+  }
+  ${
+    app.letter === 'N'
+      ? `<table class="data-table">
+  <caption>Table N.1: Discrete Uhlmann–Frobenius SLD Step Convergence Toward Exact Geodesic Distance π/4</caption>
+  <thead><tr><th>Steps N</th><th>Discrete Sum S_N</th><th>Absolute Residual |S_N − π/4|</th><th>Asymptotic Bound</th></tr></thead>
+  <tbody>${APP_N_CONVERGENCE_TABLE.map(
+    (row) =>
+      `<tr><td style="font-family:var(--paper-font-mono);">${fmt(row.stepsN)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;"><strong>${esc(row.discreteSum)}</strong></td><td style="font-family:var(--paper-font-mono);">${fmt(row.absResidual)}</td><td>${fmt(row.asymptoticBound)}</td></tr>`
   ).join('')}</tbody>
 </table>`
       : ''
@@ -864,6 +888,9 @@ export function buildSelfContainedMonographHtml(): string {
     <h3>Summary</h3>
     <p>${fmt(PLAIN_LANGUAGE_SUMMARY)}</p>
 
+    <h3>${fmt(STATEMENT_OF_NOVELTY.heading)}</h3>
+    <ul>${STATEMENT_OF_NOVELTY.bullets.map((b) => `<li><strong>${fmt(b.label)}:</strong> ${fmt(b.text)}</li>`).join('')}</ul>
+
     <h3>Scope &amp; Architectural Closures</h3>
     <ul>${SCOPE_AND_NON_CLAIMS.map((s) => `<li><strong>${fmt(s.title)}:</strong> ${fmt(s.detail)}</li>`).join('')}</ul>
 
@@ -917,6 +944,15 @@ export function buildSelfContainedMonographHtml(): string {
       <tbody>${EQUATION_INDEX.map(
         (e) =>
           `<tr><td>${fmt(e.label)}</td><td>${fmt(e.title)}</td><td>${fmt(e.section)}</td><td>${fmt(e.status)}</td></tr>`
+      ).join('')}</tbody>
+    </table>
+
+    <table class="data-table">
+      <caption>Table 0.4: Number Origin &amp; Provenance Register</caption>
+      <thead><tr><th>Quantity</th><th>Value</th><th>Origin</th><th>Source / Script Note</th></tr></thead>
+      <tbody>${NUMBER_ORIGIN_REGISTER.map(
+        (r) =>
+          `<tr><td><strong>${fmt(r.quantity)}</strong></td><td style="font-family:var(--paper-font-mono);">${fmt(r.value)}</td><td style="font-family:var(--paper-font-mono);color:#8B4513;">${esc(r.originTag)}</td><td>${fmt(r.sourceOrScriptNote)}</td></tr>`
       ).join('')}</tbody>
     </table>
 
@@ -983,7 +1019,7 @@ export function buildSelfContainedMonographHtml(): string {
     <ul>${PAPER_FOOTNOTES.map((fn) => `<li id="${esc(fn.anchorId)}"><strong>${esc(fn.marker)} (${esc(fn.section)} — ${fmt(fn.title)}):</strong> ${fmt(fn.text)}</li>`).join('')}</ul>
   </section>
 
-  <!-- COMPREHENSIVE REFERENCES [1]–[119] (NO ORCIDs IN REFERENCES) -->
+  <!-- COMPREHENSIVE REFERENCES [1]–[138] (NO ORCIDs IN REFERENCES) -->
   <section id="references" class="chapter-start">
     <div class="chapter-kicker">Bibliography</div>
     <h2>References</h2>

@@ -214,12 +214,12 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
   );
   assert.equal(
     PAPER_META.subtitle,
-    'How Quantum Clocks, Heat Flow, and Curved Spacetime Stay on the Same Beat — Without Extra Spatial Dimensions'
+    'Local Semiclassical Clock Calibration on Split Type I Algebras'
   );
   assert.ok(PAPER_META.keywords.length <= 8, `Expected <= 8 keywords, got ${PAPER_META.keywords.length}`);
   assert.ok(!PAPER_META.title.includes('Unifying'));
   assert.deepEqual(SHORTENED_ABSTRACT.paragraphs, [
-    'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter. We propose a relational prescription in which proper time along a worldline is calibrated against the symmetric-logarithmic-derivative (SLD) Fisher–Rao arc length of a local clock state, using a modular-energy scale E_mod and single-mode dispersion σ₁. We formulate the construction on a trivial principal PU(H)-bundle over a Lorentzian spacetime with split Type I detector algebras, restrict it to rank-preserving trajectories where the SLD metric is smooth, and verify it on a two-level clock in flat minisuperspace. For inertial clocks the prescription reproduces GR proper time by construction; for accelerated clocks it predicts a fractional deviation of order (k_B T_U/ℏω₀)², which we bound for current optical clocks. We state the calibration relation as a postulate, discuss its relation to Page–Wootters and quantum-reference-frame approaches, and list the conditions under which it would be falsified. We do not claim a resolution of the Problem of Time in full generality.'
+    'The Problem of Time arises because the Wheeler–DeWitt constraint admits no external evolution parameter. We propose a local, semiclassical relational prescription addressing strictly the rank-preserving frozen-formalism facet in which proper time along a worldline is calibrated against the symmetric-logarithmic-derivative (SLD) Fisher–Rao arc length of a local clock state, using modular-energy scale E_mod and single-mode modular standard deviation σ₁. We formulate the construction on a trivial principal PU(H)-bundle (δ(P) = 0) over a Lorentzian spacetime with split Type I detector algebras, restrict it to open-dense rank-preserving trajectories where the SLD metric is smooth, establish the SLD-vs-BKM Petz correspondence (Proposition 2.4, with BKM gradient flow holding strictly under KMS detailed balance), and verify it on a two-level clock in flat minisuperspace. We separate interpretive calibration from formal results and explicitly distinguish bosonic σ₁^(bos)(x) = x/[2 sinh(x/2)] from two-level Gibbs σ₁^(qubit)(x) = x/[2 cosh(x/2)] and unitary precession Fisher information F_Q(T) = tanh²(x/2). For inertial clocks the prescription reproduces GR proper time under Calibration Postulate III; for accelerated clocks it predicts a fractional deviation of order (k_B T_U/ℏω₀)², remaining far below |Δτ/τ| < 10⁻¹⁸ optical-clock floors and constrained by Bailey storage-ring clock-hypothesis bounds. Existing 50–200 mK transmon frequency data and ⁸⁷Sr/¹⁷¹Yb BBR shifts exclude any factor-of-two bare frequency shift, refocusing laboratory tests on tomography F_Q(T) and resonator photon variance. Key open limitations—Fermi–Walker acceleration circularity (OP-3), Krein fermion-doubling and first-order caveats in extended spectral sector A_F^{H11} (OP-4), and external Boltzmann/NR runs—are stated explicitly, and phenomenological gravity/cosmology extensions are allocated to [Companion Paper II, in prep.] (see Statement of Novelty). We do not claim a resolution of the Problem of Time in full generality.'
   ]);
   assert.equal(PAPER_META.authors.length, 5);
   assert.deepEqual(
@@ -267,14 +267,14 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
   assert.equal(hasCosmo71, true, 'Cosmological Summary 7.1 must be defined in Chapter 7');
   assert.equal(hasConsistency81, true, 'Consistency Proposition 8.1 must be defined in Chapter 8');
 
-  assert.equal(TABLE_4_1_CLOCK_COMPARISON.length, 5);
-  assert.equal(PAPER_FOOTNOTES.length, 2);
+  assert.equal(TABLE_4_1_CLOCK_COMPARISON.length, 7);
+  assert.equal(PAPER_FOOTNOTES.length, 3);
   assert.ok(TABLE_2_1_SPLIT_BOUND_CDL.length >= 4);
   assert.ok(TABLE_3_1_CT_CONSTRAINTS.length >= 4);
   assert.ok(TABLE_4_2_ACCEL_CLOCK_BOUNDS.length >= 4);
   assert.equal(TABLE_7_4_PROTOCOLS_OPERATIONAL.length, 6);
   assert.equal(TABLE_7_5_PROTOCOL_INDEPENDENCE.length, 6);
-  assert.equal(TABLE_8_5_OPEN_PROBLEMS.length, 5);
+  assert.equal(TABLE_8_5_OPEN_PROBLEMS.length, 6);
   assert.ok(FRAMEWORKS_COMPARISON_TABLE.some((r) => r.framework.includes('Unruh–Wald (1989)')));
   assert.ok('calibratedInput' in TABLE_7_2_FITTED_VS_PREDICTED[0]);
   assert.ok('conditionalOutput' in TABLE_7_2_FITTED_VS_PREDICTED[0]);
@@ -283,7 +283,7 @@ test('Paper 11 data and apparatus reflect all CQG submission upgrades while pres
     assert.ok(!para.includes('!'), 'Abstract/plain summary must not contain exclamation marks');
   }
 
-  assert.equal(FORMAL_THEOREMS_INDEX.length, 9);
+  assert.equal(FORMAL_THEOREMS_INDEX.length, 10);
   assert.equal(CQG_JOURNAL_SUBJECT_INDEX.length, 7);
   assert.ok(ETHICS_AND_GOVERNANCE.ethicalCompliance.trim().length > 40);
   assert.ok(ETHICS_AND_GOVERNANCE.preprintProvenanceDisclosure.trim().length > 40);
@@ -331,7 +331,7 @@ test('Paper 11 Markdown, HTML, BibTeX, and LaTeX exports carry CQG upgrades with
     assert.ok(blob.includes('Table 7.4'), `${label} missing Table 7.4`);
     assert.ok(blob.includes('Table 7.5'), `${label} missing Table 7.5`);
     assert.ok(blob.includes('Table 8.5'), `${label} missing Table 8.5`);
-    assert.ok(blob.includes('[fn. 1]') && blob.includes('[fn. 2]'), `${label} missing explanatory footnotes`);
+    assert.ok(blob.includes('[fn. 1]') && blob.includes('[fn. 2]') && blob.includes('[fn. 3]'), `${label} missing explanatory footnotes`);
     assert.ok(
       /K\(0,\s*(?:π|\$?\\pi\s*\/?2\$?|\\pi\s*\/2)[\s\S]{0,40}48\/(?:ℓ|\\ell\s*)[\s\S]{0,30}Pl/i.test(blob),
       `${label} missing Kerr-Hayward 48/l_Pl^4 bound`

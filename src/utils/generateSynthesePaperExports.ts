@@ -160,9 +160,9 @@ function renderHtmlChapterTable(paperId: SynthesePaperId, chapterNum: number, co
   if (paperId === 'paper-1') {
     if (chapterNum === 1) {
       return `
-        <h3>Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status &amp; Operational Criteria (§3, §11)</h3>
+        <h3>Table 1 · Three Tier-(ii) Conditions A1–A3, Status &amp; Operational Criteria (§3, §11)</h3>
         <table>
-          <thead><tr><th>Axiom</th><th>Canonical Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Operational Criterion</th></tr></thead>
+          <thead><tr><th>Condition</th><th>Canonical Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Operational Criterion</th></tr></thead>
           <tbody>${SYNTHESE_AXIOM_TABLE.map(
             (ax) =>
               `<tr><td>${escapeHtml(ax.code)} · ${escapeHtml(ax.name)}</td><td><code>${formatMathToHtml(ax.canonicalFormula)}</code></td><td><strong>Logical:</strong> ${formatMathToHtml(ax.logicalStatus)}<br/><small><strong>Constitutive:</strong> ${formatMathToHtml(ax.constitutiveStatus)}<br/><strong>Empirical:</strong> ${formatMathToHtml(ax.empiricalStatus)}</small></td><td>${formatMathToHtml(ax.reductioOnDenial)}</td><td>${formatMathToHtml(ax.falsificationTrigger)}<br/><small>${formatMathToHtml(ax.operationalFalsifierSpec)}</small></td></tr>`
@@ -184,10 +184,10 @@ function renderHtmlChapterTable(paperId: SynthesePaperId, chapterNum: number, co
     }
     if (chapterNum === 3) {
       return `
-        <h3>Table 4 · Unmerged Author-Coded Comparative Matrix (${SYNTHESE_32_MATRIX.length} Frameworks × A1–A4, §8)</h3>
+        <h3>Table 4 · Unmerged Author-Coded Qualitative Matrix (${SYNTHESE_32_MATRIX.length} Accounts × A1–A3, §8)</h3>
         <table>
-          <thead><tr><th>§</th><th>Framework</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>Author-Coded Interpretive Note</th></tr></thead>
-          <tbody>${SYNTHESE_32_MATRIX.map((r) => `<tr><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.framework)}</td><td>${escapeHtml(r.a1)}</td><td>${escapeHtml(r.a2)}</td><td>${escapeHtml(r.a3)}</td><td>${escapeHtml(r.a4)}</td><td>${formatMathToHtml(r.statusNote)}</td></tr>`).join('')}</tbody>
+          <thead><tr><th>§</th><th>Framework</th><th>A1</th><th>A2</th><th>A3</th><th>Author-Coded Interpretive Note</th></tr></thead>
+          <tbody>${SYNTHESE_32_MATRIX.map((r) => `<tr><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.framework)}</td><td>${escapeHtml(r.a1)}</td><td>${escapeHtml(r.a2)}</td><td>${escapeHtml(r.a3)}</td><td>${formatMathToHtml(r.statusNote)}</td></tr>`).join('')}</tbody>
         </table>
         <h3>Table 5 · Six-Tradition Observer Typology Summary (§§1–12)</h3>
         <table>
@@ -220,10 +220,10 @@ function renderHtmlChapterTable(paperId: SynthesePaperId, chapterNum: number, co
           <thead><tr><th>Criterion</th><th>Husserl</th><th>Rovelli RQM</th><th>Autopoiesis</th><th>Tier-(ii) Structure</th></tr></thead>
           <tbody>${TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => `<tr><td>${formatMathToHtml(r.structuralCriterion)}</td><td>${formatMathToHtml(r.husserlPhenom)}</td><td>${formatMathToHtml(r.rovelliRqm)}</td><td>${formatMathToHtml(r.autopoiesisBio)}</td><td>${formatMathToHtml(r.fiberBundleFormal)}</td></tr>`).join('')}</tbody>
         </table>
-        <h3>Table 10 · Audited Separating Countermodels (M<sub>~A1</sub>..M<sub>~A4</sub>, §13)</h3>
+        <h3>Table 10 · Audited Three-Condition Separating Models (M<sub>~A1</sub>..M<sub>~A3</sub>, §13)</h3>
         <table>
-          <thead><tr><th>Model</th><th>Semantic Domain &amp; Structure</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>S4 Check</th><th>Stratification Proof</th></tr></thead>
-          <tbody>${SYNTHESE_INDEPENDENCE_MODELS.map((m) => `<tr><td>${formatMathToHtml(m.model)}</td><td>${formatMathToHtml(m.domainAndStructure)}</td><td>${escapeHtml(m.a1)}</td><td>${escapeHtml(m.a2)}</td><td>${escapeHtml(m.a3)}</td><td>${escapeHtml(m.a4)}</td><td>${formatMathToHtml(m.s4OrderCheck)}</td><td>${formatMathToHtml(m.diagnosticProof)}</td></tr>`).join('')}</tbody>
+          <thead><tr><th>Model</th><th>Semantic Domain &amp; Structure</th><th>A1</th><th>A2</th><th>A3</th><th>S4 Check</th><th>Independence Proof</th></tr></thead>
+          <tbody>${SYNTHESE_INDEPENDENCE_MODELS.map((m) => `<tr><td>${formatMathToHtml(m.model)}</td><td>${formatMathToHtml(m.domainAndStructure)}</td><td>${escapeHtml(m.a1)}</td><td>${escapeHtml(m.a2)}</td><td>${escapeHtml(m.a3)}</td><td>${formatMathToHtml(m.s4OrderCheck)}</td><td>${formatMathToHtml(m.diagnosticProof)}</td></tr>`).join('')}</tbody>
         </table>`;
     }
     return '';
@@ -262,9 +262,9 @@ function renderHtmlChapterTable(paperId: SynthesePaperId, chapterNum: number, co
     }
     if (chapterNum === 5) {
       return `
-        <h3>Table 7 · Audited Partial-Order Separating Countermodels (M<sub>~A1</sub>..M<sub>~A4</sub>, §11)</h3>
-        <table><thead><tr><th>Model</th><th>Semantic Domain</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>S4 Check</th><th>Proof</th></tr></thead>
-        <tbody>${SYNTHESE_INDEPENDENCE_MODELS.map((m) => `<tr><td>${formatMathToHtml(m.model)}</td><td>${formatMathToHtml(m.domainAndStructure)}</td><td>${escapeHtml(m.a1)}</td><td>${escapeHtml(m.a2)}</td><td>${escapeHtml(m.a3)}</td><td>${escapeHtml(m.a4)}</td><td>${formatMathToHtml(m.s4OrderCheck)}</td><td>${formatMathToHtml(m.diagnosticProof)}</td></tr>`).join('')}</tbody></table>`;
+        <h3>Table 7 · Audited Partial-Order Separating Countermodels (M<sub>~A1</sub>..M<sub>~A3</sub>, §11)</h3>
+        <table><thead><tr><th>Model</th><th>Semantic Domain</th><th>A1</th><th>A2</th><th>A3</th><th>S4 Check</th><th>Proof</th></tr></thead>
+        <tbody>${SYNTHESE_INDEPENDENCE_MODELS.map((m) => `<tr><td>${formatMathToHtml(m.model)}</td><td>${formatMathToHtml(m.domainAndStructure)}</td><td>${escapeHtml(m.a1)}</td><td>${escapeHtml(m.a2)}</td><td>${escapeHtml(m.a3)}</td><td>${formatMathToHtml(m.s4OrderCheck)}</td><td>${formatMathToHtml(m.diagnosticProof)}</td></tr>`).join('')}</tbody></table>`;
     }
     return '';
   }
@@ -332,7 +332,7 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
 
       return `
       <section class="chapter" id="${escapeHtml(ch.id)}">
-        <h2>Chapter ${ch.number}: ${formatMathToHtml(ch.title)}</h2>
+        <h2>${paperId === 'paper-1' ? `Section ${ch.number}: ${formatMathToHtml(ch.title)}` : `Chapter ${ch.number}: ${formatMathToHtml(ch.title)}`}</h2>
         <p class="epigraph">${formatMathToHtml(ch.epigraph)}</p>
         ${ch.chapterIntro.length ? `<div class="chapter-intro">${ch.chapterIntro.map((p) => renderHtmlRichParagraph(p)).join('')}</div>` : ''}
         ${ch.subsections
@@ -377,12 +377,12 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
         ${a.theoremBoxes ? a.theoremBoxes.map((tb) => renderHtmlTheorem(tb)).join('') : ''}
         ${
           a.fitchProofLines?.length
-            ? `<h4>Fitch-Style Natural-Deduction Proof Outline</h4><pre>${escapeHtml(a.fitchProofLines.join('\n'))}</pre>`
+            ? `<h4>Theorem 1 Proof Outline: Finite-Capacity &amp; Multi-Buffer Arbiter Lag</h4><pre>${escapeHtml(a.fitchProofLines.join('\n'))}</pre>`
             : ''
         }
         ${
           a.reproducibilityLedger?.length
-            ? `<h4>${a.letter === 'A' ? 'Table 11 · Formal &amp; Stratification Summary (Appendix A)' : 'Table 12 · Manuscript Concordance &amp; Honesty Ledger (Appendix B)'}</h4>
+            ? `<h4>${a.letter === 'A' ? 'Table 11 · Formal &amp; Stratification Summary (Appendix A)' : 'Table 12 · Epistemic Status &amp; Verification Scope Registry (Appendix B)'}</h4>
                <table><thead><tr><th>Item</th><th>Rule / Scope</th><th>Basis</th><th>Status</th></tr></thead>
                <tbody>${a.reproducibilityLedger.map((r) => `<tr><td>${formatMathToHtml(r.checkpoint)}</td><td>${formatMathToHtml(r.formula)}</td><td>${formatMathToHtml(r.referenceConstants)}</td><td>${formatMathToHtml(r.computedOutput)}</td></tr>`).join('')}</tbody></table>`
             : ''
@@ -478,7 +478,9 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
   <p><strong>Keywords:</strong> ${meta.keywords.map((k) => escapeHtml(k)).join(', ')}</p>
   <h2>Abstract</h2>
   ${meta.abstract.map((p) => renderHtmlRichParagraph(p)).join('')}
-  <nav class="toc-nav" aria-label="Contents">
+  ${
+    paperId !== 'paper-1'
+      ? `<nav class="toc-nav" aria-label="Contents">
     <strong>Contents</strong>
     <div class="toc-grid">
       <a href="#overview">Scope &amp; Architecture</a>
@@ -488,7 +490,9 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
     </div>
   </nav>
   <h2 id="overview">Scope &amp; Architecture</h2>
-  ${meta.scopeNotes.map((p) => renderHtmlRichParagraph(p)).join('')}
+  ${meta.scopeNotes.map((p) => renderHtmlRichParagraph(p)).join('')}`
+      : ''
+  }
   ${chaptersHtml}
   ${backmatterHtml}
   <section id="declarations" class="declarations-box">
@@ -498,11 +502,20 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
   <p><strong>Competing Interests:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.competingInterests)}</p>
   <p><strong>Ethics Approval:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.ethicsApproval)}</p>
   <p><strong>Data &amp; Code Availability:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.dataAndCodeAvailability)}</p>
+  <p><strong>Software &amp; AI Assistance Disclosure:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.llmAssistance)}</p>
   <p><strong>Author Contributions (CRediT):</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.authorContributions)}</p>
   <p><strong>Acknowledgements:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.acknowledgements)}</p>
   </section>
   <h2>References</h2>
-  ${getPaperReferences(paperId).map((r) => `<p>[${r.id}] ${escapeHtml(r.citation)}</p>`).join('')}
+  ${
+    paperId === 'paper-1'
+      ? `<ul style="list-style:none;padding-left:0;">${getPaperReferences(paperId)
+          .map((r) => `<li style="margin-bottom:0.55rem;padding-left:1.5rem;text-indent:-1.5rem;">${escapeHtml(r.citation)}</li>`)
+          .join('')}</ul>`
+      : getPaperReferences(paperId)
+          .map((r) => `<p>[${r.id}] ${escapeHtml(r.citation)}</p>`)
+          .join('')
+  }
 </main>
 </body>
 </html>`;
@@ -532,17 +545,19 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
   lines.push('## Abstract');
   meta.abstract.forEach((p) => lines.push(p, ''));
 
-  lines.push('## Scope & Architecture');
-  meta.scopeNotes.forEach((p) => lines.push(p, ''));
-
-  lines.push('## Contents');
   const paperRefs = getPaperReferences(paperId);
-  chapters.forEach((ch) => lines.push(`- Chapter ${ch.number}: ${ch.title}`));
-  lines.push(`- Declarations & References (${paperRefs.length})`);
-  lines.push('');
+  if (paperId !== 'paper-1') {
+    lines.push('## Scope & Architecture');
+    meta.scopeNotes.forEach((p) => lines.push(p, ''));
+
+    lines.push('## Contents');
+    chapters.forEach((ch) => lines.push(`- Chapter ${ch.number}: ${ch.title}`));
+    lines.push(`- Declarations & References (${paperRefs.length})`);
+    lines.push('');
+  }
 
   chapters.forEach((ch) => {
-    lines.push(`## Chapter ${ch.number}: ${ch.title}`);
+    lines.push(paperId === 'paper-1' ? `## Section ${ch.number}: ${ch.title}` : `## Chapter ${ch.number}: ${ch.title}`);
     lines.push(`> *${ch.epigraph}*`, '');
     ch.chapterIntro.forEach((p) => lines.push(p, ''));
     ch.subsections.forEach((sub) => {
@@ -567,7 +582,7 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
 
     if (paperId === 'paper-1') {
       if (ch.number === 1) {
-        lines.push('### Table 1 · Canonical Axioms A1–A4 (§3)');
+        lines.push('### Table 1 · Three Tier-(ii) Conditions A1–A3 (§3)');
         SYNTHESE_AXIOM_TABLE.forEach((ax) => lines.push(`- **${ax.code} · ${ax.name}:** \`${ax.canonicalFormula}\` — ${ax.logicalStatus} | ${ax.constitutiveStatus}`));
         lines.push('');
       }
@@ -579,8 +594,8 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
         lines.push('');
       }
       if (ch.number === 3) {
-        lines.push(`### Table 4 · Unmerged Author-Coded Comparative Matrix (${SYNTHESE_32_MATRIX.length} Frameworks × A1–A4, §8)`, '| § | Framework | A1 | A2 | A3 | A4 | Note |', '|---|---|---|---|---|---|---|');
-        SYNTHESE_32_MATRIX.forEach((r) => lines.push(`| ${r.section} | ${r.framework} | ${r.a1} | ${r.a2} | ${r.a3} | ${r.a4} | ${r.statusNote} |`));
+        lines.push(`### Table 4 · Unmerged Author-Coded Qualitative Matrix (${SYNTHESE_32_MATRIX.length} Accounts × A1–A3, §8)`, '| § | Framework | A1 | A2 | A3 | Note |', '|---|---|---|---|---|---|');
+        SYNTHESE_32_MATRIX.forEach((r) => lines.push(`| ${r.section} | ${r.framework} | ${r.a1} | ${r.a2} | ${r.a3} | ${r.statusNote} |`));
         lines.push('', '### Table 5 · Six-Tradition Observer Typology (§§1–12)', '| Tradition | Thinkers | Seat | Episteme | Profile |', '|---|---|---|---|---|');
         TABLE_1_1_OBSERVER_TAXONOMY.forEach((r) => lines.push(`| ${r.school} | ${r.keyThinkers} | ${r.observerOntology} | ${r.observationEpisteme} | ${r.axiomProfile} |`));
         lines.push('');
@@ -597,8 +612,8 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
         TABLE_5_1_SYSTEMS.forEach((r) => lines.push(`| ${r.theory} | ${r.coreClaim} | ${r.closureMechanism} | ${r.bundleCounterpart} |`));
         lines.push('', '### Table 9 · Cross-Tradition Mapping into Σ_Obs (§12)', '| Criterion | Husserl | RQM | Autopoiesis | Structure |', '|---|---|---|---|---|');
         TABLE_7_1_IDENTITY_SYNTHESIS.forEach((r) => lines.push(`| ${r.structuralCriterion} | ${r.husserlPhenom} | ${r.rovelliRqm} | ${r.autopoiesisBio} | ${r.fiberBundleFormal} |`));
-        lines.push('', '### Table 10 · Audited Separating Countermodels (M_~A1..M_~A4, §13)', '| Model | Structure | A1 | A2 | A3 | A4 | Check | Proof |', '|---|---|---|---|---|---|---|---|');
-        SYNTHESE_INDEPENDENCE_MODELS.forEach((m) => lines.push(`| ${m.model} | ${m.domainAndStructure} | ${m.a1} | ${m.a2} | ${m.a3} | ${m.a4} | ${m.s4OrderCheck} | ${m.diagnosticProof} |`));
+        lines.push('', '### Table 10 · Audited Three-Condition Separating Models (M_~A1..M_~A3, §13)', '| Model | Structure | A1 | A2 | A3 | Check | Proof |', '|---|---|---|---|---|---|---|');
+        SYNTHESE_INDEPENDENCE_MODELS.forEach((m) => lines.push(`| ${m.model} | ${m.domainAndStructure} | ${m.a1} | ${m.a2} | ${m.a3} | ${m.s4OrderCheck} | ${m.diagnosticProof} |`));
         lines.push('');
       }
     } else if (paperId === 'paper-2' && companion) {
@@ -627,8 +642,8 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
         lines.push('');
       }
       if (ch.number === 5) {
-        lines.push('### Table 7 · Audited Countermodels', '| Model | Structure | A1 | A2 | A3 | A4 | Check | Proof |', '|---|---|---|---|---|---|---|---|');
-        SYNTHESE_INDEPENDENCE_MODELS.forEach((m) => lines.push(`| ${m.model} | ${m.domainAndStructure} | ${m.a1} | ${m.a2} | ${m.a3} | ${m.a4} | ${m.s4OrderCheck} | ${m.diagnosticProof} |`));
+        lines.push('### Table 7 · Audited Countermodels', '| Model | Structure | A1 | A2 | A3 | Check | Proof |', '|---|---|---|---|---|---|---|');
+        SYNTHESE_INDEPENDENCE_MODELS.forEach((m) => lines.push(`| ${m.model} | ${m.domainAndStructure} | ${m.a1} | ${m.a2} | ${m.a3} | ${m.s4OrderCheck} | ${m.diagnosticProof} |`));
         lines.push('');
       }
     } else if (paperId === 'paper-3' && companion) {
@@ -660,10 +675,10 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
         lines.push('');
       });
       if (a.fitchProofLines?.length) {
-        lines.push('### Fitch-Style Natural-Deduction Proof Outline', '```text', ...a.fitchProofLines, '```', '');
+        lines.push('### Theorem 1 Proof Outline: Finite-Capacity & Multi-Buffer Arbiter Lag', '```text', ...a.fitchProofLines, '```', '');
       }
       if (a.reproducibilityLedger?.length) {
-        lines.push(a.letter === 'A' ? '### Table 11 · Stratification Checkpoints (Appendix A)' : '### Table 12 · Manuscript Concordance & Honesty Ledger (Appendix B)', '| Item | Rule | Basis | Output |', '|---|---|---|---|');
+        lines.push(a.letter === 'A' ? '### Table 11 · Stratification Checkpoints (Appendix A)' : '### Table 12 · Epistemic Status & Verification Scope Registry (Appendix B)', '| Item | Rule | Basis | Output |', '|---|---|---|---|');
         a.reproducibilityLedger.forEach((r) => lines.push(`| ${r.checkpoint} | ${r.formula} | ${r.referenceConstants} | ${r.computedOutput} |`));
         lines.push('');
       }
@@ -689,10 +704,15 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
   lines.push(`- **Competing Interests:** ${SYNTHESE_DECLARATIONS.competingInterests}`);
   lines.push(`- **Ethics Approval:** ${SYNTHESE_DECLARATIONS.ethicsApproval}`);
   lines.push(`- **Data & Code Availability:** ${SYNTHESE_DECLARATIONS.dataAndCodeAvailability}`);
+  lines.push(`- **Software & AI Assistance Disclosure:** ${SYNTHESE_DECLARATIONS.llmAssistance}`);
   lines.push(`- **Author Contributions (CRediT):** ${SYNTHESE_DECLARATIONS.authorContributions}`);
   lines.push(`- **Acknowledgements:** ${SYNTHESE_DECLARATIONS.acknowledgements}`);
   lines.push('', '## References');
-  paperRefs.forEach((r) => lines.push(`${r.id}. ${r.citation}`));
+  if (paperId === 'paper-1') {
+    paperRefs.forEach((r) => lines.push(`- ${r.citation}`));
+  } else {
+    paperRefs.forEach((r) => lines.push(`${r.id}. ${r.citation}`));
+  }
   return lines.join('\n');
 }
 
@@ -1129,9 +1149,9 @@ function renderTexChapterTables(paperId: SynthesePaperId, chapterNum: number, co
   if (paperId === 'paper-1') {
     if (chapterNum === 1) {
       return makeLongTable(
-        'Table 1: Canonical Axioms A1-A4, Friedman Tier-(ii) Status, and Operational Criteria (Sections 3 and 11)',
+        'Table 1: Three Tier-(ii) Conditions A1-A3, Status, and Operational Criteria (Sections 3 and 11)',
         'L{0.12} L{0.18} L{0.20} L{0.16} L{0.22}',
-        ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operational Criterion'],
+        ['Condition', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operational Criterion'],
         SYNTHESE_AXIOM_TABLE.map((ax) => [
           `${ax.code} ${ax.name}`,
           ax.canonicalFormula,
@@ -1160,10 +1180,10 @@ function renderTexChapterTables(paperId: SynthesePaperId, chapterNum: number, co
     if (chapterNum === 3) {
       return [
         makeLongTable(
-          `Table 4: Unmerged Author-Coded Comparative Matrix (${SYNTHESE_32_MATRIX.length} Frameworks x A1-A4, Section 8)`,
-          'L{0.06} L{0.22} L{0.07} L{0.07} L{0.07} L{0.07} L{0.30}',
-          ['Sec.', 'Framework', 'A1', 'A2', 'A3', 'A4', 'Author-Coded Note'],
-          SYNTHESE_32_MATRIX.map((r) => [r.section, r.framework, r.a1, r.a2, r.a3, r.a4, r.statusNote])
+          `Table 4: Unmerged Author-Coded Qualitative Matrix (${SYNTHESE_32_MATRIX.length} Accounts x A1-A3, Section 8)`,
+          'L{0.06} L{0.24} L{0.07} L{0.07} L{0.07} L{0.35}',
+          ['Sec.', 'Framework', 'A1', 'A2', 'A3', 'Author-Coded Note'],
+          SYNTHESE_32_MATRIX.map((r) => [r.section, r.framework, r.a1, r.a2, r.a3, r.statusNote])
         ),
         makeLongTable(
           'Table 5: Six-Tradition Observer Typology Summary (Sections 1-12)',
@@ -1204,10 +1224,10 @@ function renderTexChapterTables(paperId: SynthesePaperId, chapterNum: number, co
           TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => [r.structuralCriterion, r.husserlPhenom, r.rovelliRqm, r.autopoiesisBio, r.fiberBundleFormal])
         ),
         makeLongTable(
-          'Table 10: Audited Separating Countermodels (M_~A1..M_~A4, Section 13)',
-          'L{0.12} L{0.20} L{0.04} L{0.04} L{0.04} L{0.04} L{0.18} L{0.20}',
-          ['Model', 'Domain & Structure', 'A1', 'A2', 'A3', 'A4', 'S4 Check', 'Stratification Proof'],
-          SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.s4OrderCheck, m.diagnosticProof])
+          'Table 10: Audited Three-Condition Separating Models (M_~A1..M_~A3, Section 13)',
+          'L{0.12} L{0.22} L{0.05} L{0.05} L{0.05} L{0.18} L{0.22}',
+          ['Model', 'Domain & Structure', 'A1', 'A2', 'A3', 'S4 Check', 'Independence Proof'],
+          SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.s4OrderCheck, m.diagnosticProof])
         )
       ].join('\n\n');
     }
@@ -1272,9 +1292,9 @@ function renderTexChapterTables(paperId: SynthesePaperId, chapterNum: number, co
     if (chapterNum === 5) {
       return makeLongTable(
         'Table 7: Audited Partial-Order Countermodels',
-        'L{0.12} L{0.20} L{0.04} L{0.04} L{0.04} L{0.04} L{0.18} L{0.20}',
-        ['Model', 'Domain', 'A1', 'A2', 'A3', 'A4', 'Check', 'Proof'],
-        SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.s4OrderCheck, m.diagnosticProof])
+        'L{0.12} L{0.22} L{0.05} L{0.05} L{0.05} L{0.18} L{0.22}',
+        ['Model', 'Domain', 'A1', 'A2', 'A3', 'Check', 'Proof'],
+        SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.s4OrderCheck, m.diagnosticProof])
       );
     }
   }
@@ -1350,7 +1370,7 @@ ${
 
 ${
   a.fitchProofLines?.length
-    ? `\\subsection*{Fitch-Style Natural-Deduction Proof Outline}
+    ? `\\subsection*{Theorem 1 Proof Outline: Finite-Capacity and Multi-Buffer Arbiter Lag}
 \\begin{verbatim}
 ${toAsciiVerbatimCode(a.fitchProofLines.join('\n'))}
 \\end{verbatim}`
@@ -1362,7 +1382,7 @@ ${
     ? makeLongTable(
         a.letter === 'A'
           ? 'Table 11: Formal and Stratification Summary (Appendix A)'
-          : 'Table 12: Manuscript Concordance and Honesty Ledger (Appendix B)',
+          : 'Table 12: Epistemic Status and Verification Scope Registry (Appendix B)',
         'L{0.20} L{0.22} L{0.22} L{0.24}',
         ['Item', 'Rule / Scope', 'Basis', 'Status'],
         a.reproducibilityLedger.map((r) => [r.checkpoint, r.formula, r.referenceConstants, r.computedOutput])
@@ -1457,15 +1477,15 @@ ${meta.abstract.map((p) => texProse(p)).join('\n\n')}
 
 \\noindent\\textbf{Keywords:} ${meta.keywords.map((k) => texProse(k)).join('; ')}.
 
-\\section*{Scope and Architecture}
-${meta.scopeNotes.map((p) => texProse(p)).join('\n\n')}
-
-\\tableofcontents
-
+${
+  paperId !== 'paper-1'
+    ? `\\section*{Scope and Architecture}\n${meta.scopeNotes.map((p) => texProse(p)).join('\n\n')}\n\n\\tableofcontents\n`
+    : ''
+}
 ${chapters
   .map(
     (ch) => `\\clearpage
-\\section{Chapter ${ch.number}: ${texProse(ch.title)}}
+\\section{${paperId === 'paper-1' ? `Section ${ch.number}: ${texProse(ch.title)}` : `Chapter ${ch.number}: ${texProse(ch.title)}`}}
 \\noindent\\textit{${texProse(ch.epigraph)}}
 
 ${ch.chapterIntro.map((p) => texProse(p)).join('\n\n')}
@@ -1500,13 +1520,21 @@ ${backmatterTex}
 \\paragraph{Competing Interests.} ${texProse(SYNTHESE_DECLARATIONS.competingInterests)}
 \\paragraph{Ethics Approval.} ${texProse(SYNTHESE_DECLARATIONS.ethicsApproval)}
 \\paragraph{Data and Code Availability.} ${texProse(SYNTHESE_DECLARATIONS.dataAndCodeAvailability)}
+\\paragraph{Software and AI Assistance Disclosure.} ${texProse(SYNTHESE_DECLARATIONS.llmAssistance)}
 \\paragraph{Author Contributions (CRediT).} ${texProse(SYNTHESE_DECLARATIONS.authorContributions)}
 \\paragraph{Acknowledgements.} ${texProse(SYNTHESE_DECLARATIONS.acknowledgements)}
 
 \\clearpage
-\\begin{thebibliography}{99}
+${
+  paperId === 'paper-1'
+    ? `\\section*{References}
+\\begin{list}{}{\\setlength{\\leftmargin}{1.5em}\\setlength{\\itemindent}{-1.5em}\\setlength{\\itemsep}{0.35em}}
+${getPaperReferences(paperId).map((r) => `\\item ${texProse(r.citation)}`).join('\n')}
+\\end{list}`
+    : `\\begin{thebibliography}{99}
 ${getPaperReferences(paperId).map((r) => `\\bibitem{ref${r.id}} ${texProse(r.citation)}`).join('\n')}
-\\end{thebibliography}
+\\end{thebibliography}`
+}
 
 \\end{document}
 `;

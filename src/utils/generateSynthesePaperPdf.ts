@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Scientific Magazine A4 Direct PDF Exporter for Split Paper 15 Programme:
- * - Paper I (paper-1, Synthese): "Where (and Structurally Who) Is the Observer?"
+ * - Paper I (paper-1, Synthese): "Where Is the Observer? Situatedness, Self-Models, and Non-Simultaneous Operational Exclusion"
  * - Paper II (paper-2): Formal S4H-TI Logic, AQFT Split Collars, Helstrom–Englert & Categories
  * - Paper III (paper-3): Prospective Experimental-Design Note (Proposed Experiments E1–E4)
  *
@@ -15,6 +15,7 @@ import { jsPDF } from 'jspdf';
 import {
   SYNTHESE_META,
   SYNTHESE_DECLARATIONS,
+  SYNTHESE_SUBMISSION_PROFILE,
   SYNTHESE_AXIOM_TABLE,
   SYNTHESE_SORT_SIGNATURE,
   SYNTHESE_NOTATION_TABLE,
@@ -1189,8 +1190,14 @@ function redactBlindText(raw: string): string {
     .replace(/walter\.goldberger@yale\.edu/gi, '[email redacted]')
     .replace(/Sloane Physics Laboratory, Department of Physics, Yale University, New Haven, CT 06511, USA/gi, '[Affiliation Redacted]')
     .replace(/Department of Physics \(Sloane Physics Laboratory\) at Yale University/gi, '[Institutional Appointment Redacted]')
+    .replace(/Maître de Conférences HDR,?\s*/gi, '[Appointment Redacted] ')
+    .replace(/IUT de l[’']Indre,?\s*/gi, '[Unit Redacted] ')
     .replace(/Université d[’']Orléans(?: & Laboratoire PRISME, France)?/gi, '[Institutional Appointment Redacted]')
+    .replace(/Laboratoire PRISME(?:, France)?/gi, '[Laboratory Redacted]')
     .replace(/Yale University/gi, '[Institution Redacted]')
+    .replace(/New Haven, CT(?: 06511)?(?:, USA)?/gi, '[Location Redacted]')
+    .replace(/Paris, France/gi, '[Location Redacted]')
+    .replace(/Independent Researcher/gi, '[Affiliation Redacted]')
     .replace(/https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/gi, '[ORCID Redacted]')
     .replace(/\b0000-\d{4}-\d{4}-\d{3}[\dX]\b/g, '[ORCID Redacted]');
 }
@@ -1324,30 +1331,39 @@ export async function buildSynthesePdfDocument(
   ctx.addY(2.5);
   ctx.drawMathInlineText(`Keywords: ${meta.keywords.join('; ')}.`, marginX, contentW, 8.7, 4.4, PELAGIC_BG, false, true);
 
-  // Reserve 1 TOC Page (top-level sections only)
+  // Reserve 1 TOC Page (Companion Papers II-III only; omitted for standalone Paper I)
   const tocPages: number[] = [];
-  for (let tp = 0; tp < 1; tp++) {
-    doc.addPage();
-    ctx.paintSheetBackdrop();
-    tocPages.push(doc.getNumberOfPages());
+  if (paperId !== 'paper-1') {
+    for (let tp = 0; tp < 1; tp++) {
+      doc.addPage();
+      ctx.paintSheetBackdrop();
+      tocPages.push(doc.getNumberOfPages());
+    }
   }
   doc.addPage();
   ctx.paintSheetBackdrop();
   ctx.setY(topY);
 
-  // Front-Matter Scope & Architecture
-  ctx.drawHeading('Scope & Architecture', 1, true, 0, false);
-  for (const p of meta.scopeNotes) {
-    ctx.drawFormattedParagraph(isBlind ? redactBlindText(p) : p, marginX, contentW, 10.6, 5.5, PRUSSIAN_INK, true);
-    ctx.addY(2.8);
+  // Front-Matter Scope & Architecture (Companion Papers II-III only)
+  if (paperId !== 'paper-1') {
+    ctx.drawHeading('Scope & Architecture', 1, true, 0, false);
+    for (const p of meta.scopeNotes) {
+      ctx.drawFormattedParagraph(isBlind ? redactBlindText(p) : p, marginX, contentW, 10.6, 5.5, PRUSSIAN_INK, true);
+      ctx.addY(2.8);
+    }
   }
 
-  // Chapters
-  for (const ch of chapters) {
-    doc.addPage();
-    ctx.paintSheetBackdrop();
-    ctx.setY(topY);
-    ctx.drawHeading(`Chapter ${ch.number}: ${ch.title}`, 1, true, 0, false);
+  // Main Sections (Paper I) / Chapters (Papers II-III)
+  const firstPageConsumedByScope = paperId !== 'paper-1';
+  for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
+    const ch = chapters[chIdx];
+    if (firstPageConsumedByScope || chIdx > 0) {
+      doc.addPage();
+      ctx.paintSheetBackdrop();
+      ctx.setY(topY);
+    }
+    const sectionPrefix = paperId === 'paper-1' ? 'Section' : 'Chapter';
+    ctx.drawHeading(`${sectionPrefix} ${ch.number}: ${ch.title}`, 1, true, 0, false);
     ctx.drawMathInlineText(ch.epigraph, marginX + 4, contentW - 8, 10.4, 5.3, PELAGIC_BG, false, true, 'serif', 'italic');
     ctx.addY(4.5);
 
@@ -1417,8 +1433,8 @@ export async function buildSynthesePdfDocument(
     if (paperId === 'paper-1') {
       if (ch.number === 1) {
         ctx.drawTable(
-          'Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status & Operational Criteria (§3, §11)',
-          ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operational Criterion'],
+          'Table 1 · Three Tier-(ii) Conditions A1–A3, Status & Operational Criteria (§3, §11)',
+          ['Condition', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operational Criterion'],
           [24, 34, 42, 26, 40],
           SYNTHESE_AXIOM_TABLE.map((ax) => [
             `${ax.code} · ${ax.name}`,
@@ -1449,10 +1465,10 @@ export async function buildSynthesePdfDocument(
       }
       if (ch.number === 3) {
         ctx.drawTable(
-          `Table 4 · Unmerged Author-Coded Comparative Matrix (${SYNTHESE_32_MATRIX.length} Frameworks × A1–A4, §8)`,
-          ['§', 'Framework', 'A1', 'A2', 'A3', 'A4', 'Author-Coded Interpretive Note'],
-          [12, 42, 11, 11, 11, 11, 68],
-          SYNTHESE_32_MATRIX.map((r) => [r.section, r.framework, r.a1, r.a2, r.a3, r.a4, r.statusNote]),
+          `Table 4 · Unmerged Author-Coded Qualitative Matrix (${SYNTHESE_32_MATRIX.length} Accounts × A1–A3, §8)`,
+          ['§', 'Framework', 'A1', 'A2', 'A3', 'Author-Coded Interpretive Note'],
+          [12, 46, 11, 11, 11, 75],
+          SYNTHESE_32_MATRIX.map((r) => [r.section, r.framework, r.a1, r.a2, r.a3, r.statusNote]),
           7.3,
           3.75
         );
@@ -1495,10 +1511,10 @@ export async function buildSynthesePdfDocument(
           TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => [r.structuralCriterion, r.husserlPhenom, r.rovelliRqm, `${r.autopoiesisBio} · ${r.fiberBundleFormal}`])
         );
         ctx.drawTable(
-          'Table 10 · Audited Separating Countermodels (M_~A1..M_~A4, §13)',
-          ['Model', 'Semantic Domain & Structure', 'A1', 'A2', 'A3', 'A4', 'S4 Check', 'Stratification Proof'],
-          [24, 38, 9, 9, 9, 9, 30, 38],
-          SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.s4OrderCheck, m.diagnosticProof]),
+          'Table 10 · Audited Three-Condition Separating Models (M_~A1..M_~A3, §13)',
+          ['Model', 'Semantic Domain & Structure', 'A1', 'A2', 'A3', 'S4 Check', 'Independence Proof'],
+          [26, 40, 10, 10, 10, 30, 40],
+          SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.s4OrderCheck, m.diagnosticProof]),
           7.1,
           3.65
         );
@@ -1562,10 +1578,10 @@ export async function buildSynthesePdfDocument(
       }
       if (ch.number === 5) {
         ctx.drawTable(
-          'Table 7 · Audited Partial-Order Separating Countermodels (M_~A1..M_~A4, §11)',
-          ['Model', 'Semantic Domain', 'A1', 'A2', 'A3', 'A4', 'S4 Check', 'Proof'],
-          [24, 38, 9, 9, 9, 9, 30, 38],
-          SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.a4, m.s4OrderCheck, m.diagnosticProof]),
+          'Table 7 · Audited Partial-Order Separating Countermodels (M_~A1..M_~A3, §11)',
+          ['Model', 'Semantic Domain', 'A1', 'A2', 'A3', 'S4 Check', 'Proof'],
+          [26, 40, 10, 10, 10, 30, 40],
+          SYNTHESE_INDEPENDENCE_MODELS.map((m) => [m.model, m.domainAndStructure, m.a1, m.a2, m.a3, m.s4OrderCheck, m.diagnosticProof]),
           7.1,
           3.65
         );
@@ -1622,7 +1638,7 @@ export async function buildSynthesePdfDocument(
       if (!raster) continue;
       chapterIllustrations.push({
         figNum: parseIllustrationNum(fig.figureNumber),
-        tag: `${fig.figureNumber} · Chapter ${ch.number}`,
+        tag: `${fig.figureNumber} · ${paperId === 'paper-1' ? 'Section' : 'Chapter'} ${ch.number}`,
         title: fig.title,
         caption: fig.caption,
         asset: raster,
@@ -1672,7 +1688,7 @@ export async function buildSynthesePdfDocument(
       }
       if (app.fitchProofLines?.length) {
         ctx.drawCalloutBox(
-          'Fitch-Style Natural-Deduction Proof Outline (§14 Axiom A1 & §16 Axiom A3)',
+          'Theorem 1 Proof Outline: Finite-Capacity & Multi-Buffer Arbiter Lag (§1 & App. A)',
           app.fitchProofLines.join('\n'),
           FOLIO_ICE,
           COBALT_ACCENT,
@@ -1685,7 +1701,7 @@ export async function buildSynthesePdfDocument(
         const ledgerTitle =
           app.letter === 'A'
             ? `Table ${ledgerNum} · Formal & Stratification Summary (Appendix A)`
-            : `Table ${ledgerNum} · Manuscript Concordance & Honesty Ledger (Appendix B)`;
+            : `Table ${ledgerNum} · Epistemic Status & Verification Scope Registry (Appendix B)`;
         ctx.drawTable(
           ledgerTitle,
           ['Item', 'Rule / Scope', 'Basis', 'Status'],
@@ -1761,6 +1777,7 @@ export async function buildSynthesePdfDocument(
     ctx.drawCalloutBox('Competing Interests', 'Institutional appointments are omitted for double-blind peer review; the authors hold no financial stakes, patents, consultancies, or commercial interests connected to the proposed protocols.', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Ethics Approval', SYNTHESE_DECLARATIONS.ethicsApproval, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Data & Code Availability', redactBlindText(SYNTHESE_DECLARATIONS.dataAndCodeAvailability), FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Software & AI Assistance Disclosure', SYNTHESE_DECLARATIONS.llmAssistance, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Author Contributions (CRediT)', 'Omitted for double-blind peer review (provided separately on the Title Page).', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Acknowledgements', 'Omitted for double-blind peer review.', FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
   } else {
@@ -1769,6 +1786,7 @@ export async function buildSynthesePdfDocument(
     ctx.drawCalloutBox('Competing Interests', SYNTHESE_DECLARATIONS.competingInterests, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Ethics Approval', SYNTHESE_DECLARATIONS.ethicsApproval, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Data & Code Availability', SYNTHESE_DECLARATIONS.dataAndCodeAvailability, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
+    ctx.drawCalloutBox('Software & AI Assistance Disclosure', SYNTHESE_DECLARATIONS.llmAssistance, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Author Contributions (CRediT)', SYNTHESE_DECLARATIONS.authorContributions, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
     ctx.drawCalloutBox('Acknowledgements', SYNTHESE_DECLARATIONS.acknowledgements, FOLIO_ICE, FROST_BORDER, 9.6, 4.9);
   }
@@ -1777,81 +1795,83 @@ export async function buildSynthesePdfDocument(
   ctx.drawHeading('References', 1, true, 0, true);
   const paperRefs = getPaperReferences(paperId);
   for (const ref of paperRefs) {
-    const refStr = `[${ref.id}] ${ref.citation}`;
+    const refStr = paperId === 'paper-1' ? ref.citation : `[${ref.id}] ${ref.citation}`;
     const refLines = ctx.wrapMixedLines(refStr, contentW, false, 9.9, 'serif');
     ctx.ensureSpace(refLines.length * 5.1 + 2);
     ctx.drawMathInlineText(refStr, marginX, contentW, 9.9, 5.1, PRUSSIAN_INK, false, true);
     ctx.addY(2.0);
   }
 
-  // Populate Reserved TOC and prune unused trailing TOC pages
-  let simTocIdx = 0;
-  let simY = topY + 15.5;
-  for (const entry of tocEntries) {
-    const indentPx = (entry.indent ?? 0) * 4.2;
-    const fSize = entry.indent ? 8.1 : 9.3;
-    const lineStep = entry.indent ? 3.55 : 4.2;
-    const labelLines = ctx.wrapMixedLines(entry.label, contentW - indentPx - 16, false, fSize, 'serif');
-    const entryH = Math.max(1, labelLines.length) * lineStep + (entry.indent ? 0.95 : 1.65);
-    if (simY + entryH > bottomLimit) {
-      simTocIdx++;
-      if (simTocIdx >= tocPages.length) break;
-      simY = topY + 13.0;
+  // Populate Reserved TOC and prune unused trailing TOC pages (Companion Papers II-III only)
+  if (tocPages.length > 0) {
+    let simTocIdx = 0;
+    let simY = topY + 15.5;
+    for (const entry of tocEntries) {
+      const indentPx = (entry.indent ?? 0) * 4.2;
+      const fSize = entry.indent ? 8.1 : 9.3;
+      const lineStep = entry.indent ? 3.55 : 4.2;
+      const labelLines = ctx.wrapMixedLines(entry.label, contentW - indentPx - 16, false, fSize, 'serif');
+      const entryH = Math.max(1, labelLines.length) * lineStep + (entry.indent ? 0.95 : 1.65);
+      if (simY + entryH > bottomLimit) {
+        simTocIdx++;
+        if (simTocIdx >= tocPages.length) break;
+        simY = topY + 13.0;
+      }
+      simY += entryH;
     }
-    simY += entryH;
-  }
-  const usedTocPages = Math.min(tocPages.length, simTocIdx + 1);
-  const removedTocPages = tocPages.length - usedTocPages;
-  for (let k = tocPages.length - 1; k >= usedTocPages; k--) {
-    doc.deletePage(tocPages[k]);
-  }
-  for (const entry of tocEntries) {
-    entry.page = Math.max(1, entry.page - removedTocPages);
-  }
-
-  let tocIdx = 0;
-  doc.setPage(tocPages[tocIdx]);
-  let ty = topY;
-  ctx.setFontSafe(hasUnicodeFonts ? 'playfair' : 'serif', 'normal', 23.0);
-  doc.setTextColor(...PRUSSIAN_INK);
-  doc.text('Table of Contents', marginX, ty);
-  ty += 5.5;
-  doc.setDrawColor(...PELAGIC_BG);
-  doc.setLineWidth(0.35);
-  doc.line(marginX, ty, marginX + contentW, ty);
-  ty += 10;
-
-  for (const entry of tocEntries) {
-    const indentPx = (entry.indent ?? 0) * 4.2;
-    const fSize = entry.indent ? 8.1 : 9.3;
-    const lineStep = entry.indent ? 3.55 : 4.2;
-    const labelLines = ctx.wrapMixedLines(entry.label, contentW - indentPx - 16, false, fSize, 'serif');
-    const entryH = Math.max(1, labelLines.length) * lineStep + (entry.indent ? 0.95 : 1.65);
-
-    if (ty + entryH > bottomLimit) {
-      tocIdx++;
-      if (tocIdx >= usedTocPages) break;
-      doc.setPage(tocPages[tocIdx]);
-      ty = topY;
-      ctx.setFontSafe(hasUnicodeFonts ? 'playfair' : 'serif', 'normal', 18);
-      doc.setTextColor(...PRUSSIAN_INK);
-      doc.text('Table of Contents (continued)', marginX, ty);
-      ty += 5;
-      doc.setDrawColor(...SEAMIST_BG);
-      doc.setLineWidth(0.3);
-      doc.line(marginX, ty, marginX + contentW, ty);
-      ty += 8;
+    const usedTocPages = Math.min(tocPages.length, simTocIdx + 1);
+    const removedTocPages = tocPages.length - usedTocPages;
+    for (let k = tocPages.length - 1; k >= usedTocPages; k--) {
+      doc.deletePage(tocPages[k]);
+    }
+    for (const entry of tocEntries) {
+      entry.page = Math.max(1, entry.page - removedTocPages);
     }
 
-    ctx.setFontSafe('serif', 'normal', fSize);
-    doc.setTextColor(...(entry.indent ? PELAGIC_BG : PRUSSIAN_INK));
-    for (let li = 0; li < labelLines.length; li++) {
-      ctx.drawStyledSpans(labelLines[li].spans, marginX + indentPx, ty + li * lineStep, false, 'serif', 'normal');
+    let tocIdx = 0;
+    doc.setPage(tocPages[tocIdx]);
+    let ty = topY;
+    ctx.setFontSafe(hasUnicodeFonts ? 'playfair' : 'serif', 'normal', 23.0);
+    doc.setTextColor(...PRUSSIAN_INK);
+    doc.text('Table of Contents', marginX, ty);
+    ty += 5.5;
+    doc.setDrawColor(...PELAGIC_BG);
+    doc.setLineWidth(0.35);
+    doc.line(marginX, ty, marginX + contentW, ty);
+    ty += 10;
+
+    for (const entry of tocEntries) {
+      const indentPx = (entry.indent ?? 0) * 4.2;
+      const fSize = entry.indent ? 8.1 : 9.3;
+      const lineStep = entry.indent ? 3.55 : 4.2;
+      const labelLines = ctx.wrapMixedLines(entry.label, contentW - indentPx - 16, false, fSize, 'serif');
+      const entryH = Math.max(1, labelLines.length) * lineStep + (entry.indent ? 0.95 : 1.65);
+
+      if (ty + entryH > bottomLimit) {
+        tocIdx++;
+        if (tocIdx >= usedTocPages) break;
+        doc.setPage(tocPages[tocIdx]);
+        ty = topY;
+        ctx.setFontSafe(hasUnicodeFonts ? 'playfair' : 'serif', 'normal', 18);
+        doc.setTextColor(...PRUSSIAN_INK);
+        doc.text('Table of Contents (continued)', marginX, ty);
+        ty += 5;
+        doc.setDrawColor(...SEAMIST_BG);
+        doc.setLineWidth(0.3);
+        doc.line(marginX, ty, marginX + contentW, ty);
+        ty += 8;
+      }
+
+      ctx.setFontSafe('serif', 'normal', fSize);
+      doc.setTextColor(...(entry.indent ? PELAGIC_BG : PRUSSIAN_INK));
+      for (let li = 0; li < labelLines.length; li++) {
+        ctx.drawStyledSpans(labelLines[li].spans, marginX + indentPx, ty + li * lineStep, false, 'serif', 'normal');
+      }
+      ctx.setFontSafe('mono', 'normal', 8.5);
+      doc.setTextColor(...ROYAL_BLUE);
+      doc.text(String(entry.page), marginX + contentW, ty, { align: 'right' });
+      ty += entryH;
     }
-    ctx.setFontSafe('mono', 'normal', 8.5);
-    doc.setTextColor(...ROYAL_BLUE);
-    doc.text(String(entry.page), marginX + contentW, ty, { align: 'right' });
-    ty += entryH;
   }
 
   // Stamp Running Headers & Footers
@@ -1996,52 +2016,76 @@ export async function buildSyntheseTitlePagePdfDocument(
     ctx.addY(1.6);
   }
 
-  ctx.addY(1.5);
+  ctx.addY(1.2);
   doc.setDrawColor(...FROST_BORDER);
   doc.setLineWidth(0.28);
   doc.line(marginX, ctx.getY(), marginX + contentW, ctx.getY());
-  ctx.addY(4.0);
+  ctx.addY(3.4);
+  ctx.drawMathInlineText(
+    `Manuscript Scope: ${paperId === 'paper-1' ? SYNTHESE_SUBMISSION_PROFILE.estimatedWordCount : PAPER_15_COMPANION_PAPERS[paperId].estimatedWordCount}`,
+    marginX,
+    contentW,
+    7.8,
+    3.7,
+    IRON_SLATE,
+    false,
+    false,
+    'mono'
+  );
+  ctx.addY(1.2);
   ctx.drawMathInlineText(`Keywords: ${meta.keywords.join('; ')}.`, marginX, contentW, 8.2, 4.0, PELAGIC_BG, false, true);
 
-  // PAGE 2: Declarations Page
+  // PAGE 2: Declarations Page (strictly fits 1 page so Title Page PDF remains 2 pages total)
   doc.addPage();
   ctx.paintSheetBackdrop();
-  ctx.setY(22);
-  ctx.drawMathInlineText('Declarations', marginX, contentW, 20.0, 8.8, PRUSSIAN_INK, false, false, 'playfair', 'normal');
-  ctx.addY(1.5);
+  ctx.setY(21);
+  ctx.drawMathInlineText('Declarations', marginX, contentW, 18.0, 8.0, PRUSSIAN_INK, false, false, 'playfair', 'normal');
+  ctx.addY(1.2);
   doc.setDrawColor(...PELAGIC_BG);
   doc.setLineWidth(0.45);
   doc.line(marginX, ctx.getY(), marginX + 42, ctx.getY());
   doc.setDrawColor(...FROST_BORDER);
   doc.setLineWidth(0.25);
   doc.line(marginX + 44, ctx.getY(), marginX + contentW, ctx.getY());
-  ctx.addY(5.5);
+  ctx.addY(3.0);
+  ctx.drawMathInlineText(
+    'Double-Blind Title Page Disclosures (Archived Separately from Anonymized Review Manuscript)',
+    marginX,
+    contentW,
+    7.4,
+    3.4,
+    PELAGIC_BG,
+    false,
+    false,
+    'mono'
+  );
+  ctx.addY(2.0);
 
   const drawCompactDeclaration = (heading: string, body: string) => {
-    const padTop = 4.6;
-    const padBottom = 3.4;
-    const lineGap = 4.05;
-    const bodyLines = ctx.wrapMixedLines(body, contentW - 10, false, 8.5, 'serif');
-    const boxH = padTop + 4.8 + bodyLines.length * lineGap + padBottom;
+    const padTop = 3.5;
+    const padBottom = 2.4;
+    const lineGap = 3.45;
+    const bodyLines = ctx.wrapMixedLines(body, contentW - 10, false, 7.7, 'serif');
+    const boxH = padTop + 3.9 + bodyLines.length * lineGap + padBottom;
     const curY = ctx.getY();
 
     doc.setFillColor(...FOLIO_ICE);
     doc.setDrawColor(...FROST_BORDER);
     doc.setLineWidth(0.28);
-    doc.roundedRect(marginX, curY, contentW, boxH, 1.3, 1.3, 'FD');
+    doc.roundedRect(marginX, curY, contentW, boxH, 1.2, 1.2, 'FD');
 
     let cy = curY + padTop;
-    ctx.setFontSafe('mono', 'normal', 7.8);
+    ctx.setFontSafe('mono', 'normal', 7.2);
     doc.setTextColor(...ROYAL_BLUE);
-    doc.text(ctx.clipMixedLine(ctx.safeStr(heading), contentW - 10, false, 7.8, 'mono'), marginX + 5, cy);
-    cy += 4.8;
+    doc.text(ctx.clipMixedLine(ctx.safeStr(heading), contentW - 10, false, 7.2, 'mono'), marginX + 5, cy);
+    cy += 3.9;
 
     doc.setTextColor(...PRUSSIAN_INK);
     for (const line of bodyLines) {
       ctx.drawStyledSpans(line.spans, marginX + 5, cy, false, 'serif', 'normal');
       cy += lineGap;
     }
-    ctx.setY(curY + boxH + 3.2);
+    ctx.setY(curY + boxH + 1.7);
   };
 
   drawCompactDeclaration('Verification & Reproducibility', SYNTHESE_DECLARATIONS.verificationAndReproducibility);
@@ -2049,12 +2093,13 @@ export async function buildSyntheseTitlePagePdfDocument(
   drawCompactDeclaration('Competing Interests', SYNTHESE_DECLARATIONS.competingInterests);
   drawCompactDeclaration('Acknowledgements', SYNTHESE_DECLARATIONS.acknowledgements);
   drawCompactDeclaration('Data & Code Availability', SYNTHESE_DECLARATIONS.dataAndCodeAvailability);
+  drawCompactDeclaration('Software & AI Assistance Disclosure', SYNTHESE_DECLARATIONS.llmAssistance);
   drawCompactDeclaration('Author Contributions (CRediT)', SYNTHESE_DECLARATIONS.authorContributions);
   drawCompactDeclaration('Ethics Approval', SYNTHESE_DECLARATIONS.ethicsApproval);
 
   const totalPages = doc.getNumberOfPages();
   const titleRunningHeader = ctx.clipMixedLine(
-    ctx.safeStr(`${meta.runningTitle} · Title Page`),
+    ctx.safeStr(`${meta.runningTitle} · Synthese Double-Blind Title Page`),
     contentW,
     false,
     7.6,

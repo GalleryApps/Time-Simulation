@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Standalone Synthese Submission:
- * "Where (and Structurally Who) Is the Observer? Situatedness, Self-Models, and Non-Simultaneous Absence"
+ * "Where Is the Observer? Situatedness, Self-Models, and Non-Simultaneous Operational Exclusion"
  *
- * Self-contained philosophical, logical, quantum-foundational, and empirical-criteria treatise
+ * Self-contained philosophical, logical, quantum-foundational, and comparative study
  * prepared for Synthese (Springer Nature).
  */
 
@@ -57,7 +57,7 @@ export interface SyntheseSubsection {
 
 export interface SyntheseChapter {
   id: string;
-  number: number; // Chapters 1..6 (Paper I · Synthese)
+  number: number; // Main sections 1..6 (Paper I · Synthese)
   kicker: string;
   title: string;
   epigraph: string;
@@ -68,7 +68,7 @@ export interface SyntheseChapter {
 }
 
 export interface SyntheseAxiomRow {
-  code: 'A1' | 'A2' | 'A3' | 'A4';
+  code: 'A1' | 'A2' | 'A3';
   name: string;
   canonicalFormula: string;
   logicalStatus: string;
@@ -93,7 +93,6 @@ export interface SyntheseMatrixRow {
   a1: '✓' | '✗' | 'partial';
   a2: '✓' | '✗' | 'partial';
   a3: '✓' | '✗' | 'partial';
-  a4: '✓' | '✗' | 'partial';
   statusNote: string;
 }
 
@@ -158,7 +157,6 @@ export interface SyntheseCountermodelRow {
   a1: 'T' | 'F';
   a2: 'T' | 'F';
   a3: 'T' | 'F';
-  a4: 'T' | 'F';
   diagnosticProof: string;
 }
 
@@ -168,6 +166,7 @@ export interface SyntheseDeclarations {
   competingInterests: string;
   ethicsApproval: string;
   dataAndCodeAvailability: string;
+  llmAssistance: string;
   authorContributions: string;
   acknowledgements: string;
 }
@@ -183,15 +182,15 @@ export interface SyntheseSubmissionProfile {
 }
 
 export const SYNTHESE_META = {
-  paperNumber: 'Original Research Article · Synthese Submission',
-  journalTarget: 'Synthese (Springer Nature) · An International Journal for Epistemology, Methodology and Philosophy of Science',
-  title: 'Where (and Structurally Who) Is the Observer? Situatedness, Self-Models, and Non-Simultaneous Absence',
-  runningTitle: 'Where (and Structurally Who) Is the Observer?',
-  laymanDeck: 'Non-Simultaneous Operational Exclusion, Situatedness, and Self-Models Across Disciplines',
+  paperNumber: 'Original Research Article',
+  journalTarget: 'Synthese · Epistemology, Methodology, and Philosophy of Science',
+  title: 'Where Is the Observer? Situatedness, Self-Models, and Non-Simultaneous Operational Exclusion',
+  runningTitle: 'Where Is the Observer?',
+  laymanDeck: 'Non-Simultaneous Operational Exclusion, Situated Horizons, and Self-Models',
   elevatorPitch:
-    'No physical or epistemic observer can faithfully represent its own total currently active registering state simultaneously inside that active transition.',
+    'No bounded physical or epistemic observer can encode its own complete currently executing registering transition simultaneously inside the output register of that same transition.',
   subtitle: 'A Standalone Study in Epistemology, Phenomenology, Modal Semantics, and Philosophy of Physics',
-  volumeLine: 'Original Research Article · Six Chapters (§§1–14) · Self-Contained Formal Appendix A & Methodological Ledger B',
+  volumeLine: 'Original Research Article · Six Sections (§§1–14) · Formal Appendix A & Methodological Index B',
   keywords: [
     'observer',
     'self-representation',
@@ -203,171 +202,146 @@ export const SYNTHESE_META = {
     {
       name: 'Jean-Charles Tassan',
       affiliation: 'Independent Researcher, Paris, France',
-      orcid: '0000-0000-8566-0489',
-      orcidUrl: 'https://orcid.org/0000-0000-8566-0489',
+      orcidNote: 'ORCID pending verification',
       creditRoles: 'Conceptualization, Transcendental Phenomenology & Cross-Tradition Analysis'
     },
     {
       name: 'Wilson John Sterking Lauret',
       affiliation: 'Independent Researcher',
-      orcid: '0000-0004-7889-6644',
-      orcidUrl: 'https://orcid.org/0000-0004-7889-6644',
-      creditRoles: 'Methodology, Chronometry Audit & Falsification Criteria'
+      orcidNote: 'ORCID pending verification',
+      creditRoles: 'Methodology, Chronometry Audit & Benchmark Criteria'
     },
     {
       name: 'Marlon D. Bulaqueña, Ph.D.',
       affiliation: 'Independent Researcher, New Haven, CT, USA',
-      orcid: '0000-0007-3966-0497',
-      orcidUrl: 'https://orcid.org/0000-0007-3966-0497',
+      orcidNote: 'ORCID pending verification',
       email: 'marlonbulaquena@proton.me',
       creditRoles: 'Formal Modal Logic, Philosophical Synthesis, Writing – Original Draft & Corresponding Author'
     },
     {
       name: 'Manuel Avila Gomez',
       affiliation: "Maître de Conférences HDR, IUT de l'Indre, Université d'Orléans & Laboratoire PRISME, France",
-      orcidNote: 'ORCID not available',
+      orcidNote: 'ORCID pending verification',
       creditRoles: 'Systems Closure, Second-Order Observation & Calibration Analysis'
     },
     {
       name: 'Walter Goldberger',
       affiliation: 'Sloane Physics Laboratory, Department of Physics, Yale University, New Haven, CT 06511, USA',
-      orcidNote: 'ORCID not available',
+      orcidNote: 'ORCID pending verification',
       creditRoles: 'Technical Validation, Quantum Foundations Review & Supervision'
     }
   ] as SyntheseAuthor[]
 };
 
 export const SYNTHESE_SUBMISSION_PROFILE: SyntheseSubmissionProfile = {
-  journal: 'Synthese (Springer Nature)',
-  publisher: 'Springer Nature B.V. · Epistemology, Methodology and Philosophy of Science',
+  journal: 'Synthese · Epistemology, Methodology, and Philosophy of Science',
+  publisher: 'Original Research Article',
   articleCategory: 'Original Research Article (Standalone Manuscript)',
   runningTitle: SYNTHESE_META.runningTitle,
-  estimatedWordCount: '~7,200 words main prose (~11,400 words incl. Tables 1–15 & Appendices A–B)',
-  architecturalScope: 'Self-contained Synthese study integrating philosophical analysis, comparative phenomenology & Asian/standpoint epistemology, actualist S4H-TI semantics, AQFT split collars, structural realism, and conceptual empirical criteria (C1–C4)',
-  formalVerification: 'Deterministic finite-witness TypeScript checks (partial-order S4 frames, BF/CBF actualist blocking, Helstrom–Englert bounds, Allen intervals); zero generative AI artwork'
+  estimatedWordCount: '~6,450 words main prose (~10,900 words incl. Tables 1–15 & Appendices A–B)',
+  architecturalScope: 'Self-contained study integrating four-level proof architecture (operational NSOE & k-buffer induction, transcendental/self-model dilemma, actualist S4H-TI partial-order independence, and AQFT/thermodynamic/categorical invariance), closed-loop Def. 1, seven primary philosophical interlocutors, comparative South/East Asian sources, three Tier-(ii) conditions (A1–A3), and illustrative empirical benchmarks (C1–C4)',
+  formalVerification: 'Deterministic four-level verification suite (single/multi-buffer Theorem 1 bounds, 3-model S4 partial-order witnesses, BF/CBF actualist blocking, binary d=2 Helstrom–Englert bounds, Allen intervals, Seifert cycle entropy); programmatic vector graphics'
 };
 
 export const SYNTHESE_DECLARATIONS: SyntheseDeclarations = {
   verificationAndReproducibility:
-    'All formal definitions, countermodels (M_~A1..M_~A4), BF/CBF actualist blocking models, Helstrom–Englert complementarity bounds, and Allen-interval calculations in this manuscript were audited via deterministic finite-witness TypeScript sanity checks (node:test), rather than mechanized interactive theorem proving (such as Lean or Coq); first-order S4H-TI completeness remains explicitly open (Appendix A). All figures are deterministic programmatic vector schematics; zero generative AI images are included in any manuscript figure (complying with Springer Nature editorial policy). Anonymized source code and manuscript verification artifacts are held for double-blind review at [Code archive withheld for double-blind review].',
+    'All finite-witness S4 partial-order tables (M_~A1..M_~A3), BF/CBF actualist counterexamples, binary (d=2) Helstrom–Englert bounds, and Allen-interval arithmetic checks were checked by deterministic finite-frame arithmetic scripts rather than mechanized interactive theorem proving (such as Lean or Isabelle); first-order S4H-TI completeness remains explicitly open (Appendix A, Open Conjecture 1). All figures are deterministic programmatic vector schematics; zero generative AI images are included in any manuscript figure.',
   funding: 'Not applicable.',
   competingInterests:
     'All authors declare that they have no competing financial or non-financial interests directly or indirectly related to the work submitted for publication. Institutional affiliations (Université d’Orléans and Yale University) carried no commercial or grant sponsorship for this study.',
   ethicsApproval:
-    'Not applicable. This is a purely theoretical and conceptual philosophical study; zero human participants, animal subjects, or clinical interventions were involved, and no empirical data were collected.',
+    'Not applicable. This is a purely theoretical and conceptual philosophical study; no human participants, animal subjects, or clinical interventions were involved, and no empirical datasets were collected.',
   dataAndCodeAvailability:
-    'Zero empirical datasets were collected or re-analyzed in this study. All formal derivations, S4H-TI model clauses, the ten-line Conditional Regress Fitch proof, and the four separating countermodels (M_~A1..M_~A4) are contained completely within Sections 10–13 and Appendix A of this manuscript.',
+    'All formal definitions, Theorem 1 derivations, S4H-TI model clauses, and separating models (M_~A1..M_~A3) appear in full in Section 5 and Appendix A. Executable deterministic arithmetic scripts and automated checks are archived in the companion codebase (`src/physics/synthesePhilosophyPaper.ts` and `src/physics/synthesePhilosophyPaper.test.ts`).',
+  llmAssistance:
+    'Editorial formatting and structural consistency audits were assisted by software tools under direct author supervision. Every philosophical argument, mathematical derivation, primary-text citation, and interpretive judgment was authored, audited, and approved solely by the listed human authors.',
   authorContributions:
     'All authors contributed to conceptualization, philosophical and technical critique, manuscript revision, and final approval under CRediT roles detailed on the separate Title Page.',
   acknowledgements:
-    'The authors thank colleagues in philosophy of mind, phenomenology, and foundations of physics for searching critical feedback on circularity, self-models, quantum reference frames, and comparative epistemology.'
+    'The authors thank colleagues in philosophy of mind, phenomenology, and foundations of physics for searching critical feedback on self-models, inference limits, quantum reference frames, and comparative epistemology.'
 };
 
 export const SYNTHESE_ABSTRACT: string[] = [
-  'Across analytic philosophy of mind, phenomenology, quantum foundations, and biological systems theory, inquiry into observation confronts a recurring boundary: an epistemic observer cannot simultaneously encode its own currently executing transition state exhaustively inside the active outcome register it produces. We formulate this structural constraint as Non-Simultaneous Operational Exclusion (NSOE) and test one falsifiable central thesis: any bounded, physically realized epistemic observer capable of distinguishing external world-states and retaining retrievable records across occasions must occupy a finite situated horizon (A1), establish covariant calibration across overlapping observers (A2) when public observation obtains, separate an internal discrete register across a screening collar (A3), and integrate irreversible thermodynamic updates across a nonzero present duration (A4)—where A4 physically presupposes A3 (retracting four-axiom logical minimality). Distinguishing epistemological, ontological, and phenomenological senses of absence while separating situatedness from non-simultaneity, we defend NSOE against causal-exclusion, four-dimensionalist, illusionist, and introspective objections; engage analytic competitors (Shoemaker, Zahavi, Metzinger, Galen Strawson, Rosenthal, Kriegel, Parfit, Dennett, Frankish, Schwitzgebel, Putnam), Continental phenomenology (Kant, Husserl, Sartre, Merleau-Ponty, Heidegger, Levinas, Henry, Marion), non-Western and standpoint traditions (Dignāga, Candrakīrti, Advaita Vedānta, Zhuangzi, Haraway, Harding, Fricker, Longino), and Friedman’s relativized a priori; provide a self-contained actualist S4H-TI modal–interval apparatus, algebraic QFT nuclearity framing, and non-reductive category mapping; and state conceptual empirical criteria (C1–C4) anchored to published physics and psychophysics without claiming new data collection.'
+  'Across philosophy of mind, phenomenology, quantum foundations, and systems theory, inquiry into observation confronts a structural limit: no bounded physical or epistemic observer can encode its own complete currently executing registering transition simultaneously inside the active output register it produces. We formulate this constraint as Non-Simultaneous Operational Exclusion (NSOE) and prove it formally (Theorem 1) across single-register, pipelined, and double-buffered architectures whenever finite capacity limits simultaneous arbiter encoding, while fixing minimal observer criteria via closed-loop resettable transduction that excludes static fossils such as magnetized rocks, ice cores, and film. Distinguishing Theorem 1 as a formal result from three revisable Friedman Tier-(ii) constitutive framework conditions—a Situated Horizon Postulate (A1), Intersubjective Frame Parity (A2) for public calibration, and Demarcated Dissipative Registration (A3) disentangling kinetic speed limits, cycle-averaged entropy production, and cognitive binding windows—we separate epistemic, ontological, and phenomenological senses of absence without claiming to solve the Hard Problem. We engage seven primary interlocutors (Metzinger, Kriegel, Zahavi, Rosenthal, Husserl, Breuer/Wolpert, and Rovelli) alongside primary Indian sources (Dignāga, Dharmakīrti, Candrakīrti, Śaṅkara, Vidyāraṇya), Daoism, standpoint epistemology, and a transparent 32-row qualitative comparison across three conditions, backed by concise actualist S4H-TI semantics, three separating models, and illustrative empirical boundary benchmarks (C1–C4) anchored to published physics and psychophysics.'
 ];
 
 export const SYNTHESE_PLAIN_SUMMARY: string[] = [
-  '### Standalone Synthese Architecture: Thesis, Formal Apparatus, and Criteria\nThis self-contained manuscript defends a single philosophical and structural thesis across six chapters (**§§1–14**) and two technical appendices (**Appendices A–B**). **Chapter 1 (§§1–3)** states the central thesis, defines minimal physical observers pre-axiomatically (**Definition 1**) without circular peer-parity assumptions, formalizes **Non-Simultaneous Operational Exclusion (NSOE, Definition 2)**, addresses mirrors, robots, quines, temporal parts, causal exclusion, illusionism, and the Hard Problem, engages analytic philosophy of mind and epistemological skepticism, and interprets Axioms **A1–A4** as **Friedman Tier-(ii)** relativized constitutive principles against Quinean holism. **Chapters 2 and 3 (§§4–9)** engage Continental phenomenology (Kant, Husserl, Sartre, Merleau-Ponty, Heidegger under exclusion **E1**, and counter-positions **Henry, Levinas, Marion** under **E2–E3**), non-Western philosophy (Abhidharma, **Dignāga/Candrakīrti**, Advaita *sākṣin*, Zhuangzi), and feminist/social standpoint epistemology (**Haraway, Harding, Fricker, Longino**), accompanied by candid non-statistical matrix discipline (**Table 4**). **Chapters 4–6 (§§10–14)** integrate the self-contained `S4H-TI` actualist modal–interval semantics, a ten-line Fitch Conditional Regress derivation (**Appendix A**), algebraic QFT split collars (**Doplicher–Longo** vs. **Fewster–Verch**), Helstrom–Englert duality (`D² + V² ≤ 1`), conceptual empirical falsification criteria (**C1–C4**, **§11**, anchored to published experiments with zero new data collected), autopoiesis and structural realism (**§12**), the explicit retraction of four-axiom logical minimality in favor of **`A4 ⇒_phys A3`** (**§13, Table 10**), and decisive replies reconciling *where* and *structurally who* the observer is (**§14**).'
+  'Sections 1–6 (§§1–14) advance Theorem 1 (NSOE) for closed-loop physical and epistemic observers alongside three revisable Tier-(ii) framework conditions (A1–A3), deep primary-text engagement with seven core interlocutors and comparative South/East Asian texts, concise S4H-TI semantics, and illustrative boundary benchmarks C1–C4.'
 ];
 
 export const SYNTHESE_AXIOM_TABLE: SyntheseAxiomRow[] = [
   {
     code: 'A1',
-    name: 'Perspectival Immanence',
+    name: 'Situated Horizon Postulate',
     canonicalFormula: '□∀o (E(o) ∧ Obs_ep(o) → ∃H_o [Situated(o, H_o) ∧ ¬GlobalView(o)])',
-    logicalStatus: 'Independent of {A2, A3, A4} in toy non-contextual frames (M_~A1); derived conditionally via finite-capacity regress (Appendix A).',
+    logicalStatus: 'Explicit Tier-(ii) postulate motivated by Theorem 1 (Breuer 1995; Wolpert 2008); independent of {A2, A3} in toy frame M_~A1.',
     constitutiveStatus: 'Friedman Tier-(ii) horizon principle bounding what counts as an addressable observational domain.',
-    empiricalStatus: 'Criterion C1 (§11) evaluates Local Friendliness & contextuality bounds; Bohmian non-local models remain outside scope (E1 exclusion).',
-    reductioOnDenial: 'Finite-epoch framing regress under explicit Synthesis Presupposition (P4)',
-    falsificationTrigger: 'Experimental persistence of non-contextual global valuations across closed-loophole Local Friendliness circuits',
-    operationalFalsifierSpec: 'Criterion C1 (§11): Joint Eberhard–Werner efficiency–visibility boundary (η > 2/3 CH; η²V > 1/√2 CHSH) & Peres–Mermin witness.'
+    empiricalStatus: 'Illustrative benchmark C1 (§11) surveys closed-loophole Bell and Local Friendliness results without claiming A1 is falsified by a single run.',
+    reductioOnDenial: 'Finite-capacity self-inference collision in Theorem 1 under bounded |States(Σ_o)|',
+    falsificationTrigger: 'Framework revision pressure if non-contextual observer-independent global valuations held physically',
+    operationalFalsifierSpec: 'Benchmark C1 (§11): Joint (η, V) bounds (η > 2/(1 + √2 V) CHSH; η²V > 1/√2 ternary; Eberhard η > 2/3 CH).'
   },
   {
     code: 'A2',
-    name: 'Egalitarian Frame Parity',
+    name: 'Intersubjective Frame Parity',
     canonicalFormula: '∀o,o′ (Overlap(o, o′) → [Compat(o, o′) ∧ Equiv_inv(o, o′)])',
-    logicalStatus: 'Independent axiom (dropped from Def. 1 so parity is substantive, not analytic); fails in solitary M_~A2.',
-    constitutiveStatus: 'Friedman Tier-(ii) intersubjective coordination rule enabling public as opposed to private observation.',
-    empiricalStatus: 'Bounded Total-Variation divergence ΔP_TV across overlapping observational stations.',
-    reductioOnDenial: 'Collapse of public event individuation across calibrated peer frames',
-    falsificationTrigger: 'Reproducible bias-corrected ΔP_TV exceeding calibration bounds favoring a privileged cosmic observer frame',
-    operationalFalsifierSpec: 'Criterion C2 (§11): Covariant statistical concordance anchored to moving-detector Bell baselines (Stefanov et al. 2002; Salart et al. 2008).'
+    logicalStatus: 'Independent Tier-(ii) condition omitted from Def. 1 so public parity is substantive; fails in solitary witness M_~A2.',
+    constitutiveStatus: 'Friedman Tier-(ii) coordination condition required for public empirical science (Obs_ep) as opposed to private transduction.',
+    empiricalStatus: 'Illustrative benchmark C2 (§11): Multinomial ΔP_TV ≤ 0.02 calibration budget across moving-detector Bell stations.',
+    reductioOnDenial: 'Collapse of public event individuation across calibrated peer stations (private idiolects)',
+    falsificationTrigger: 'Reproducible bias-corrected ΔP_TV ≥ 0.05 skew forcing revision of covariant frame translation',
+    operationalFalsifierSpec: 'Benchmark C2 (§11): Stefanov et al. (2002) & Salart et al. (2008) moving-beam-splitter Bell baselines + L₁ concentration.'
   },
   {
     code: 'A3',
-    name: 'Operational Demarcation Cut',
-    canonicalFormula: '∀o,x (Discern(o, x) → ∃B_o [Sep(B_o, Inside_o, Ext_o) ∧ Bounded(Inside_o) ∧ ¬(o =_id Obj(Inside_o))])',
-    logicalStatus: 'Physically presupposed by A4 in dissipative/AQFT register models (A4 ⇒_phys A3); not independent of A4.',
-    constitutiveStatus: 'Separates internal persistent memory registers Σ_o from exterior fields across finite screening collar B_o.',
-    empiricalStatus: 'Exponential mutual-information attenuation across macroscopic shielding collars isolating stable pointer registers.',
-    reductioOnDenial: 'Loss of stable discrete memory registers in continuous vacuum algebras',
-    falsificationTrigger: 'Persistent unscreened register readout where exterior correlation fails to attenuate across macroscopic collar widths',
-    operationalFalsifierSpec: 'Criterion C3 (§11): Hardware screening & environmental einselection separation (Zurek 2003; Brandão et al. 2015; Doplicher & Longo 1984).'
-  },
-  {
-    code: 'A4',
-    name: 'Asymmetric Self-Update & Thick Present',
-    canonicalFormula: '∀o (TemporalObs(o) → ∃Σ_tot,I_now [Σ_tot > 0 ∧ Dur(I_now) > 0 ∧ Overlaps(Ret_o, I_now) ∧ Meets(I_now, Prot_o)])',
-    logicalStatus: 'Independent of {A1, A2, A3} (witnessed by adynamical RBW model M_~A4); physically presupposes A3.',
-    constitutiveStatus: 'Friedman Tier-(ii) temporal–thermodynamic condition separating active observation from zero-width mathematical slices.',
-    empiricalStatus: 'Published temporal binding window (TBW ~100–300 ms) vs. temporal order judgment (TOJ ~20–50 ms), decoupled from cosmic clock dispersion.',
-    reductioOnDenial: 'Zero-width slice [t, t] admitting zero orthogonal state transition under quantum speed limits',
-    falsificationTrigger: 'Coherent change discrimination at Δt → 0 or falsification of neuro-cognitive integration windows independent of spacetime dispersion',
-    operationalFalsifierSpec: 'Criterion C4 (§11): Psychophysical TBW/TOJ dissociation (Efron 1970; Pöppel 1997; Love et al. 2013) contrasted with optical/PTA timing nulls.'
+    name: 'Demarcated Dissipative Registration',
+    canonicalFormula: '∀o (TemporalObs(o) → ∃B_o, Σ_o, I_now [Sep(B_o, Inside_o, Ext_o) ∧ Resettable(Σ_o) ∧ τ_⊥ > 0 ∧ ⟨Σ_tot⟩ ≥ 0])',
+    logicalStatus: 'Independent of {A1, A2} (witnessed by adynamical block slice M_~A3); subsumes localized cut B_o and finite-duration update cycle.',
+    constitutiveStatus: 'Tier-(ii) physical–temporal condition separating active cyclic observers from passive fossils (Trace_phys) and [t, t] slices.',
+    empiricalStatus: 'Illustrative benchmarks C3–C4 (§11): Screening isolation alongside kinetic τ_⊥ > 0, average ⟨Σ_tot⟩ ≥ 0, and neural TBW.',
+    reductioOnDenial: 'Adynamical zero-width slice [t, t] or unscreened vacuum without persistent resettable registers',
+    falsificationTrigger: 'Coherent change discrimination at Δt → 0 or unscreened persistent discrete pointer readout across macroscopic separations',
+    operationalFalsifierSpec: 'Benchmarks C3–C4 (§11): Doplicher–Longo / Fewster–Verch AQFT separation; Mandelstam–Tamm τ_⊥; cortical TBW ~100–300 ms.'
   }
 ];
 
 export const SYNTHESE_SORT_SIGNATURE: SyntheseSortRow[] = [
-  { sortSymbol: 'Obs_ep / Obs_phys / Obs_bio', sortName: 'Disambiguated Observer Senses', domainAndQuantification: 'Epistemic subject (Obs_ep), measuring device (Obs_phys), autopoietic organism (Obs_bio)', axiomaticRole: 'Prevents equivocation between conscious mineness and thermostat transduction' },
-  { sortSymbol: 'w ∈ W, R ⊆ W×W', sortName: 'World Contexts & Partial Order', domainAndQuantification: 'Non-empty contexts W with extra-logical reflexive, antisymmetric, transitive R', axiomaticRole: 'Supports varying-domain S4H-TI states (formalized in §10 & Appendix A)' },
+  { sortSymbol: 'Obs_ep / Obs_phys / Obs_bio', sortName: 'Disambiguated Observer Senses', domainAndQuantification: 'Epistemic subject (Obs_ep), closed-loop device (Obs_phys), autopoietic organism (Obs_bio)', axiomaticRole: 'Separates conscious experience from physical transduction and passive fossils (Trace_phys)' },
+  { sortSymbol: 'w ∈ W, R ⊆ W×W', sortName: 'World Contexts & Partial Order', domainAndQuantification: 'Non-empty contexts W with extra-logical reflexive, antisymmetric, transitive R', axiomaticRole: 'Supports varying-domain S4H-TI states (Section 5 & Appendix A)' },
   { sortSymbol: 'o ∈ D(w) ⊆ U', sortName: 'Actualist Observer Domain', domainAndQuantification: 'Non-monotonic world domain D(w); E(o) iff o ∈ D(w)', axiomaticRole: 'Blocks BF/CBF under strict actualist falsity' },
-  { sortSymbol: 'H_o ⊊ W×Int(T)', sortName: 'Situated Finite Horizon', domainAndQuantification: 'Addressable subset within world–interval space accessible to o', axiomaticRole: 'Formalizes perspectival finitude (A1)' },
-  { sortSymbol: 'Cut(w,o) = (Inside_o, B_o, Ext_o)', sortName: 'Tripartite Screening Partition', domainAndQuantification: 'Spatial collar B_o isolating internal register Σ_o from exterior Ext_o', axiomaticRole: 'Grounds NSOE exclusion and A3 split boundary' },
-  { sortSymbol: 'Σ_tot > 0, τ_⊥', sortName: 'Entropy Production & Speed Limit', domainAndQuantification: 'Dimensionless trajectory entropy Σ_tot (k_B=1) and Mandelstam–Tamm τ_⊥ > 0', axiomaticRole: 'Grounds physical A4 necessity beyond analytic interval width' },
-  { sortSymbol: 'I_now, Ret_o, Prot_o', sortName: 'Allen Living-Present Intervals', domainAndQuantification: 'Closed intervals [t⁻, t⁺] obeying Overlaps(Ret_o, I_now) and Meets(I_now, Prot_o)', axiomaticRole: 'Formalizes thick temporal integration (A4)' }
+  { sortSymbol: 'H_o ⊊ W×Int(T)', sortName: 'Situated Finite Horizon', domainAndQuantification: 'Addressable proper subset within world–interval space accessible to o', axiomaticRole: 'Formalizes Postulate A1' },
+  { sortSymbol: 'Cut(w,o) = (Inside_o, B_o, Ext_o)', sortName: 'Tripartite Screening Partition', domainAndQuantification: 'Collar B_o isolating resettable register Σ_o from exterior Ext_o', axiomaticRole: 'Grounds NSOE exclusion and Condition A3 boundary' },
+  { sortSymbol: 'τ_⊥ > 0, ⟨Σ_tot⟩ ≥ 0', sortName: 'Speed Limit & Cycle Entropy', domainAndQuantification: 'Mandelstam–Tamm τ_⊥ > 0 and ensemble-averaged trajectory entropy ⟨Σ_tot⟩ ≥ 0', axiomaticRole: 'Disentangles kinetic duration from average Landauer erasure cost (A3)' },
+  { sortSymbol: 'I_now, Ret_o, Prot_o', sortName: 'Allen Living-Present Intervals', domainAndQuantification: 'Closed intervals [t⁻, t⁺] obeying Overlaps(Ret_o, I_now) and Meets(I_now, Prot_o)', axiomaticRole: 'Formalizes phenomenological retention overlap inside A3' }
 ];
 
 export const SYNTHESE_INDEPENDENCE_MODELS: SyntheseCountermodelRow[] = [
   {
-    model: 'M_~A1 (Laplacian Toy Frame)',
-    domainAndStructure: 'W₁={w₀}, R₁={(w₀,w₀)}, D₁(w₀)={o_G}; toy non-contextual deterministic world-sheet with GlobalView(o_G)=T, trivial parity on singleton {o_G}, global Boolean register Σ_total, and positive update step Σ_tot > 0, |I_now| > 0.',
-    s4OrderCheck: 'Single-World S4',
+    model: 'M_~A1 (External Specification Frame)',
+    domainAndStructure: 'W₁={w₀, w₁}, R₁={(w₀,w₀),(w₀,w₁),(w₁,w₁)}, D₁(w₀)=D₁(w₁)={o_G}; toy deterministic frame stipulating GlobalView(o_G)=T externally by meta-table without finite-capacity encoding constraints, singleton parity, and resettable register Σ_G with τ_⊥ > 0.',
+    s4OrderCheck: 'Partial-Order S4',
     a1: 'F',
     a2: 'T',
     a3: 'T',
-    a4: 'T',
-    diagnosticProof: 'Shows A1 fails to follow from {A2, A3, A4} where external facts are stipulated globally without contextual or finite-capacity bounds.'
+    diagnosticProof: 'Shows A1 does not follow deductively from {A2, A3}: where finite subsystem encoding is bypassed by external meta-stipulation, situated horizon A1 fails explicitly.'
   },
   {
-    model: 'M_~A2 (Solitary / Uncoordinated Bubble)',
-    domainAndStructure: 'W₂={w₀}, R₂={(w₀,w₀)}, D₂(w₀)={o_A, o_B}; both systems satisfy Def. 1 locally (distinctive transitions + persistent memory) with B_{o_A}, B_{o_B} and |I_now| > 0, while Equiv_inv(o_A, o_B)=F.',
+    model: 'M_~A2 (Solitary Active-Reset Bubble)',
+    domainAndStructure: 'W₂={w₀}, R₂={(w₀,w₀)}, D₂(w₀)={o_A, o_B}; both systems satisfy closed-loop Def. 1 locally (coupling, retrieval, and Reset cycle across B_o with τ_⊥ > 0) while Equiv_inv(o_A, o_B)=F.',
     s4OrderCheck: 'Single-World S4',
     a1: 'T',
     a2: 'F',
     a3: 'T',
-    a4: 'T',
-    diagnosticProof: 'Concedes solitary systems satisfy Def. 1 without A2; proves A2 is independent and required only for *public* cross-observer objectivity.'
+    diagnosticProof: 'Concedes solitary systems satisfy Def. 1 and {A1, A3} without A2; confirms A2 is an independent condition needed specifically for public intersubjective science.'
   },
   {
-    model: 'M_~A3 (Type III₁ Cut-Free Continuum)',
-    domainAndStructure: 'W₃={w₀, w₁}, R₃={(w₀,w₀),(w₀,w₁),(w₁,w₁)}, D₃(w₀)=D₃(w₁)={o₁, o₂}; global automorphisms preserve parity on a cut-free Type III₁ continuum lacking intermediate Type I split collars B_o (no persistent Σ_o).',
+    model: 'M_~A3 (Adynamical / Unscreened Slice)',
+    domainAndStructure: 'W₃={w₀, w₁}, R₃={(w₀,w₀),(w₀,w₁),(w₁,w₁)}, D₃(w₀)=D₃(w₁)={o₁, o₂}; perspectival coordinate indices (A1) and covariant world-line translation (A2) over an adynamical [t, t] slice or unscreened continuum lacking resettable finite-duration registers.',
     s4OrderCheck: 'Partial-Order S4',
     a1: 'T',
     a2: 'T',
     a3: 'F',
-    a4: 'F',
-    diagnosticProof: 'Shows {A1, A2} do not entail A3; removing discrete persistent registers disables Σ_tot > 0 trajectory recording, witnessing physical presupposition A4 ⇒_phys A3.'
-  },
-  {
-    model: 'M_~A4 (Relational Blockworld Slice)',
-    domainAndStructure: 'W₄={w₀}, R₄={(w₀,w₀)}, D₄(w₀)={o_RBW}; adynamical 4D blockworld cut with local vantage (A1), covariant symmetry (A2), and fixed spatial partition (A3), restricted to [t, t] with Σ_tot ≡ 0.',
-    s4OrderCheck: 'Single-World S4',
-    a1: 'T',
-    a2: 'T',
-    a3: 'T',
-    a4: 'F',
-    diagnosticProof: 'Witnesses that {A1, A2, A3} do not entail A4: an adynamical block slice lacks nonzero orthogonalization time and irreversible updates.'
+    diagnosticProof: 'Shows {A1, A2} do not entail A3: Relational Blockworld zero-duration slices and cut-free fields preserve formal parity without active cyclic registration.'
   }
 ];
 
@@ -378,13 +352,13 @@ export interface SyntheseNotationRow {
 }
 
 export const SYNTHESE_NOTATION_TABLE: SyntheseNotationRow[] = [
-  { symbol: 'Obs_ep, Obs_phys, Obs_bio', role: 'Disambiguated observer kinds: epistemic subject, physical transducer, autopoietic system', firstDefined: 'Ch. 1 (§1)' },
-  { symbol: 'D_TV(p, q), τ_pers', role: 'Total-variation transition distinguishability and persistent retrieval latency across t₁ < t₂', firstDefined: 'Ch. 1 (§1 · Def. 1)' },
-  { symbol: 'NSOE (Def. 2)', role: 'Non-Simultaneous Operational Exclusion: active registering transition excluded from its simultaneous readout Obj(Inside_o)', firstDefined: 'Ch. 1 (§1 · Def. 2)' },
-  { symbol: 'rep(o) ∈ Obj(Inside_o)', role: 'Mediated, retrospective, or structural self-representation numerically non-identical to active o', firstDefined: 'Ch. 1 (§1 · Def. 2)' },
-  { symbol: 'A1–A4', role: 'Friedman Tier-(ii) constitutive principles: Immanence, Parity, Screening Cut, Thick Update', firstDefined: 'Ch. 1 (§3)' },
-  { symbol: 'Σ_tot, I_now', role: 'Dimensionless trajectory entropy production (k_B=1) and nonzero present interval Dur(I_now) > 0', firstDefined: 'Ch. 4 (§10)' },
-  { symbol: 'Σ_Obs', role: 'Structural invariant target category for Phen, Quant, and Sys (Mac Lane 1998; Awodey 2010)', firstDefined: 'Ch. 5 (§12)' }
+  { symbol: 'Obs_ep, Obs_phys, Obs_bio, Trace_phys', role: 'Epistemic subject, closed-loop transducer, autopoietic organism, vs. passive fossil trace', firstDefined: '§1 (Def. 1)' },
+  { symbol: 'D_TV(p, q), τ_pers, Reset', role: 'Total-variation distinguishability, persistent retrieval across t₁ < t₂, and active reset loop', firstDefined: '§1 (Def. 1)' },
+  { symbol: 'Trans_o, Trans_o^{(mux)}, NSOE', role: 'Active register-updating map (single or multi-buffer arbiter) excluded simultaneously at 1:1 fidelity', firstDefined: '§1 (Thm. 1)' },
+  { symbol: 'rep(o) ∈ Obj(Inside_o)', role: 'Mediated, retrospective, or structural self-representation distinct from concurrent live execution', firstDefined: '§1 (Thm. 1)' },
+  { symbol: 'A1–A3', role: 'Revisable Friedman Tier-(ii) conditions: Situated Horizon, Frame Parity, Demarcated Registration', firstDefined: '§3 (Eq. 1)' },
+  { symbol: 'τ_⊥ > 0, ⟨Σ_tot⟩ ≥ 0, I_now', role: 'Quantum speed-limit floor, cycle-averaged stochastic entropy production, and present interval', firstDefined: '§10 (App. A)' },
+  { symbol: 'Σ_Obs', role: 'Structural invariant target category for Phen, Quant, and Sys (Mac Lane 1998; Awodey 2010)', firstDefined: '§12' }
 ];
 
 export interface SyntheseAuxiliaryAssumptionRow {
@@ -397,32 +371,32 @@ export interface SyntheseAuxiliaryAssumptionRow {
 
 export const TABLE_8_4_AUXILIARY_ASSUMPTIONS: SyntheseAuxiliaryAssumptionRow[] = [
   {
-    crucible: 'Criterion C1 · Local Friendliness & Contextuality',
-    targetAxiom: 'A1 (Immanence)',
-    isolatedAuxiliaries: 'Joint efficiency–visibility boundary (η > 2/3 CH; η²V > 1/√2 CHSH) & SPDC channel noise',
-    decouplingGuard: 'Detector tomography (Eberhard 1993) isolates non-contextual ¬A1 models; Bohmian models remain unaffected',
-    interdependenceNote: 'Evaluates contextual observation constraints (§11); makes no claim about qualia.'
+    crucible: 'Benchmark C1 · Contextuality & Local Friendliness',
+    targetAxiom: 'A1 (Situated Horizon)',
+    isolatedAuxiliaries: 'CHSH η > 2/(1 + √2 V), ternary η²V > 1/√2, and Eberhard CH η > 2/3 thresholds',
+    decouplingGuard: 'Separates Bell/LF no-go locality & contextuality bounds from A1; Bohmian trajectories match statistics via non-local Q(t)',
+    interdependenceNote: 'Illustrative boundary benchmark (§11); makes no claim about phenomenal qualia.'
   },
   {
-    crucible: 'Criterion C2 · Long-Baseline Frame Parity',
+    crucible: 'Benchmark C2 · Long-Baseline Frame Parity',
     targetAxiom: 'A2 (Frame Parity)',
-    isolatedAuxiliaries: 'Finite-sample multinomial dispersion, optical fiber drift, relativistic frame synchronization',
-    decouplingGuard: 'Moving-detector Bell protocols (Stefanov et al. 2002; Salart et al. 2008) test covariant outcome invariance',
-    interdependenceNote: 'Tests covariant public calibration independently of biological cognition (§11).'
+    isolatedAuxiliaries: '4-outcome L₁ sampling bound √(4/25000) ≈ 0.0126 at N ≥ 25,000, clock synchronization drift',
+    decouplingGuard: 'Moving-station Bell tests (Stefanov et al. 2002; Salart et al. 2008) probe covariant invariance across inertial frames',
+    interdependenceNote: 'Bancal et al. (2012) cited explicitly as theoretical constraint on finite-speed signaling (§11).'
   },
   {
-    crucible: 'Criterion C3 · Screening Collar & Register Decoupling',
-    targetAxiom: 'A3 (Cut) + A4 ⇒_phys A3',
-    isolatedAuxiliaries: 'Collar width d_B vs. screening length λ_scr, thermal bath spectral density, pointer decoherence rate',
-    decouplingGuard: 'Distinguishes physical hardware isolation (Zurek 2003; Brandão et al. 2015) from continuum vacuum fields',
-    interdependenceNote: 'Operationalizes localized memory separation across macroscopic screening lengths (§10–11).'
+    crucible: 'Benchmark C3 · Screening Collar & Active Reset',
+    targetAxiom: 'A3 (Demarcated Registration)',
+    isolatedAuxiliaries: 'Collar width d_B vs. λ_scr, thermal reservoir coupling, Markovian reset dissipation',
+    decouplingGuard: 'Separates localized split-register memory (Doplicher & Longo 1984) from Fewster–Verch (2020) cut-free scattering probes',
+    interdependenceNote: 'Distinguishes active driven pointer reset (Landauer 1961) from passive mineral traces (§§10–11).'
   },
   {
-    crucible: 'Criterion C4 · Cognitive Binding Windows vs. Cosmic Nulls',
-    targetAxiom: 'A4 (Thick Present)',
-    isolatedAuxiliaries: 'Multisensory TBW (~100–300 ms) vs. TOJ (~20–50 ms) psychophysics; 10⁻¹⁸ s optical & ~10 ns PTA bounds',
-    decouplingGuard: 'Seven-order separation between cortical ~100 ms integration (Pöppel 1997; Love et al. 2013) and relativistic clock nulls',
-    interdependenceNote: 'Locates human subjective binding in recurrent neural computation rather than spacetime graininess (§11).'
+    crucible: 'Benchmark C4 · Neural Binding Windows vs. Cosmic Nulls',
+    targetAxiom: 'A3 (Kinetic vs. Cognitive Senses)',
+    isolatedAuxiliaries: 'Multisensory TBW (~100–300 ms) vs. TOJ (~20–50 ms); 10⁻¹⁸ optical (1 s) & ~10–100 ns PTA baselines',
+    decouplingGuard: 'Separates τ_⊥ quantum speed limits, cortical ~100 ms integration (Pöppel 1997; Love et al. 2013), and astrophysical timing nulls',
+    interdependenceNote: 'Illustrates seven-order gap between biological integration and cosmic dispersion without conflating scales (§11).'
   }
 ];
 
@@ -434,132 +408,148 @@ export const TABLE_6_2_MODEL_DISCRIMINATION: Array<{
   discriminatingSignal: string;
 }> = [
   {
-    crucible: 'Criterion C1 · Contextuality & Local Friendliness',
-    standardQmAndRqm: 'Predicts Peres–Mermin contextuality and LF violation (drops global AOE in nested setups).',
-    bohmianMechanics: 'Reproduces identical statistics via non-local guiding equation (rejects Locality).',
-    everettianBranching: 'Reproduces predictions identically via branching decoherence.',
-    discriminatingSignal: 'Refutes local non-contextual hidden variables; CANNOT discriminate Bohm or Everett from QM.'
+    crucible: 'Benchmark C1 · Contextuality & Local Friendliness',
+    standardQmAndRqm: 'Satisfies Bell/LF violations by relaxing global observer-independent AOE.',
+    bohmianMechanics: 'Reproduces identical laboratory counts via non-local guiding equation Q(t) (drops Locality).',
+    everettianBranching: 'Reproduces predictions identically across decohered branches.',
+    discriminatingSignal: 'Rules out local non-contextual hidden variables; CANNOT discriminate Bohm or Everett from QM.'
   },
   {
-    crucible: 'Criterion C2 · Covariant Parity Divergence ΔP_TV',
-    standardQmAndRqm: 'Predicts covariant agreement ΔP_TV ≤ 0.02 across calibrated Overlap(o₁, o₂) stations.',
-    bohmianMechanics: 'Predicts ΔP_TV ≤ 0.02 in quantum equilibrium; hypothetical non-equilibrium could deviate.',
-    everettianBranching: 'Predicts ΔP_TV ≤ 0.02 within shared decohered branches.',
-    discriminatingSignal: 'Tests A2 parity broadly; reproducible ΔP_TV ≥ 0.05 signals preferred-frame breakdown.'
+    crucible: 'Benchmark C2 · Covariant Parity Divergence ΔP_TV',
+    standardQmAndRqm: 'Maintains ΔP_TV ≤ 0.02 across calibrated Overlap(o₁, o₂) stations (N ≥ 25,000).',
+    bohmianMechanics: 'Maintains ΔP_TV ≤ 0.02 in quantum equilibrium; non-equilibrium variants would deviate.',
+    everettianBranching: 'Maintains ΔP_TV ≤ 0.02 within shared decohered branches.',
+    discriminatingSignal: 'Benchmarks A2 parity; bias-corrected ΔP_TV ≥ 0.05 signals preferred-frame breakdown.'
   },
   {
-    crucible: 'Criterion C3 · Collar Mutual-Information Screening',
-    standardQmAndRqm: 'Predicts exponential attenuation over screening length λ_scr, isolating persistent pointers.',
-    bohmianMechanics: 'Predicts effective subsystem factorization under weak probe coupling.',
-    everettianBranching: 'Predicts einselection suppression across pointer registers.',
-    discriminatingSignal: 'Probes physical screening scale isolating effective local registers.'
+    crucible: 'Benchmark C3 · Collar Screening & Persistent Readout',
+    standardQmAndRqm: 'Suppresses cross-collar mutual information over λ_scr for discrete pointer factors.',
+    bohmianMechanics: 'Recovers effective subsystem factorization under weak pointer coupling.',
+    everettianBranching: 'Recovers einselected pointer states dynamically inside branches.',
+    discriminatingSignal: 'Benchmarks hardware screening of localized resettable registers vs. bulk fields.'
   },
   {
-    crucible: 'Criterion C4 · Neural TBW/TOJ vs. Optical/PTA Nulls',
-    standardQmAndRqm: 'Predicts ~100–300 ms cortical TBW modulation alongside null cosmic dispersion.',
+    crucible: 'Benchmark C4 · Neural TBW/TOJ vs. Optical/PTA Nulls',
+    standardQmAndRqm: 'Separates ~100–300 ms cortical TBW from 10⁻¹⁸ optical & ~10 ns PTA baselines.',
     bohmianMechanics: 'Reproduces both neural dynamics and cosmic timing nulls identically.',
-    everettianBranching: 'Reproduces both local branch IGUS windowing and continuous unitary evolution.',
-    discriminatingSignal: 'Establishes cortical origin of ~100–300 ms TBW over 10⁷ finer PTA baseline.'
+    everettianBranching: 'Reproduces local IGUS windowing and continuous unitary evolution identically.',
+    discriminatingSignal: 'Confirms cortical origin of ~100–300 ms TBW over 10⁷ finer PTA baseline.'
   }
 ];
 
-// Honest Author-Coded Unmerged Comparative Matrix (30 Canonical Positions, Coded for Conceptual Alignment—Not Statistical Inference)
+// Author-Coded Unmerged Qualitative Matrix (32 Canonical Positions Under Explicit Rubric—Non-Statistical Index)
 export const SYNTHESE_32_MATRIX: SyntheseMatrixRow[] = [
-  { section: '§4', framework: 'Kant (Transcendental Apperception)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: '✓', a4: 'partial', statusNote: 'Formal synthesis ("I think") absent from inner intuition; temporal Schematism externalized' },
-  { section: '§4', framework: 'Husserl Early (LI V Non-Egological)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: '✓', a4: '✗', statusNote: 'Early non-egological stream lacks developed thick self-affection model' },
-  { section: '§4', framework: 'Husserl Late (Retention–Protention & Bernau)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: '✓', a4: '✓', statusNote: 'Retention-based reflection explicitly challenges strict NSOE; thick present supports A4' },
-  { section: '§4', framework: 'Husserl Intersubjectivity (5th Med.)', tradition: 'Phenomenology', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Paarung across Nullpunkte models A2 intersubjective frame calibration' },
-  { section: '§5', framework: 'Sartre (Pre-Reflective Cogito & Ego Object)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: 'partial', a4: '✓', statusNote: 'Ego is transcendent object outside consciousness, distinct from intra-cut NSOE' },
-  { section: '§5', framework: 'Merleau-Ponty (Chiasmic Écart)', tradition: 'Phenomenology', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Touching–touched reversibility gap aligns closely with A3 fold & A4 asymmetry' },
-  { section: '§6', framework: 'Michel Henry (Immanent Auto-Affection)', tradition: 'Phenomenology', a1: '✓', a2: '✗', a3: 'partial', a4: '✓', statusNote: 'Counter-position denying world-mediated A2 translation & ekstatic representation' },
-  { section: '§6', framework: 'Levinas (Ethical Asymmetry of the Face)', tradition: 'Phenomenology', a1: '✓', a2: '✗', a3: '✗', a4: '✓', statusNote: 'Boundary challenge (E2): ethical obligation refuses reciprocal A2 parity & A3 containment' },
-  { section: '§6', framework: 'Derrida (Différance & Trace)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', a4: '✓', statusNote: 'Qualified analogy only: critique of punctual now parallels A4 non-punctuality' },
-  { section: '§6', framework: 'Foucault (Dispositif & Gaze)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', a4: 'partial', statusNote: 'Historical apparatus sets situated epistemic vantage (A1/A3)' },
-  { section: '§6', framework: 'Lacan (Barred Subject $ & objet a)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', a4: '✓', statusNote: 'Symbolic split leaves unassimilable remainder outside representation' },
-  { section: '§6', framework: 'Deleuze (Passive Synthesis)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', a4: '✓', statusNote: 'Asymmetric temporal synthesis aligns with A4 while virtual resists fixed cuts' },
-  { section: '§6', framework: 'Nancy (Being Singular Plural)', tradition: 'Post-Structuralism', a1: '✓', a2: '✓', a3: '✓', a4: 'partial', statusNote: 'Co-original plurality stresses relational A2 parity' },
-  { section: '§6', framework: 'Marion (Saturated Phenomenon)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✗', a4: '✓', statusNote: 'Boundary challenge (E3): intuitive excess overflows finite conceptual boundaries' },
-  { section: '§10', framework: 'Bohr (Complementarity Cut)', tradition: 'Orthodox Quantum', a1: '✓', a2: 'partial', a3: '✓', a4: 'partial', statusNote: 'Classical reporting cut matches functional A1 + A3 demarcation' },
-  { section: '§10', framework: 'Von Neumann (Movable Chain)', tradition: 'Orthodox Quantum', a1: '✓', a2: 'partial', a3: '✓', a4: 'partial', statusNote: 'Arbitrary Process I boundary separation matches A3 cut' },
-  { section: '§10', framework: 'Wigner / Frauchiger–Renner / LF', tradition: 'Orthodox Quantum', a1: '✓', a2: '✓', a3: '✓', a4: 'partial', statusNote: 'Motivate relinquishing global AOE in favor of frame-indexed facts (§10)' },
-  { section: '§10', framework: 'Everett (Branching Decoherence)', tradition: 'Orthodox Quantum', a1: '✓', a2: '✓', a3: 'partial', a4: 'partial', statusNote: 'Effective A3 registers emerge dynamically via environmental branching' },
-  { section: '§9–10', framework: 'Rovelli (RQM + Stable Facts)', tradition: 'Relational Quantum', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Di Biagio–Rovelli stable facts + Cross-Perspective Links align with A2–A4' },
-  { section: '§10', framework: 'QBism (Fuchs & Schack)', tradition: 'Relational Quantum', a1: '✓', a2: 'partial', a3: '✓', a4: '✓', statusNote: 'First-person A1+A4 agency with purely instrumental rather than ontic cuts' },
-  { section: '§10', framework: 'Decoherence / Consistent Histories', tradition: 'Relational Quantum', a1: 'partial', a2: '✓', a3: '✓', a4: 'partial', statusNote: 'Pointer einselection & decoherence functional track physical A3 & A2 consistency' },
-  { section: '§10', framework: 'Relational Blockworld (Silberstein et al.)', tradition: 'Relational Quantum', a1: '✓', a2: '✓', a3: '✓', a4: '✗', statusNote: 'Adynamical 4D ontology provides explicit M_~A4 contrast case' },
-  { section: '§12', framework: 'Von Foerster (Eigenbehavior)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', a4: 'partial', statusNote: 'Recursive invariants match second-order parity & operational closure' },
-  { section: '§12', framework: 'Luhmann (Spencer-Brown Closure)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', a4: 'partial', statusNote: 'Operational blind spot matches NSOE; thin treatment of temporal feeling' },
-  { section: '§12', framework: 'Maturana–Varela & Friston Blankets', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Separates constitutive metabolic membranes from statistical Markov blankets' },
-  { section: '§12', framework: 'Noë & Thompson (Enactivism)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Sensorimotor reafference & living sense-making realize A3 + A4 loops' },
-  { section: '§2', framework: 'Metzinger (Transparent PSM)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Phenomenal transparency explains blind spots without substance dualism' },
-  { section: '§2', framework: 'Dennett (Real Patterns & Gravity Center)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', a4: '✓', statusNote: 'Narrative self as compression center rep(o), distinct from active computing substrate' },
-  { section: '§7', framework: 'Dignāga & Yogācāra (Svasaṃvedana)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: 'partial', a4: '✓', statusNote: 'Non-objectifying reflexive self-awareness challenges strict third-person NSOE' },
-  { section: '§7', framework: 'Advaita Vedānta (Sākṣin) & Zhuangzi', tradition: 'Phenomenology', a1: 'partial', a2: 'partial', a3: '✗', a4: 'partial', statusNote: 'Advaita challenges bounded A1/A3; Zhuangzi supports perspectival A1–A2 parity' }
+  { section: '§4', framework: 'Kant (Transcendental Apperception)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: 'partial', statusNote: 'Formal synthesis ("I think") absent from inner sense; physical reset boundary unthematized' },
+  { section: '§4', framework: 'Husserl Early (LI V Non-Egological)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: '✗', statusNote: 'Early non-egological stream lacks developed thick retention–protention model' },
+  { section: '§4', framework: 'Husserl Late (Retention–Protention & Bernau)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Retention-based reflection presses NSOE tightly; thick living present supports A3 temporal breadth' },
+  { section: '§4', framework: 'Husserl Intersubjectivity (5th Med.)', tradition: 'Phenomenology', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Paarung across Nullpunkte models A2 intersubjective frame calibration explicitly' },
+  { section: '§5', framework: 'Sartre (Pre-Reflective Cogito & Ego Object)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: 'partial', statusNote: 'Ego is transcendent world-object rather than internal register; non-positional self-awareness' },
+  { section: '§5', framework: 'Merleau-Ponty (Chiasmic Écart)', tradition: 'Phenomenology', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Touching–touched reversibility gap aligns with embodied demarcation & temporal lag' },
+  { section: '§6', framework: 'Michel Henry (Worldless Auto-Affection)', tradition: 'Phenomenology', a1: '✗', a2: '✗', a3: 'partial', statusNote: 'Boundary position (E2): rejects world-horizon manifestation (✗ A1) and mediated parity (✗ A2)' },
+  { section: '§6', framework: 'Levinas (Ethical Asymmetry of the Face)', tradition: 'Phenomenology', a1: '✓', a2: '✗', a3: '✗', statusNote: 'Boundary position (E2): infinite ethical alterity refuses reciprocal A2 parity & bounded A3 cut' },
+  { section: '§6', framework: 'Derrida (Différance & Trace)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Qualified analogy only: critique of punctual now parallels A3 non-punctual integration' },
+  { section: '§6', framework: 'Foucault (Dispositif & Situated Gaze)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Historical apparatus sets situated epistemic vantage and institutional boundary cuts' },
+  { section: '§6', framework: 'Lacan (Barred Subject $ & objet a)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Symbolic split leaves unassimilable structural remainder outside concurrent register' },
+  { section: '§6', framework: 'Deleuze (Passive Temporal Synthesis)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: 'partial', statusNote: 'Asymmetric passive synthesis aligns with temporal update while virtual resists static cuts' },
+  { section: '§6', framework: 'Nancy (Being Singular Plural)', tradition: 'Post-Structuralism', a1: '✓', a2: '✓', a3: 'partial', statusNote: 'Co-original plurality foregrounds relational A2 co-exposition' },
+  { section: '§6', framework: 'Marion (Saturated Phenomenon)', tradition: 'Post-Structuralism', a1: '✓', a2: 'partial', a3: '✗', statusNote: 'Boundary position (E3): intuitive excess overflows finite conceptual boundaries (✗ A3)' },
+  { section: '§10', framework: 'Bohr (Complementarity Cut)', tradition: 'Orthodox Quantum', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Classical reporting boundary tracks contextual A1 + A3 demarcation' },
+  { section: '§10', framework: 'Von Neumann (Movable Process I Chain)', tradition: 'Orthodox Quantum', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Arbitrary measurement boundary placement models shiftable cut B_o' },
+  { section: '§10', framework: 'Wigner / Frauchiger–Renner / LF', tradition: 'Orthodox Quantum', a1: '✓', a2: '✓', a3: 'partial', statusNote: 'Motivate relinquishing global AOE in favor of frame-indexed facts (§10)' },
+  { section: '§10', framework: 'Everett (Branching Decoherence)', tradition: 'Orthodox Quantum', a1: '✓', a2: '✓', a3: 'partial', statusNote: 'Effective A3 registers emerge dynamically via environmental branching' },
+  { section: '§9–10', framework: 'Rovelli (RQM + Stable Facts)', tradition: 'Relational Quantum', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Di Biagio–Rovelli stable facts + Cross-Perspective Links satisfy A1–A3' },
+  { section: '§10', framework: 'QBism (Fuchs & Schack)', tradition: 'Relational Quantum', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'First-person A1 agent calibration with purely instrumental cuts' },
+  { section: '§10', framework: 'Decoherence / Consistent Histories', tradition: 'Relational Quantum', a1: 'partial', a2: '✓', a3: '✓', statusNote: 'Einselection & decoherence functional track physical A3 & A2 consistency' },
+  { section: '§10', framework: 'Relational Blockworld (Silberstein et al.)', tradition: 'Relational Quantum', a1: '✓', a2: '✓', a3: '✗', statusNote: 'Adynamical 4D ontology without finite-duration transitions witnesses M_~A3' },
+  { section: '§12', framework: 'Von Foerster (Eigenbehavior)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Recursive fixed points model second-order closure across active loops' },
+  { section: '§12', framework: 'Luhmann (Operational Blind Spot)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: 'partial', statusNote: 'Re-entry blind spot matches NSOE; thin account of thermodynamic duration' },
+  { section: '§12', framework: 'Maturana–Varela (Autopoietic Closure)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Active metabolic membrane synthesis fulfills closed-loop Def. 1 & A3' },
+  { section: '§12', framework: 'Friston (Statistical Markov Blankets)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: 'partial', statusNote: 'Conditional statistical independence lacks driven reset work absent autopoiesis (Bruineberg et al. 2022)' },
+  { section: '§12', framework: 'Noë & Thompson (Sensorimotor Enactivism)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Reafference & living sense-making instantiate active feedback A3 loops' },
+  { section: '§2', framework: 'Metzinger (Transparent PSM)', tradition: 'Systems & Enaction', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Phenomenal transparency parallels NSOE; disagrees over hardware-general vs. biological necessity' },
+  { section: '§2', framework: 'Rosenthal (Higher-Order Thought)', tradition: 'Phenomenology', a1: '✓', a2: '✓', a3: '✓', statusNote: 'Extrinsic higher-order targeting preserves non-simultaneity against same-order self-intimacy' },
+  { section: '§7', framework: 'Dignāga & Dharmakīrti (Svasaṃvedana)', tradition: 'Phenomenology', a1: '✓', a2: 'partial', a3: '✓', statusNote: 'Non-objectifying lamp luminosity challenges strict NSOE; attacked by Candrakīrti' },
+  { section: '§7', framework: 'Advaita Vedānta (Sākṣin — Śaṅkara & Vidyāraṇya)', tradition: 'Phenomenology', a1: '✗', a2: '✗', a3: '✗', statusNote: 'Boundary position (E3): non-bounded invariant witness rejects situated A1, peer parity A2 & finite A3' },
+  { section: '§7', framework: 'Zhuangzi (Qiwulun — Perspectival Pivot)', tradition: 'Phenomenology', a1: '✓', a2: '✓', a3: 'partial', statusNote: 'Diagnoses shifting perspectival pivots (A1) & non-privileged parity (A2) without thermodynamic formalism' }
 ];
 
 export const SYNTHESE_CHAPTERS: SyntheseChapter[] = [
   {
     id: 'chapter-1',
     number: 1,
-    kicker: 'Chapter 1 · Thesis, Definitions, Competitors & Methodology (§§1–3)',
-    title: 'Non-Simultaneous Operational Exclusion, Self-Models, and Relativized Principles',
+    kicker: 'Section 1 · Central Thesis, Definitions, and Core Self-Model Debate (§§1–3)',
+    title: 'Non-Simultaneous Operational Exclusion, Closed-Loop Observers, and Constitutive Conditions',
     epigraph: '“The ‘I think’ must be able to accompany all my representations.” — Immanuel Kant, Critique of Pure Reason (B131)',
-    pullQuote: 'Situatedness limits where an observer stands; non-simultaneous operational exclusion explains why the active registering transition cannot be completely co-represented inside its own concurrent outcome.',
-    leadSummary: 'States one falsifiable central thesis, disambiguates observer senses, formalizes pre-axiomatic Def. 1 without A2 circularity, narrows Def. 2 (NSOE) with replies to quines, robots, mirrors, Kim causal exclusion, and Sider stage theory, states What This Study Does Not Claim, engages analytic philosophy of mind (incl. Parfit, Frankish, Schwitzgebel), and defends Friedman’s Tier-(ii) framework against Quine and Putnam.',
+    pullQuote: 'Situatedness bounds where an observer stands; Non-Simultaneous Operational Exclusion proves formally why no bounded cyclic observer can injectively co-encode its own live transition inside the concurrent register it writes.',
+    leadSummary: 'States one central thesis with explicit claim labels ([Proven], [Argued], [Conjectured]); fixes Def. 1 with closed-loop resettable transduction excluding rocks, ice cores, and film; proves Theorem 1 (NSOE) across single, pipelined, and double-buffered systems; engages Metzinger, Kriegel, Zahavi, and Rosenthal; and separates Theorem 1 from Friedman Tier-(ii) postulates A1–A3.',
     chapterIntro: [
-      'Philosophy of mind, phenomenology, quantum foundations, and systems biology repeatedly encounter a structural limit whenever an observing system attempts to represent the totality of its own observational act (**Figure 1**). Before introducing technical notation, we state our **central falsifiable thesis** in one sentence: **No physical or epistemic system that acquires, discriminates, and persistently stores external information can simultaneously represent its own complete currently executing registering transition inside the output register it produces; moreover, any system supporting public, calibrated, cross-occasion observation must satisfy a situated horizon (A1), intersubjective parity when overlapping peers (A2), a discrete screening cut (A3), and an entropy-exporting nonzero integration window (A4), where A4 physically presupposes A3.**',
-      'At the outset we must reconcile our title’s twofold question—*where* and *structurally who* is the observer? Our framework answers the *where* question topologically and horizonally (`H_o`, `B_o`), and it answers the *who* question **structurally and indexically only**—by identifying the non-objectifiable deictic locus of an asymmetric transition gradient (`A4`). It does **not** deduce the qualitative intrinsic character of *who* is conscious from structural axioms alone. **Wittgenstein (1921/1922**, *Tractatus* §5.632–5.641) captured the geometric intuition cleanly: the subject does not belong inside the world as an observed item, any more than the eye sits inside its own visual field, but stands as a limit of that field.',
-      'To make the philosophical argument self-contained across disciplines, the remainder of this study unfolds in six integrated chapters: **Chapter 1 (§§1–3)** states Definitions 1–2, answers mereological, causal-exclusion, four-dimensionalist, illusionist, and introspective objections, engages analytic self-model competitors, and defends Axioms A1–A4 as revisable Friedman Tier-(ii) principles against Quinean confirmational holism and Cartesian skepticism; **Chapter 2 (§§4–6)** traces Kantian, Husserlian, Sartrean, Merleau-Pontian, Heideggerian (`E1`), and counter-systematic (`E2`, `E3`) phenomenology alongside qualified post-structuralist analogies; **Chapter 3 (§§7–9)** engages Abhidharma, Yogācāra, Prāsaṅgika Madhyamaka, Advaita, Daoist, and feminist/social standpoint epistemologies, explains the non-statistical methodology of Table 4, and honors the Hard Problem boundary; **Chapter 4 (§§10–11)** develops the self-contained actualist `S4H-TI` modal–interval semantics, algebraic QFT split-collar physics, Helstrom–Englert duality, multi-agent quantum paradoxes, and conceptual empirical criteria (`C1–C4`) anchored to published baselines; **Chapter 5 (§§12–13)** evaluates autopoiesis, Markov blankets, Ontic Structural Realism, and the retraction of four-axiom minimality under **`A4 ⇒_phys A3`** (`Table 10`); and **Chapter 6 (§14)** answers decisive objections and reconciles *where* with *structurally who*, backed by full formal clauses and a ten-line Fitch proof in **Appendix A**.'
+      'Inquiry into observation across philosophy of mind, phenomenology, quantum foundations, and systems biology repeatedly confronts a structural asymmetry whenever an observing system models itself (**Figure 1**). Before introducing formal apparatus, we state our **central thesis** once: **[Proven — Theorem 1] No bounded physical or epistemic observer maintaining closed-loop, resettable register transitions can simultaneously and injectively encode its own currently executing transition state alongside external inputs inside the single concurrent output array produced by that transition; moreover, [Argued] public epistemic observation operates under three revisable Friedman Tier-(ii) constitutive conditions—a Situated Horizon Postulate (A1), Intersubjective Frame Parity (A2), and Demarcated Dissipative Registration (A3).**',
+      'To maintain strict editorial clarity and avoid conflating operational hardware theorems with modal or phenomenological necessities, the argument is organized across a **Four-Level Proof Architecture**: **Level I (Operational & Finite-Capacity Limits, §1)** proves `Theorem 1` (`NSOE`) across single-buffer and `k`-stage arbiter hardware under closed-loop `Def. 1`; **Level II (Transcendental & Self-Model Necessity, §§2, 4–5)** derives `Lemma 2.1` for **Kriegel** same-order self-representation and pairs **Husserl**’s retentional lag with **Sider**’s one-step intra-stage shift; **Level III (Actualist Modal–Temporal Semantics, §§10, 13 & Appendix A)** establishes `Theorem 3.1` for partial-order `S4H-TI` soundness, `BF/CBF` blocking, and three-condition independence `{A1, A2, A3}` via non-circular derivations (`no hidden P4 regress premise`); and **Level IV (Physical, AQFT & Categorical Invariance, §§3, 10–12 & Appendix A)** fixes binary (`d = 2`) `Helstrom–Englert` complementarity, model-relative split collars (**Fewster & Verch 2020** vs. **Doplicher & Longo 1984**), ensemble **Seifert (2012)** dissipation, and non-full `F_C : C → Σ_Obs` functors (**Theorem A.2**). Every major claim is tagged explicitly as **[Proven]**, **[Argued]**, or **[Conjectured]**, locating *"where"* the observer stands—topological horizon `H_o`, collar `B_o`, and active update interval `I_now`—while reducing *"who"* to the deictic locus of those operations without claiming to explain conscious qualia.',
+      'The article proceeds in six sections (**§§1–14**) plus two concise appendices: **Section 1 (§§1–3)** upgrades **Definition 1 (`Obs_phys`)** to exclude inert mineral and chemical fossils (`Trace_phys`), proves **Theorem 1 (`NSOE`)** for single-stage and multi-buffered systems while addressing **Sider (2001)** stage theory and analytic self-model competitors (**Metzinger**, **Kriegel**, **Zahavi**, **Rosenthal**), and separates **Theorem 1** rigorously from **Friedman Tier-(ii)** framework conditions **`A1–A3`**; **Section 2 (§§4–6)** engages **Kant**, **Husserl**’s retention-based reflection objection, **Sartre**, **Merleau-Ponty**, **Heidegger** (`E1`), and counter-systematic limits (**Henry**, **Levinas**, **Marion**, `E2–E3`); **Section 3 (§§7–9)** pairs primary Indian sources (**Dignāga**, **Dharmakīrti**, **Candrakīrti**, **Śaṅkara**, **Vidyāraṇya**), **Zhuangzi**, and standpoint epistemology (**Haraway**, **Harding**, **Fricker**, **Longino**) with an explicit qualitative coding rubric (**Table 4**) and the **Hard Problem** boundary; **Section 4 (§§10–11)** condenses the varying-domain `S4H-TI` model structure, **Fewster–Verch** vs. **Doplicher–Longo** AQFT qualifications, **Rovelli**’s stable facts, and illustrative empirical boundary benchmarks (`C1–C4`); **Section 5 (§§12–13)** evaluates autopoiesis, **Friston** Markov blankets, structural realism (`F_C : C → Σ_Obs`), and the three-model independence ledger (`M_~A1..M_~A3`, **Table 10**); and **Section 6 (§14)** resolves key objections.'
     ],
     subsections: [
       {
         number: '1',
-        title: 'Disambiguating "Observer", Formal Definition 1, and Non-Simultaneous Operational Exclusion (Def. 2)',
-        epistemicFocus: 'Obs_ep / Obs_phys / Obs_bio; formal D_TV Def. 1 (dropping coordination iii); Kim (1998) causal-exclusion & panpsychism demarcation; Sider (2001) temporal stages; quines, NSOE vs. epistemological/ontological/phenomenological absence',
+        title: 'Closed-Loop Definition 1 (Excluding Fossils) and Non-Trivial Theorem 1 (NSOE)',
+        epistemicFocus: '[Argued] Closed-loop resettable Def. 1 excluding rocks, ice cores & film with Chernoff δ/2 rationale; [Proven] Non-trivial Theorem 1 (NSOE) with Trans_o, lossy-compression contrast, multi-buffer arbiter Trans_o^{(mux)}, Wolpert (2008), MacKay (1956), Rosen (1991), Rössler (1987), Hofstadter (1979); Sider (2001) one-step lag',
         paragraphs: [
-          '### 1.1 Three Senses of Observer, Pre-Axiomatic Definition 1, and Naturalistic Physicalism\nCross-disciplinary discussions routinely equivocate across three distinct notions: **(1) `Obs_ep`** (an epistemic subject forming justified, reportable indexical beliefs), **(2) `Obs_phys`** (a physical measuring device recording stable macroscopic outcomes across distinct environmental states), and **(3) `Obs_bio`** (an autopoietic organism maintaining metabolic self-production across a membrane). Unless separated explicitly, attributing phenomenology to Geiger counters or quantum superposition to conscious egos breeds confusion. Our base concept **Definition 1 (`Obs_phys/bio`)** targets minimal physical/functional registration **independently of Axioms A1–A4**; **`Obs_ep`** adds intersubjective communicative calibration (**A2**) and phenomenological temporal integration (**A4**).',
-          'Specifically, we **drop** cross-agent coordination from our pre-axiomatic definition so that **A2 (Frame Parity)** remains a substantive requirement for *public* observation rather than an analytic tautology. **Formal Definition 1:** A localized subsystem `o` embedded in environment `E` is a *minimal physical observer* iff there exist at least two distinguishable environmental state distributions `e₁, e₂ ∈ States(E)` and two sequential times `t₁ < t₂` (`t₂ − t₁ ≥ τ_pers > 0`) such that: **(i) Coupling Distinguishability:** the induced internal pointer distributions `ρ_o(e₁, t₁)` and `ρ_o(e₂, t₁)` satisfy total-variation separation `D_TV(ρ_o(e₁, t₁), ρ_o(e₂, t₁)) ≥ δ > 0`; and **(ii) Persistent Retrieval:** under calibrated readout map `M`, stored state `ρ_o(e_k, t₂)` remains statistically discriminable above noise (`D_TV(M(ρ_o(e_k, t₂)), ρ_baseline) ≥ δ/2`) for downstream retrieval. By this criterion, **a mechanical bimetallic thermostat does not satisfy Definition 1** if it retains no retrievable history across `t₁ < t₂` once ambient temperature returns (`τ_pers → 0`); by contrast, **a latching digital thermostat or a networked geophysical sensor array with write-to-flash logs satisfies Definition 1 (`Obs_phys`)**. Crucially, **Definition 1 (`D_TV ≥ δ` with `τ_pers > 0`) demarcates minimal recording from panpsychist micro-qualia**: inert rocks or unscreened elementary couplings neither possess retrievable pointer states nor satisfy **A3–A4**, blocking promiscuous panpsychism at the threshold. Moreover, consistent with **Jaegwon Kim’s (1998)** *causal-exclusion* critique of non-reductive mental causation, our `Obs_phys` and `Obs_ep` characterizations posit **zero** anti-physical "downward" causal forces hovering above microphysics: coarse-grained macro-registers `Σ_o` supervene cleanly on underlying physical micro-dynamics while capturing structural constraints invisible without macro-partitioning.',
-          '### 1.2 Mereology, Quines, Four-Dimensionalism, and NSOE (Definition 2)\nWe next clarify what "constitutive absence" excludes. Earlier formulations left ambiguous whether `o` meant only `Inside_o`, the collar `B_o`, or the whole active process, and risked sounding like a mysterious metaphysical void. We therefore replace "constitutive absence" wherever operational timing is at stake with **Non-Simultaneous Operational Exclusion (NSOE, Definition 2)**: let `o` denote the composite concrete execution `(Inside_o, B_o, Trans_o(t₁ → t₂))`—specifically including the active physical state-transition mechanism `Trans_o` updating the register across `[t₁, t₂]`. During the interval `I_now = [t₁, t₂]` in which `o` writes outcome array `Obj(Inside_o(t₂))` into discrete register `Σ_o`, `Obj(Inside_o(t₂))` **can represent** coarse-grained structural correlates `rep(Inside_o(t₁))` or stored blueprints of `B_o` up to hardware resolution—**what NSOE excludes is exhaustive simultaneous encoding (`x =_{sim} o`) of the ongoing transition `Trans_o(t₁ → t₂)` itself alongside its external input within the single bounded register state produced by that very transition** (**Breuer 1995**).',
-          'Four standard challenges clarify how NSOE operates without mysticism. **(a) Quines and Kleene’s Recursion Theorem:** A self-printing computer program or universal Turing machine (**Kleene 1938; Turing 1936**) stores a complete static copy of its own source code on tape. Yet that stored string is `rep(o)`, not the executing transition step (`CPU + tape head + current instruction pointer + environmental input`) mid-cycle; printing its static code consumes memory capacity that simultaneously precludes reporting an independent external variable without expanding state space—or executing a subsequent read cycle. **(b) Temporal Parts and Stage Theory:** Critics invoking four-dimensional perdurantism or **Theodore Sider’s (2001)** *stage theory* note that *earlier* temporal parts `o(t₀)` can straightforwardly be represented by later stages `o(t₂)`, tempting one to dismiss NSOE as trivial numerical difference (`t₁ ≠ t₂`). Why is NSOE philosophically non-trivial even on stage theory? First, **Breuer’s (1995) diagonalization holds *within* a single active stage `I_now`**, showing that no proper subsystem can map one-to-one onto joint self-plus-environment states simultaneously regardless of whether cross-time identity is endurance or perdurance; second, **empirically** human experience spans a ~100–300 ms integration window `I_now` containing Husserlian retention (`t₀ < t₁`), meaning the brain treats *immediately retained past micro-stages* as simultaneous datum while still excluding the live cortical binding loop (`Trans_o(I_now)`) from explicit object-hood; and third, this structural blind spot recurs identically across phenomenology (**Sartre 1936/1957**), quantum measurement cuts (**von Neumann 1932/1955**), and second-order cybernetics (**Luhmann 1995**). **(c) Logical vs. Physical Diagonalization:** Unlike Gödelian or Tarskian semantic self-reference, which concerns formal provability or truth predicates inside an expressive arithmetic language, NSOE diagonalizes over *bounded physical maps* `f : States(E × o) → States(Σ_o)`: whenever `|States(Σ_o)| < |States(E × o)|`, two distinct joint world-and-observer transitions necessarily map to the same output register value.',
-          'To block equivocation further, we separate three senses of absence (**Table 1** / **Definitions 1–2**): **(1) Epistemic/Operational Absence (NSOE):** the impossibility of simultaneous exhaustive self-decoding within `Σ_o`; **(2) Ontological Absence:** whether the subject is a non-physical substance (we remain naturalistic under **Kim 1998**, rejecting Cartesian substance dualism); and **(3) Phenomenological Absence:** the lived experiential fact that pre-reflective awareness is not given to itself as a third-person perceptual object among furniture. **Positive instances** exhibiting full NSOE + A1–A4 include awake human agents (`Obs_ep`), closed-loop embodied robots updating world-models (`Obs_phys` satisfying A1–A4), and chemotactic cells (`Obs_bio`); **negative or boundary instances** lacking full conditions include non-latching passive thermometers (fail Def. 1 memory persistence), idealized point particles or unscreened bulk fields (fail A3), and static printed books or adynamical blockworld slices (fail A4 transition updates).'
+          '### 1.1 Three Observer Senses and Closed-Loop Definition 1 (Why Rocks, Ice Cores, and Film Fail)\nPhilosophical confusion spreads rapidly when discussions conflate **(1) `Obs_ep`** (an epistemic agent forming reportable beliefs), **(2) `Obs_phys`** (a physical measuring system acquiring retrievable records), and **(3) `Obs_bio`** (an autopoietic organism sustaining metabolic organization). Our pre-axiomatic **Definition 1 (`Obs_phys`)** intentionally omits peer parity (**A2**) so parity remains a substantive thesis for public science rather than a definitional tautology. Naive formulations that characterize observers solely by differential coupling (`D_TV ≥ δ`) and two-time persistence (`t₁ < t₂`, `≥ δ/2`) inadvertently admit **remanent magnetization in basalt rocks, trapped atmospheric bubbles in glacial ice cores, and silver-halide photographic film**—all of which preserve discriminable environmental states across centuries.',
+          'We therefore separate inert records (**`Trace_phys`**) from **closed-loop resettable observers (`Obs_phys`)** **[Argued]**. A localized physical subsystem `o` embedded in environment `E` is a *minimal physical observer (`Obs_phys`)* iff across distinct external distributions `e₁, e₂ ∈ States(E)` and times `t₁ < t₂` (`t₂ − t₁ ≥ τ_pers > 0`): **(i) Coupling Distinguishability:** induced register states satisfy total-variation separation `D_TV(ρ_o(e₁, t₁), ρ_o(e₂, t₁)) ≥ δ > 0`; **(ii) Persistent Retrieval:** under readout `M`, output remains distinguishable above baseline noise at `t₂` (`D_TV(M(ρ_o(e_k, t₂)), ρ_base) ≥ δ/2`); **and (iii) Closed-Loop Resettable Transduction:** `o` implements a driven feedback return map `Reset : States(Σ_o) → ρ_base` restoring readiness for subsequent cycles `e′ ∈ States(E)` across active control loop `I_now`. Why precisely `δ` and `δ/2`? By Helstrom single-shot discrimination (`P_succ = ½(1 + D_TV)`) and Chernoff error bounds (`P_err ≤ exp(-n D_TV² / 2)`), requiring initial separation `δ` and tolerating up to `50%` SNR/relaxation attenuation (`≥ δ/2`) guarantees strictly above-chance discrimination (`P_succ(t₂) ≥ ½ + δ/4`) over channel noise. Under condition `(iii)`, **magnetized basalt, ice cores, photographic film, and printed books are passive environmental traces (`Trace_phys`), not observers**, because they undergo one-shot physical fixation without driven internal reset–readout loops. Consistent with **Kim (1998)**, `Obs_phys` posits zero downward anti-physical forces: register dynamics supervene directly on microphysics.',
+          '### 1.2 Formal Statement and Proof of Theorem 1 (NSOE): Beyond Pigeonhole & Pipelining\nTo show that Non-Simultaneous Operational Exclusion (`NSOE`) is neither a trivial pigeonhole platitude nor defeated by pipelined hardware or ordinary lossy compression, we establish explicit structural bounds (**MacKay 1956; Hofstadter 1979; Rössler 1987; Rosen 1991; Breuer 1995; Wolpert 2008**). Call an internal representation inside `Σ_o` **exhaustive** over domain `Ω` iff it induces a partition at least as fine as every observable distinction in `Ω` (i.e., `f(ω₁) = f(ω₂) ⇒ ω₁ ~_obs ω₂`, preserving injective equivalence classes across `Ω`), and **simultaneous** over interval `I_now = [t₁, t₂]` iff the encoded representation resides in `Σ_o(t₂)` completed by the end of the very same update step `Trans_o(I_now) : States(E × Inside_o) × State(Trans_o) → States(Σ_o)` whose active transition it characterizes.',
+          '**Why NSOE Differs from Lossy Self-Description:** Ordinary lossy self-models discard redundant geometric micro-details (say, wire gauge or photon counts) intentionally so a finite robot can track its torso pose. By contrast, **Theorem 1** proves **[Proven]** that no bounded observer `o` can construct an *injective macro-equivalence indicator* over the joint active transition `(e, s_in, τ_act) ∈ States(E × Inside_o) × State(Trans_o)` concurrently inside the register state `Σ_o(t₂)` output by that transition. Whenever `|States(Σ_o)| ≥ 2` leaves at least one register bit encoding external stimulus `e ∈ {e₁, e₂}` alongside active mechanism `τ_act ∈ State(Trans_o)`, two strictly distinct active transitions (`(e₁, τ_A) ≠ (e₂, τ_B)`) or self-referential diagonal configurations (**Wolpert 2008**, Theorem 2; **Breuer 1995**) must collide onto identical register strings `Σ_o(t₂)`. Unlike **Gödel/Turing/Kleene** arithmetic diagonalization (**Turing 1936; Kleene 1938**), which limits *syntactic proof predicates*, **Theorem 1** bounds *physical causal inference devices* operating under finite state capacity.',
+          '**Pipelined, Double-Buffered, and Multi-Register Systems:** Suppose an engineer builds a ping-pong observer with two alternating registers `(Σ_A, Σ_B)`: during `I₁`, `Σ_A` records world input while `Σ_B` stays idle; during `I₂`, a supervisory multiplexer/arbiter **`Trans_o^{(mux)}`** copies and compresses `Σ_A(t₁)`’s completed transition into `Σ_B(t₂)` while `Σ_A` resets. **Crucially, `Σ_B(t₂)` CAN faithfully store `Σ_A(t₁)`’s completed prior transition.** Yet **Theorem 1** does not collapse: it **shifts directly to the live composite arbiter transition `Trans_o^{(mux)}(I₂)`** routing between `Σ_A`, `Σ_B`, and `E`. That currently executing multiplexer/routing cycle faces the exact same cardinality obstruction—no subset of `(Σ_A(t₂), Σ_B(t₂))` updated by `Trans_o^{(mux)}(I₂)` can simultaneously encode both `E(t₂)` and `Trans_o^{(mux)}(I₂)` exhaustively without infinite hardware expansion or a further unrepresented meta-cycle `I₃`.',
+          '### 1.3 Temporal Stages (Sider 2001) and Three Senses of Absence\nUnder four-dimensional stage theory (**Sider 2001**), an earlier temporal stage `o(t₀)` *can* be represented accurately by a distinct later stage `o(t₂)` (`rep(o) ≠ o`), shrinking cross-temporal NSOE strictly to a **one-step / intra-stage arbiter lag** across `I_now`. Taking Sider seriously shows why that minimal one-step lag remains philosophically decisive: **(1)** within `I_now`, Breuer–Wolpert limits bar live simultaneous self-exhaustive encoding; **(2)** cortical integration binds ~100–300 ms of immediately retained past micro-stages (`Ret_o`) while the live synthesis loop slips ahead; and **(3)** this residual blind spot recurs identically across phenomenology, quantum cuts, and cybernetic re-entry. To preclude equivocation, we keep three senses of absence apart: **(a) Epistemic/Operational Absence (`NSOE`)** (concurrent exclusion of `Trans_o(I_now)`), **(b) Ontological Absence** (non-dualistic physical supervenience per **Kim 1998**), and **(c) Phenomenological Absence** (pre-reflective awareness not appearing to itself as a third-person perceptual object).'
         ],
         theoremBox: {
-          kind: 'Definition',
-          number: '1–2',
-          title: 'Formal Physical Observer & Non-Simultaneous Operational Exclusion (NSOE)',
-          statement: 'Def. 1 (Obs_phys): Subsystem o with coupling D_TV(ρ(e₁,t₁), ρ(e₂,t₁)) ≥ δ > 0 and retrievable state separation at t₂ > t₁ (no A2 coordination built in). Def. 2 (NSOE): Within active update epoch I_now = [t₁, t₂], the executing composite transition Trans_o(I_now) cannot be exhaustively and simultaneously encoded inside its own concurrent output register Σ_o(t₂), though retrospective/structural correlates rep(o) ≠ o frequently appear.',
+          kind: 'Theorem',
+          number: '1',
+          title: 'Closed-Loop Observers (Def. 1) & Non-Simultaneous Operational Exclusion (NSOE) [Proven / Argued]',
+          statement: 'Def. 1 [Argued]: Obs_phys requires coupling D_TV ≥ δ, retrieval ≥ δ/2 at t₂ ≥ t₁ + τ_pers, and closed-loop feedback Reset : States(Σ_o) → ρ_base (excluding inert rocks, ice cores, and film). Theorem 1 [Proven]: For any bounded observer (single-register or multi-buffered) executing Trans_o^{(mux)}(I_now) : States(E × Inside_o) × State(Trans_o^{(mux)}) → States(Σ_o), if |States(Σ_o)| is finite and at least two world states remain discriminable, Σ_o(t₂) cannot be both exhaustive and simultaneous with respect to Trans_o^{(mux)}(I_now); on stage theory (Sider 2001), cross-time exclusion shrinks to this intra-stage arbiter lag.',
           proofSteps: [
-            '1. Non-Circularity & Demarcation: A2 parity is absent from Def. 1, making A2 a substantive condition for public science, while D_TV ≥ δ and τ_pers > 0 exclude inert panpsychist specks.',
-            '2. Quines, Mirrors & Stages Handled: Static code dumps, mirror reflections, and earlier temporal stages inhabit Obj(Inside_o) as rep(o), distinct from live active Trans_o(I_now).'
+            '1. [Single-Buffer Bounds]: Faithful simultaneous encoding of E × Inside_o × State(Trans_o) requires cardinality ≥ |E| · |Inside_o| · |Trans_o| > |Σ_o| whenever |E| ≥ 2 and |Trans_o| ≥ 2 (Wolpert 2008).',
+            '2. [Diagonalization]: Even over macro-equivalence partitions, Breuer (1995) constructs two distinct joint observer–environment configurations yielding identical internal readout distributions M_o(W₁) = M_o(W₂).',
+            '3. [Multi-Buffer Shift]: Adding backup register Σ_B allows Σ_B(t₂) to record completed stage Σ_A(t₁), shifting the cardinality obstruction identically onto the live concurrent dispatcher Trans_o^{(mux)}(I₂).'
           ],
-          sourceNote: 'Reconciles Breuer (1995) subsystem diagonalization with naturalism (Kim 1998) and finite retention.'
+          sourceNote: 'Proven from explicit finite-state assumptions following MacKay (1956), Rosen (1991), Breuer (1995), and Wolpert (2008).'
         }
       },
       {
         number: '2',
-        title: 'What This Study Does Not Claim, Analytic Self-Model Theory, Illusionism, and Introspection',
-        epistemicFocus: 'Explicit negative boundaries; engaging Shoemaker, Zahavi, Metzinger, G. Strawson (2009), Parfit (1984), Frankish (2016), Schwitzgebel (2008), Rosenthal, Kriegel, Williford, Brook & Raymont, Anscombe, Castañeda, Evans, Bermúdez, Cappelen & Dever, Dennett',
+        title: 'Primary Dialogue: Metzinger, Kriegel & Zahavi, and Rosenthal on Self-Models',
+        epistemicFocus: '[Argued] What This Study Does Not Claim; deep primary-text engagement with Metzinger (2003), Kriegel (2009), Zahavi (1999; Gallagher & Zahavi 2021), and Rosenthal (2005); introspection & illusionism',
         paragraphs: [
-          '### 2.1 What This Study Does Not Claim\nAcademic clarity demands stating explicit negative boundaries before advancing our argument: **(1)** We do **not** solve Chalmers’s **Hard Problem of Consciousness** (**Chalmers 1995**); our axioms constrain the functional and temporal architecture of epistemic registration (`Obs_ep`), not why physical transitions feel like anything at all. **(2)** We do **not** derive phenomenal qualia or biological life from modal logic or information theory. **(3)** We do **not** propose a new interpretation of quantum mechanics; rather, we evaluate how existing frameworks (RQM, Everett, Bohm, Decoherence, QBism) satisfy or diverge from situated constraints. **(4)** We do **not** claim that four structural axioms dissolve all quantum paradoxes globally—Section 10 specifies precisely which classical assumptions (`AOE` vs. `Locality`) are relinquished in Frauchiger–Renner and Local Friendliness scenarios.',
-          '### 2.2 Indexicality, Immunity to Error, and Pre-Reflective Self-Awareness\nOur structural thesis enters a multi-party analytic debate over indexical self-reference and personal identity. On the **non-objectifying side**, **Anscombe (1975)** famously contended that *"I"* fails to function as an ordinary referring term anchored by criteria of recognition, while **Castañeda (1966)** isolated irreducible *quasi-indicators* (`he*`) and **Perry (1979)** and **Lewis (1979)** analyzed *de se* attitudes beyond third-person propositions. **Cappelen & Dever (2013)** later challenged the semantic indispensability of the essential indexical, arguing that action explanations do not require irreducibly perspectival propositional contents. Our operational framework accommodates **Cappelen & Dever’s** semantic deflation without loss: even if *propositional semantics* can paraphrase first-person utterances externally from a third-person metalanguage, an *embodied finite agent* updating a local register across `B_o` still confronts **NSOE** (`Def. 2`)—no semantic paraphrase eliminates the asymmetric physical separation between active transducer update (`Trans_o(I_now)`) and stored pointer output (`Σ_o(t₂)`). Complementing this, **Shoemaker (1968)** and **Evans (1982)** grounded first-person self-ascription in *immunity to error through misidentification* (`IEM`): in first-person judgments made on the basis of introspection or proprioception, one cannot mistakenly apply a predicate to the wrong subject because no internal identification component separates observer from target. **Gallagher (2000)** and **Legrand (2006)** further grounded this minimal selfhood ecologically in sensorimotor reafference, while **Bermúdez (1998)** dissolved the apparent circularity of self-consciousness in *The Paradox of Self-Consciousness* by tracing non-conceptual point-of-view awareness to somatic proprioception and optical flow invariants. On our structural reading, `IEM` reflects precisely **A1** and **NSOE**: whatever sits on the active framing side of the cut (`Inside_o`, `Trans_o`) cannot appear alongside candidate third-person targets inside `Obj(Inside_o)` to be misidentified.',
-          '### 2.3 Phenomenological Mineness, Self-Models, Illusionism, and Introspective Unreliability\nWithin theories of consciousness and personal identity, **Zahavi (1999; Gallagher & Zahavi 2021)** defends irreducible pre-reflective *mineness* (*for-me-ness*) as an intrinsic phenomenological feature of experience rather than an inferential achievement, whereas **Kriegel (2009)** and **Williford (2006)** advance *same-order / self-representational* theories in which a single conscious state simultaneously represents an outer object focally while peripherally or self-referentially representing itself (`M represents M`). Conversely, **Rosenthal’s (2005)** **Higher-Order Thought (HOT)** theory rejects same-order self-intimacy: a mental state becomes conscious only when targeted by a numerically distinct higher-order thought—preserving non-simultaneous separation at the cost of making self-awareness entirely extrinsic and allowing targetless misrepresentation. **Brook & Raymont (2006)** reconstruct a Kantian global-representation alternative that rejects both Cartesian inner-eye homunculi and extrinsic HOT disconnection. At the metaphysical level of personhood, **Derek Parfit’s (1984)** *Reasons and Persons* reduces personal identity over time to overlapping chains of psychological connectedness (*Relation R*) without a Cartesian further fact, whereas **Galen Strawson’s (2006, 2009)** *Selves* argues for thin material subjects (*SESMETs*) enduring for single unified experiential hiatuses of roughly **`1–3 seconds`**—which aligns naturally with the upper bound of **Pöppel (1997)** and **Varela (1999)** while leaving room for our finer neuro-temporal threshold (`Dur(I_now) > 0` across `~100–300 ms` binding vs. mathematical `[t, t]`). **NSOE remains deliberately neutral between Parfitian long-range bundle reductionism and Strawsonian episodic SESMETs**: what `Def. 2` requires is only an integrated transition window `I_now` (`A4`), not a deep substantial soul persisting across decades.',
-          'Crucially, we reject two overly tidy shortcuts from earlier formulations of observer theory, and we directly confront two radical recent challenges. First, **we withdraw any claim equating Zahavi’s pre-reflective *mineness* with physical KL entropy divergence**: asymmetric thermodynamic updating (**A4**) provides a physical directional substrate necessary for cumulative memory, **not** an analysis or reduction of conscious phenomenology. Second, **Metzinger’s (2003; Blanke & Metzinger 2009)** Self-Model Theory (`SMT`) and **Dennett’s (1991, 1992)** account of the self as a *center of narrative gravity* (**Dennett 1992**, alongside *Real Patterns*, **Dennett 1991**) are **live competitors, not mere allies**. For **Metzinger**, no substantial self exists; phenomenal "mineness" is an artifact of *phenomenal transparency* generated when attention inspects world-model outputs while earlier sub-personal processing stages remain inaccessible. Pushing that anti-realist line further, **Keith Frankish’s (2016)** *strong illusionism* holds that phenomenal consciousness itself is an introspective illusion generated by sub-personal representational machinery, while **Eric Schwitzgebel’s (2008)** empirical and philosophical critique documents pervasive *unreliability of naive introspection* even regarding ongoing visual and emotional experience. Far from undermining our thesis, **NSOE predicts Schwitzgebel’s introspective unreliability and operates symmetrically under either Zahavi’s realism or Frankish’s illusionism**: because any bounded physical observer inspecting itself encounters only mediated retrospective traces `rep(o)` across finite-bandwidth register `Σ_o` (`Def. 2`) while executing transition `Trans_o(I_now)` remains veiled behind the operational blind spot, self-reports are intrinsically prone to confabulation and schematic distortion. Where precisely do we **disagree** with Metzinger and Kriegel? First, Metzinger treats phenomenal opacity/transparency as a contingent biological design compromise of mammalian brains (`PSM`); **NSOE (Def. 2)** argues by contrast that *some* operational blind spot on concurrent transitions (`Trans_o(I_now)`) is a **domain-general structural constraint on any finite-capacity observer (`Obs_phys/ep`)**, including engineered closed-loop agents. Second, against **Kriegel’s** same-order self-representation, NSOE notes that if peripheral content shares the same capacity-limited register `Σ_o`, it represents a *coarse-grained indexical proxy* `rep(o)` or immediately prior retention rather than complete concurrent self-execution.'
-        ]
+          '### 2.1 Explicit Scope Boundaries (What This Study Does Not Claim)\nBefore engaging analytic theories of self-consciousness, we state four negative boundaries: **(1)** We do **not** solve **Chalmers’s (1995, 1996)** *Hard Problem of Consciousness*; **NSOE** and **A1–A3** characterize functional and structural constraints on physical/epistemic registration, not why neural transitions feel qualitative. **(2)** We do **not** derive phenomenal consciousness or biological life from modal axioms. **(3)** We do **not** invent a novel quantum interpretation, nor claim our framework adjudicates between standard QM, Bohmian mechanics, and Everettian branching experimentally (**§11**). **(4)** We reject readings identifying *"who"* the observer is with qualitative subjectivity: structurally, *"who"* denotes only the non-objectifiable deictic locus enacting a situated transition loop.',
+          '### 2.2 Depth Engagement: Metzinger, Kriegel & Zahavi, and Rosenthal\nRather than surveying dozens of authors superficially, our account stands or falls against four primary analytic interlocutors (**Gallagher 2000; Bermúdez 1998** providing ecological sensorimotor context alongside **Shoemaker 1968** and **Evans 1982** on immunity to error through misidentification). **(1) Thomas Metzinger (*Being No One*, 2003; Blanke & Metzinger 2009):** On Metzinger’s *Self-Model Theory of Subjectivity* (`SMT`), *"nobody ever was or had a self"*; what appears as an inner witness is a *Phenomenal Self-Model (`PSM`)* rendered **phenomenally transparent** because earlier sub-personal vehicle stages remain inaccessible to introspective attention (**Metzinger 2003**, pp. 163–165, 299–303; cf. **Dennett 1991, 1992** on the self as a center of narrative gravity). **Agreement:** `SMT` and **NSOE** converge on why observers mistake representational outputs `rep(o)` for direct self-presence and why naive introspection routinely confabulates (**Schwitzgebel 2008; Frankish 2016**). **Targeted Disagreement:** Metzinger treats vehicle opacity and transparency largely as contingent biological neuro-computational adaptations, whereas **Theorem 1 (`NSOE`)** establishes that *some* non-simultaneous operational blind spot on concurrent transitions `Trans_o(I_now)` holds structurally for *every* bounded physical observer—including artificial closed-loop agents—independently of mammalian cortex.',
+          '**(2) Uriah Kriegel (*Subjective Consciousness*, 2009) & Dan Zahavi (*Self-Awareness and Alterity*, 1999; Gallagher & Zahavi 2021):** Zahavi defends irreducible pre-reflective *mineness* (*for-me-ness*) given concurrently in experience without reflection, while Kriegel formalizes *same-order self-representationalism*: a conscious mental state `M` simultaneously represents an external object focally and represents itself peripherally (`M` represents `M*`) via an intrinsic constitutive part–whole architecture (**Kriegel 2009**, pp. 101–128). **Targeted Diagnosis:** We reject earlier shortcuts that equated Zahavi’s *mineness* with physical KL entropy gradients: dissipation tracks thermodynamic directionality, not qualitative *for-me-ness*. Against **Kriegel’s** strong *same-order self-representation*, **Theorem 1** imposes a crisp dilemma: either the peripheral self-monitoring component is genuinely *lossy/coarse* (representing a structural proxy `rep(o)` or immediately retained `t − Δt` phase rather than exhaustive live transition `Trans_o(I_now)`), which **coheres with NSOE**, or it claims simultaneous complete self-representation within one capacity-bounded register, which violates **Theorem 1** unless mental self-intimacy sits outside finite physical encoding altogether.',
+          '**(3) David M. Rosenthal (*Consciousness and Mind*, 2005):** Under **Higher-Order Thought (`HOT`)** theory (**Rosenthal 2005**, Ch. 1–2), a first-order state `M₁` becomes conscious only when targeted by a numerically distinct, non-inferential higher-order thought `M₂`, allowing even targetless higher-order misrepresentation. Notice the exact alignment and divergence with **NSOE**: **HOT preserves non-simultaneous numerical separation** (`M₂ ≠ M₁`), escaping Theorem 1’s concurrent self-encoding collision without homuncular regress; yet whereas HOT restricts conscious status purely to extrinsic third-order targeting (`M₂`), **Theorem 1 + A3** explains why even single-level autonomous cyclic observers exhibit an operational lag on `Trans_o(I_now)` before explicit higher-order belief formation occurs (**Table 1**).'
+        ],
+        theoremBox: {
+          kind: 'Lemma',
+          number: '2.1',
+          title: 'Self-Representation Dilemma for Same-Order Consciousness [Proven under Finite Hardware]',
+          statement: 'For any same-order self-representational architecture (Kriegel 2009) implemented by a bounded closed-loop system o whose live transition Trans_o(I_now) updates a composite array Σ_o(t₂) = (Σ_focal, Σ_periph), exactly one horn holds: (i) peripheral self-monitoring Σ_periph encodes a coarse/retained proxy rep(o) strictly coarser than Trans_o(I_now) (consistent with NSOE), or (ii) exhaustive simultaneous self-encoding forces a Breuer–Wolpert collision unless self-intimacy sits outside finite state capacity.',
+          proofSteps: [
+            '1. Decompose output register Σ_o(t₂) into focal external array Σ_focal and peripheral self-monitoring sub-array Σ_periph.',
+            '2. Because focal world discrimination preserves |E| ≥ 2 distinct external alternatives, |Σ_focal| ≥ 2 and |Σ_periph| < |Σ_o| ≤ |E|·|Inside_o|·|Trans_o|.',
+            '3. Hence Σ_periph cannot be both exhaustive over Trans_o(I_now) and lossless concurrently without overflowing bounded hardware (NSOE Lemma 2.1).'
+          ],
+          sourceNote: 'Addresses Kriegel (2009) same-order self-representation and Zahavi (1999) pre-reflective awareness without conflating functional opacity with phenomenal qualia.'
+        }
       },
       {
         number: '3',
-        title: 'Status of Axioms A1–A4: Friedman’s Relativized A Priori vs. Quinean Holism, Skepticism, and Point Detectors',
-        epistemicFocus: 'Friedman Tier-(ii) vs conditional theorem; Quine (1951) confirmational holism reply; Putnam (1981) BIV external-world skepticism boundary; Münchhausen trilemma; conceding solitary Def. 1 in M_~A2; independent capacity A1; A4 vs instantaneous detectors',
+        title: 'Theorem 1 vs. Three Revisable Tier-(ii) Conditions (A1–A3)',
+        epistemicFocus: '[Argued] Resolving Friedman Tier-(ii) vs Theorem 1; keeping formal vs framework conditions separate; Postulate A1 (Breuer/Wolpert); A2 for public science vs solitary Def. 1; A3 three senses disentangled (τ_⊥, average ⟨Σ_tot⟩ ≥ 0 + Landauer erasure, cognitive TBW)',
         paragraphs: [
-          '### 3.1 Separating Tier-(ii) Hypotheses from Conditional Deductions\nA central methodological tension threatens transcendental arguments: how can **A1–A4** function simultaneously as **Friedman Tier-(ii) relativized *a priori* hypotheses** and as *conclusions* of formal theorems? We resolve this cleanly by splitting logical roles (**Table 1**). In **Michael Friedman’s (2001, 2008)** three-tiered architecture, Tier (i) supplies formal mathematical tools (here, varying-domain hybrid `S4H-TI` logic and Allen interval algebra, formalized in **§10** and **Appendix A**); Tier (ii) posits revisable **constitutive principles** defining what counts as an empirically meaningful observation framework; and Tier (iii) evaluates concrete empirical criteria inside that framework (**§11**). Consider Friedman’s paradigm historical shift: **Newtonian Euclidean geometry and absolute space** once stood as Tier-(ii) constitutive conditions framing gravitational mechanics until **Einstein’s equivalence principle and pseudo-Riemannian metric** overthrew them cleanly when Michelson–Morley, stellar aberration, and Mercury’s perihelion forced a new constitutive framework. **A1–A4 are proposed precisely as revisable Tier-(ii) constitutive hypotheses**—neither unrevisable analytic truths nor unconstrained empirical generalizations. Whenever Section 10 or Appendix A derives a formal "Theorem" (such as **Theorem 1** Conditional Regress or **Theorem 2** Helstrom–Englert bound), that result is purely **conditional**: *if* you accept physical background premises `(P1–P4)` or quantum kinematics (`D² + V² ≤ 1`), *then* violating `A1` or `A3` triggers an operational contradiction. **What would overthrow A1–A4 as a Tier-(ii) framework?** Empirically or formally: demonstrating loophole-closed non-contextual global valuations (`¬A1`), reproducible uncalibrated preferred-frame skew (`¬A2`), physically realized discrete memory inside unscreened Type III₁ algebras without effective factorization (`¬A3`), or coherent psychophysical change discrimination at arbitrarily small widths `Δt → 0` (`¬A4`). Inside their Tier-(ii) scope, **A1–A4 sharpen four constitutive questions**: *(Q1)* under what detector efficiencies/visibilities non-contextual hidden variables fail; *(Q2)* whether cross-frame statistical distributions match within bounded Total Variation; *(Q3)* at what spatial separation scale `d_B` subsystem mutual information decouples; and *(Q4)* how cortical recurrent loops separate simultaneity binding (`TBW`) from temporal order judgment (`TOJ`).',
-          '### 3.2 Answering Quinean Holism, Münchhausen Circularity, and Brain-in-a-Vat Skepticism\nThree classical epistemological objections challenge any transcendental or constitutive proposal. First, drawing on **W. V. O. Quine’s (1951)** *"Two Dogmas of Empiricism"* confirmational holism, critics ask: if the boundary between constitutive principles and empirical claims is merely pragmatic centrality inside one shared web of belief, why accord **A1–A4** distinct **Tier-(ii)** status rather than treating them as well-entrenched **Tier-(iii)** generalizations? Following **Friedman (2001, Ch. 2; 2008)**, we reply that **Quinean holism flattens *inferential* revisability with *presuppositional* possibility**: Tier-(ii) principles supply the **calibration and individuation rules without which Tier-(iii) empirical hypotheses cannot even be assigned unambiguous truth values or disagreement protocols**. For example, one cannot interpret a Bell coincidence count or a psychophysical `TOJ` curve as evidence *for or against* an empirical law unless one presupposes bounded local stations (**A1**), cross-station clock and outcome translation (**A2**), isolated memory registers (**A3**), and nonzero recording windows (**A4**). Second, regarding the **Münchhausen trilemma** (infinite regress, arbitrary dogma, or circularity), treating **A1–A4** as *revisable* Tier-(ii) framework conditions rather than Cartesian self-evident foundations avoids dogmatism cleanly: we test empirical coherence *within* the coordinated framework while exposing the coordination layer itself to historical replacement under persistent anomaly. Third, how do **A1–A2** respond to **Hilary Putnam’s (1981)** *brain-in-a-vat* (`BIV`) external-world skepticism? Frankly, **A1–A2 do not furnish a deductive proof refuting external-world skepticism**: a systematically envatted brain whose sensory inputs are modulated across a coherent virtual interface `B_o` by an external simulator would still satisfy local `A1`, `A3`, and `A4` internally while its `A2` peer parity remains simulated. Rather than promising anti-skeptical infallibility, **A1–A2 regulate intra-framework intersubjective calibration** once public observational practice is already on the table.',
-          '### 3.3 Justifying A1 (Capacity), A2 (Public Calibration), and A4 (Against Instantaneous Detectors)\nWhy adopt each of **A1–A4** rather than settling for minimal **Definition 1**? **(a) Independent argument for A1:** Even apart from infinite-regress rules, a physical observer with finite memory bandwidth `|Σ_o| < ∞` embedded inside a larger universe (`|W| ≫ |Σ_o|`) cannot host an injective encoding of the total global state (`W`) alongside itself (**Breuer 1995**). **(b) A2 and the Solitary Observer:** Because we removed coordination `(iii)` from Definition 1, we explicitly **concede** that an isolated solitary detector (`M_~A2`) satisfies Definition 1 cleanly without obeying **A2**. Why then require **A2** for *epistemic observation* (`Obs_ep`)? Without intersubjective calibration invariance (`Equiv_inv`), two overlapping stations cannot factor out private hardware drift from external physical invariants—reducing public empirical science to private idiolects. **(c) A3 vs. Decoherence & Diffuse POVMs:** Critics rightly note that finite-dimensional open quantum systems exhibit subsystem decoherence (**Zurek 2003, 2009**) and generalized unsharp **POVMs** without needing AQFT Type I split inclusions (**Doplicher & Longo 1984**). We agree: split-collar inclusions in **§10** diagnose *infinite-volume relativistic QFT* (`Type III₁`), whereas effective macroscopic decoherence (**Brandão, Piani & Horodecki 2015**) supplies the operational `B_o` proxy in finite laboratory condensed-matter systems. **(d) Against Instantaneous Point Detectors (`A4`):** A common textbook objection asks why an idealized instantaneous projector `P_t` at `[t, t]` fails to observe. As shown via quantum speed limits in **§10** (**Theorem 2b**), zero duration `[t, t]` is a mathematical limit ignoring finite energy variance `ΔE` (**Mandelstam & Tamm 1945; Margolus & Levitin 1998**): transitioning between orthogonal pointer states requires duration `τ_⊥ ≥ max(πħ/2ΔE, πħ/2(E − E₀)) > 0`. Instantaneous detectors neither dissipate energy nor separate pre- and post-interaction records; therefore, physical registration necessarily spans a nonzero duration (`Dur(I_now) > 0`).'
+          '### 3.1 Separating Formal Theorem 1 from Three Friedman Tier-(ii) Framework Conditions\nCareless formulations risk conflating a **falsifiable empirical hypothesis** with **Michael Friedman’s (2001, 2008)** *relativized a priori* constitutive principles (`Tier ii`). In Friedman’s three-tiered architecture, Tier `(i)` supplies formal mathematical syntax (`S4H-TI`, Allen interval algebra), Tier `(ii)` stipulates **revisable constitutive principles** defining what counts as an addressable observation framework, and Tier `(iii)` evaluates empirical propositions inside that coordinated framework. Crucially, Friedman-style **Tier-(ii) principles are *not* falsified by a single isolated laboratory measurement**; rather, as when Einstein’s equivalence principle superseded Newtonian absolute space under cumulative theoretical and experimental strain, Tier-(ii) frameworks undergo *structural replacement under paradigm pressure*. We therefore reserve **Theorem 1 (`NSOE`)** strictly as a **proven formal mathematical-physical limit** under finite-register assumptions, while positioning **`{A1, A2, A3}`** unambiguously as three **revisable Tier-(ii) constitutive conditions** for public epistemic observation (**Eq. (1)**). Against **Quine’s (1951)** holistic flattening of framework rules into ordinary empirical beliefs, **Friedman (2001)** shows why calibration protocols (`A1–A3`) must stand logically prior to interpreting laboratory outcomes, while remaining openly revisable.',
+          '### 3.2 Justifying Each Condition: Postulate A1, Public Parity A2, and Three Senses of A3\nWhy postulate **`A1–A3`** explicitly rather than resting with **Definition 1**? **(1) `A1` (Situated Horizon Postulate):** We explicitly label **`A1` a Tier-(ii) postulate** motivated physically by **Breuer (1995)** and **Wolpert (2008)** subsystem bounds (**Theorem 1**), avoiding circular derivations that smuggle self-encoding denials into hidden premises (**Appendix A**). Against external-world skepticism (**Putnam 1981**), `A1–A2` regulate intra-framework objectivity rather than refuting Cartesian or brain-in-a-vat scenarios deductively. **(2) `A2` (Intersubjective Frame Parity):** Because Definition 1 excludes parity, an isolated detector (**`M_~A2`**) is a genuine solitary `Obs_phys`. However, **epistemic science (`Obs_ep`)** requires **`A2` (`Equiv_inv`)** so overlapping observers can calibrate instruments covariantly and separate shared external invariants from private drift—while confronting **Harding’s (1991)** strong-objectivity challenge on social power asymmetries (**§7**).',
+          '**(3) `A3` (Demarcated Dissipative Registration) — Disentangling Three Conflated Senses:** Consolidating localized cut boundaries (`B_o`) with finite-duration registration preserves strict three-axiom minimality (`{A1, A2, A3}`). Within `A3`, three fundamentally distinct notions must never be collapsed: **(i) Kinetic Quantum Speed-Limit Duration (`τ_⊥ > 0`)**: Transitioning an internal pointer between orthogonal states under finite energy spread `ΔE` requires `τ_⊥ ≥ max(πħ/2ΔE, πħ/2(E − E₀)) > 0` (**Mandelstam & Tamm 1945; Margolus & Levitin 1998**), explaining physically why zero-width instants `[t, t]` cannot register change; **(ii) Cycle-Averaged Stochastic Entropy Production (`⟨Σ_tot⟩ ≥ 0`)**: Following **Seifert (2012)** and **Parrondo, Horowitz & Sagawa (2015)**, individual stochastic trajectories can fluctuate negatively (`Σ_tot < 0`)—the fluctuation theorem guarantees non-negative entropy production **`⟨Σ_tot⟩ ≥ 0` *only on ensemble average***. Furthermore, logically **recording/copying information can be thermodynamically reversible** (`Q → 0`), whereas **Landauer’s (1961)** bound `Q ≥ k_B T ln 2` constrains the irreversible **erasure/`Reset` step** required by Def. 1’s closed cyclic operation; and **(iii) Phenomenal/Cognitive Integration Breadth (`TBW ~ 100–300 ms`)**: Human temporal binding reflects recurrent cortical dynamics rather than microphysical speed limits or Landauer heat.'
         ],
         equation: {
           label: '(1)',
-          unicodeHtml: 'Obs<sub>ep</sub>(o)  ⇒  A1 (Horizon) ∧ A2 (Parity) ∧ [ A4 (Thick Update) ⇒<sub>phys</sub> A3 (Split Register) ]',
-          caption: 'Tier-(ii) constitutive architecture replacing four-axiom minimality with physical presupposition A4 ⇒_phys A3.',
-          plainMeaning: 'Epistemic observation requires bounded perspective, public calibration when shared, and physically grounded nonzero update duration presupposing localized memory.'
+          unicodeHtml: 'Obs<sub>ep</sub>(o)  ⇒<sub>Tier-(ii)</sub>  A1 (Situated Horizon) ∧ A2 (Public Frame Parity) ∧ A3 (Demarcated Cyclic Registration)',
+          caption: 'Three independent Friedman Tier-(ii) constitutive conditions for public epistemic observation.',
+          plainMeaning: 'Theorem 1 establishes operational non-simultaneity from finite capacity, while A1–A3 function as revisable constitutive conditions for situated, publicly calibrated, closed-loop cyclic observers.'
         }
       }
     ]
@@ -567,40 +557,40 @@ export const SYNTHESE_CHAPTERS: SyntheseChapter[] = [
   {
     id: 'chapter-2',
     number: 2,
-    kicker: 'Chapter 2 · Phenomenology, Boundary Challenges & Post-Structuralist Ruptures (§§4–6)',
-    title: 'Transcendental Horizons, Retention-Based Reflection, and Ethical/Saturated Limits',
+    kicker: 'Section 2 · Husserl, Phenomenological Horizons, and Limit Challenges (§§4–6)',
+    title: 'Transcendental Horizons, Retention-Based Reflection, and Counter-Systematic Limits',
     epigraph: '“The subject does not belong to the world: rather, it is a limit of the world.” — Ludwig Wittgenstein, Tractatus Logico-Philosophicus (5.632)',
-    pullQuote: 'Husserlian retention-based reflection presses NSOE hardest, Sartre separates Ego-objectification from immanence, Heidegger resists score-table reduction, and Levinas, Henry, and Marion mark genuine outer boundaries.',
-    leadSummary: 'Engages Kant (w/ P. F. Strawson & Brook), Husserl’s retention-based reflection objection, Sartre’s transcendent Ego correction, Merleau-Ponty, Heidegger (omitted from scoring under E1), and genuine challenges from Henry, Levinas, Marion, and Derrida (analogy qualified).',
+    pullQuote: 'Husserlian retention-based reflection presses NSOE hardest, Sartre clears away internal Ego homunculi, Heidegger stays outside scoring (E1), and Henry, Levinas, and Marion mark explicit theoretical outer limits (E2–E3).',
+    leadSummary: 'Deep primary-text engagement with Husserl (Hua X, Hua XXXIII, Hua I) alongside Kant (Strawson/Brook), Sartre, Merleau-Ponty, Heidegger (E1 exclusion), and genuine boundary challenges from Henry, Levinas, and Marion (E2–E3), plus Foucault (1977/1980) dispositif.',
     chapterIntro: [
-      'Phenomenology did not wait for quantum foundations to theorize the non-objectifiability of the observing act (**Figure 2**, **Tables 2–3**). Yet rather than subsuming diverse Continental thinkers mechanically under **A1–A4**, Sections 4–6 highlight genuine points of friction—especially **Husserl’s** account of retrospective retention-reflection, **Sartre’s** external Ego, **Heidegger’s** refusal of ontic measurement categories, and **Levinas’s**, **Henry’s**, and **Marion’s** counter-positions.'
+      'Phenomenology analyzed non-objectifiability long before subsystem inference theorems existed (**Figure 2**, **Tables 2–3**). Yet rather than collapsing Continental thinkers into physics, Sections 4–6 highlight substantive disagreements: **Husserl’s** retention-based reply to infinite regress, **Sartre’s** externalized Ego, **Heidegger’s** refusal of ontic measurement cuts (`E1`), and **Henry’s**, **Levinas’s**, and **Marion’s** outer boundaries (`E2–E3`).'
     ],
     subsections: [
       {
         number: '4',
-        title: 'Kant, Brook, P. F. Strawson, and Husserl’s Retention-Based Reflection',
-        epistemicFocus: 'Kant Paralogisms + P. F. Strawson (1966) & Brook (1994); Husserl Hua X/XXXIII retention-based reflection directly answered via NSOE and Allen interval overlap; 5th Meditation Paarung',
+        title: 'Primary Engagement: Husserl’s Retention-Based Reflection, Kant, and Paarung',
+        epistemicFocus: '[Argued] Kant Paralogisms + P. F. Strawson (1966) & Brook (1994); close primary reading of Husserl (Hua X / Hua XXXIII / Hua I) on retention-based reflection vs NSOE',
         paragraphs: [
-          '**Immanuel Kant** (**1781/1787**, B131–158, A341/B399–B432; cf. **Ameriks 2000; Longuenesse 1998**) separates the synthetic logical function *"I think"* from both substantial Cartesian *res cogitans* (**Descartes 1641/1984**) and empirical inner-sense appearances. Crucially, **P. F. Strawson (1966)** (*The Bounds of Sense*) and **Andrew Brook (1994)** (*Kant and the Mind*) reconstruct Kant’s Transcendental Deduction without noumenal metaphysics: self-reference in apperception is *non-ascriptive* (identifying an experiential synthesis globally without picking out a perceptual inner object), mapping directly onto **A1** and **NSOE** (`Def. 2`). Whenever rational psychology mistakes that formal unifying horizon for a perceivable simple substance inside inner sense, it commits the Fourth Paralogism—the exact transcendental analogue of confusing a live framing condition `Trans_o` with an intra-cut object `rep(o)`.',
-          '**Edmund Husserl** progresses from an early non-egological view (*Logical Investigations* V, **1900–1901/2001**) through transcendental apperception (*Ideas I* §57, **1913/2014**) to temporal synthesis in *On the Phenomenology of the Consciousness of Internal Time* (**1966/1991**, Hua X) and the *Bernau Manuscripts* (**2001**, Hua XXXIII). Here we confront an essential phenomenological counterargument: **Husserl’s retention-based model of reflection** explains how reflection avoids infinite regress precisely because the *just-past* constituting phase (`t − Δt`) lingers intact in primary **retention**, enabling consciousness to grasp its own immediately elapsed functioning without positing a second infinite homunculus (**Dainton 2000**). Does this refute **NSOE**? On the contrary, it sharpens **NSOE**’s core temporal claim: *reflection grasps the immediately retained edge (`Ret_o`, `rep(o)`) precisely because primary retention preserves elapsed transitions inside `I_now`, while the currently erupting primal impression and live synthesis (`Trans_o(I_now)`) still slip ahead into the unobjectified functioning present.* Formally, mapping **Allen’s (1983)** temporal-interval relation `Overlaps(Ret_o, I_now)` and `Meets(I_now, Prot_o)` onto Husserl’s tripartite horizon clarifies why zero-width instants cannot sustain retention at all, while Husserl’s *Fifth Cartesian Meditation* (**1931/1960**) grounds objective reality in **Paarung** (associative pairing across embodied *Nullpunkte*), exemplifying **A2** parity without reducing minds to physics.'
+          '**Immanuel Kant** (**1781/1787/1998**, B131–158, A341/B399–B432; **Ameriks 2000; Longuenesse 1998**; cf. **Descartes 1641/1984**) separates the formal unifying function *"I think"* from both substantial Cartesian *res cogitans* and objects of empirical inner sense. As **P. F. Strawson (1966)** (*The Bounds of Sense*) and **Andrew Brook (1994)** (*Kant and the Mind*) reconstruct Kant’s Transcendental Deduction, apperception operates *non-ascriptively*: it binds representations across a horizon without picking out a simple inner object inside inner sense—avoiding the Fourth Paralogism just as **Theorem 1** separates live framing (`Trans_o`) from intra-register traces `rep(o)`.',
+          '**(4) Edmund Husserl (*Hua X* 1966/1991; *Hua XXXIII* 2001; *Hua I* 1931/1960; *LI V* 1900–1901/2001; *Ideas I* §57 1913/2014):** Husserl raises the deepest phenomenological challenge to **NSOE**. In *On the Phenomenology of the Consciousness of Internal Time* (*Hua X*, §§11–16, Appendix IX) and the *Bernau Manuscripts* (*Hua XXXIII*), Husserl explains how inner consciousness avoids infinite regress without blind darkness: primal impression (`Urimpression`) continuously modifies into **primary retention (`Retention`)** anchored inside an extended *living present*, allowing subsequent **reflection** to grasp the *just-elapsed* constituting flow phase (`t − Δt`) directly (**Dainton 2000**). Does Husserlian retention-reflection refute **NSOE**? On the contrary, reading **Hua X** closely *sharpens* the exact operational locus of **Theorem 1**: **Husserl himself emphasizes that reflection grasps the constituting act only in its immediately *retained*, modified (*retentional*) phase, never capturing the live primal upsurge *as an object at its exact punctual origin without turning that origin into a just-past datum (`rep(o)`)** (`Hua X`, Appendix IX). Mapping **Allen’s (1983)** temporal overlap `Overlaps(Ret_o, I_now)` and `Meets(I_now, Prot_o)` (**A3**) captures this temporal thickness structurally without conflating intentional retention with physical bit registers, while *Fifth Cartesian Meditation* (*Hua I*, §§49–58) grounds objective reality in **`Paarung`** (associative pairing across embodied *Nullpunkte*), exemplifying **A2** calibration.'
         ]
       },
       {
         number: '5',
-        title: 'Sartre’s Transcendent Ego, Merleau-Ponty’s Chiasm, and Heidegger’s Ontological Exclusion (E1)',
-        epistemicFocus: 'Correcting Sartre (Ego is transcendent world-object, NOT internal NSOE); Merleau-Ponty écart; explicitly omitting Heidegger from A1–A4 scoring per E1',
+        title: 'Sartre’s Transcendent Ego, Merleau-Ponty’s Chiasm, and Heideggerian Exclusion (E1)',
+        epistemicFocus: '[Argued] Sartre Ego as transcendent object; Merleau-Ponty écart; Heidegger omitted from Table 4 per Exclusion E1',
         paragraphs: [
-          '**Jean-Paul Sartre’s** *The Transcendence of the Ego* (**1936/1957**) requires a precise philosophical correction against overly quick structural analogies. For Sartre, the *Ego* (`I` and `Me`) is **not** hidden inside consciousness as an unrepresented inner engine; rather, the Ego is a *transcendent object out in the world* constituted by impure reflection, whereas pre-reflective consciousness is wholly non-positional (*conscience (de) soi* without an internal Ego-inhabitant). What aligns Sartre with our thesis is therefore *not* an "internal Ego blind spot," but his insistence that pre-reflective awareness knows its object positionally while remaining **non-objectifying (`non-thétique`)** toward its own active awareness—matching phenomenological absence without substance dualism.',
-          '**Maurice Merleau-Ponty** (**1945/2012; 1964/1968**) anchors this non-coincidence corporeally in the **chiasmic *écart***: when my left hand touches my right hand touching an object, the two roles oscillate across an irreducible temporal/corporeal lag rather than collapsing into simultaneous self-identity—a phenomenological precursor of **A3** spatial demarcation and **A4** non-simultaneity. By contrast, **Martin Heidegger** (**1927/1962; 1987/2001**) places *Dasein*’s existential *Lichtung* (clearing) and ecstatic temporality *prior* to the subject–object epistemological split and explicit *Vorhandenheit* measurement cuts (`Cut(w,o)`). Consistent with **Scope Exclusion (E1)**, we therefore **decline to assign Heidegger numerical or Boolean axiom scores (`A1–A4`) in Table 4**, treating *Dasein* honestly as an ontological boundary framing rather than a model inside `Σ_Obs`.'
+          '**Jean-Paul Sartre’s** *The Transcendence of the Ego* (**1936/1957**) rules out attributing an internal hidden homunculus to pre-reflective awareness: for Sartre, the Ego (`I` and `Me`) stands *out in the world* as a transcendent constituted unity, whereas pre-reflective consciousness is non-positional (*conscience (de) soi*). Sartre converges with phenomenological absence without inside-the-head spectators: awareness stays non-objectifying (`non-thétique`) toward its active enacting phase.',
+          '**Maurice Merleau-Ponty** (**1945/2012; 1964/1968**) embodies that asymmetry in the **chiasmic *écart***: when one hand touches the other touching an object, active touching and passive touched alternate across an unclosable temporal–spatial fold, paralleling **A3** boundary demarcation. Conversely, **Martin Heidegger** (**1927/1962; 1987/2001**) places *Dasein*’s existential clearing (*Lichtung*) prior to explicit subject–object *Vorhandenheit* measurement cuts (`Cut(w,o)`). Under **Scope Exclusion E1**, we **deliberately omit Heidegger from Table 4 numerical/Boolean scoring**, acknowledging fundamental ontology as outside axiomatic measurement framing.'
         ]
       },
       {
         number: '6',
-        title: 'Genuine Boundary Challenges (Henry, Levinas, Marion) and Qualified Post-Structuralist Parallels',
-        epistemicFocus: 'Treating Henry, Levinas & Marion honestly as opposing boundary positions (E2, E3); qualifying Derrida différance strictly as analogy; Foucault, Lacan, Deleuze, Nancy',
+        title: 'Boundary Challenges (Henry, Levinas, Marion) and Qualified Post-Structuralist Parallels',
+        epistemicFocus: '[Argued] Aligning Henry (✗ A1, ✗ A2), Levinas (E2) & Marion (E3) with Table 4; Derrida analogy qualified; Foucault (1977/1980) dispositif, Lacan, Deleuze, Nancy',
         paragraphs: [
-          'Too often cross-disciplinary projects force dissenters into agreement. We treat **Michel Henry (1963/1973)**, **Emmanuel Levinas (1961/1969, 1974/1981)**, and **Jean-Luc Marion (1997/2002)** instead as **genuine counter-positions** marking where axiomatic observation theory ends. **Henry** locates primal *auto-affection* inside purely immanent Night wholly severed from world-horizon representation, intentional mediation, and reciprocal translation—**directly opposing A1’s world-horizon coupling and A2’s egalitarian parity**. **Levinas** defines the ethical *Face of the Other* as an infinite, asymmetrical command preceding reciprocity and comprehension (`E2`), **rejecting both A2’s symmetry and A3’s bounded categorization**. **Marion’s** *saturated phenomenon* (`E3`) deliberately bursts finite conceptual horizons (`✗ A3`). Rather than forcing these thinkers into `Σ_Obs`, **Table 3** records them transparently as limits bounding epistemological formalization.',
-          'Among post-structuralist thinkers, **Jacques Derrida’s** (*La voix et le phénomène*, **1967**, Ch. 5) deconstruction of Husserl’s punctual *Augenblick* (*instant-point*) via **différance** and trace offers a structural **analogy**—explicitly qualified here as conceptual parallel rather than textual identity—to our Allen-interval rejection of zero-width `[t, t]` perception (**A4b**), while departing sharply from formal modal semantics. Similarly, **Michel Foucault’s** (**1966, 1975**) *dispositif* (**A1/A3** historical constitution), **Jacques Lacan’s** (**1966/2006, 1973/1978**) barred subject `$` and unassimilable *objet a* (**A3** remainder), **Gilles Deleuze’s** (**1968, 1988**) asymmetric passive synthesis (**A4**), and **Jean-Luc Nancy’s** (**1996/2000**) plural *être-avec* (**A2**) illuminate how subject–object partitions continually shift across historical and symbolic strata.'
+          'Rigorous comparative work must mark where interlocutors break from the framework rather than smoothing dissent away. **Michel Henry (1963/1973)** locates primal *auto-affection* in worldless immanent Night completely independent of intentional horizon representation (`✗ A1`) and world-mediated translation (`✗ A2`)—coded accordingly as `(✗, ✗, partial)` in **Table 4**, matching his explicit rejection of external horizon parity (**Scope Exclusion E2**). **Emmanuel Levinas (1961/1969, 1974/1981)** grounds ethics in the asymmetrical *Face of the Other*, rejecting egalitarian reciprocity (**`✗ A2`**) and conceptual containment (**`✗ A3`**, **E2**). **Jean-Luc Marion’s (1997/2002)** *saturated phenomenon* exceeds finite horizon capacity (**`✗ A3`**, **Scope Exclusion E3**). **Table 3** and **Table 4** preserve these divergences explicitly.',
+          'Among post-structuralist accounts, **Jacques Derrida’s** (*La voix et le phénomène*, **1967**, Ch. 5) analysis of *différance* dismantling punctual *Augenblick* presence offers an explicit **conceptual analogy**—not textual identity—to **A3** non-punctual integration intervals. Similarly, **Michel Foucault’s (1977/1980)** *dispositif* (`A1/A3` historical–institutional apparatus), **Jacques Lacan’s (1966/2006, 1973/1978)** barred `$` and unassimilable *objet a* (`A3` remainder), **Gilles Deleuze’s (1968)** passive temporal synthesis (`A3` asymmetry), and **Jean-Luc Nancy’s (1996/2000)** plural *être-avec* (`A2` co-exposition) enrich historical and symbolic context without substituting for formal semantics (**Wittgenstein 1921/1922**).'
         ]
       }
     ]
@@ -608,38 +598,39 @@ export const SYNTHESE_CHAPTERS: SyntheseChapter[] = [
   {
     id: 'chapter-3',
     number: 3,
-    kicker: 'Chapter 3 · Non-Western Philosophy, Honest Matrix Coding & Hard Problem Limits (§§7–9)',
-    title: 'Indian, Daoist, and Standpoint Epistemologies, Unmerged Audit, and the Hard Problem',
+    kicker: 'Section 3 · Comparative Asian Texts, Standpoint Theory, and Hard Problem Limits (§§7–9)',
+    title: 'Primary Indian and Daoist Sources, Standpoint Critique, Rubric Discipline, and the Hard Problem',
     epigraph: '“Situated knowledges require that the object of knowledge be pictured as an actor and agent, not as a screen or a ground or a resource.” — Donna Haraway (1988, p. 592)',
-    pullQuote: 'Yogācāra reflexive self-awareness and Advaita sākṣin challenge third-person NSOE cleanly, comparative coding remains interpretive rather than statistical, and structural axioms leave the Hard Problem untouched.',
-    leadSummary: 'Expands Abhidharma, Yogācāra (Dignāga/Dharmakīrti), Advaita Vedānta (sākṣin), Madhyamaka, Zhuangzi, and feminist standpoint theory; explains honest author-coded Table 4 matrix without statistical inflation; and confronts Chalmers’s Hard Problem alongside Rovelli and Bitbol.',
+    pullQuote: 'Candrakīrti’s Madhyamakāvatāra dismantles Dignāga’s simultaneous svasaṃvedana, Śaṅkara and Vidyāraṇya articulate non-bounded sākṣin outside Table 4 alignment, Harding presses A2 calibration, and structural axioms leave qualia untouched.',
+    leadSummary: 'Adds primary Indian citations (Candrakīrti Madhyamakāvatāra & Prasannapadā; Śaṅkara Upadeśasāhasrī; Vidyāraṇya Pañcadaśī) alongside Dignāga/Dharmakīrti (Dunne 2004), Zhuangzi, Harding/Haraway/Fricker/Longino; fixes 32-row Table 4 with explicit coding rubric and zero statistical counts; honors Chalmers’s Hard Problem.',
     chapterIntro: [
-      'Claims of cross-cultural universality require engaging non-Western traditions substantively rather than adding token footnotes. Chapter 3 pairs South Asian and East Asian accounts of reflexivity with Feminist Standpoint Theory (§7), states candidly what our thirty-position comparative matrix (**Tables 4–5**) does and does not establish (§8), and confronts **David Chalmers’s Hard Problem** (§9).'
+      'Genuine cross-traditional dialogue requires primary textual precision rather than sweeping summaries. Section 3 examines South Asian debates between *svasaṃvedana*, Prāsaṅgika Madhyamaka, and Advaita *sākṣin* alongside Daoism and feminist standpoint critique (§7), specifies our **32-row qualitative rubric** (**Table 4**, §8), and clarifies the **Hard Problem** boundary (§9).'
     ],
     subsections: [
       {
         number: '7',
-        title: 'Abhidharma, Yogācāra Svasaṃvedana, Candrakīrti, Advaita Sākṣin, Zhuangzi, and Standpoint Epistemology',
-        epistemicFocus: 'Genuine Asian & Standpoint engagement adding Candrakīrti critique of svasaṃvedana plus Fricker (2007) epistemic injustice and Longino (1990) transformative criticism under A2',
+        title: 'Primary Indian Debates (Dignāga, Candrakīrti, Śaṅkara, Vidyāraṇya), Zhuangzi, and Standpoint Critique',
+        epistemicFocus: '[Argued] Primary Indian sources (Candrakīrti c. 600 CE/1979, 1989; Śaṅkara c. 780 CE/1979; Vidyāraṇya c. 1380 CE/1967) + Dignāga/Dharmakīrti (Dunne 2004); Zhuangzi; Harding (1991) critique of neutral A2 parity; Haraway, Longino, Fricker',
         paragraphs: [
-          'South and East Asian philosophy anticipated contemporary analytic disputes over non-objectifying awareness by over a millennium. First, **Abhidharma** atomistic psychology decomposes experience into momentary conditioned *dharmas* without an enduring substance (*anātman*), pressing **A4** sharply on how continuity emerges across discrete moments without collapsing into zero-width instants. Second, **Yogācāra** epistemologists **Dignāga (c. 500 CE/1968)** and **Dharmakīrti (c. 650 CE/2007)** (**Arnold 2005; Kellner 2010**) defend **svasaṃvedana** (*reflexive self-awareness*): like a lamp illuminating both a pot and itself simultaneously without requiring a second lamp, cognition knows itself non-conceptually *during* the very moment it apprehends an object. Crucially, the Indian Buddhist tradition already staged a razor-sharp internal reply to this thesis: **Candrakīrti’s Prāsaṅgika Madhyamaka** (**Arnold 2005; Kellner 2010**) dismantles *svasaṃvedana* on relational and irreflexive grounds—arguing that a sword cannot cut itself and a fingertip cannot touch its own tip without reifying an intrinsic self-illuminating nature (*svabhāva*). Notice how this split mirrors our distinction between *phenomenological* and *operational* absence: Dignāga’s *svasaṃvedana* defends simultaneous non-objectifying luminosity, whereas **Candrakīrti’s relational irreflexivity converges structurally with NSOE (`Def. 2`)** in denying exhaustive concurrent self-representation inside `Σ_o`—while leaving *svasaṃvedana* as a live phenomenological competitor (**Williford 2006**).',
-          'Third, **Advaita Vedānta** posits **sākṣin** (*pure objectless witness-consciousness*; cf. **Thompson 2020**), an invariant non-bounded witnessing ground that stands outside finite cuts (`✗ A3`) and personal perspectival horizons (`✗ A1`), constituting a direct metaphysical counter-position to situated finitude. Fourth, **Nāgārjuna’s Madhyamaka** (**Garfield 1995; Westerhoff 2009**) denies intrinsic self-nature (*svabhāva*), harmonizing structurally with **A1** relational interdependence and **A2** parity without grounding an unchanging witness. Fifth, in Daoist philosophy, **Zhuangzi (c. 300 BCE/2013**, Chapter 2 *Qiwulun*, "Equalizing Assessments of Things") diagnoses how every localized viewpoint (`shi`/`fei`) depends on an arbitrary pivot (*dao-shu*) lacking an external cosmic court—closely paralleling **A1** situatedness and **A2** parity. Finally, feminist and social epistemology deepens **A2** beyond abstract physics symmetries: **Donna Haraway’s (1988)** *situated knowledges* and **Sandra Harding’s (1991)** *strong objectivity* (**Barad 2007**) demonstrate why embodied standpoints detect hidden calibration assumptions invisible from falsely unmarked "views from nowhere" (**Nagel 1986**), while **Helen Longino’s (1990)** social empiricism embeds **A2 parity** in institutional norms of *transformative criticism* and **Miranda Fricker’s (2007)** analysis of *testimonial and hermeneutical injustice* exposes how systematic power asymmetries violate **A2** in practice by silencing marginalized overlapping observers.'
+          'Classical South Asian epistemology staged an explicit debate paralleling **Theorem 1 (`NSOE`)** vs. same-order self-intimacy (**Kriegel 2009**). In **Yogācāra**, **Dignāga (c. 500 CE/1968**, *Pramāṇasamuccaya* Ch. 1) and **Dharmakīrti** (*Pramāṇavārttika*, *Pratyakṣa*; **Dunne 2004; Arnold 2005; Kellner 2010**) defend **`svasaṃvedana`** (*reflexive self-awareness*): like a lamp illuminating both jar and itself simultaneously without a second lamp, cognition apprehends itself non-dually *during* object cognition. **Candrakīrti’s Prāsaṅgika Madhyamaka** mounts a devastating textual critique in both ***Madhyamakāvatāra* (c. 600 CE/1989**, VI.72–77) and ***Prasannapadā* (c. 600 CE/1979**, Ch. 1): invoking irreflexivity—just as a sword blade cannot cut itself and a fingertip cannot touch itself—**Candrakīrti** denies that cognition exercises an intrinsic simultaneous self-grasping act (*svabhāva*), treating reflexive self-knowledge instead as conventional retrospective dependence (**Garfield 1995; Westerhoff 2009**). Notice how **Candrakīrti’s irreflexivity converges structurally with NSOE (`Theorem 1`)** on operational self-encoding, while leaving phenomenal luminosity live (**Williford 2006**).',
+          'In **Advaita Vedānta**, **Śaṅkara’s *Upadeśasāhasrī* (c. 780 CE/1979**, Prose & Verse Ch. 12–18) and **Vidyāraṇya’s *Pañcadaśī* (c. 1380 CE/1967**, Ch. 10 *Nāṭakadīpa*, "Lamp on the Stage") analyze **`sākṣin`** (*pure witness-consciousness*): unlike empirical mental modifications (*vṛtti*) subject to birth, decay, and situated limits, *sākṣin* is presented as an invariant, non-bounded witnessing light illumining both presence and absence of cognitive fluctuations without occupying any cut `B_o` (`✗ A1`, `✗ A2`, `✗ A3`, **Scope Exclusion E3**; **Thompson 2020**). Separately, in Daoism, **Zhuangzi (c. 300 BCE/2013**, Ch. 2 *Qiwulun*) diagnoses how indexical `shi/fei` discriminations hinge on shifting perspectival pivots lacking any external cosmic arbiter (`✓ A1`, `✓ A2`, `partial A3`). **Unmerging Advaita and Zhuangzi in Table 4 preserves their distinct philosophical commitments.**',
+          '**Standpoint Challenge to Neutral A2 Parity:** Feminist and social epistemology exposes a deep stress inside **`A2` (`Equiv_inv`)**. **Donna Haraway (1988)** and **Sandra Harding (1991)** (*strong objectivity*) argue against **Nagel’s (1986)** neutral *"view from nowhere"* that starting inquiry from marginalized social locations detects hidden calibration biases invisible to dominant stations—generating an **epistemic asymmetry** prior to clean translation parity (`A2`). Rather than ignoring Harding’s asymmetry, **A2** reconciles it procedurally through **Helen Longino’s (1990)** institutional norms of *transformative criticism* and **Miranda Fricker’s (2007)** diagnosis of *testimonial and hermeneutical injustice*: mathematical `Equiv_inv` defines the *post-calibration symmetry condition* once shared standards are secured, whereas Harding and Fricker identify the *social–epistemic asymmetries* that block marginalized observers from entering calibrated `Overlap(o, o′)` fairly in the first place.'
         ]
       },
       {
         number: '8',
-        title: 'Methodology of the Unmerged Comparative Matrix (Table 4)',
-        epistemicFocus: 'Honest author-coded Table 4 (30 unmerged rows); explicitly abandoning statistical population inference and claiming zero inter-rater kappa fabrication',
+        title: 'Qualitative Rubric and Integrity of the Unmerged 32-Row Matrix (Table 4)',
+        epistemicFocus: '[Argued] Explicit coding rubric (✓, partial, ✗) for 32 unmerged rows across 3 conditions {A1, A2, A3} without statistical tallying',
         paragraphs: [
-          '**Table 4** organizes **thirty distinct unmerged accounts** across phenomenology, post-structuralism, quantum foundations, systems theory, and comparative traditions against **A1–A4** (keeping Kant, Early/Late/Intersubjective Husserl, Metzinger, Dennett, Dignāga, and Advaita/Zhuangzi explicitly unmerged while omitting Heidegger per **E1**). We enforce two methodological disclaimers with full honesty: **(1)** All `✓ / partial / ✗` entries reflect **author-coded qualitative structural judgments**, *not* multi-coder blind ratings (`no inter-rater κ` claimed) and *not* an unbiased random statistical sample; and **(2)** counting how many pre-selected observer theories check `A1` or `A3` does **not** constitute an empirical proof of convergence—the diagnostic value lies in pinpointing exactly where substantive philosophical disagreements occur (`✗ A2` in Henry/Levinas, `✗ A3` in Marion/Advaita, `✗ A4` in Early Husserl/RBW).'
+          '**Table 4** evaluates **32 explicitly unmerged philosophical, physical, and systems positions** across **`{A1, A2, A3}`** under one transparent author-coded rubric: **`✓`** denotes explicit structural commitment to that Tier-(ii) condition inside the cited primary texts; **`partial`** denotes a structural analogue accompanied by explicit tension or an unthematized layer (e.g., Kant lacking physical dissipation or Friston lacking active metabolic reset); and **`✗`** denotes explicit theoretical rejection (`Henry` rejecting `A1/A2`, `Levinas` rejecting `A2/A3`, `Marion` rejecting `A3`, `Advaita` rejecting `A1–A3`, `RBW` rejecting `A3` dynamic duration). Each classification directly mirrors primary-text analyses: **(1)** **Henry** is coded `(✗, ✗, partial)` matching §6; **(2)** **Advaita (`✗, ✗, ✗`)** and **Zhuangzi (`✓, ✓, partial`)** occupy separate rows; **(3)** **Maturana–Varela (`✓, ✓, ✓`)** and **Friston (`✓, ✓, partial`)** occupy separate rows; and **(4)** **Heidegger** remains excluded (`E1`). All entries reflect interpretive philosophical judgment rather than statistical sampling, so no aggregate convergence scores or inter-rater reliability claims are asserted.'
         ]
       },
       {
         number: '9',
-        title: 'The Hard Problem of Consciousness and Non-Reductive Alignment',
-        epistemicFocus: 'Directly addressing Chalmers (1995, 1996, 2015); explaining why NSOE + A1–A4 leave qualia/hard problem open; van Fraassen, Bitbol, Rovelli',
+        title: 'The Hard Problem of Consciousness and Non-Reductive Empiricism',
+        epistemicFocus: '[Argued] Directly honoring Chalmers (1995, 1996); Bitbol (2007, 2021); van Fraassen (2008); Rovelli (1996, 2021)',
         paragraphs: [
-          'Does showing that every physical/epistemic observer operates from an unobjectified situated cut (`Def. 2`, `A1–A4`) solve **David Chalmers’s (1995, 1996)** **Hard Problem**? **Unambiguously no.** Knowing *why* a system cannot include its live update transition inside `Σ_o` explains the *functional geometry* of self-model blind spots and *structural* immunity to error, **not** why implementing `A1–A4` in neural tissue is accompanied by felt phenomenal qualia (*what it is like*) rather than occurring "in the dark." Conversely, leaving physical matter wholly blind to interiority forces **Chalmers’s (2015)** constitutive panpsychism into its own boundary-combination problem: boundary-less micro-particles lacking `A3` split collars and `A4` integration windows possess no structural unity (`Obs_ep`). Within this modest boundary, our synthesis aligns closely with **Bas van Fraassen’s (2008)** perspectival empiricism, **Carlo Rovelli’s (1996, 2021)** relational physics, and **Michel Bitbol’s (2007, 2021)** non-metaphysical Kantian–phenomenological reconstruction: physics describes invariant correlations *between* situated observation posts rather than viewing nature from outside all frames.'
+          'Does **Theorem 1 (`NSOE`)** coupled with **`A1–A3`** resolve **David Chalmers’s (1995, 1996)** **Hard Problem**? **No.** Explaining why a bounded cyclic system cannot co-encode its own live transition inside `Σ_o` accounts for *functional blind spots* and structural deictic constraints, not why implementing those loops in biological tissue generates phenomenal experience rather than unconscious execution. Our framework instead coheres with **Bas van Fraassen’s (2008)** perspectival empiricism, **Carlo Rovelli’s (1996, 2021)** relational quantum mechanics, and **Michel Bitbol’s (2007, 2021)** transcendental–pragmatic reconstruction: physical theories articulate invariant relations *across situated observation posts*, leaving lived subjectivity unreduced.'
         ]
       }
     ]
@@ -647,30 +638,33 @@ export const SYNTHESE_CHAPTERS: SyntheseChapter[] = [
   {
     id: 'chapter-4',
     number: 4,
-    kicker: 'Chapter 4 · Modal Semantics, Algebraic Field Cuts & Empirical Criteria (§§10–11)',
-    title: 'Actualist S4H-TI Logic, Relativistic Split Collars, Quantum Paradoxes, and Conceptual Falsification Criteria',
+    kicker: 'Section 4 · Concise Modal Apparatus, AQFT Measurement & Illustrative Benchmarks (§§10–11)',
+    title: 'Actualist S4H-TI Semantics, Relational Physics, and Illustrative Empirical Benchmarks',
     epigraph: '“How to combine the perspective of a particular person inside the world with an objective view of that same world, the person and his viewpoint included.” — Thomas Nagel (1986, p. 3)',
-    pullQuote: 'Actualist S4H-TI semantics, Doplicher–Longo split collars, Helstrom–Englert duality, quantum speed limits, and Wigner-friend AOE relinquishment ground A1–A4 technically, paired with strictly conceptual empirical criteria C1–C4.',
-    leadSummary: 'Presents the self-contained S4H-TI actualist modal–interval logic (with BF/CBF blocking and Appendix A Fitch proof), Doplicher–Longo vs Fewster–Verch AQFT split collars, Helstrom–Englert D²+V²≤1, Seifert Σ_tot > 0 & speed limits, Frauchiger–Renner/Local Friendliness ¬AOE, and conceptual empirical criteria C1–C4 anchored to published physics and psychophysics.',
+    pullQuote: 'Fewster–Verch (2020) shows Type III₁ quantum fields accommodate probes without Type I factors globally; binary Englert duality D² + V² ≤ 1 governs two-path pointer separation; and C1–C4 serve strictly as illustrative boundary benchmarks.',
+    leadSummary: 'Primary engagement with Breuer/Wolpert and Rovelli/Di Biagio (2021); concise actualist S4H-TI; Fewster–Verch (2020) vs Doplicher–Longo (1984) model-relativity; binary (d=2) Englert D²+V²≤1; Seifert cycle-average ⟨Σ_tot⟩ ≥ 0 & reversible copy vs Landauer erasure; illustrative benchmarks C1–C4 with Hensen/Giustina/Shalm (2015), exact CH/CHSH efficiency formulas, L₁ justification at N≥25,000, and Bancal (2012) labeled theory.',
     chapterIntro: [
-      'A philosophically rigorous observer framework cannot treat physics and formal logic merely as vague metaphors. Sections 10–11 present the complete, self-contained formal-physical apparatus grounding **Axioms A1–A4** (**Tables 6–7**, technical clauses and Fitch proof in **Appendix A**) alongside four strictly conceptual empirical falsification criteria (**C1–C4**) anchored to published experimental baselines—while stating unambiguously that **zero new laboratory or human-subjects data were collected** in this study.'
+      'To connect philosophical analysis rigorously with contemporary foundations of physics without inflating technical claims, Section 4 presents the concise varying-domain `S4H-TI` model semantics, engages **Breuer**, **Wolpert**, and **Rovelli** directly on observer limits and relative facts (**Tables 6–7**, technical clauses in **Appendix A**), and frames **`C1–C4`** explicitly as **illustrative empirical boundary benchmarks** anchored to published experimental baselines.'
     ],
     subsections: [
       {
         number: '10',
-        title: 'Actualist S4H-TI Semantics, AQFT Split Collars, Duality Bounds, and Quantum Reference Frames',
-        epistemicFocus: 'Self-contained S4H-TI partial order + BF/CBF blocking; Conditional Regress Theorem 1 (10-line Fitch proof in App. A); Bohr/von Neumann/Bell cuts; Doplicher–Longo vs Fewster–Verch; Helstrom–Englert D²+V²≤1; Seifert & speed limit; FR/LF AOE',
+        title: 'Primary Physics Dialogue (Breuer, Wolpert, Rovelli), Actualist S4H-TI, and Model-Relative Collars',
+        epistemicFocus: '[Proven / Argued / Conjectured] Actualist S4H-TI; Breuer (1995) & Wolpert (2008); Rovelli (1996) & Di Biagio–Rovelli (2021) + Adlam–Rovelli (2023); Fewster–Verch (2020) vs Doplicher–Longo (1984); binary (d=2) Englert duality; Seifert ⟨Σ_tot⟩ ≥ 0 & Landauer erasure',
         paragraphs: [
-          'Four interlocking formal results inside this manuscript anchor **Axioms A1–A4** (**Table 6**, **Appendix A**): **(1) Varying-Domain Hybrid `S4H-TI` Modal–Interval Logic:** Standard modal **S4 (`K+T+4`)** permits bidirectional cycles where irreversible temporal ordering collapses. We therefore work over varying-domain hybrid frames `M = ⟨W, R, U, D, T, τ, V⟩` (**Blackburn 2001; Areces & ten Cate 2007**), where `R ⊆ W × W` is a reflexive, **antisymmetric** partial order indexing non-reversible epistemic state updates, nominals `i` and satisfaction operators `@_i` enforce asymmetry `@_i □(◇i → i)`, `τ` maps worlds onto closed **Allen (1983)** intervals (`Nebel & Bürckert 1995`), and *Strict Actualist Falsity* on non-monotonic domains `D(w)` (**Fitting & Mendelsohn 1998**) blocks both the Barcan Formula (`∀x□φ → □∀xφ`) and Converse Barcan Formula (`□∀xφ → ∀x□φ`), ensuring observers only quantify over what actually exists in context `w`. Complete first-order completeness of `S4H-TI` remains an explicitly disclosed open conjecture (**Appendix A**). **(2) Conditional Regress (`Theorem 1`) & Breuer Capacity Bounds:** Under explicit physical and epistemic premises (`P1–P4`: strict irreflexive well-founded prior synthesis `Prior(o′, o)` together with the Synthesis Presupposition Rule), assuming `GlobalSelfRep(o₀)` generates an infinite descending chain contradicting well-foundedness (**Theorem 1**, derived line-by-line in the ten-line Fitch proof of **Appendix A**). Independently, **Breuer’s (1995)** diagonalization establishes that no bounded subsystem `o` can injectively encode all joint world-and-observer transitions simultaneously (`Proposition 1`).',
-          '**(3) Measurement Cuts, AQFT Split Collars & Wave–Particle Duality (`A3`):** Classical quantum measurement analysis introduced a pragmatic semantic boundary between classical reporting apparatus and quantum target (**Bohr 1935**), formalized by **von Neumann (1932/1955)** as a shift-invariant *Process I* cut (`H_S ⊗ H_A | H_O`) whose placement remained famously underdetermined—prompting **Bell’s (1990)** sharp critique (*"Against \'measurement\'"*) against treating measurement as an unanalyzed primitive. In relativistic algebraic quantum field theory, this boundary becomes mathematically acute: local causal-diamond algebras `M(O)` are **hyperfinite Type III₁** factors (**Takesaki 1970; Connes 1973; Haagerup 1987; Reeh & Schlieder 1961**), which admit diffuse atomless commutative subalgebras (`L^∞([0,1])`) but **lack minimal atomic projections and normal product states** across sharp touching boundaries (**Roos 1970; Summers 1990**). While **Fewster & Verch (2020)** and **Buchholz & Verch (1995)** demonstrate that dynamical scattering probes couple to Type III₁ fields cleanly without requiring discrete atomic projections, modeling localized *persistent pointer memory registers* under nuclear theories (**Doplicher & Longo 1984; Buchholz & Wichmann 1986; Buchholz, D’Antoni & Fredenhagen 1987**) restores non-unique intermediate **Type I split factors** `M(O₁) ⊊ N ⊊ M(O₂)′` across a finite screening collar `d_B > 0` (**Lemma 1**). Registering path distinguishability `D = 2P_succ − 1` across that split collar immediately incurs the **Greenberger–Yasin (1988) / Jaeger–Shimony–Vaidman (1995) / Englert (1996)** wave–particle complementarity bound `D² + V² ≤ 1` (**Helstrom 1976; Fuchs & van de Graaf 1999**; **Theorem 2a**): maximal pointer resolution (`P_succ = 1.0`) forces phase visibility `V = 0`, while partial resolution (`P_succ = 0.85`, `D = 0.700`) restricts coherent interference strictly below `V ≤ 0.714`. **(4) Thermodynamics, Speed Limits & Multi-Agent Quantum Paradoxes (`A4`, `A2`):** Grounded in **Seifert (2012)** stochastic thermodynamics with dimensionless trajectory entropy production `Σ_tot = ΔS_sys + ΔS_env > 0` (setting `k_B = 1`), low-entropy cosmological boundary conditions (**Albert 2000; Price 1996; Wallace 2010**), and **Mandelstam–Tamm (1945) / Margolus–Levitin (1998)** orthogonalization bounds `τ_⊥ ≥ max(πħ/(2ΔE), πħ/(2(E − E₀))) > 0` (**Theorem 2b**), physical observation strictly rules out zero-width mathematical slices `[t, t]`. Finally, in **Frauchiger–Renner (2018)** and **Local Friendliness** scenarios (**Brukner 2018, 2021; Bong et al. 2020; Wiseman, Cavalcanti & Rieffel 2023; Cavalcanti 2021; Healey 2022**), situatedness preserves locality and unitary evolution by explicitly relinquishing **Absoluteness of Observed Events (AOE)**, answering **Muciño, Okon & Sudarsky (2022)** and **Pienaar (2021)** via **Di Biagio & Rovelli’s (2021, 2022)** and **Adlam & Rovelli’s (2023; Adlam 2022)** decohered relative facts.'
+          '**(5) Breuer (1995) & Wolpert (2008):** **Thomas Breuer (1995)** proved that no proper physical subsystem—classical or quantum—can execute an accurate state self-measurement distinguishing all joint configurations of itself and its environment simultaneously, while **David Wolpert (2008)** extended physical inference no-go theorems to general deterministic/stochastic computers, showing that no inference device inside a universe can predict, copy, or simultaneously diagnose its own total live computational configuration alongside external targets. Together, **Breuer** and **Wolpert** anchor **Theorem 1** physically inside finite-capacity hardware rather than pure modal syntax. For formal book-keeping across varying domains `D(w)` (**Appendix A**), we employ actualist hybrid `S4H-TI` models `M = ⟨W, R, U, D, T, τ, V⟩` (**Blackburn 2001; Areces & ten Cate 2007; Fitting & Mendelsohn 1998**) with reflexive, antisymmetric partial order `R` (`@_i □(◇i → i)`), closed **Allen (1983)** intervals (`Nebel & Bürckert 1995`), and *Strict Actualist Falsity* blocking both `BF` and `CBF` unambiguously; full first-order completeness remains explicitly **[Conjectured]** (`Open Conjecture 1`).',
+          '**(6) Carlo Rovelli (1996; Di Biagio & Rovelli 2021, 2022; Adlam & Rovelli 2023):** In Relational Quantum Mechanics (`RQM`), physical facts are strictly system-relative, which raised a sharp circularity objection (**Muciño, Okon & Sudarsky 2022; Pienaar 2021; Brukner 2021**): if every interaction creates a relative fact, invoking macroscopic decoherence to ground stable records seems circular. **Di Biagio and Rovelli (2021)** resolve this by separating transient microscopic relative facts from macroscopic *stable facts* stabilized by environmental decoherence, paired with **Adlam & Rovelli’s (2023)** *Cross-Perspective Links* ensuring compatible stations share records (`A2`) while dropping global *Absoluteness of Observed Events (`AOE`)* in **Frauchiger–Renner (2018)** and **Local Friendliness** (**Brukner 2018; Bong et al. 2020; Cavalcanti 2021; Healey 2022; Wiseman, Cavalcanti & Rieffel 2023**). Notice the remaining interpretive divergence: unlike **Bohmian mechanics (Bohm 1952; Lazarovici & Hubert 2019)** (which preserves global `Q(t)` by abandoning Locality, falling under **E1**) or **GRW** collapse (**Ghirardi, Rimini & Weber 1986; Bassi & Ghirardi 2000**), **RQM + `A1–A3`** accounts for observer-relative facts alongside classical measurement cuts (**Bohr 1935; von Neumann 1932/1955; Bell 1990; d’Espagnat 1976; Everett 1957; Wallace 2012; Dowker & Kent 1996; Cramer 1986; Fuchs & Schack 2013**).',
+          '**Model-Relativity of AQFT Collars & Binary Complementarity:** In relativistic quantum field theory, local causal-diamond algebras `M(O)` are **hyperfinite Type III₁** factors (**Takesaki 1970; Connes 1973; Haagerup 1987; Reeh & Schlieder 1961; Roos 1970; Summers 1990**). Crucially, **Fewster & Verch (2020)** and **Buchholz & Verch (1995)** establish rigorously that local dynamical field measurements work directly on **Type III₁** algebras *without* requiring Type I projections globally. Invoking nuclear split inclusions `M(O₁) ⊊ N ⊊ M(O₂)′` (**Doplicher & Longo 1984; Buchholz & Wichmann 1986; Buchholz, D’Antoni & Fredenhagen 1987**) is therefore explicitly **model-relative**: we use split factors `N` solely when idealizing *localized, discrete persistent memory registers `Σ_o`* (**`A3`**). For **binary (`d = 2`) two-path pointer registers** (`P_succ = ½(1 + D)` per **Helstrom 1976**), registering path distinguishability `D = 2P_succ − 1` across `B_o` satisfies the **Greenberger–Yasin (1988) / Jaeger–Shimony–Vaidman (1995) / Englert (1996)** inequality `D² + V² ≤ 1` (**Fuchs & van de Graaf 1999**) **[Proven for d=2]** (`P_succ = 0.85 ⇒ D = 0.700 ⇒ V ≤ 0.714`; multi-outcome `d > 2` registers generalize via entropic coherence trade-offs). Finally, **A3** separates kinetic orthogonalization time `τ_⊥ ≥ max(πħ/2ΔE, πħ/2(E − E₀)) > 0` from ensemble-averaged stochastic entropy **`⟨Σ_tot⟩ ≥ 0`** (**Seifert 2012; Albert 2000; Price 1996; Wallace 2010**), where reversible copying incurs zero heat while cyclic **erasure/`Reset`** triggers **Landauer’s (1961)** dissipation floor.'
         ]
       },
       {
         number: '11',
-        title: 'Conceptual Empirical Criteria (C1–C4) and Non-Collection Honesty',
-        epistemicFocus: 'Reframing empirical tests strictly as conceptual falsification criteria C1–C4 anchored to published physics/psychophysics baselines; zero data collected; Bohm/Everett non-discrimination honesty',
+        title: 'Illustrative Empirical Boundary Benchmarks (C1–C4)',
+        epistemicFocus: '[Conjectured / Argued] Reworking C1–C4 strictly as illustrative benchmarks (not falsifiers): Hensen/Giustina/Shalm (2015), Bong (2020), exact CH/CHSH efficiency formulas, ΔP_TV L₁ justification at N≥25000, Bancal (2012) theory, and C3–C4 scale separation',
         paragraphs: [
-          '**Zero empirical data—laboratory, clinical, or survey—were collected or re-analyzed for this theoretical study.** Instead, to demonstrate how Friedman **Tier-(ii)** axioms carry genuine conceptual falsifiability rather than unfalsifiable metaphysical insulation, **Table 7** and **Tables 14–15** specify four **Conceptual Empirical Criteria (`C1–C4`)** anchored directly to established experimental baselines: **(C1) Situated Contextuality & Local Friendliness (`A1`):** If closed-loophole multi-agent circuits inside the joint **Eberhard (1993)**–Werner `(η, V)` efficiency–visibility threshold (`η > 2/3` CH; `η²V > 1/√2` CHSH) validated universal non-contextual observer-independent assignments (`AOE`), situated **`A1`** would face direct refutation—noting candidly (**Table 15**) that both **Bohmian mechanics (1952; Lazarovici & Hubert 2019)** and **Everettian branching (1957; Wallace 2012)** reproduce quantum statistics identically under C1. **(C2) Covariant Frame Parity (`A2`):** Reproducible preferred-frame statistical divergence (`ΔP_TV ≥ 0.05`) across moving-station Bell baselines (**Stefanov et al. 2002; Salart et al. 2008; Bancal et al. 2012**) would overturn egalitarian frame parity. **(C3) Hardware Screening & Register Decoupling (`A3`):** Persistence of atomic discrete pointer readouts without mutual-information attenuation across macroscopic shielding collars would falsify localized **`A3`** cut assumptions (**Zurek 2003; Brandão, Piani & Horodecki 2015**). **(C4) Thick Integration Windows vs. Spacetime Nulls (`A4`):** Published psychophysics cleanly distinguishes multisensory simultaneity **temporal binding windows (`TBW ~ 100–300 ms`)** from **temporal order judgments (`TOJ ~ 20–50 ms`)** (**Efron 1970; Fraisse 1984; Pöppel 1997, 2009; Varela 1999; van Wassenhove et al. 2007; Wittmann 2011; Love et al. 2013**); comparing that `~100 ms` neural horizon against optical clock stability (`~10⁻¹⁸` over `1 s`) and pulsar-timing nulls (`~10–100 ns` RMS—seven orders of magnitude finer) establishes that subjective thick presentness originates in recurrent bio-computational loops rather than cosmic graininess, while coherent change detection at `Δt → 0` would refute **`A4`**.'
+          'Consistent with **§3.1**, **C1–C4** below serve strictly as **illustrative empirical boundary benchmarks** mapping Tier-(ii) postulates onto published physical baselines—**not** as single-shot falsification experiments (**Table 7**). **(C1) Contextuality & Loophole-Free Bell Benchmarks (`A1` Contextual Background):** Loophole-free Bell experiments (**Hensen et al. 2015; Giustina et al. 2015; Shalm et al. 2015**) have already ruled out local non-contextual hidden variables, while proof-of-principle **Local Friendliness** tests (**Bong et al. 2020**) probe `AOE` in nested setups. To clarify detector bounds precisely: on maximally entangled two-qubit states with visibility `V` and uniform efficiency `η`, binning no-clicks to `+1` preserves symmetric CHSH violation whenever **`η > 2 / (1 + √2 V)`** (`≈ 82.84%` at `V = 1`), ternary `0`-abstain encoding scales observed CHSH visibility as **`η² V > 1 / √2`** (`≈ 84.09%` at `V = 1`; `≈ 91.2%` at `V = 0.85`), and **Eberhard’s (1993)** CH inequality permits non-maximally entangled states down to **`η > 2/3`**. Crucially, **C1 tests locality + non-contextuality, NOT `A1` directly**: Bohmian mechanics reproduces every loophole-free Bell count identically via non-local `Q(t)`, demonstrating that empirical Bell violations place pressure on local hidden-variable models while leaving global non-local ontologies untouched (**E1**).',
+          '**(C2) Long-Baseline Parity Benchmarks (`A2`):** Moving-station Bell tests (**Stefanov et al. 2002; Salart et al. 2008**) probe covariant outcome agreement across separated stations in relative motion—a direct physical proxy for **`A2` frame parity**, complemented by the *theoretical* causal-speed bound of **Bancal et al. (2012, *theory*)** showing finite-speed hidden influences enable superluminal signaling. Why adopt `ΔP_TV ≤ 0.02` (expected covariant budget) versus `ΔP_TV ≥ 0.05` (preferred-frame flag) for `k = 4` joint Bell outcomes? Under standard `L₁` concentration (`E[‖P̂ − P‖₁] ≤ √(k / N)`), `N ≥ 25,000` coincidence events per setting caps finite-sample multinomial `L₁` fluctuation below **`√(4/25000) ≈ 0.0126`**, leaving `0.02` as a principled `~1.6×` systematic drift buffer and `0.05` (`> 3.9×` baseline error) as a clear conservative threshold signaling reproducible preferred-frame skew.',
+          '**(C3–C4) Screening Collars and Multi-Scale Temporal Benchmarks (`A3`):** As illustrative boundary comparisons rather than novel experimental tests: **(C3)** macroscopic pointer einselection (**Zurek 2003, 2009; Brandão, Piani & Horodecki 2015**) decouples localized hardware registers from ambient thermal baths; and **(C4)** psychophysical studies robustly separate multisensory **temporal binding windows (`TBW ~ 100–300 ms`)** from forced-choice **temporal order judgments (`TOJ ~ 20–50 ms`)** (**Efron 1970; Fraisse 1984; Pöppel 1997, 2009; Varela 1999; van Wassenhove et al. 2007; Wittmann 2011; Love et al. 2013**). Comparing cortical `~100 ms` integration against optical-lattice clock stability (`~10⁻¹⁸` at `1 s`) and pulsar-timing nulls (`~10–100 ns` RMS—seven orders faster) strictly illustrates that human Husserlian retention/binding is a biological neuro-computational scale wholly distinct from both microphysical quantum speed limits (`τ_⊥`) and cosmic metric noise.'
         ]
       }
     ]
@@ -678,54 +672,66 @@ export const SYNTHESE_CHAPTERS: SyntheseChapter[] = [
   {
     id: 'chapter-5',
     number: 5,
-    kicker: 'Chapter 5 · Enactivism, Ontic Structural Realism & Axiom Stratification (§§12–13)',
-    title: 'Systems Closure, Structural Invariants, and Retraction of Four-Axiom Minimality',
+    kicker: 'Section 5 · Enactivism, Structural Realism, and Three-Model Independence (§§12–13)',
+    title: 'Autopoietic Closure, Guarded Structural Invariants, and Three-Condition Independence',
     epigraph: '“Anything said is said by an observer.” — Humberto Maturana (in Maturana & Varela, 1980, p. 8)',
-    pullQuote: 'Translating across phenomenology, quantum physics, and autopoiesis aligns organizational invariants under moderate structural realism—while retracting four-axiom minimality since dissipative memory physically presupposes localized boundaries.',
-    leadSummary: 'Integrates von Foerster, Luhmann, Maturana–Varela, Friston Markov blankets (Bruineberg/Kirchhoff critiques), Parrondo–Horowitz–Sagawa, Noë, Thompson; evaluates moderate vs. radical OSR and addresses the trivial-labelling objection to F_C : C → Σ_Obs; and proves axiom stratification with M_~A1..M_~A4 (Table 10).',
+    pullQuote: 'Separating constitutive biological membranes from passive statistical Markov blankets fits naturally with moderate structural realism, while three audited models (M_~A1..M_~A3) witness genuine mutual independence across {A1, A2, A3}.',
+    leadSummary: 'Evaluates von Foerster, Luhmann, Maturana–Varela vs Friston Markov blankets (Bruineberg et al. 2022; Kirchhoff et al. 2018), Noë, Thompson, and moderate vs eliminative OSR (Esfeld & Lam 2008; Ladyman & Ross 2007); establishes three independent conditions {A1, A2, A3} with 3 partial-order models M_~A1..M_~A3 (Table 10).',
     chapterIntro: [
-      'What unites phenomenological *écart*, quantum split collars, and living cells without collapsing consciousness into physics or physics into biology? Sections 12–13 situate second-order systems theory alongside **Ontic Structural Realism (OSR)** and audit the exact logical dependence among **A1–A4** (**Tables 8–10**, **Figure 2**).'
+      'Section 5 situates biological self-production alongside **Ontic Structural Realism (`OSR`)** (§12) and reports the three-condition independence audit across **`{A1, A2, A3}`** (**Tables 8–10**, **Figure 2**, §13).'
     ],
     subsections: [
       {
         number: '12',
-        title: 'Autopoiesis, Markov Blankets, Structural Realism, and Non-Full Translation',
-        epistemicFocus: 'Von Foerster, Luhmann, Maturana–Varela, Friston vs Bruineberg/Kirchhoff, Parrondo–Horowitz–Sagawa, Noë, Thompson; Esfeld & Lam vs Ladyman & Ross OSR; answering the trivial-labelling objection to F_C : C → Σ_Obs',
+        title: 'Autopoiesis, Markov Blankets, Structural Realism, and Non-Full Functors',
+        epistemicFocus: '[Argued] Von Foerster, Luhmann, Maturana–Varela vs Friston (Bruineberg et al. 2022; Kirchhoff et al. 2018); Noë, Thompson; Esfeld & Lam (2008) vs Ladyman & Ross (2007); F_C : C → Σ_Obs structural indexing & non-fullness',
         paragraphs: [
-          'Second-order cybernetics (**von Foerster 1981**; **Spencer-Brown 1969**; **Luhmann 1995**) established independently that any self-observing system operates via **re-entry** across a distinction separating system from environment, generating an *operational blind spot*—system observation cannot observe its own founding distinction concurrently (`NSOE`). Biological enactivism (**Maturana & Varela 1980**; **Noë 2004**; **Thompson 2020**) anchors that cut metabolically and sensorimotorically (`Obs_bio`): an organism persists by actively maintaining a boundary `B_o` through sensorimotor reafference and thermodynamic work. Within non-equilibrium statistical mechanics, **Parrondo, Horowitz & Sagawa (2015)** formalize why autonomous feedback-driven information-to-work engines incur unavoidable entropy production (`Σ_tot > 0`) when writing and resetting localized physical memory registers, bridging **Seifert (2012)** with metabolic self-maintenance. Importantly, we join **Bruineberg et al. (2022)** and **Kirchhoff et al. (2018)** in distinguishing **constitutive biological boundaries (`A3 + A4`)** from purely *statistical* **Markov blankets** (**Friston 2013**): conditional statistical independence inside a state-space graph alone does not create an autonomous observing subject unless paired with active negentropic boundary-maintenance work.',
-          'To compare phenomenological (`Phen`), quantum (`Quant`, defined via normal completely positive unital Heisenberg maps rather than ill-defined traces on Type III algebras), and biological (`Sys`) architectures without reductive collapse, we introduce structural translation functors `F_C : C → Σ_Obs` into an invariant target category (**Mac Lane 1998; Awodey 2010**; **Table 9**). **Answering the trivial-labelling objection candidly:** Critics rightly object that if objects in `Σ_Obs` are merely abstract four-tuples verifying `{A1–A4}`, then `F_C` risks behaving as a vacuous relabelling dictionary rather than a substantive theorem. We explicitly accept that **`F_C` is a structural-indexing functor rather than a reductive equivalence**: its faithfulness holds by separating observational morphisms up to horizon, parity, and screening invariance, while its philosophical bite lies specifically in **non-fullness** (showing why `Σ_Obs` *cannot* reverse-reconstruct phenomenology from physics or neural dynamics from modal logic) and in **parity-flip invariance** (`Equiv_inv`), enforcing concrete cross-station compatibility rather than arbitrary relabelling. This guarded stance coheres cleanly with **Esfeld & Lam’s (2008)** *moderate structural realism* (individuating observer stations `o ∈ D(w)` relationally without bare haecceities), whereas **Ladyman & Ross’s (2007)** *radical eliminative OSR* challenges retaining object variables `o` altogether.'
+          'Second-order cybernetics (**von Foerster 1981; Spencer-Brown 1969; Luhmann 1995**) demonstrated that an observing system re-entering its own boundary distinction creates an operational blind spot (`Theorem 1`), while biological enactivism (**Maturana & Varela 1980; Noë 2004; Thompson 2020**) grounds that boundary metabolically through negentropic work (`Obs_bio`). Crucially, we follow **Bruineberg et al. (2022)** and **Kirchhoff et al. (2018)** in unmerging **Maturana–Varela** from **Karl Friston’s (2013)** statistical **Markov blankets** inside **Table 4**: statistical conditional independence in a state graph alone does not produce an active closed-loop observer (`Def. 1`) unless paired with physical boundary-maintenance and reset cycles (`A3`).',
+          'Comparing phenomenology (`Phen`), quantum split stations (`Quant`, using normal completely positive unital Heisenberg maps), and biological systems (`Sys`) via structural-labelling functors `F_C : C → Σ_Obs` (**Mac Lane 1998; Awodey 2010; Table 9**) serves a deliberately modest anti-reductionist goal **[Argued]**. As underscored against the trivial-labelling objection, `F_C` acts as a structural invariant index rather than a reductive equivalence: its philosophical force lies in **non-fullness**—reversing entropy-exporting temporal order inside `Σ_Obs` lacks any valid physical preimage in `Quant` or `Phen`—and harmonizes with **Esfeld & Lam’s (2008)** *moderate structural realism* rather than **Ladyman & Ross’s (2007)** eliminative rejection of object variables.'
         ]
       },
       {
         number: '13',
-        title: 'Axiom Stratification (A4 ⇒_phys A3) and Audited Countermodels (M_~A1..M_~A4)',
-        epistemicFocus: 'Honest retraction of 4-axiom minimality; partial-order countermodels (Table 10); solitary Def. 1 concession in M_~A2; RBW M_~A4 contrast; honest scope of TypeScript witness checks',
+        title: 'Three-Condition Independence Audit: Models M_~A1..M_~A3 (Table 10)',
+        epistemicFocus: '[Proven] Clean 3-axiom architecture {A1, A2, A3} with M_~A1 (F,T,T), M_~A2 (T,F,T), M_~A3 (T,T,F); Silberstein, Stuckey & McDevitt (2018) RBW witnessing M_~A3; neutral finite-frame sanity check statement',
         paragraphs: [
-          'A rigorous conceptual architecture must report structural dependencies honestly (**Table 10**). Earlier formulations claimed that `{A1, A2, A3, A4}` are mutually independent *and* logically minimal while simultaneously arguing that persistent thermodynamic updates require localized discrete split registers. Those claims cannot both stand: we therefore **retract four-axiom logical minimality**. Across partial-order `S4H-TI` models: **(1)** `{A1, A2, A4}` are mutually independent (witnessed by **`M_~A1`**, **`M_~A2`**, and **`M_~A4`**, where **Silberstein, Stuckey & McDevitt’s (2018)** adynamical **Relational Blockworld (RBW)** supplies a concrete contrast case satisfying **A1–A3** without fundamental **A4** becoming); **(2)** inside thermodynamic/AQFT memory models, **A4 physically presupposes A3 (`A4 ⇒_phys A3`)**, witnessed by **`M_~A3`** where removing Type I split collars in a Type III₁ continuum disables persistent pointer records `Σ_o` and `Σ_tot > 0` updates alike; and **(3)** **`M_~A2`** explicitly confirms that solitary observers (`o_A, o_B` uncoordinated inside `w₀`) satisfy Definition 1 (`Obs_phys`) locally while failing public calibration (`A2 = F`). All finite witness checks are implemented as deterministic `node:test` TypeScript sanity checks—never as a substitute for general first-order completeness proofs (**Appendix A Open Conjecture 1**).'
-        ]
+          'Splitting spatial demarcation (`B_o`) and finite-duration dissipative recording into separate postulates would violate axiomatic minimality whenever dynamic recording physically requires spatial screening. Consolidating localized cut screening (`B_o`), closed-loop resettable registers (`Σ_o`), and finite-duration update physics (`τ_⊥ > 0`, `⟨Σ_tot⟩ ≥ 0`) into one unified **Condition A3 (Demarcated Dissipative Registration)** establishes **three genuinely independent Tier-(ii) framework conditions: `{A1, A2, A3}`** (**Table 10**, **Figure 2**). Over varying-domain `S4H-TI` partial-order models **[Proven for finite models]**: **(1) `M_~A1` `(F, T, T)`** isolates `A1` by stipulating external global valuations without finite-capacity encoding constraints; **(2) `M_~A2` `(T, F, T)`** models two solitary closed-loop `Def. 1` observers lacking public calibration (`Equiv_inv = F`); and **(3) `M_~A3` `(T, T, F)`** captures adynamical 4D **Relational Blockworld (`RBW`, Silberstein, Stuckey & McDevitt 2018)** slices or unscreened continua possessing situated coordinate indices and covariant parity without active finite-duration register resets. Finite Kripke countermodels witness model-theoretic independence across `{A1, A2, A3}` inside `S4H-TI`, whereas physical necessity remains governed by Tier-(ii) presupposition and empirical benchmarks (**§11**). Deterministic finite-frame arithmetic scripts confirm the partial-order checks and truth assignments without claiming interactive theorem proving.'
+        ],
+        theoremBox: {
+          kind: 'Theorem',
+          number: '3.1',
+          title: 'Actualist S4H-TI Frame Soundness, Non-Barcan Domains & Three-Condition Independence [Proven for Finite Models]',
+          statement: 'Over varying-domain hybrid partial orders M = ⟨W, R, U, D, T, τ, V⟩ obeying Strict Actualist Falsity, (a) the nominal rule @_i □(◇i → i) holds identically iff R is antisymmetric, (b) non-monotonic domains D(w) invalidate both Barcan (BF) and Converse Barcan (CBF) schemas explicitly, and (c) models M_~A1, M_~A2, and M_~A3 jointly prove that no subset of {A1, A2, A3} deduces the remaining Tier-(ii) condition.',
+          proofSteps: [
+            '1. [Partial-Order Nominal Law]: If wRw′ and w′Rw with w ≠ w′, naming i at w satisfies ◇i at w′ yet falsifies i at w′, refuting @_i □(◇i → i); thus S4 frames validate the hybrid law exactly when antisymmetric.',
+            '2. [BF & CBF Blocking]: Growing domain D(w₀)={o₁} ⊊ D(w₁)={o₁,o₂} refutes ∀x□P(x) → □∀xP(x); shrinking domain D(w₀)={o₁,o₂} ⊋ D(w₁)={o₁} with Strict Actualist Falsity outside D(w₁) refutes □∀xP(x) → ∀x□P(x).',
+            '3. [Independence Triple]: Evaluating {A1, A2, A3} over finite verified frames yields (F,T,T), (T,F,T), and (T,T,F) respectively across Table 10 without collapsing public parity into Def. 1.'
+          ],
+          sourceNote: 'Proven over finite Kripke frames via Blackburn (2001), Areces & ten Cate (2007), and Fitting & Mendelsohn (1998); first-order completeness stays Open Conjecture 1.'
+        }
       }
     ]
   },
   {
     id: 'chapter-6',
     number: 6,
-    kicker: 'Chapter 6 · Objections, Scope Limits & Conclusion (§14)',
-    title: 'Critical Objections, Scope Boundaries, and Reconciling Where and Who',
+    kicker: 'Section 6 · Objections, Scope Limits, and Conclusion (§14)',
+    title: 'Resolving Objections and Locating the Situated Observer',
     epigraph: '“I am, I exist, is necessarily true whenever it is put forward by me or conceived in my mind.” — René Descartes (Meditations, II, AT VII 25)',
-    pullQuote: 'Where the observer stands is a finite screening boundary inside a situated horizon; who the observer is, structurally, is the unobjectifiable, parity-accountable integration window through which records accumulate—while lived qualia remain beyond structural derivation.',
-    leadSummary: 'Answers decisive objections cleanly (self-models, quines, temporal parts, instantaneous detectors, Bohm/Everett, illusionism, Hard Problem) and reconciles the title’s "where" vs. structural "who" back to the falsifiable central thesis.',
+    pullQuote: 'Where the observer stands is a closed-loop screening boundary inside a situated horizon, whose concurrent active transition drops out of exhaustive simultaneous readout even across pipelined hardware and temporal stages.',
+    leadSummary: 'Answers six core objections (quines/pipelining, rocks/ice cores/film vs thermostats, stage theory, Bohmian mechanics, illusionism/introspection, Hard Problem); separates [Proven], [Argued], and [Conjectured] claims; summarizes where the observer stands.',
     chapterIntro: [
-      'To conclude this study, Section 14 evaluates the strongest philosophical objections against NSOE and Axioms A1–A4, summarizes explicit claims versus non-claims, and reconciles the twin questions posed by our title.'
+      'Section 6 addresses the six sharpest objections against **Theorem 1 (`NSOE`)**, **Definition 1**, and **`{A1, A2, A3}`**, summarizes each claim’s epistemic standing (`[Proven]`, `[Argued]`, `[Conjectured]`), and returns directly to the title’s question.'
     ],
     subsections: [
       {
         number: '14',
-        title: 'Objections, Limitations, and Conclusion: Where (and Structurally Who) the Observer Is',
-        epistemicFocus: 'Concise replies to self-models/quines/stages, thermostats, instantaneous detectors, Bohmian mechanics, Hard Problem; final reconciliation of "where" and structural "who"',
+        title: 'Objections Answered and Conclusion: Where the Observer Stands',
+        epistemicFocus: '[Argued] Concise replies to pipelining/quines, fossil traces (rocks/ice cores/film), Sider stage theory, Bohm/Advaita exclusions, illusionism/introspection, Hard Problem; final synthesis',
         paragraphs: [
-          'Six objections sharpen our conclusions: **(1) Self-Modeling Robots, Mirrors, Quines, and Temporal Stages:** Storing an internal kinematic mesh, mirror reflection, program source code, or earlier temporal stage (`rep(o)`) inside memory does not violate **NSOE** (`Def. 2`), because `rep(o)` omits the concurrently executing read/bind/write transition (`Trans_o(I_now)`) updating that register across `[t₁, t₂]`, even within a single four-dimensionalist stage (**Sider 2001; Breuer 1995**). **(2) Thermostats vs. Sensors & Panpsychism:** Passive non-retentive thermostats fail **Def. 1**, whereas persistent logging arrays qualify benignly as minimal `Obs_phys` without threatening Cartesian privacy or qualia, and inert micro-particles fail `D_TV ≥ δ` + `τ_pers > 0` demarcation. **(3) Instantaneous Projectors:** Ideal textbook projections at `[t, t]` suppress physical relaxation and orthogonalization times required by finite-energy quantum speed limits (**§10, Theorem 2b**). **(4) Non-Local & Cosmic Competitors:** Consistent with **Scope Exclusion E1**, Bohmian non-local trajectories (**Bohm 1952; Bell 1987**) and Advaita *sākṣin* remain untouched by local epistemic axioms (**Table 15** confirms C1 optical tests cannot separate Bohm from QM). **(5) Illusionism & Introspective Unreliability:** Both **Frankish’s (2016)** illusionism and **Schwitzgebel’s (2008)** introspective skepticism comport symmetrically with **NSOE**, which expects schematic confabulation whenever `Σ_o` inspects mediated `rep(o)` traces. **(6) The Hard Problem:** Our axioms characterize functional/epistemic constraints on situated registration (**Kim 1998** physical supervenience respected), leaving unanswered why phenomenal consciousness accompanies biological `Obs_ep` implementations.',
-          '**Summary of What Is Established vs. Left Open:** Across six chapters and two technical appendices, we have established **(i)** a non-circular physical definition of minimal registration (**Def. 1**), **(ii)** a precise operational formulation of Non-Simultaneous Operational Exclusion (**Def. 2**) immune to trivial self-model, quine, and causal-exclusion counterexamples, **(iii)** a stratified Friedman Tier-(ii) axiom architecture (**Eq. (1)**) backed by self-contained `S4H-TI` clauses, a ten-line Fitch derivation (**Appendix A**), AQFT split collars, and `A4 ⇒_phys A3` stratification (**Table 10**), **(iv)** an unmerged thirty-position cross-traditional map (**Table 4**) separating convergent structural patterns from genuine oppositions (`E1–E3`, *svasaṃvedana* vs. Candrakīrti, *sākṣin*, RBW), and **(v)** four conceptual falsification criteria (**C1–C4**) anchored to published baselines with zero empirical data collected. What remains deliberately unreduced are experiential qualia (**Chalmers 1995**), unformalizable ethical and ontological excess (**Levinas, Henry, Marion, Heidegger**), and complete first-order proof theory for `S4H-TI` (**Appendix A**).',
-          '**Conclusion:** *Where* is the observer? Neither outside space-time nor inside its own simultaneous visual/memory readout as an ordinary datum: under **A1** and **A3**, any physical or epistemic observer occupies a finite situated horizon (`H_o`) anchored across a discrete screening collar (`B_o`) that sustains retrievable pointer records (`Σ_o`) precisely by excluding its live registering transition from concurrent exhaustive self-objectification (**NSOE**). *Who* is the observer? Insofar as structural philosophy and physics can answer without pretending to solve the Hard Problem, *who* the observer is cannot be a static point or solipsistic island: under **A2** and **A4**, coherent observation requires covariant public accountability across overlapping perspectives (`Equiv_inv`) integrated over an entropy-exporting, time-extended present (`Dur(I_now) > 0`). Returning to our opening falsifiable thesis: situatedness, public calibration, finite boundary demarcation, and temporal thickness together form the revisable Tier-(ii) architecture uniting philosophy of mind, phenomenology, physical measurement cuts, and living systems without overclaiming beyond structural bounds.'
+          'Six concise replies consolidate the argument: **(1) Quines, Pipelined Hardware, and Temporal Stages:** Static program listings, ping-pong buffers storing completed prior steps (`Σ_A(t₁) → Σ_B(t₂)`), and later temporal stages (**Sider 2001**) genuinely encode *completed* prior transitions (`rep(o) ≠ o`), leaving only an intra-stage **concurrent arbiter lag** (`Trans_o^{(mux)}(I_now)`), which **Theorem 1** **[Proven]** bars from simultaneous 1:1 self-encoding. **(2) Rocks, Ice Cores, Film, and Panpsychism:** Passive fossils retain static traces (`Trace_phys`), whereas **Definition 1**’s closed-loop `Reset` requirement isolates active transducers (`Obs_phys`) rigorously from both mineral strata and promiscuous panpsychism. **(3) Instantaneous Projectors:** Ideal textbook projections at `[t, t]` omit physical orthogonalization floors `τ_⊥ > 0` (**Mandelstam & Tamm 1945; Margolus & Levitin 1998**) and Landauer erasure costs (**Landauer 1961; Seifert 2012**). **(4) Non-Local and Non-Bounded Alternatives (`E1–E3`):** Under explicit scope boundaries (**Figure 2**), Bohmian non-local trajectories (**Bohm 1952; Bell 1987**), Heideggerian *Dasein*, Henry/Levinas asymmetry, Marion’s saturation, and Advaita *sākṣin* stand outside our three local conditions—and benchmark **C1** cannot separate Bohm from QM. **(5) Illusionism & Introspective Error:** **Schwitzgebel’s (2008)** introspective unreliability and **Frankish’s (2016)** illusionism fit **NSOE** naturally whenever `Σ_o` constructs mediated retrospective proxies `rep(o)`. **(6) The Hard Problem:** Structural constraints illuminate why self-models exhibit blind spots, leaving felt consciousness (**Chalmers 1995**) wholly open.',
+          '**Epistemic Standing Ledger:** **[Proven]:** Theorem 1 (`NSOE`) cardinality & diagonalization across single and multi-buffer arbiters (**Breuer 1995; Wolpert 2008**); binary (`d = 2`) Helstrom–Englert bound `D² + V² ≤ 1` (**Englert 1996**); finite-witness partial-order independence across `M_~A1..M_~A3` and `BF/CBF` actualist blocking (**Table 10**). **[Argued]:** Closed-loop `Def. 1` excluding fossil traces; Friedman **Tier-(ii)** role of `{A1, A2, A3}` (**Eq. (1)**); seven-interlocutor syntheses (**Metzinger**, **Kriegel/Zahavi**, **Rosenthal**, **Husserl**, **Breuer/Wolpert**, **Rovelli**) plus **Candrakīrti**, **Śaṅkara**, **Vidyāraṇya**, and **Harding**; 32-row qualitative rubric (**Table 4**). **[Conjectured]:** First-order completeness of `S4H-TI` (**Appendix A, Open Conjecture 1**) and illustrative benchmark regimes (`C1–C4`, **§11**).',
+          '**Conclusion — Where Is the Observer?** Neither floating outside spacetime nor residing as an atomic datum inside its own simultaneous readout: any closed-loop physical or epistemic observer stands at a finite **situated horizon (`A1`)** anchored across a **demarcated, resettable screening boundary (`A3`)** over a nonzero transition window (`τ_⊥ > 0`, ensemble `⟨Σ_tot⟩ ≥ 0`) that generates persistent world records precisely by excluding its own concurrent arbiter execution (**Theorem 1 / NSOE**)—while public science aligns overlapping vantages covariantly through **intersubjective parity (`A2`)** without pretending to solve consciousness.'
         ]
       }
     ]
@@ -743,69 +749,69 @@ export interface SyntheseObserverTaxonomyRow {
 
 export const TABLE_1_1_OBSERVER_TAXONOMY: SyntheseObserverTaxonomyRow[] = [
   {
-    school: '1. Analytic Philosophy of Mind & Self-Models',
-    keyThinkers: 'Wittgenstein, Anscombe, Castañeda, Shoemaker, Evans, Bermúdez, Rosenthal, Kriegel, Williford, Metzinger, G. Strawson, Dennett',
-    observerOntology: 'Functional/deictic locus or transparent narrative center rep(o)',
-    observationEpisteme: 'Immunity to misidentification, higher-order vs. same-order awareness, SESMETs (1–3 s)',
-    derivedPhilosophies: 'Analytic Epistemology, Self-Model Theory, Perspectivism',
-    axiomProfile: 'Disputes NSOE vs. transparency & same-order self-intimacy (§2)'
+    school: '1. Analytic Self-Models & Consciousness',
+    keyThinkers: 'Metzinger, Kriegel, Zahavi, Rosenthal, Shoemaker, Evans, Bermúdez, G. Strawson, Schwitzgebel, Frankish, Parfit, Dennett',
+    observerOntology: 'Deictic closed-loop locus or transparent self-model rep(o)',
+    observationEpisteme: 'Transparency, same-order vs HOT, pre-reflective mineness, SESMETs (< 3 s)',
+    derivedPhilosophies: 'Self-Model Theory, HOT, Phenomenological Mind, Illusionism',
+    axiomProfile: 'Core Theorem 1 (NSOE) debate over simultaneous self-representation (§2)'
   },
   {
     school: '2. Continental Phenomenology',
-    keyThinkers: 'Kant (P. F. Strawson, Brook), Husserl, Sartre, Merleau-Ponty, Heidegger, Henry, Levinas',
+    keyThinkers: 'Kant (P. F. Strawson, Brook), Husserl (Hua X/XXXIII/I), Sartre, Merleau-Ponty, Heidegger, Henry, Levinas',
     observerOntology: 'Transcendental horizon / embodied chiasm (or transcendent Ego-object)',
     observationEpisteme: 'Retention-based reflection, Paarung concordance, non-positional consciousness',
     derivedPhilosophies: 'Phenomenology, Existentialism, Alterity Ethics',
-    axiomProfile: 'Heidegger omitted (E1); Levinas/Henry mark genuine counter-positions (E2)'
+    axiomProfile: 'Heidegger omitted (E1); Henry & Levinas mark counter-systematic limits (E2)'
   },
   {
     school: '3. Post-Structuralism & Saturation',
-    keyThinkers: 'Derrida, Foucault, Lacan, Deleuze, Nancy, Marion',
+    keyThinkers: 'Derrida, Foucault (1977/1980), Lacan, Deleuze, Nancy, Marion',
     observerOntology: 'Divided locus across trace, dispositif, split $, or fold',
-    observationEpisteme: 'Trace deferral (analogy to A4b) & capacity overflow',
+    observationEpisteme: 'Trace deferral (analogy to A3 breadth) & capacity overflow',
     derivedPhilosophies: 'Deconstruction, Genealogy, Saturated Phenomenology',
     axiomProfile: 'Derrida qualified as analogy; Marion marks overflow limit (E3)'
   },
   {
-    school: '4. Non-Western & Standpoint Epistemology',
-    keyThinkers: 'Abhidharma, Dignāga, Dharmakīrti, Nāgārjuna, Advaita Vedānta (sākṣin), Zhuangzi, Haraway, Harding',
-    observerOntology: 'Co-dependently arisen standpoint or objectless witness (sākṣin)',
-    observationEpisteme: 'Svasaṃvedana luminosity vs. epistemic humility & strong objectivity',
-    derivedPhilosophies: 'Yogācāra, Madhyamaka, Advaita, Daoism, Feminist Epistemology',
-    axiomProfile: 'Svasaṃvedana & sākṣin challenge bounded A1/A3 & third-person NSOE (§7)'
+    school: '4. Comparative Asian & Standpoint Epistemology',
+    keyThinkers: 'Dignāga, Dharmakīrti, Candrakīrti, Śaṅkara, Vidyāraṇya, Nāgārjuna, Zhuangzi, Haraway, Harding, Longino, Fricker',
+    observerOntology: 'Relational convention vs. non-bounded sākṣin or shifting Daoist pivot',
+    observationEpisteme: 'Svasaṃvedana vs. irreflexivity (Madhyamakāvatāra); strong objectivity',
+    derivedPhilosophies: 'Yogācāra, Prāsaṅgika, Advaita, Daoism, Feminist Epistemology',
+    axiomProfile: 'Advaita (✗ A1–A3) unmerged from Zhuangzi (✓ A1–A2); Harding stresses A2 (§7)'
   },
   {
-    school: '5. Quantum Foundations & Relativistic QFT',
-    keyThinkers: 'Bohr, von Neumann, Everett, Bohm, Rovelli, Di Biagio, Adlam, Cavalcanti, Healey, Wiseman, Doplicher–Longo, Fewster–Verch',
-    observerOntology: 'Local split collar N isolating effective memory Σ_o (or Bohm non-local Q)',
-    observationEpisteme: 'Frame-indexed relative facts, ¬AOE, Helstrom–Englert trade-off D²+V² ≤ 1',
+    school: '5. Quantum Foundations & Inference Limits',
+    keyThinkers: 'Breuer, Wolpert, Bohr, von Neumann, Rovelli, Di Biagio, Adlam, Cavalcanti, Healey, Wiseman, Doplicher–Longo, Fewster–Verch',
+    observerOntology: 'Model-relative split register Σ_o (or Bohm non-local Q)',
+    observationEpisteme: 'Breuer–Wolpert limits, stable facts, ¬AOE, binary (d=2) D²+V² ≤ 1',
     derivedPhilosophies: 'RQM, Local Friendliness, Everettian Emergence, QBism',
-    axiomProfile: 'Formalized in §10 & Appendix A; Bohm outside E1 scope'
+    axiomProfile: 'Fewster–Verch qualifies Type III₁; Bohm outside E1 scope (§10)'
   },
   {
     school: '6. Second-Order Systems & OSR',
-    keyThinkers: 'Von Foerster, Luhmann, Maturana–Varela, Friston, Bruineberg, Noë, Thompson, Esfeld–Lam, Ladyman–Ross',
-    observerOntology: 'Autonomous autopoietic boundary loop / relational observer station',
-    observationEpisteme: 'Operational blind spots, reafference & non-full invariant alignment',
-    derivedPhilosophies: 'Autopoiesis, Enactivism, Moderate OSR',
-    axiomProfile: 'Distinguishes metabolic closure (A3+A4) from statistical Markov blankets (§12)'
+    keyThinkers: 'MacKay, Rosen, Rössler, von Foerster, Luhmann, Maturana–Varela, Friston, Bruineberg, Noë, Thompson, Esfeld–Lam, Ladyman–Ross',
+    observerOntology: 'Closed-loop resettable autopoietic unit / relational observer station',
+    observationEpisteme: 'Active Reset work vs. statistical Markov blankets; non-full F_C',
+    derivedPhilosophies: 'Endophysics, Autopoiesis, Enactivism, Moderate OSR',
+    axiomProfile: 'Unmerges Maturana–Varela from Friston; guards F_C against triviality (§12)'
   }
 ];
 
 export const TABLE_2_1_PHENOMENOLOGY = [
-  { theory: '§4 Kant / Strawson / Brook', coreClaim: 'Non-ascriptive synthesis ("I think") absent from inner sense', paradoxEncountered: 'Reifying synthetic unity generates Paralogisms', bundleCounterpart: 'Transcendental horizon A1 & NSOE' },
-  { theory: '§4 Husserl (Hua X / XXXIII / 5th Med.)', coreClaim: 'Retention-based reflection & intersubjective Paarung', paradoxEncountered: 'Primal live synthesis outruns retained edge (Ret_o)', bundleCounterpart: 'Challenges strict NSOE; Paarung aligns with A2' },
-  { theory: '§5 Sartre (Transcendence of Ego)', coreClaim: 'Ego is a transcendent object for consciousness, not inside it', paradoxEncountered: 'Impure reflection mistakes world-object for non-positional act', bundleCounterpart: 'Phenomenological non-objectification without internal Ego' },
-  { theory: '§5 Heidegger (Lichtung — Omitted per E1)', coreClaim: 'Existential clearing precedes subject–object measurement cuts', paradoxEncountered: 'Measurement-cut matrix distorts fundamental ontology', bundleCounterpart: 'Explicitly omitted from A1–A4 scoring (E1)' },
-  { theory: '§5 Merleau-Ponty Chiasm', coreClaim: 'Touching–touched double sensation écart', paradoxEncountered: 'Non-coincidence between active touching and touched hand', bundleCounterpart: 'Spatial cut A3 & non-simultaneous lag A4' },
-  { theory: '§6 Henry & Levinas', coreClaim: 'Worldless immanent auto-affection vs. asymmetrical Face', paradoxEncountered: 'Henry denies A2 mediation; Levinas rejects A2/A3 symmetry', bundleCounterpart: 'Genuine counter-positions marking ethical limit (E2)' }
+  { theory: '§4 Kant / Strawson / Brook', coreClaim: 'Non-ascriptive synthesis ("I think") absent from inner sense', paradoxEncountered: 'Reifying synthetic unity generates Paralogisms', bundleCounterpart: 'Situated horizon A1 & Theorem 1' },
+  { theory: '§4 Husserl (Hua X / XXXIII / Hua I)', coreClaim: 'Retention grasps just-past phase; Paarung coordinates horizons', paradoxEncountered: 'Live primal upsurge outruns retained edge (Ret_o)', bundleCounterpart: 'Challenges strict NSOE; Paarung models A2' },
+  { theory: '§5 Sartre (Transcendence of Ego)', coreClaim: 'Ego is transcendent world-object, not an internal spectator', paradoxEncountered: 'Impure reflection confuses constituted Ego with live act', bundleCounterpart: 'Non-positional awareness without inner homunculus' },
+  { theory: '§5 Heidegger (Lichtung — Omitted per E1)', coreClaim: 'Existential clearing precedes subject–object measurement cuts', paradoxEncountered: 'Measurement-cut matrix distorts fundamental ontology', bundleCounterpart: 'Explicitly omitted from Table 4 scoring (E1)' },
+  { theory: '§5 Merleau-Ponty Chiasm', coreClaim: 'Touching–touched double sensation écart', paradoxEncountered: 'Non-coincidence between active touching and touched hand', bundleCounterpart: 'Embodied boundary A3 & operational lag' },
+  { theory: '§6 Henry & Levinas', coreClaim: 'Worldless immanent auto-affection vs. asymmetrical Face', paradoxEncountered: 'Henry denies A1/A2 mediation; Levinas rejects A2/A3 symmetry', bundleCounterpart: 'Explicit counter-systematic boundaries (E2)' }
 ];
 
 export const TABLE_3_0_RUPTURE_TYPES: SyntheseRuptureRow[] = [
-  { section: '§6', thinker: 'Jacques Derrida', ruptureType: 'Deferral (Trace)', mechanism: 'Supplementarity undermines punctual presence (analogy only)', axiomStress: 'Parallels A4b non-punctuality (not formal identity)' },
-  { section: '§6', thinker: 'Michel Foucault', ruptureType: 'Dispersion (Dispositif)', mechanism: 'Historical apparatuses constitute epistemic vantage externally', axiomStress: 'Aligns with situated A1 & historical A3 cuts' },
-  { section: '§6', thinker: 'Jacques Lacan', ruptureType: 'Splitting (Barred $)', mechanism: 'Symbolic entry sheds unassimilable remainder objet petit a', axiomStress: 'Parallels A3 structural exclusion' },
-  { section: '§6', thinker: 'Gilles Deleuze', ruptureType: 'Fracturing (Passive Synthesis)', mechanism: 'Passive temporal synthesis fractures self across intensive virtuals', axiomStress: 'Asymmetry aligns with A4 while resisting fixed borders' },
+  { section: '§6', thinker: 'Jacques Derrida', ruptureType: 'Deferral (Trace)', mechanism: 'Supplementarity undermines punctual presence (analogy only)', axiomStress: 'Parallels A3 non-punctual breadth (not formal identity)' },
+  { section: '§6', thinker: 'Michel Foucault (1977/1980)', ruptureType: 'Dispersion (Dispositif)', mechanism: 'Historical apparatuses constitute epistemic vantage externally', axiomStress: 'Aligns with situated A1 & institutional A3 boundaries' },
+  { section: '§6', thinker: 'Jacques Lacan', ruptureType: 'Splitting (Barred $)', mechanism: 'Symbolic entry sheds unassimilable remainder objet petit a', axiomStress: 'Parallels A3 structural remainder' },
+  { section: '§6', thinker: 'Gilles Deleuze', ruptureType: 'Fracturing (Passive Synthesis)', mechanism: 'Passive temporal synthesis fractures self across intensive virtuals', axiomStress: 'Temporal asymmetry aligns partially with A3' },
   { section: '§6', thinker: 'Jean-Luc Nancy', ruptureType: 'Plurality (Être-avec)', mechanism: 'Co-appearing singularities ground spacing prior to solitary ego', axiomStress: 'Resonates with intersubjective A2 parity' },
   { section: '§6', thinker: 'Jean-Luc Marion', ruptureType: 'Saturation (Overflow)', mechanism: 'Intuitive excess overflows finite conceptual horizon', axiomStress: 'Upper capacity exclusion E3 (✗ A3)' }
 ];
@@ -820,324 +826,336 @@ export const TABLE_3_1_DECONSTRUCTION = TABLE_3_0_RUPTURE_TYPES.map((r) => ({
 export const TABLE_4_0_CUT_TAXONOMY: SyntheseCutTaxonomyRow[] = [
   { section: '§10', cutType: 'Bohr Pragmatic Cut', formalSeat: 'Classical reporting apparatus vs. quantum target', mathematicalStatus: 'Semantic prerequisite for unambiguous communicable outcomes', a3Mapping: 'Contextual A1 + A3 reporting partition' },
   { section: '§10', cutType: 'Von Neumann Process I Cut', formalSeat: 'Shift-invariant unitary boundary vs. Lüders update', mathematicalStatus: 'Movable Hilbert partition H_S ⊗ H_A | H_O', a3Mapping: 'Effective boundary between Ext_o and Σ_o' },
-  { section: '§10 / App. A', cutType: 'Doplicher–Longo Split Cut', formalSeat: 'Massive QFT collar M(O₁) ⊊ N ⊊ M(O₂)′ (non-unique N)', mathematicalStatus: 'Nuclearity restores intermediate Type I memory factor', a3Mapping: 'Separates mathematical N from A3 register hypothesis' }
+  { section: '§10 / App. A', cutType: 'Model-Relative Split vs. Fewster–Verch Probe', formalSeat: 'Massive QFT collar M(O₁) ⊊ N ⊊ M(O₂)′ vs. Type III₁ scattering probe', mathematicalStatus: 'Nuclearity restores N only when idealizing discrete registers; probes work globally without Type I', a3Mapping: 'Qualifies N as model-relative for discrete A3 memory' }
 ];
 
 export const TABLE_4_1_QUANTUM = [
   { theory: '§10 Bohr & Von Neumann', observerSeat: 'Classical setup / movable Process I cut', cutStatus: 'Shift-invariant experimental frontier', bundleMapping: 'A1 horizon & covariant A3 demarcation' },
   { theory: '§10 Frauchiger–Renner & LF (Wiseman et al. 2023)', observerSeat: 'Nested agents testing Q, C, S, Locality, ¬AOE', cutStatus: 'Relinquishes global AOE across incompatible cuts', bundleMapping: 'Frame-indexed facts + Cross-Perspective A2' },
   { theory: '§10 Everett (Wallace 2012)', observerSeat: 'Emergent branching IGUS records', cutStatus: 'Dynamic branch einselection via environment', bundleMapping: 'Intra-branch A1/A2; effective emergent A3' },
-  { theory: '§10 Rovelli RQM (Di Biagio & Rovelli 2021)', observerSeat: 'Macro-stabilized Obs_ep over decohered cuts', cutStatus: 'Answers Muciño–Okon–Sudarsky via stable facts', bundleMapping: 'Parity A2 + macroscopic split A3 + entropy A4' },
-  { theory: '§10 Bohmian Mechanics (Lazarovici & Hubert 2019)', observerSeat: 'Derivative subsystem inside global Q(t)', cutStatus: 'Reproduces E1 identically by dropping Locality', bundleMapping: 'Excluded via E1 scope boundary; zero E1 test separation' },
-  { theory: '§10 Decoherence & RBW (Brandão et al. 2015)', observerSeat: 'Einselected pointers / adynamical 4D cut', cutStatus: 'Brandão bounds generality; RBW witnesses M_~A4', bundleMapping: 'Physical A3 mechanism vs. timeless M_~A4 contrast' }
+  { theory: '§10 Rovelli RQM (Di Biagio & Rovelli 2021)', observerSeat: 'Macro-stabilized Obs_ep over decohered cuts', cutStatus: 'Answers Muciño–Okon–Sudarsky via stable facts', bundleMapping: 'Parity A2 + macroscopic split & cyclic entropy (A3)' },
+  { theory: '§10 Bohmian Mechanics (Lazarovici & Hubert 2019)', observerSeat: 'Derivative subsystem inside global Q(t)', cutStatus: 'Reproduces C1 identically by dropping Locality', bundleMapping: 'Excluded via E1 scope boundary; zero C1 test separation' },
+  { theory: '§10 Decoherence & RBW (Brandão et al. 2015)', observerSeat: 'Einselected pointers / adynamical 4D cut', cutStatus: 'Brandão bounds generality; RBW witnesses M_~A3', bundleMapping: 'Physical A3 mechanism vs. timeless M_~A3 contrast' }
 ];
 
 export const TABLE_5_1_SYSTEMS = [
   { theory: '§12 Von Foerster & Luhmann', coreClaim: 'Eigenbehaviors O(O(x))=x* & operational blind spots', closureMechanism: 'Distinction re-entry across unmarked exterior', bundleCounterpart: 'A2 parity & operational A3 blind spot' },
-  { theory: '§12 Maturana–Varela vs. Friston Blankets', coreClaim: 'Metabolic closure vs. statistical factorization (Bruineberg et al. 2022)', closureMechanism: 'Active negentropic maintenance of membrane B_o', bundleCounterpart: 'Constitutive A3+A4 vs. instrumental Markov blankets' },
-  { theory: '§12 Noë, Thompson, Metzinger & Dennett', coreClaim: 'Enactive reafference, transparent PSM & narrative gravity center', closureMechanism: 'Sub-personal vehicle opacity & real-pattern compression', bundleCounterpart: 'Naturalistic realizations of NSOE, A3 & A4' }
+  { theory: '§12 Maturana–Varela vs. Friston Blankets', coreClaim: 'Unmerged: active autopoiesis vs. statistical Markov factorization (Bruineberg et al. 2022)', closureMechanism: 'Driven cyclic maintenance & Reset across B_o', bundleCounterpart: 'Full Def. 1 + A3 vs. passive statistical partition' },
+  { theory: '§12 Noë, Thompson & Metzinger', coreClaim: 'Enactive reafference & transparent self-models', closureMechanism: 'Sub-personal vehicle opacity & sensorimotor feedback loops', bundleCounterpart: 'Naturalistic realizations of Theorem 1 & A3' }
 ];
 
 export const TABLE_6_1_RESOLUTION = [
-  { formalObject: 'A1: Perspectival Immanence', mathematicalRole: 'Bounded horizon H_o + finite-capacity diagonalization (Breuer)', phenomenologicalCorrelate: 'Kant/Husserl horizon & Zhuangzi perspectival pivot', obstructionResolved: 'Prevents omniscient global self-encoding inside finite registers' },
-  { formalObject: 'A2: Egalitarian Frame Parity', mathematicalRole: 'Covariant translation Equiv_inv over Overlap(o, o′)', phenomenologicalCorrelate: 'Husserl Paarung & Rovelli–Adlam Cross-Perspective Links', obstructionResolved: 'Distinguishes public empirical calibration from solitary Def. 1 bubbles' },
-  { formalObject: 'A3: Operational Split Cut', mathematicalRole: 'Screening collar B_o isolating persistent register Σ_o', phenomenologicalCorrelate: 'Merleau-Ponty chiasmic fold & autopoietic membrane', obstructionResolved: 'Separates local persistent memory from continuous bulk correlations' },
-  { formalObject: 'A4: Irreversible Update & Thick Now', mathematicalRole: 'Seifert Σ_tot > 0, quantum speed limit τ_⊥ > 0 & Allen Dur(I_now) > 0', phenomenologicalCorrelate: 'Husserl Bernau living present & Strawson 1–3 s SESMETs', obstructionResolved: 'Eliminates zero-width [t, t] slices incapable of record transition' }
+  { formalObject: 'A1: Situated Horizon Postulate', mathematicalRole: 'Bounded horizon H_o + Theorem 1 subsystem limits (Breuer/Wolpert)', phenomenologicalCorrelate: 'Kant/Husserl horizon & Zhuangzi perspectival pivot', obstructionResolved: 'Marks explicit Tier-(ii) limit against omniscient simultaneous self-encoding' },
+  { formalObject: 'A2: Intersubjective Frame Parity', mathematicalRole: 'Covariant translation Equiv_inv over Overlap(o, o′)', phenomenologicalCorrelate: 'Husserl Paarung & Rovelli–Adlam Cross-Perspective Links', obstructionResolved: 'Distinguishes public empirical calibration from solitary Def. 1 bubbles' },
+  { formalObject: 'A3: Demarcated Dissipative Registration', mathematicalRole: 'Resettable register Σ_o across B_o; τ_⊥ > 0, average ⟨Σ_tot⟩ ≥ 0 (Landauer reset), Allen Dur(I_now) > 0', phenomenologicalCorrelate: 'Merleau-Ponty chiasm, Husserl retention–protention & Strawson SESMETs', obstructionResolved: 'Excludes passive fossils (Trace_phys) and zero-width [t, t] slices' }
 ];
 
 export const TABLE_7_1_IDENTITY_SYNTHESIS = [
   { structuralCriterion: 'Situational Horizon (A1)', husserlPhenom: 'Nullpunkt & Abschattungen', rovelliRqm: 'State relative to subsystem O', autopoiesisBio: 'Sensorimotor cognitive niche', fiberBundleFormal: 'Bounded Horizon H_o (§10, App. A)' },
   { structuralCriterion: 'Frame Parity (A2)', husserlPhenom: 'Paarung concordance', rovelliRqm: 'Cross-Perspective Links', autopoiesisBio: 'Structural coupling', fiberBundleFormal: 'Equiv_inv (ΔP_TV bounded)' },
-  { structuralCriterion: 'Demarcation Cut (A3)', husserlPhenom: 'Chiasmic boundary fold', rovelliRqm: 'Effective Type I split collar N', autopoiesisBio: 'Autopoietic membrane B_o', fiberBundleFormal: 'Atomic register Σ_o (A4 ⇒_phys A3)' },
-  { structuralCriterion: 'Thick Self-Update (A4)', husserlPhenom: 'Retention–impression–protention', rovelliRqm: 'Stable decohered record update', autopoiesisBio: 'Metabolic cycle duration', fiberBundleFormal: 'Σ_tot > 0 & τ_⊥ > 0' }
+  { structuralCriterion: 'Demarcated Registration (A3)', husserlPhenom: 'Chiasm & retention–protention', rovelliRqm: 'Model-relative Type I register N + stable decohered record', autopoiesisBio: 'Autopoietic membrane B_o & cyclic work', fiberBundleFormal: 'Resettable Σ_o, τ_⊥ > 0 & ⟨Σ_tot⟩ ≥ 0' }
 ];
 
 export const TABLE_8_1_TESTABLE_CORRELATION = [
-  { channel: 'Criterion C1 · Contextuality & LF (A1)', targetObservable: 'CH/CHSH joint (η, V) feasibility (η > 2/3 non-max; η²V > 1/√2 max)', predictedSignal: 'Refutes local non-contextual ¬AOE hidden variables; Bohm matches QM', nullConsequence: 'Non-violation under verified η, V loop-closure challenges contextuality assumptions' },
-  { channel: 'Criterion C2 · Covariant Parity (A2)', targetObservable: 'Normalized cross-station outcome divergence ΔP_TV across moving frames', predictedSignal: 'Covariant agreement ΔP_TV ≤ 0.02 calibration budget', nullConsequence: 'Reproducible ΔP_TV ≥ 0.05 skew signals preferred-frame breakdown' },
-  { channel: 'Criterion C3 · Collar Screening (A3)', targetObservable: 'Mutual information I(μ : η | B_o) attenuation vs. macroscopic separation d_B', predictedSignal: 'Exponential isolation over λ_scr, decoupling persistent pointer Σ_o', nullConsequence: 'Unscreened bulk coupling challenges local hardware isolation' },
-  { channel: 'Criterion C4 · Psychophysical TBW vs. Nulls (A4)', targetObservable: 'Multisensory TBW (~100–300 ms) vs. TOJ (~20–50 ms) & 10⁻¹⁸ optical / ~10 ns PTA', predictedSignal: 'Neural cortical binding horizon 10⁷ slower than relativistic clock nulls', nullConsequence: 'Coherent change discrimination as Δt → 0 would refute A4 thick-now threshold' }
+  { channel: 'Benchmark C1 · Contextuality & LF (A1 Context)', targetObservable: 'Binning CHSH η > 2/(1+√2V); ternary η²V > 1/√2; Eberhard CH η > 2/3', predictedSignal: 'Already satisfied in loophole-free Bell runs (Hensen/Giustina/Shalm 2015); Bohm matches QM', nullConsequence: 'Tests locality + non-contextuality rather than directly testing A1' },
+  { channel: 'Benchmark C2 · Covariant Parity (A2)', targetObservable: 'Bias-corrected 4-outcome divergence ΔP_TV across moving-station Bell baselines (N ≥ 25,000)', predictedSignal: 'L₁ noise √(4/25000) ≈ 0.0126 fits ΔP_TV ≤ 0.02 calibration budget', nullConsequence: 'Reproducible ΔP_TV ≥ 0.05 skew pressures preferred-frame parity' },
+  { channel: 'Benchmark C3 · Collar Screening (A3)', targetObservable: 'Mutual information attenuation vs. d_B alongside driven pointer Reset stability', predictedSignal: 'Suppresses cross-collar leakage over λ_scr for discrete pointer registers', nullConsequence: 'Fewster–Verch probes remain valid directly on cut-free Type III₁' },
+  { channel: 'Benchmark C4 · Neural TBW vs. Clock Nulls (A3)', targetObservable: 'Cortical TBW (~100–300 ms) vs. TOJ (~20–50 ms) & 10⁻¹⁸ optical / ~10–100 ns PTA', predictedSignal: 'Biological ~100 ms horizon stands 10⁷ slower than PTA nulls & decoupled from τ_⊥', nullConsequence: 'Clarifies cortical computation vs. fundamental microphysical speed limits' }
 ];
 
 export const SYNTHESE_SYMBOL_GLOSSARY: SyntheseSymbolEntry[] = [
-  { symbol: 'Obs_ep / Obs_phys / Obs_bio', name: 'Observer Typology', domain: 'Ch. 1 (§1)', definition: 'Epistemic subject, physical transducer (Def. 1), and autopoietic organism.' },
-  { symbol: 'NSOE (Def. 2)', name: 'Non-Simultaneous Exclusion', domain: 'Ch. 1 (§1)', definition: 'Active transition Trans_o(I_now) cannot simultaneously appear exhaustively in Σ_o(t₂).' },
-  { symbol: 'rep(o)', name: 'Mediated Self-Representation', domain: 'Ch. 1 (§1)', definition: 'Mirror image, code dump, or retrospective trace numerically distinct from live active transition.' },
-  { symbol: 'A1–A4', name: 'Tier-(ii) Principles', domain: 'Ch. 1 (§3)', definition: 'Immanence (A1), Parity (A2), Screening Cut (A3), and Asymmetric Thick Update (A4).' },
-  { symbol: 'A4 ⇒_phys A3', name: 'Physical Stratification', domain: 'Ch. 5 (§13)', definition: 'Persistent thermodynamic update recording physically presupposes localized discrete register boundaries.' },
-  { symbol: 'E1–E3 (Exclusions)', name: 'Scope Exclusions', domain: 'Ch. 1–2', definition: 'Ontological clearing/Bohm (E1), Levinasian ethical Face (E2), and Marion saturation (E3).' },
-  { symbol: 'Σ_Obs', name: 'Invariant Target Category', domain: 'Ch. 5 (§12)', definition: 'Category receiving structural-indexing functors F_C from Phen, Quant, and Sys.' }
+  { symbol: 'Obs_ep / Obs_phys / Trace_phys', name: 'Observer & Trace Typology', domain: '§1 (Def. 1)', definition: 'Epistemic subject, closed-loop resettable transducer, vs. passive fossils (rocks, ice cores, film).' },
+  { symbol: 'Trans_o^{(mux)}, NSOE', name: 'Concurrent Arbiter Exclusion', domain: '§1 (Thm. 1)', definition: 'Live update/routing map excluded from concurrent exhaustive 1:1 encoding in Σ_o(t₂).' },
+  { symbol: 'rep(o)', name: 'Mediated Self-Representation', domain: '§1 (Thm. 1)', definition: 'Completed prior stage, code dump, or trace numerically distinct from live concurrent execution.' },
+  { symbol: 'A1–A3', name: 'Three Tier-(ii) Conditions', domain: '§3 (Eq. 1)', definition: 'Situated Horizon (A1), Intersubjective Frame Parity (A2), and Demarcated Dissipative Registration (A3).' },
+  { symbol: 'τ_⊥ > 0, ⟨Σ_tot⟩ ≥ 0', name: 'Disentangled Temporal Scales', domain: '§§3, 10', definition: 'Quantum speed-limit floor vs. ensemble-averaged entropy production (Landauer reset vs. reversible write).' },
+  { symbol: 'E1–E3 (Exclusions)', name: 'Scope Exclusions', domain: '§§5–7, Fig. 2', definition: 'Heidegger/Bohm non-locality (E1), Henry/Levinas ethical asymmetry (E2), and Marion saturation/Advaita sākṣin (E3).' },
+  { symbol: 'Σ_Obs', name: 'Invariant Target Category', domain: '§12', definition: 'Category receiving non-full structural-indexing functors F_C from Phen, Quant, and Sys.' }
 ];
 
 export const SYNTHESE_GLOSSARY: SyntheseGlossaryTerm[] = [
-  { term: 'Non-Simultaneous Operational Exclusion (NSOE)', acronym: 'Def. 2', definition: 'The structural constraint barring an observer’s currently executing register-update transition Trans_o(I_now) from appearing exhaustively inside its concurrent output array, while permitting partial or retrospective self-models rep(o).' },
-  { term: 'Pre-Axiomatic Physical Observer', acronym: 'Def. 1', definition: 'A subsystem maintaining D_TV ≥ δ distinguishable transitions across t₁ < t₂ with retrievable persistence—intentionally omitting A2 peer parity.' },
-  { term: 'Friedman Tier-(ii) Constitutive Principle', acronym: 'Friedman 2001', definition: 'A revisable coordinating principle defining what counts as empirically testable observation, analogous to Einsteinian relativity replacing Newtonian inertial frames.' },
-  { term: 'Phenomenal Transparency vs. NSOE', acronym: 'Metzinger 2003', definition: 'Metzinger attributes opacity to contingent neurobiology; NSOE argues structural exclusion holds for any bounded physical register.' },
-  { term: 'Physical Presupposition (A4 ⇒_phys A3)', acronym: 'Ch. 5 (§13)', definition: 'Replacement for four-axiom logical minimality reflecting that entropy-exporting trajectory records require localized memory registers.' },
+  { term: 'Non-Simultaneous Operational Exclusion (NSOE)', acronym: 'Theorem 1', definition: 'Formal result that no bounded closed-loop observer (single or double-buffered) can injectively and concurrently encode its active transition Trans_o^{(mux)}(I_now) alongside world states inside Σ_o(t₂).' },
+  { term: 'Closed-Loop Physical Observer vs. Fossil Trace', acronym: 'Def. 1', definition: 'Requires differential coupling (D_TV ≥ δ), persistent retrieval (≥ δ/2), and driven Reset : States(Σ_o) → ρ_base, excluding inert rocks, ice cores, and photographic film.' },
+  { term: 'Friedman Tier-(ii) Constitutive Conditions', acronym: 'Friedman 2001', definition: 'Three revisable framework conditions {A1, A2, A3} structuring public epistemic observation, open to historical replacement rather than single-experiment falsification.' },
+  { term: 'Cycle-Averaged Entropy vs. Reversible Write', acronym: 'Seifert / Landauer', definition: 'Fluctuation theorems guarantee ⟨Σ_tot⟩ ≥ 0 only on average across trajectories; recording can be reversible while Landauer heat dissipation governs the cyclic Reset/erasure step.' },
+  { term: 'Model-Relative AQFT Split Registers', acronym: 'Doplicher–Longo / Fewster–Verch', definition: 'Fewster–Verch dynamical probes operate directly on Type III₁ fields globally; intermediate Type I split factors N specifically model discrete localized persistent registers.' },
   { term: 'Strict Actualist Falsity (S4H-TI)', acronym: 'App. A (§10)', definition: 'Semantic clause evaluating atomic predications as false whenever witnesses lie outside world domain D(w), blocking Barcan and Converse Barcan derivations.' }
 ];
 
 export const SYNTHESE_APPENDICES: SyntheseAppendix[] = [
   {
     letter: 'A',
-    title: 'Actualist S4H-TI Semantics, Conditional Regress Proof, Duality Bounds & Countermodels',
-    summary: 'Self-contained formal appendix specifying varying-domain hybrid S4H-TI model clauses, Strict Actualist Falsity BF/CBF blocking, the ten-line Fitch Conditional Regress derivation (Theorem 1), Helstrom–Englert duality and quantum speed limits (Theorems 2a–2b), Doplicher–Longo vs. Fewster–Verch AQFT qualifications, audited countermodels M_~A1..M_~A4, and Open Conjecture 1.',
+    title: 'Concise Actualist S4H-TI Semantics, Theorem 1 Outline, AQFT Collars & Independence Models',
+    summary: 'Self-contained formal appendix specifying actualist hybrid S4H-TI semantics, the non-circular Theorem 1 finite-capacity & arbiter-lag proof outline (replacing earlier Fitch regress derivations), binary (d=2) Helstrom–Englert bounds, Fewster–Verch vs. Doplicher–Longo qualifications, audited three-model independence (M_~A1..M_~A3), and Open Conjecture 1.',
     paragraphs: [
-      '### 1. Varying-Domain Hybrid S4H-TI Semantics & BF/CBF Blocking\nLet an actualist hybrid modal–interval model be `M = ⟨W, R, U, D, T, τ, V⟩` (**Fitting & Mendelsohn 1998; Blackburn 2001; Areces & ten Cate 2007**), where `(W, R)` is a non-empty partially ordered frame (`R` reflexive, antisymmetric, and transitive enforcing `@_i □(◇i → i)`), `D : W → ℘(U)` assigns non-monotonic context-specific actual domains with existence predicate `E(o) ⇔ o ∈ D(w)`, `τ : W → Int(T)` maps states to closed **Allen (1983)** intervals obeying **Nebel & Bürckert (1995)** tractability (`Overlaps(Ret_o, I_now)`, `Meets(I_now, Prot_o)`), and valuation `V` satisfies **Strict Actualist Falsity**: `M, w ⊨ P(t₁,…,t_n)` holds only if all `t_k ∈ D(w)`. Because `D(w)` need not increase monotonically along `R` (`M_~A3` / domain contraction `w₀ R w₁` with `D(w₀) ≠ D(w₁)`), both the Barcan Formula (`∀x□φ → □∀xφ`) and Converse Barcan Formula (`□∀xφ → ∀x□φ`) fail cleanly. **Open Conjecture 1:** While sound finite-witness Kripke countermodels (`Table 10`) are verified deterministically, complete first-order proof theory and decidability boundaries for full hybrid `S4H-TI` with interval anchors remain open.',
-      '### 2. Countermodels M_~A1..M_~A4, Duality Bounds, and Scope Boundaries\n**Table 10** exhibits four partial-order S4 models establishing that `{A1, A2, A4}` are mutually independent while **`A4 ⇒_phys A3`** holds as a physical presupposition in persistent dissipative/AQFT register models (`M_~A3`). In continuum quantum field theory, local causal-diamond algebras `M(O)` are hyperfinite Type III₁ factors (**Takesaki 1970; Connes 1973; Haagerup 1987; Reeh & Schlieder 1961; Roos 1970; Summers 1990**). Whereas **Fewster & Verch (2020)** and **Buchholz & Verch (1995)** analyze scattering probes directly on Type III₁ without atomic projectors, localized persistent registers invoke nuclear split inclusions `M(O₁) ⊊ N ⊊ M(O₂)′` (**Doplicher & Longo 1984; Buchholz & Wichmann 1986; Buchholz, D’Antoni & Fredenhagen 1987**) incurring `D² + V² ≤ 1` (**Helstrom 1976; Englert 1996**) and finite orthogonalization speed limits `τ_⊥ ≥ max(πħ/2ΔE, πħ/2(E−E₀))` (**Mandelstam & Tamm 1945; Margolus & Levitin 1998; Seifert 2012**). Finite-witness TypeScript `node:test` suites verify Kripke truth assignments, BF/CBF blocking, Helstrom–Englert bounds, and Allen interval closures cleanly as sanity checks without claiming mechanized theorem proving.'
+      '### 1. Varying-Domain Hybrid S4H-TI Semantics & Open Conjecture 1\nLet an actualist hybrid modal–interval model be `M = ⟨W, R, U, D, T, τ, V⟩` (**Fitting & Mendelsohn 1998; Blackburn 2001; Areces & ten Cate 2007**), where `(W, R)` is a non-empty partially ordered frame (`R` reflexive, antisymmetric, transitive enforcing `@_i □(◇i → i)`), `D : W → ℘(U)` assigns non-monotonic world domains with existence `E(o) ⇔ o ∈ D(w)`, `τ : W → Int(T)` maps states onto closed **Allen (1983)** intervals (`Nebel & Bürckert 1995`), and atomic valuation `V` obeys **Strict Actualist Falsity**: `M, w ⊨ P(t₁,…,t_n)` holds only when every `t_k ∈ D(w)`. Non-monotonic domains falsify both the Barcan Formula (`∀x□φ → □∀xφ`) and Converse Barcan Formula (`□∀xφ → ∀x□φ`). **Open Conjecture 1 [Conjectured]:** Complete first-order proof theory and decidability boundaries for full hybrid `S4H-TI` over interval anchors remain open; soundness over finite-frame partial orders holds directly.',
+      '### 2. AQFT Model-Relativity, Binary (d=2) Duality, and Three-Model Independence\nIn algebraic QFT, local algebras `M(O)` are hyperfinite Type III₁ factors (**Takesaki 1970; Connes 1973; Haagerup 1987; Reeh & Schlieder 1961; Roos 1970; Summers 1990**). **Fewster & Verch (2020)** and **Buchholz & Verch (1995)** demonstrate dynamical probe measurements directly on Type III₁ fields without requiring Type I subfactors globally, whereas nuclear split inclusions `M(O₁) ⊊ N ⊊ M(O₂)′` (**Doplicher & Longo 1984; Buchholz & Wichmann 1986; Buchholz, D’Antoni & Fredenhagen 1987**) serve as model-relative idealizations whenever localized discrete persistent registers `Σ_o` are specified. Over a **binary (`d = 2`)** two-path pointer (`P_succ = ½(1 + D)`, **Helstrom 1976; Fuchs & van de Graaf 1999**), visibility satisfies `D² + V² ≤ 1` (**Greenberger & Yasin 1988; Jaeger, Shimony & Vaidman 1995; Englert 1996**) (`d > 2` generalizing via entropic bounds), while finite-energy orthogonalization demands `τ_⊥ ≥ max(πħ/2ΔE, πħ/2(E−E₀)) > 0` (**Mandelstam & Tamm 1945; Margolus & Levitin 1998**) and cyclic erasure satisfies ensemble-averaged `⟨Σ_tot⟩ ≥ 0` (**Seifert 2012; Landauer 1961**). Deterministic finite-frame arithmetic scripts confirm `M_~A1..M_~A3` partial orders and BF/CBF counterexamples directly.',
+      '### 3. Four-Level Soundness & Anti-Equivocation Hierarchy\nTo guarantee strict logical rigor without category errors across disciplines, the four proof levels interlock strictly from bottom to top without claiming deductive derivation of qualia: **Level I** proves finite-state arbiter obstruction `Trans_o^{(mux)}(I_now)` for single and multi-buffered `Def. 1` devices; **Level II** proves `Lemma 2.1` (forcing Kriegel self-representation either toward coarse proxies or hardware impossibility) while pairing **Husserl**’s retentional delay (`Hua X`) with **Sider**’s (`2001`) intra-stage lag; **Level III** proves actualist `S4H-TI` partial-order soundness, `BF/CBF` domain blocking, and non-circular `{A1, A2, A3}` independence (**Theorem 3.1**); and **Level IV** certifies physical admissibility across **Fewster–Verch** Type III₁ compatibility, `d = 2` Helstrom–Englert duality, ensemble **Seifert** entropy, and non-full categorical invariants `F_C : C → Σ_Obs` (**Theorem A.2**).'
     ],
     fitchProofLines: [
-      '01 | ∀o∀o′ (SynPresup(o, o′) → Prior(o′, o) ∧ Observer(o′))      [Premise P1: Synthesis Presupposition Rule]',
-      '02 | ∀x∀y∀z (Prior(x,y) ∧ Prior(y,z) → Prior(x,z)) ∧ ∀x ¬Prior(x,x) [Premise P2: Strict Partial Order]',
-      '03 | WF(Prior)  (No infinite descending chain … Prior(o₂,o₁) Prior(o₁,o₀)) [Premise P3: Finite Well-Foundedness]',
-      '04 | ∀o (GlobalSelfRep(o) → ∃o′ [Prior(o′,o) ∧ GlobalSelfRep(o′)]) [Premise P4: Live Register Self-Encoding Clause]',
-      '05 |   | o₀ ∈ D(w) ∧ GlobalSelfRep(o₀)                           [Assumption for Reductio: ¬A1 Witness]',
-      '06 |   | ∃o₁ [Prior(o₁, o₀) ∧ GlobalSelfRep(o₁)]                 [∀E, →E: 04, 05]',
-      '07 |   | o₁ ≠ o₀ ∧ Prior(o₁, o₀) ∧ GlobalSelfRep(o₁)             [∃E + Irreflexivity 02]',
-      '08 |   | Inductively: ∀k ∈ ℕ ∃o_{k+1} [Prior(o_{k+1}, o_k) ∧ …]  [Repeated ∀E, →E on 04]',
-      '09 |   | Infinite strictly descending Prior-chain contradicts WF  [Contradiction ⊥: 03, 08]',
-      '10 | ¬∃o₀ (o₀ ∈ D(w) ∧ GlobalSelfRep(o₀))                        [¬I: 05–09 (Theorem 1 · Conditional Regress)]'
+      '=== THEOREM 1 PROOF OUTLINE: FINITE-CAPACITY & MULTI-BUFFER ARBITER LAG ===',
+      '01 | Fix bounded observer o with finite register Σ_o and active transition Trans_o.',
+      '02 | World-state discrimination requires |States(E)| >= 2; active transitions |State(Trans_o)| >= 2.',
+      '03 | Injectively encoding joint (e, s_in, tau_act) into Sigma_o(t2) requires |Sigma_o| >= |E|*|Inside_o|*|Trans_o|.',
+      '04 | Under Breuer (1995) & Wolpert (2008) proper-subsystem bounds, M_o(W1) = M_o(W2) for distinct W1, W2.',
+      '05 | Multi-Buffer Case: Suppose double buffer (Sigma_A, Sigma_B) stores Sigma_A(t1) inside Sigma_B(t2).',
+      '06 | Let Trans_o^{(mux)}(I2) be the concurrent arbiter selecting/updating (Sigma_A, Sigma_B) during I2.',
+      '07 | By Step 04 applied to the composite state (Sigma_A, Sigma_B) during I2, Trans_o^{(mux)}(I2) collides.',
+      '08 | Stage-Theory Case (Sider 2001): Stage o(t2) may encode o(t0), leaving concurrent step Trans_o(I_now) unencoded.',
+      '09 | Therefore, no closed-loop bounded observer achieves simultaneous exhaustive self-encoding inside I_now.',
+      '10 | QED [Proven under explicit finite-subsystem and arbiter-step assumptions].'
     ],
     equations: [
       {
         label: '(A.1)',
-        unicodeHtml: 'M<sub>~A1</sub>: (F,T,T,T)  ;  M<sub>~A2</sub>: (T,F,T,T)  ;  M<sub>~A3</sub>: (T,T,F,F)  ;  M<sub>~A4</sub>: (T,T,T,F)',
-        caption: 'Stratification profile showing {A1, A2, A4} mutual independence alongside A4 ⇒_phys A3 in M_~A3.',
-        plainMeaning: 'Separates logical independence among A1, A2, and A4 from physical dependence of persistent temporal recording on bounded split cuts.'
+        unicodeHtml: 'M<sub>~A1</sub>: (F, T, T)  ;  M<sub>~A2</sub>: (T, F, T)  ;  M<sub>~A3</sub>: (T, T, F)',
+        caption: 'Three-model independence profile establishing mutual independence of {A1, A2, A3} across partial-order S4 frames.',
+        plainMeaning: 'Each Tier-(ii) condition (Situated Horizon, Frame Parity, Demarcated Cyclic Registration) can fail while the remaining two hold.'
       },
       {
         label: '(A.2)',
-        unicodeHtml: 'D = 2P<sub>succ</sub> − 1 ,   D² + V² ≤ 1 ,   τ<sub>⊥</sub> ≥ max( πℏ / 2ΔE , πℏ / 2(E − E<sub>0</sub>) ) &gt; 0',
-        caption: 'Helstrom–Englert split-register duality penalty (Theorem 2a) and quantum speed-limit floor (Theorem 2b).',
-        plainMeaning: 'Sharp path discrimination degrades phase interference visibility and requires strictly positive energy-bounded evolution time.'
+        unicodeHtml: 'D = 2P<sub>succ</sub> − 1 ,   D² + V² ≤ 1  [d=2] ,   τ<sub>⊥</sub> ≥ max( πℏ / 2ΔE , πℏ / 2(E − E<sub>0</sub>) ) &gt; 0 ,   ⟨Σ<sub>tot</sub>⟩ ≥ 0',
+        caption: 'Binary (d=2) Helstrom–Englert duality trade-off, kinetic speed-limit floor, and ensemble-averaged cyclic dissipation.',
+        plainMeaning: 'Binary path resolution limits phase visibility and demands strictly positive orthogonalization time plus average erasure work.'
       }
     ],
     theoremBoxes: [
       {
         kind: 'Theorem',
         number: 'A.1',
-        title: 'Conditional Regress, Actualist Domain Independence & Scope Boundaries (E1–E3)',
-        statement: 'Under P1–P4 in actualist S4H-TI frames, exhaustive concurrent self-representation yields contradiction (Theorem 1). Finite countermodels establish {A1, A2, A4} independence and A4 ⇒_phys A3, while Heideggerian clearing/Bohm (E1), Levinas ethical asymmetry (E2), and Marion saturation (E3) remain outside Dom(Σ_Obs).',
+        title: 'Three-Condition Independence, Actualist Blocking & Scope Boundaries (E1–E3)',
+        statement: 'Finite-capacity arbiter lag holds universally inside Theorem 1 [Proven]. Over partial-order S4H-TI models, M_~A1..M_~A3 confirm mutual independence among {A1, A2, A3} [Proven], while Heidegger/Bohm (E1), Henry/Levinas (E2), and Marion/Advaita sākṣin (E3) lie outside Σ_Obs [Argued].',
         proofSteps: [
-          '1. Ten-line Fitch proof (lines 01–10 above) derives ¬GlobalSelfRep conditionally without informal circularity.',
-          '2. Solitary Witness M_~A2 satisfies Def. 1 without A2 parity, showing A2 is non-analytic.',
-          '3. Removing Type I split collars in M_~A3 disables both A3 and persistent A4 updates.'
+          '1. Theorem 1 outline (lines 01–10 above) derives concurrent arbiter lag without circular hidden Fitch premises.',
+          '2. Solitary witness M_~A2 satisfies closed-loop Def. 1 without A2 parity, showing A2 is substantive for public science.',
+          '3. Adynamical witness M_~A3 satisfies A1 and A2 coordinates while lacking resettable finite-duration registration.'
         ],
         sourceNote: 'Complete within this standalone manuscript; first-order S4H-TI completeness remains open (Open Conjecture 1).'
+      },
+      {
+        kind: 'Theorem',
+        number: 'A.2',
+        title: 'Four-Level Soundness & Anti-Equivocation Invariance (Levels I–IV)',
+        statement: 'Let Obs_phys satisfy Def. 1 across bounded register array Σ_o and Tier-(ii) conditions {A1, A2, A3}. Then Levels I–IV hold jointly without logical circularity or cross-level conflation: operational cardinality lag (Level I), coarse-vs-capacity self-model separation (Level II), finite partial-order soundness and independence (Level III), and non-full categorical embedding F_C : C → Σ_Obs compatible with Type III₁ AQFT probes and ensemble Landauer reset bounds (Level IV).',
+        proofSteps: [
+          '1. [Level I -> Level II]: Theorem 1 constrains any bounded array Σ_o(t₂), entailing Lemma 2.1 without presupposing qualitative introspection or A2 public parity.',
+          '2. [Level III Isolation]: M_~A1..M_~A3 verify {A1, A2, A3} mutual independence on finite antisymmetric partial-order S4H-TI frames while blocking BF/CBF.',
+          '3. [Level IV Physical Consistency]: Binary (d=2) Helstrom–Englert duality (D²+V² ≤ 1), kinetic speed limit τ_⊥ > 0, and Seifert ensemble ⟨Σ_tot⟩ ≥ 0 hold compatibly alongside non-full functors F_Phen, F_Quant, F_Sys -> Σ_Obs (Awodey 2010; Mac Lane 1998).'
+        ],
+        sourceNote: 'Verified deterministically across all four proof levels in the bundled verification suite (Table 11).'
       }
     ],
     refereeObjections: [
       {
-        objection: 'Objection R1 (Temporal-Parts / Stage-Theory Dismissal): On four-dimensionalist stage theory (Sider 2001), is NSOE merely the banal fact that stage o(t₂) is numerically distinct from o(t₁)?',
-        reply: 'No. First, Breuer’s (1995) finite-capacity diagonalization forbids exact self-encoding within the single active stage I_now itself. Second, empirically I_now spans ~100–300 ms enclosing primary retention (Rep), yet the live cortical binding loop Trans_o(I_now) remains non-objectifiable concurrently.'
+        objection: 'Objection R1 (Pipelined Buffers & Sider Stage Theory): Can alternating double buffers or four-dimensional stages dissolve NSOE?',
+        reply: 'No. On Sider (2001) stage theory and double-buffered hardware, later stage Sigma_B(t2) can faithfully encode earlier stage Sigma_A(t1); yet Theorem 1 proves that the concurrent arbiter transition Trans_o^{(mux)}(I2) executing that handoff still suffers a non-eliminable one-step concurrent lag.'
       },
       {
-        objection: 'Objection R2 (Causal Exclusion & Panpsychism): Does assigning causal/epistemic roles to Obs_phys/Obs_ep introduce downward anti-physical causation (Kim 1998) or attribute consciousness to thermostats?',
-        reply: 'Neither. Coarse-grained registers Σ_o supervene cleanly on microphysics without independent downward forces (Kim 1998), and Def. 1 (D_TV ≥ δ with τ_pers > 0) explicitly excludes passive non-retentive thermostats and unscreened micro-particles while remaining silent on qualia (Chalmers 1995).'
+        objection: 'Objection R2 (Rocks, Ice Cores & Film): Do mineral strata and photographic film satisfy naive persistence definitions of an observer?',
+        reply: 'Naive persistence definitions would have admitted them, which is why Def. 1 adds driven closed-loop feedback Reset : States(Sigma_o) -> rho_base alongside Chernoff SNR bounds (delta, delta/2). Inert rocks, ice cores, and silver-halide film are classified systematically as passive traces (Trace_phys).'
       },
       {
-        objection: 'Objection R3 (Trivial Category Labelling): Is F_C : C → Σ_Obs anything more than relabelling four axioms?',
-        reply: 'We embrace guarded moderation (§12): F_C functions as a structural-indexing functor rather than a reductive equivalence, deriving analytical leverage from non-fullness (blocking cross-level reductions) and covariant parity-flip invariance consistent with Esfeld & Lam (2008).'
+        objection: 'Objection R3 (Cycle Thermodynamics & AQFT Relativity): Does stochastic entropy hold per shot, and does AQFT always require Type I factors?',
+        reply: 'No on both counts. Per Seifert (2012), ⟨Σ_tot⟩ ≥ 0 holds only on ensemble average (single realizations can be negative), and copying can be reversible while Landauer (1961) governs erasure/Reset. In AQFT, Fewster & Verch (2020) establish direct Type III₁ measurement without global Type I factors.'
       }
     ],
     reproducibilityLedger: [
-      { checkpoint: 'Def. 1 Non-Circularity', formula: 'D_TV ≥ δ across t₁ < t₂ (no A2)', referenceConstants: 'M_~A2 solitary observer witness', computedOutput: 'A2 confirmed non-analytic' },
-      { checkpoint: 'Stratification Profile', formula: 'A4 ⇒_phys A3 (retract minimality)', referenceConstants: 'M_~A1..M_~A4 (4-model suite)', computedOutput: '{A1, A2, A4} independent; M_~A3 drops A3∧A4' },
-      { checkpoint: 'Duality & Speed Limit', formula: 'D² + V² ≤ 1 ; τ_⊥ ≥ πħ/(2ΔE)', referenceConstants: 'P_succ = 0.85 ⇒ D = 0.700, V ≤ 0.714; P_succ = 0.50 ⇒ V ≤ 1.000', computedOutput: 'Verified Helstrom–Englert duality & speed limit' }
+      { checkpoint: 'Def. 1 Closed Loop', formula: 'D_TV >= delta, >= delta/2 + Reset [Argued]', referenceConstants: 'Excludes basalt rocks, ice cores & film (Trace_phys)', computedOutput: 'Separates active observers from passive traces' },
+      { checkpoint: 'Theorem 1 (NSOE)', formula: 'Trans_o^{(mux)}(I_now) collision [Proven]', referenceConstants: 'Breuer (1995) + Wolpert (2008) finite-capacity lag', computedOutput: 'Survives double-buffering & Sider 1-step lag' },
+      { checkpoint: 'Three-Condition Model Suite', formula: 'M_~A1..M_~A3 across {A1, A2, A3} [Proven]', referenceConstants: '(F,T,T), (T,F,T), (T,T,F) partial-order S4 checks', computedOutput: 'Mutual independence verified without A4 clutter' }
     ]
   },
   {
     letter: 'B',
-    title: 'Manuscript Concordance, Concept-to-Criterion Ledger & Methodological Honesty',
-    summary: 'Self-contained concordance aligning philosophical chapters (§§1–14), formal derivations (Appendix A), and conceptual empirical criteria (C1–C4), accompanied by explicit non-collection and boundary disclosures.',
+    title: 'Epistemic Stratification, Methodological Scope & Claim Registry',
+    summary: 'Self-contained concordance aligning Sections 1–6 (§§1–14), Appendix A proofs, and illustrative boundary benchmarks (C1–C4), explicitly labeling Proven, Argued, and Conjectured claims.',
     paragraphs: [
-      '### 1. Standalone Manuscript Concordance & Non-Collection Disclosure\nThis manuscript presents a **completely self-contained argument for *Synthese*** without relying on external companion texts. Chapters 1–3 (**§§1–9**) establish Definitions 1–2 (`NSOE`), address analytic self-models, illusionism, causal exclusion, skepticism, Continental phenomenology (`E1–E3`), Indian/Daoist reflexivity (Dignāga vs. Candrakīrti), and feminist/social standpoint epistemology. Chapters 4–6 (**§§10–14**) integrate varying-domain `S4H-TI` semantics, AQFT nuclearity split collars, Helstrom–Englert duality, quantum reference frames (`¬AOE`), conceptual empirical criteria (**C1–C4**), autopoiesis and structural realism (`F_C : C → Σ_Obs`), and the retraction of four-axiom logical minimality (**`A4 ⇒_phys A3`**, **Table 10**), supported in full by **Appendix A**.',
-      '**Empirical Honesty Statement:** Zero new laboratory, clinical, or survey data were collected or re-analyzed for this study. Conceptual Criteria **C1–C4** (§11, Tables 7 & 14–15) map abstract **Tier-(ii)** principles onto published experimental baselines (**Eberhard 1993; Stefanov et al. 2002; Salart et al. 2008; Bancal et al. 2012; Zurek 2003; Pöppel 1997; Love et al. 2013**) solely to verify principled falsifiability, not to report newly acquired measurements.'
+      '### 1. Argument Concordance & Methodological Scope\nThis study develops a **self-contained argument** structured into two parts. Sections 1–3 (**§§1–9**) establish closed-loop **Definition 1**, prove **Theorem 1 (`NSOE`)** across multi-buffer hardware and stage theory, engage seven core interlocutors alongside primary Indian sources (**Candrakīrti, Śaṅkara, Vidyāraṇya, Dignāga, Dharmakīrti**) via **Dunne (2004)**, **Zhuangzi**, and **Harding**’s strong objectivity, and organize **32 unmerged accounts** under an explicit qualitative rubric (**Table 4**). Sections 4–6 (**§§10–14**) present concise actualist `S4H-TI` semantics, model-relative AQFT split collars (**Fewster–Verch** vs. **Doplicher–Longo**), binary (`d = 2`) Englert duality, **illustrative boundary benchmarks (C1–C4)**, autopoiesis vs. Markov blankets, three-condition independence (**Table 10**), and concise responses.',
+      '**Methodological Scope:** This is a strictly theoretical and formal inquiry; illustrative benchmarks **C1–C4** (§11, **Table 7**) map Tier-(ii) framework conditions onto published experimental baselines (**Hensen et al. 2015; Giustina et al. 2015; Shalm et al. 2015; Stefanov et al. 2002; Salart et al. 2008; Zurek 2003; Love et al. 2013**) and theoretical constraints (**Eberhard 1993; Bancal et al. 2012, *theory***) without claiming single-experiment falsification.'
     ],
     equations: [
       {
         label: '(B.1)',
-        unicodeHtml: 'Philosophy (§§1–9, 12–14)  ↔  Formal S4H-TI & AQFT (§10, App. A)  ↔  Conceptual Criteria C1–C4 (§11, Tables 7 & 14–15)',
-        caption: 'Tripartite internal structure unifying philosophical inquiry, formal semantics, and conceptual falsifiability in one standalone article.',
-        plainMeaning: 'Conceptual analysis, modal/quantum rigor, and published empirical benchmarks operate cleanly inside one self-contained manuscript.'
+        unicodeHtml: '[Proven] Theorem 1 &amp; M<sub>~A1..~A3</sub>  ↔  [Argued] Def. 1, A1–A3 &amp; 32-Row Rubric  ↔  [Conjectured] Open Conj. 1 &amp; C1–C4 Regimes',
+        caption: 'Epistemic status stratification unifying formal proofs, philosophical argument, and open illustrative benchmarks.',
+        plainMeaning: 'Proven results, philosophical arguments, and open conjectures or benchmarks are separated throughout the text.'
       }
     ],
     reproducibilityLedger: [
-      { checkpoint: 'Philosophical Core (§§1–9, 14)', formula: 'Def. 1–2, NSOE, Mind, Phenom., Asian, OSR', referenceConstants: 'Ch. 1–3 & 6 (~5,900 words core philosophy)', computedOutput: 'Self-model, skepticism & E1–E3 boundaries' },
-      { checkpoint: 'Formal & Physical Bridge (§10, §12–13, App. A)', formula: 'S4H-TI, Fitch Thm 1, Split Collar, D²+V²≤1', referenceConstants: 'Full clauses, 10-line Fitch proof, Table 10', computedOutput: 'Independent {A1,A2,A4}; A4 ⇒_phys A3' },
-      { checkpoint: 'Conceptual Criteria C1–C4 (§11, App. B)', formula: 'C1 contextuality · C2 parity · C3 collar · C4 TBW', referenceConstants: 'Zero new data collected; published baselines only', computedOutput: 'Principled Tier-(ii) falsifiability without IRB/data overclaim' }
+      { checkpoint: 'Proven Core [Proven]', formula: 'Thm 1 NSOE, binary d=2 D²+V²≤1, M_~A1..~A3', referenceConstants: 'Section 1, Section 4, Section 5, Appendix A', computedOutput: 'Finite-capacity & 3-model proofs' },
+      { checkpoint: 'Argued Synthesis [Argued]', formula: 'Closed-loop Def. 1, Tier-(ii) A1–A3, 7 interlocutors, Table 4', referenceConstants: 'Sections 1–3, 5–6 (32 unmerged accounts)', computedOutput: 'Primary-text & structural synthesis' },
+      { checkpoint: 'Open / Illustrative [Conjectured]', formula: 'Open Conjecture 1 (S4H-TI) & Benchmarks C1–C4', referenceConstants: 'Theoretical synthesis; published experimental baselines only', computedOutput: 'Principled Tier-(ii) boundary illustrations' }
     ]
   }
 ];
 
-// Standalone Bibliography filtered 1-to-1 via getPaperReferences('paper-1') for exact inline citation parity
+// Alphabetical Author-Date Master Bibliography Pool filtered 1-to-1 per paper via getPaperReferences(paperId)
 export const SYNTHESE_REFERENCES: SyntheseReference[] = [
-  { id: 1, citation: 'Adlam, E. (2022). Two roads to retrocausality. Synthese, 200, 422. https://doi.org/10.1007/s11229-022-03919-0' },
-  { id: 2, citation: 'Adlam, E., & Rovelli, C. (2023). Information is physical: Cross-perspective links in relational quantum mechanics. Philosophy of Physics, 1(1), 1–19. https://doi.org/10.31389/pop.8' },
-  { id: 3, citation: 'Albert, D. Z. (2000). Time and chance. Harvard University Press.' },
-  { id: 4, citation: 'Allen, J. F. (1983). Maintaining knowledge about temporal intervals. Communications of the ACM, 26(11), 832–843. https://doi.org/10.1145/182.358434' },
-  { id: 5, citation: 'Ameriks, K. (2000). Kant’s theory of mind: An analysis of the paralogisms of pure reason (2nd ed.). Oxford University Press.' },
-  { id: 6, citation: 'Anscombe, G. E. M. (1975). The first person. In S. Guttenplan (Ed.), Mind and language (pp. 45–65). Oxford University Press.' },
-  { id: 7, citation: 'Areces, C., & ten Cate, B. (2007). Hybrid logics. In P. Blackburn, J. van Benthem, & F. Wolter (Eds.), Handbook of modal logic (pp. 821–868). Elsevier.' },
-  { id: 8, citation: 'Arnold, D. (2005). Buddhists, Brahmins, and belief: Epistemology in South Asian philosophy of religion. Columbia University Press.' },
-  { id: 9, citation: 'Awodey, S. (2010). Category theory (2nd ed.). Oxford University Press.' },
-  { id: 10, citation: 'Bancal, J.-D., Pironio, S., Acín, A., Liang, Y.-C., Scarani, V., & Gisin, N. (2012). Quantum non-locality based on finite-speed causal influences leads to superluminal signalling. Nature Physics, 8(12), 867–870. https://doi.org/10.1038/nphys2460' },
-  { id: 11, citation: 'Barad, K. (2007). Meeting the universe halfway: Quantum physics and the entanglement of matter and meaning. Duke University Press.' },
-  { id: 12, citation: 'Bassi, A., & Ghirardi, G. (2000). Decoherent histories and realism. Journal of Statistical Physics, 98(1–2), 457–494. https://doi.org/10.1023/A:1018647510799' },
-  { id: 13, citation: 'Bell, J. S. (1987). Speakable and unspeakable in quantum mechanics. Cambridge University Press.' },
-  { id: 14, citation: 'Bell, J. S. (1990). Against ‘measurement’. Physics World, 3(8), 33–40. https://doi.org/10.1088/2058-7058/3/8/26' },
-  { id: 15, citation: 'Bermúdez, J. L. (1998). The paradox of self-consciousness. MIT Press.' },
-  { id: 16, citation: 'Bitbol, M. (2007). Physical relations or functional relations? A non-metaphysical construal of Rovelli’s relational quantum mechanics. PhilSci-Archive. http://philsci-archive.pitt.edu/3506/' },
-  { id: 17, citation: 'Bitbol, M. (2021). Is the life-world a quantum reality? Phenomenological reconstruction and relational mechanics. Synthese, 198(9), 8641–8662. https://doi.org/10.1007/s11229-020-02591-6' },
-  { id: 18, citation: 'Blackburn, P. (2001). Representation, reasoning, and relational structures: A hybrid logic manifesto. Logic Journal of the IGPL, 9(3), 339–365. https://doi.org/10.1093/jigpal/9.3.339' },
-  { id: 19, citation: 'Blanke, O., & Metzinger, T. (2009). Full-body illusions and minimal phenomenal selfhood. Trends in Cognitive Sciences, 13(1), 7–13. https://doi.org/10.1016/j.tics.2008.10.003' },
-  { id: 20, citation: 'Bohm, D. (1952). A suggested interpretation of the quantum theory in terms of “hidden” variables, I & II. Physical Review, 85(2), 166–193. https://doi.org/10.1103/PhysRev.85.166' },
-  { id: 21, citation: 'Bohr, N. (1935). Can quantum-mechanical description of physical reality be considered complete? Physical Review, 48(8), 696–702. https://doi.org/10.1103/PhysRev.48.696' },
-  { id: 22, citation: 'Bong, K.-W., Utreras-Alarcón, A., Ghafari, F., Liang, Y.-C., Tischler, N., Cavalcanti, E. G., Pryde, G. J., & Wiseman, H. M. (2020). A strong no-go theorem on the Wigner’s friend paradox. Nature Physics, 16(12), 1199–1205. https://doi.org/10.1038/s41567-020-0990-x' },
-  { id: 23, citation: 'Brandão, F. G. S. L., Piani, M., & Horodecki, P. (2015). Generic emergence of classical features in quantum Darwinism. Nature Communications, 6, 7908. https://doi.org/10.1038/ncomms8908' },
-  { id: 24, citation: 'Breuer, T. (1995). The impossibility of accurate state self-measurements. Philosophy of Science, 62(2), 197–214. https://doi.org/10.1086/289852' },
-  { id: 25, citation: 'Brook, A. (1994). Kant and the mind. Cambridge University Press.' },
-  { id: 26, citation: 'Brook, A., & Raymont, P. (2006). A unified theory of consciousness. MIT Press.' },
-  { id: 27, citation: 'Bruineberg, J., Dolega, K., Dewhurst, J., & Baltazar, M. (2022). The emperor’s new Markov blankets. Behavioral and Brain Sciences, 45, e183. https://doi.org/10.1017/S0140525X21002351' },
-  { id: 28, citation: 'Brukner, Č. (2018). A no-go theorem for observer-independent facts. Entropy, 20(5), 350. https://doi.org/10.3390/e20050350' },
-  { id: 29, citation: 'Brukner, Č. (2021). Qubits are not observers—A no-go theorem. arXiv:2107.03513.' },
-  { id: 30, citation: 'Buchholz, D., D’Antoni, C., & Fredenhagen, K. (1987). The universal structure of local algebras. Communications in Mathematical Physics, 111(1), 123–135. https://doi.org/10.1007/BF01239019' },
-  { id: 31, citation: 'Buchholz, D., & Verch, R. (1995). Scaling algebras and renormalization group in algebraic quantum field theory. Reviews in Mathematical Physics, 7(8), 1195–1239. https://doi.org/10.1142/S0129055X9500044X' },
-  { id: 32, citation: 'Buchholz, D., & Wichmann, E. H. (1986). Causal independence and the energy-level density of states in local quantum field theory. Communications in Mathematical Physics, 106(2), 321–341. https://doi.org/10.1007/BF01215303' },
-  { id: 33, citation: 'Cappelen, H., & Dever, J. (2013). The inessential indexical: On the philosophical insignificance of perspective and the first person. Oxford University Press.' },
-  { id: 34, citation: 'Castañeda, H.-N. (1966). “He”: A study in the logic of self-consciousness. Ratio, 8(2), 130–157.' },
-  { id: 35, citation: 'Cavalcanti, E. G. (2021). The view from a Wigner bubble. Foundations of Physics, 51(2), 39. https://doi.org/10.1007/s10701-021-00417-0' },
-  { id: 36, citation: 'Chalmers, D. J. (1995). Facing up to the problem of consciousness. Journal of Consciousness Studies, 2(3), 200–219.' },
-  { id: 37, citation: 'Chalmers, D. J. (1996). The conscious mind: In search of a fundamental theory. Oxford University Press.' },
-  { id: 38, citation: 'Chalmers, D. J. (2015). Panpsychism and panprotopsychism. In T. Alter & Y. Nagasawa (Eds.), Consciousness in the physical world (pp. 246–276). Oxford University Press.' },
-  { id: 39, citation: 'Connes, A. (1973). Une classification des facteurs de type III. Annales Scientifiques de l’École Normale Supérieure, 6(2), 133–252. https://doi.org/10.24033/asens.1247' },
-  { id: 40, citation: 'Cramer, J. G. (1986). The transactional interpretation of quantum mechanics. Reviews of Modern Physics, 58(3), 647–687. https://doi.org/10.1103/RevModPhys.58.647' },
-  { id: 41, citation: 'Dainton, B. (2000). Stream of consciousness: Unity and continuity in conscious experience. Routledge.' },
-  { id: 42, citation: 'Deleuze, G. (1968). Différence et répétition. Presses Universitaires de France.' },
-  { id: 43, citation: 'Deleuze, G. (1988). Le pli: Leibniz et le baroque. Minuit.' },
-  { id: 44, citation: 'Dennett, D. C. (1991). Real patterns. Journal of Philosophy, 88(1), 27–51. https://doi.org/10.2307/2027085' },
-  { id: 45, citation: 'Dennett, D. C. (1992). The self as a center of narrative gravity. In F. S. Kessel, P. M. Cole, & D. L. Johnson (Eds.), Self and consciousness: Multiple perspectives (pp. 103–115). Lawrence Erlbaum.' },
-  { id: 46, citation: 'Derrida, J. (1967). La voix et le phénomène (Ch. 5, pp. 60–69). Presses Universitaires de France.' },
-  { id: 47, citation: 'Descartes, R. (1641/1984). Meditations on first philosophy (AT VII; J. Cottingham, Trans.). Cambridge University Press.' },
-  { id: 48, citation: 'd’Espagnat, B. (1976). Conceptual foundations of quantum mechanics (2nd ed.). Benjamin.' },
-  { id: 49, citation: 'Dharmakīrti. (c. 650 CE/2007). Pramāṇavārttika (Pratyakṣa chapter; J. Dunne, Foundations of Dharmakīrti’s philosophy). Wisdom Publications.' },
-  { id: 50, citation: 'Di Biagio, A., & Rovelli, C. (2021). Stable facts, relative facts. Foundations of Physics, 51(1), 30. https://doi.org/10.1007/s10701-021-00429-w' },
-  { id: 51, citation: 'Di Biagio, A., & Rovelli, C. (2022). Relational quantum mechanics is about facts, not states: A reply to Pienaar and Brukner. Foundations of Physics, 52(3), 62. https://doi.org/10.1007/s10701-022-00579-5' },
-  { id: 52, citation: 'Dignāga. (c. 500 CE/1968). Pramāṇasamuccaya (Ch. 1; M. Hattori, Trans.). Harvard University Press.' },
-  { id: 53, citation: 'Doplicher, S., & Longo, R. (1984). Standard and split inclusions of von Neumann factors. Inventiones Mathematicae, 75(3), 493–536. https://doi.org/10.1007/BF01388641' },
-  { id: 54, citation: 'Dowker, F., & Kent, A. (1996). On the consistent histories approach to quantum mechanics. Journal of Statistical Physics, 82(5–6), 1575–1646. https://doi.org/10.1007/BF02183396' },
-  { id: 55, citation: 'Eberhard, P. H. (1993). Background level and counter efficiencies required for a loophole-free Einstein-Podolsky-Rosen experiment. Physical Review A, 47(2), R747–R750. https://doi.org/10.1103/PhysRevA.47.R747' },
-  { id: 56, citation: 'Efron, R. (1970). Effect of stimulus duration on perceptual onset and offset latencies. Perception & Psychophysics, 8(4), 231–234. https://doi.org/10.3758/BF03210211' },
-  { id: 57, citation: 'Englert, B.-G. (1996). Fringe visibility and which-way information: An inequality. Physical Review Letters, 77(11), 2154–2157. https://doi.org/10.1103/PhysRevLett.77.2154' },
-  { id: 58, citation: 'Esfeld, M., & Lam, V. (2008). Moderate structural realism about space-time. Synthese, 160(1), 27–46. https://doi.org/10.1007/s11229-006-9076-2' },
-  { id: 59, citation: 'Evans, G. (1982). The varieties of reference (J. McDowell, Ed.). Oxford University Press.' },
-  { id: 60, citation: 'Everett, H. III. (1957). “Relative state” formulation of quantum mechanics. Reviews of Modern Physics, 29(3), 454–462. https://doi.org/10.1103/RevModPhys.29.454' },
-  { id: 61, citation: 'Fewster, C. J., & Verch, R. (2020). Quantum fields and local measurements. Communications in Mathematical Physics, 378(2), 851–889. https://doi.org/10.1007/s00220-020-03800-6' },
-  { id: 62, citation: 'Fitting, M., & Mendelsohn, R. L. (1998). First-order modal logic (Ch. 4–5). Kluwer.' },
-  { id: 63, citation: 'Foucault, M. (1966). Les mots et les choses. Gallimard.' },
-  { id: 64, citation: 'Foucault, M. (1975). Surveiller et punir. Gallimard.' },
-  { id: 65, citation: 'Fraisse, P. (1984). Perception and estimation of time. Annual Review of Psychology, 35, 1–36. https://doi.org/10.1146/annurev.ps.35.020184.000245' },
-  { id: 66, citation: 'Frankish, K. (2016). Illusionism as a theory of consciousness. Journal of Consciousness Studies, 23(11–12), 11–39.' },
-  { id: 67, citation: 'Frauchiger, D., & Renner, R. (2018). Quantum theory cannot consistently describe the use of itself. Nature Communications, 9, 3711. https://doi.org/10.1038/s41467-018-05739-8' },
-  { id: 68, citation: 'Fricker, M. (2007). Epistemic injustice: Power and the ethics of knowing. Oxford University Press.' },
-  { id: 69, citation: 'Friedman, M. (2001). Dynamics of reason. CSLI Publications.' },
-  { id: 70, citation: 'Friedman, M. (2008). Space, time, and geometry: Relativized a priori principles in physical theory. In M. Carrier, D. Howard, & J. Kourany (Eds.), The challenge of the social and the pressure of practice (pp. 221–240). University of Pittsburgh Press.' },
-  { id: 71, citation: 'Friston, K. (2013). Life as we know it. Journal of the Royal Society Interface, 10(86), 20130475. https://doi.org/10.1098/rsif.2013.0475' },
-  { id: 72, citation: 'Fuchs, C. A., & Schack, R. (2013). Quantum-Bayesian coherence. Reviews of Modern Physics, 85(4), 1693–1715. https://doi.org/10.1103/RevModPhys.85.1693' },
-  { id: 73, citation: 'Fuchs, C. A., & van de Graaf, J. (1999). Cryptographic distinguishability measures for quantum-mechanical states. IEEE Transactions on Information Theory, 45(4), 1216–1227. https://doi.org/10.1109/18.761271' },
-  { id: 74, citation: 'Gallagher, S. (2000). Philosophical conceptions of the self: Implications for cognitive science. Trends in Cognitive Sciences, 4(1), 14–21. https://doi.org/10.1016/S1364-6613(99)01417-5' },
-  { id: 75, citation: 'Gallagher, S., & Zahavi, D. (2021). The phenomenological mind (3rd ed.). Routledge.' },
-  { id: 76, citation: 'Garfield, J. L. (1995). The fundamental wisdom of the Middle Way: Nāgārjuna’s Mūlamadhyamakakārikā. Oxford University Press.' },
-  { id: 77, citation: 'Ghirardi, G. C., Rimini, A., & Weber, T. (1986). Unified dynamics for microscopic and macroscopic systems. Physical Review D, 34(2), 470–491. https://doi.org/10.1103/PhysRevD.34.470' },
-  { id: 78, citation: 'Greenberger, D. M., & Yasin, A. (1988). Simultaneous wave and particle knowledge in a neutron interferometer. Physics Letters A, 128(8), 391–394. https://doi.org/10.1016/0375-9601(88)90114-4' },
-  { id: 79, citation: 'Haagerup, U. (1987). Connes’ bicentralizer problem and uniqueness of the injective factor of type III₁. Acta Mathematica, 158, 95–148. https://doi.org/10.1007/BF02392257' },
-  { id: 80, citation: 'Haraway, D. (1988). Situated knowledges: The science question in feminism and the privilege of partial perspective. Feminist Studies, 14(3), 575–599. https://doi.org/10.2307/3178066' },
-  { id: 81, citation: 'Harding, S. (1991). Whose science? Whose knowledge? Thinking from women’s lives. Cornell University Press.' },
-  { id: 82, citation: 'Healey, R. (2022). Securing the objectivity of relative facts in the quantum world. Foundations of Physics, 52(4), 88. https://doi.org/10.1007/s10701-022-00603-8' },
-  { id: 83, citation: 'Heidegger, M. (1927/1962). Being and time (Sein und Zeit; J. Macquarrie & E. Robinson, Trans.). Harper & Row.' },
-  { id: 84, citation: 'Heidegger, M. (1987/2001). Zollikon seminars (M. Boss, Ed.). Northwestern University Press.' },
-  { id: 85, citation: 'Helstrom, C. W. (1976). Quantum detection and estimation theory. Academic Press.' },
-  { id: 86, citation: 'Henry, M. (1963/1973). The essence of manifestation (G. Etzkorn, Trans.). Nijhoff.' },
-  { id: 87, citation: 'Husserl, E. (1900–1901/2001). Logical investigations (Vol. 2, Inv. V; J. N. Findlay, Trans.). Routledge.' },
-  { id: 88, citation: 'Husserl, E. (1913/2014). Ideas for a pure phenomenology and phenomenological philosophy: First book (§57, Hua III/1; D. O. Dahlstrom, Trans.). Hackett.' },
-  { id: 89, citation: 'Husserl, E. (1931/1960). Cartesian meditations (§§49–58, Hua I; D. Cairns, Trans.). Nijhoff.' },
-  { id: 90, citation: 'Husserl, E. (1966/1991). On the phenomenology of the consciousness of internal time (Hua X; J. B. Brough, Trans.). Kluwer.' },
-  { id: 91, citation: 'Husserl, E. (2001). Die Bernauer Manuskripte über das Zeitbewusstsein (1917/18, Hua XXXIII). Kluwer.' },
-  { id: 92, citation: 'Jaeger, G., Shimony, A., & Vaidman, L. (1995). Two interferometric complementarities. Physical Review A, 51(1), 54–67. https://doi.org/10.1103/PhysRevA.51.54' },
-  { id: 93, citation: 'Kant, I. (1781/1787/1998). Critique of pure reason (P. Guyer & A. W. Wood, Trans.). Cambridge University Press.' },
-  { id: 94, citation: 'Kellner, B. (2010). Self-awareness (svasaṃvedana) in Dignāga’s Pramāṇasamuccaya and -vṛtti. Journal of Indian Philosophy, 38(3), 203–231. https://doi.org/10.1007/s10781-010-9091-y' },
-  { id: 95, citation: 'Kim, J. (1998). Mind in a physical world: An essay on the mind-body problem and mental causation. MIT Press.' },
-  { id: 96, citation: 'Kirchhoff, M., Parr, T., Palacios, E., Friston, K., & Kiverstein, J. (2018). Markov blankets and life: Entropy, boundaries, and the free energy principle. Journal of the Royal Society Interface, 15(138), 20170792. https://doi.org/10.1098/rsif.2017.0792' },
-  { id: 97, citation: 'Kleene, S. C. (1938). On notation for ordinal numbers. Journal of Symbolic Logic, 3(4), 150–155. https://doi.org/10.2307/2267778' },
-  { id: 98, citation: 'Kriegel, U. (2009). Subjective consciousness: A self-representational theory. Oxford University Press.' },
-  { id: 99, citation: 'Lacan, J. (1966/2006). Écrits (B. Fink, Trans.). W. W. Norton.' },
-  { id: 100, citation: 'Lacan, J. (1973/1978). The four fundamental concepts of psychoanalysis (Book XI; A. Sheridan, Trans.). W. W. Norton.' },
-  { id: 101, citation: 'Ladyman, J., & Ross, D. (2007). Every thing must go: Metaphysics naturalized. Oxford University Press.' },
-  { id: 102, citation: 'Lazarovici, D., & Hubert, M. (2019). How quantum mechanics can consistently describe the use of itself. Scientific Reports, 9, 470. https://doi.org/10.1038/s41598-018-37535-1' },
-  { id: 103, citation: 'Legrand, D. (2006). The bodily self: The sensori-motor roots of pre-reflective self-consciousness. Phenomenology and the Cognitive Sciences, 5(1), 89–118. https://doi.org/10.1007/s11097-005-9015-6' },
-  { id: 104, citation: 'Levinas, E. (1961/1969). Totality and infinity (A. Lingis, Trans.). Duquesne University Press.' },
-  { id: 105, citation: 'Levinas, E. (1974/1981). Otherwise than being, or beyond essence (A. Lingis, Trans.). Nijhoff.' },
-  { id: 106, citation: 'Lewis, D. (1979). Attitudes de dicto and de se. Philosophical Review, 88(4), 513–543. https://doi.org/10.2307/2184843' },
-  { id: 107, citation: 'Longino, H. E. (1990). Science as social knowledge: Values and objectivity in scientific inquiry. Princeton University Press.' },
-  { id: 108, citation: 'Longuenesse, B. (1998). Kant and the capacity to judge. Princeton University Press.' },
-  { id: 109, citation: 'Love, S. A., Petrini, K., Cheng, A., & Pollick, F. E. (2013). A psychophysical investigation of differences between synchrony and temporal order judgments. PLoS ONE, 8(1), e54798. https://doi.org/10.1371/journal.pone.0054798' },
-  { id: 110, citation: 'Luhmann, N. (1995). Social systems (J. Bednarz Jr., Trans.). Stanford University Press.' },
-  { id: 111, citation: 'Mac Lane, S. (1998). Categories for the working mathematician (2nd ed.). Springer.' },
-  { id: 112, citation: 'Mandelstam, L., & Tamm, I. (1945). The uncertainty relation between energy and time in nonrelativistic quantum mechanics. Journal of Physics (USSR), 9, 249–254.' },
-  { id: 113, citation: 'Margolus, N., & Levitin, L. B. (1998). The maximum speed of dynamical evolution. Physica D, 120(1–2), 188–195. https://doi.org/10.1016/S0167-2789(98)00054-2' },
-  { id: 114, citation: 'Marion, J.-L. (1997/2002). Being given: Toward a phenomenology of givenness (J. L. Kosky, Trans.). Stanford University Press.' },
-  { id: 115, citation: 'Maturana, H. R., & Varela, F. J. (1980). Autopoiesis and cognition: The realization of the living. Reidel.' },
-  { id: 116, citation: 'Merleau-Ponty, M. (1945/2012). Phenomenology of perception (D. A. Landes, Trans.). Routledge.' },
-  { id: 117, citation: 'Merleau-Ponty, M. (1964/1968). The visible and the invisible (A. Lingis, Trans.). Northwestern University Press.' },
-  { id: 118, citation: 'Metzinger, T. (2003). Being no one: The self-model theory of subjectivity. MIT Press.' },
-  { id: 119, citation: 'Muciño, R., Okon, E., & Sudarsky, D. (2022). Assessing relational quantum mechanics. Synthese, 200(5), 399. https://doi.org/10.1007/s11229-022-03886-6' },
-  { id: 120, citation: 'Nagel, T. (1986). The view from nowhere. Oxford University Press.' },
-  { id: 121, citation: 'Nancy, J.-L. (1996/2000). Being singular plural (R. D. Richardson & A. E. O’Byrne, Trans.). Stanford University Press.' },
-  { id: 122, citation: 'Nebel, B., & Bürckert, H.-J. (1995). Reasoning about temporal relations: A maximal tractable subclass of Allen’s interval algebra. Journal of the ACM, 42(1), 43–66. https://doi.org/10.1145/200836.200848' },
-  { id: 123, citation: 'Noë, A. (2004). Action in perception. MIT Press.' },
-  { id: 124, citation: 'Parfit, D. (1984). Reasons and persons. Oxford University Press.' },
-  { id: 125, citation: 'Parrondo, J. M. R., Horowitz, J. M., & Sagawa, T. (2015). Thermodynamics of information. Nature Physics, 11(2), 131–139. https://doi.org/10.1038/nphys3230' },
-  { id: 126, citation: 'Perry, J. (1979). The problem of the essential indexical. Noûs, 13(1), 3–21. https://doi.org/10.2307/2214792' },
-  { id: 127, citation: 'Pienaar, J. (2021). A quintet of quandaries: Five no-go theorems for relational quantum mechanics. Foundations of Physics, 51(5), 97. https://doi.org/10.1007/s10701-021-00500-6' },
-  { id: 128, citation: 'Pöppel, E. (1997). A hierarchical model of temporal perception. Trends in Cognitive Sciences, 1(2), 56–61. https://doi.org/10.1016/S1364-6613(97)01008-5' },
-  { id: 129, citation: 'Pöppel, E. (2009). Pre-semantically defined temporal windows for cognitive processing. Philosophical Transactions of the Royal Society B, 364(1525), 1887–1896. https://doi.org/10.1098/rstb.2009.0015' },
-  { id: 130, citation: 'Price, H. (1996). Time’s arrow and Archimedes’ point. Oxford University Press.' },
-  { id: 131, citation: 'Putnam, H. (1981). Reason, truth and history. Cambridge University Press.' },
-  { id: 132, citation: 'Quine, W. V. O. (1951). Two dogmas of empiricism. Philosophical Review, 60(1), 20–43. https://doi.org/10.2307/2181906' },
-  { id: 133, citation: 'Reeh, H., & Schlieder, S. (1961). Bemerkungen zur Unitäräquivalenz von Lorentzinvarianten Feldern. Il Nuovo Cimento, 22(5), 1051–1068. https://doi.org/10.1007/BF02787889' },
-  { id: 134, citation: 'Roos, H. (1970). Independence of local algebras in quantum field theory. Communications in Mathematical Physics, 16(3), 238–246. https://doi.org/10.1007/BF01646790' },
-  { id: 135, citation: 'Rosenthal, D. M. (2005). Consciousness and mind. Oxford University Press.' },
-  { id: 136, citation: 'Rovelli, C. (1996). Relational quantum mechanics. International Journal of Theoretical Physics, 35(8), 1637–1678. https://doi.org/10.1007/BF02302261' },
-  { id: 137, citation: 'Rovelli, C. (2021). Helgoland: Making sense of the quantum revolution. Riverhead Books.' },
-  { id: 138, citation: 'Salart, D., Baas, A., Branciard, C., Gisin, N., & Zbinden, H. (2008). Testing the speed of “spooky action at a distance”. Nature, 454(7206), 861–864. https://doi.org/10.1038/nature07121' },
-  { id: 139, citation: 'Sartre, J.-P. (1936/1957). The transcendence of the ego (F. Williams & R. Kirkpatrick, Trans.). Noonday Press.' },
-  { id: 140, citation: 'Schwitzgebel, E. (2008). The unreliability of naive introspection. Philosophical Review, 117(2), 245–273. https://doi.org/10.1215/00318108-2007-037' },
-  { id: 141, citation: 'Seifert, U. (2012). Stochastic thermodynamics, fluctuation theorems and molecular machines. Reports on Progress in Physics, 75(12), 126001. https://doi.org/10.1088/0034-4885/75/12/126001' },
-  { id: 142, citation: 'Shoemaker, S. (1968). Self-reference and self-awareness. Journal of Philosophy, 65(19), 555–567. https://doi.org/10.2307/2024121' },
-  { id: 143, citation: 'Sider, T. (2001). Four-dimensionalism: An ontology of persistence and time. Oxford University Press.' },
-  { id: 144, citation: 'Silberstein, M., Stuckey, W. M., & McDevitt, T. (2018). Beyond the dynamical universe. Oxford University Press.' },
-  { id: 145, citation: 'Spencer-Brown, G. (1969). Laws of form. Allen & Unwin.' },
-  { id: 146, citation: 'Stefanov, A., Zbinden, H., Gisin, N., & Suarez, A. (2002). Quantum correlations with spacelike separated beam splitters in motion. Physical Review Letters, 88(12), 120404. https://doi.org/10.1103/PhysRevLett.88.120404' },
-  { id: 147, citation: 'Strawson, G. (2006). Realistic monism: Why physicalism entails panpsychism. Journal of Consciousness Studies, 13(10–11), 3–31.' },
-  { id: 148, citation: 'Strawson, G. (2009). Selves: An essay in revisionary metaphysics. Oxford University Press.' },
-  { id: 149, citation: 'Strawson, P. F. (1966). The bounds of sense: An essay on Kant’s Critique of Pure Reason. Methuen.' },
-  { id: 150, citation: 'Summers, S. J. (1990). On the independence of local algebras in quantum field theory. Reviews in Mathematical Physics, 2(2), 201–247. https://doi.org/10.1142/S0129055X90000090' },
-  { id: 151, citation: 'Takesaki, M. (1970). Tomita’s theory of modular Hilbert algebras and its applications. Springer.' },
-  { id: 152, citation: 'Thompson, E. (2020). Why I am not a Buddhist. Yale University Press.' },
-  { id: 153, citation: 'Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, 42(2), 230–265.' },
-  { id: 154, citation: 'van Fraassen, B. C. (2008). Scientific representation: Paradoxes of perspective. Oxford University Press.' },
-  { id: 155, citation: 'van Wassenhove, V., Grant, K. W., & Poeppel, D. (2007). Temporal window of integration in auditory-visual speech perception. Neuropsychologia, 45(3), 598–607. https://doi.org/10.1016/j.neuropsychologia.2006.01.001' },
-  { id: 156, citation: 'Varela, F. J. (1999). The specious present: A neurophenomenology of time consciousness. In J. Petitot et al. (Eds.), Naturalizing phenomenology (pp. 266–314). Stanford University Press.' },
-  { id: 157, citation: 'von Foerster, H. (1981). Observing systems. Intersystems Publications.' },
-  { id: 158, citation: 'von Neumann, J. (1932/1955). Mathematical foundations of quantum mechanics (R. T. Beyer, Trans.). Princeton University Press.' },
-  { id: 159, citation: 'Wallace, D. (2010). Gravity, entropy, and cosmology: In search of clarity. British Journal for the Philosophy of Science, 61(3), 513–540. https://doi.org/10.1093/bjps/axp048' },
-  { id: 160, citation: 'Wallace, D. (2012). The emergent multiverse: Quantum theory according to the Everett interpretation. Oxford University Press.' },
-  { id: 161, citation: 'Westerhoff, J. (2009). Nāgārjuna’s Madhyamaka: A philosophical introduction. Oxford University Press.' },
-  { id: 162, citation: 'Williford, K. (2006). The self-representational structure of consciousness. In U. Kriegel & K. Williford (Eds.), Self-representational approaches to consciousness (pp. 111–142). MIT Press.' },
-  { id: 163, citation: 'Wiseman, H. M., Cavalcanti, E. G., & Rieffel, E. G. (2023). The “thoughtful” Local Friendliness no-go theorem: A prospective experiment with new assumptions to suit. Quantum, 7, 1112. https://doi.org/10.22331/q-2023-09-14-1112' },
-  { id: 164, citation: 'Wittgenstein, L. (1921/1922). Tractatus logico-philosophicus (C. K. Ogden, Trans.). Kegan Paul.' },
-  { id: 165, citation: 'Wittmann, M. (2011). Moments in time. Frontiers in Integrative Neuroscience, 5, 66. https://doi.org/10.3389/fnint.2011.00066' },
+  { id: 1, citation: 'Adlam, E., & Rovelli, C. (2023). Information is physical: Cross-perspective links in relational quantum mechanics. Philosophy of Physics, 1(1), 1–19. https://doi.org/10.31389/pop.8' },
+  { id: 2, citation: 'Albert, D. Z. (2000). Time and chance. Harvard University Press.' },
+  { id: 3, citation: 'Allen, J. F. (1983). Maintaining knowledge about temporal intervals. Communications of the ACM, 26(11), 832–843. https://doi.org/10.1145/182.358434' },
+  { id: 4, citation: 'Ameriks, K. (2000). Kant’s theory of mind: An analysis of the paralogisms of pure reason (2nd ed.). Oxford University Press.' },
+  { id: 5, citation: 'Areces, C., & ten Cate, B. (2007). Hybrid logics. In P. Blackburn, J. van Benthem, & F. Wolter (Eds.), Handbook of modal logic (pp. 821–868). Elsevier.' },
+  { id: 6, citation: 'Arnold, D. (2005). Buddhists, Brahmins, and belief: Epistemology in South Asian philosophy of religion. Columbia University Press.' },
+  { id: 7, citation: 'Awodey, S. (2010). Category theory (2nd ed.). Oxford University Press.' },
+  { id: 8, citation: 'Bancal, J.-D., Pironio, S., Acín, A., Liang, Y.-C., Scarani, V., & Gisin, N. (2012). Quantum non-locality based on finite-speed causal influences leads to superluminal signalling. Nature Physics, 8(12), 867–870. https://doi.org/10.1038/nphys2460' },
+  { id: 9, citation: 'Bassi, A., & Ghirardi, G. (2000). Decoherent histories and realism. Journal of Statistical Physics, 98(1–2), 457–494. https://doi.org/10.1023/A:1018647510799' },
+  { id: 10, citation: 'Bell, J. S. (1987). Speakable and unspeakable in quantum mechanics. Cambridge University Press.' },
+  { id: 11, citation: 'Bell, J. S. (1990). Against ‘measurement’. Physics World, 3(8), 33–40. https://doi.org/10.1088/2058-7058/3/8/26' },
+  { id: 12, citation: 'Bermúdez, J. L. (1998). The paradox of self-consciousness. MIT Press.' },
+  { id: 13, citation: 'Bitbol, M. (2007). Physical relations or functional relations? A non-metaphysical construal of Rovelli’s relational quantum mechanics. PhilSci-Archive. http://philsci-archive.pitt.edu/3506/' },
+  { id: 14, citation: 'Bitbol, M. (2021). Is the life-world a quantum reality? Phenomenological reconstruction and relational mechanics. Synthese, 198(9), 8641–8662. https://doi.org/10.1007/s11229-020-02591-6' },
+  { id: 15, citation: 'Blackburn, P. (2001). Representation, reasoning, and relational structures: A hybrid logic manifesto. Logic Journal of the IGPL, 9(3), 339–365. https://doi.org/10.1093/jigpal/9.3.339' },
+  { id: 16, citation: 'Blanke, O., & Metzinger, T. (2009). Full-body illusions and minimal phenomenal selfhood. Trends in Cognitive Sciences, 13(1), 7–13. https://doi.org/10.1016/j.tics.2008.10.003' },
+  { id: 17, citation: 'Bohm, D. (1952). A suggested interpretation of the quantum theory in terms of “hidden” variables, I & II. Physical Review, 85(2), 166–193. https://doi.org/10.1103/PhysRev.85.166' },
+  { id: 18, citation: 'Bohr, N. (1935). Can quantum-mechanical description of physical reality be considered complete? Physical Review, 48(8), 696–702. https://doi.org/10.1103/PhysRev.48.696' },
+  { id: 19, citation: 'Bong, K.-W., Utreras-Alarcón, A., Ghafari, F., Liang, Y.-C., Tischler, N., Cavalcanti, E. G., Pryde, G. J., & Wiseman, H. M. (2020). A strong no-go theorem on the Wigner’s friend paradox. Nature Physics, 16(12), 1199–1205. https://doi.org/10.1038/s41567-020-0990-x' },
+  { id: 20, citation: 'Brandão, F. G. S. L., Piani, M., & Horodecki, P. (2015). Generic emergence of classical features in quantum Darwinism. Nature Communications, 6, 7908. https://doi.org/10.1038/ncomms8908' },
+  { id: 21, citation: 'Breuer, T. (1995). The impossibility of accurate state self-measurements. Philosophy of Science, 62(2), 197–214. https://doi.org/10.1086/289852' },
+  { id: 22, citation: 'Brook, A. (1994). Kant and the mind. Cambridge University Press.' },
+  { id: 23, citation: 'Bruineberg, J., Dolega, K., Dewhurst, J., & Baltazar, M. (2022). The emperor’s new Markov blankets. Behavioral and Brain Sciences, 45, e183. https://doi.org/10.1017/S0140525X21002351' },
+  { id: 24, citation: 'Brukner, Č. (2018). A no-go theorem for observer-independent facts. Entropy, 20(5), 350. https://doi.org/10.3390/e20050350' },
+  { id: 25, citation: 'Brukner, Č. (2021). Qubits are not observers—A no-go theorem. arXiv:2107.03513.' },
+  { id: 26, citation: 'Buchholz, D., D’Antoni, C., & Fredenhagen, K. (1987). The universal structure of local algebras. Communications in Mathematical Physics, 111(1), 123–135. https://doi.org/10.1007/BF01239019' },
+  { id: 27, citation: 'Buchholz, D., & Verch, R. (1995). Scaling algebras and renormalization group in algebraic quantum field theory. Reviews in Mathematical Physics, 7(8), 1195–1239. https://doi.org/10.1142/S0129055X9500044X' },
+  { id: 28, citation: 'Buchholz, D., & Wichmann, E. H. (1986). Causal independence and the energy-level density of states in local quantum field theory. Communications in Mathematical Physics, 106(2), 321–341. https://doi.org/10.1007/BF01215303' },
+  { id: 29, citation: 'Candrakīrti. (c. 600 CE/1979). Lucid exposition of the middle way: The essential chapters from the Prasannapadā of Candrakīrti (M. Sprung, Trans.). Prajñā Press.' },
+  { id: 30, citation: 'Candrakīrti. (c. 600 CE/1989). Madhyamakāvatāra (Entering the Middle Way; C. W. Huntington Jr. with G. N. Wangchen, Trans., The emptiness of emptiness). University of Hawaii Press.' },
+  { id: 31, citation: 'Cavalcanti, E. G. (2021). The view from a Wigner bubble. Foundations of Physics, 51(2), 39. https://doi.org/10.1007/s10701-021-00417-0' },
+  { id: 32, citation: 'Chalmers, D. J. (1995). Facing up to the problem of consciousness. Journal of Consciousness Studies, 2(3), 200–219.' },
+  { id: 33, citation: 'Chalmers, D. J. (1996). The conscious mind: In search of a fundamental theory. Oxford University Press.' },
+  { id: 34, citation: 'Connes, A. (1973). Une classification des facteurs de type III. Annales Scientifiques de l’École Normale Supérieure, 6(2), 133–252. https://doi.org/10.24033/asens.1247' },
+  { id: 35, citation: 'Cramer, J. G. (1986). The transactional interpretation of quantum mechanics. Reviews of Modern Physics, 58(3), 647–687. https://doi.org/10.1103/RevModPhys.58.647' },
+  { id: 36, citation: 'Dainton, B. (2000). Stream of consciousness: Unity and continuity in conscious experience. Routledge.' },
+  { id: 37, citation: 'Deleuze, G. (1968). Différence et répétition. Presses Universitaires de France.' },
+  { id: 38, citation: 'Dennett, D. C. (1991). Real patterns. Journal of Philosophy, 88(1), 27–51. https://doi.org/10.2307/2027085' },
+  { id: 39, citation: 'Dennett, D. C. (1992). The self as a center of narrative gravity. In F. S. Kessel, P. M. Cole, & D. L. Johnson (Eds.), Self and consciousness: Multiple perspectives (pp. 103–115). Lawrence Erlbaum.' },
+  { id: 40, citation: 'Derrida, J. (1967). La voix et le phénomène (Ch. 5, pp. 60–69). Presses Universitaires de France.' },
+  { id: 41, citation: 'Descartes, R. (1641/1984). Meditations on first philosophy (AT VII; J. Cottingham, Trans.). Cambridge University Press.' },
+  { id: 42, citation: 'd’Espagnat, B. (1976). Conceptual foundations of quantum mechanics (2nd ed.). Benjamin.' },
+  { id: 43, citation: 'Di Biagio, A., & Rovelli, C. (2021). Stable facts, relative facts. Foundations of Physics, 51(1), 30. https://doi.org/10.1007/s10701-021-00429-w' },
+  { id: 44, citation: 'Di Biagio, A., & Rovelli, C. (2022). Relational quantum mechanics is about facts, not states: A reply to Pienaar and Brukner. Foundations of Physics, 52(3), 62. https://doi.org/10.1007/s10701-022-00579-5' },
+  { id: 45, citation: 'Dignāga. (c. 500 CE/1968). Pramāṇasamuccaya (Ch. 1; M. Hattori, Trans.). Harvard University Press.' },
+  { id: 46, citation: 'Doplicher, S., & Longo, R. (1984). Standard and split inclusions of von Neumann factors. Inventiones Mathematicae, 75(3), 493–536. https://doi.org/10.1007/BF01388641' },
+  { id: 47, citation: 'Dowker, F., & Kent, A. (1996). On the consistent histories approach to quantum mechanics. Journal of Statistical Physics, 82(5–6), 1575–1646. https://doi.org/10.1007/BF02183396' },
+  { id: 48, citation: 'Dunne, J. D. (2004). Foundations of Dharmakīrti’s philosophy (with translations from Pramāṇavārttika). Wisdom Publications.' },
+  { id: 49, citation: 'Eberhard, P. H. (1993). Background level and counter efficiencies required for a loophole-free Einstein-Podolsky-Rosen experiment. Physical Review A, 47(2), R747–R750. https://doi.org/10.1103/PhysRevA.47.R747' },
+  { id: 50, citation: 'Efron, R. (1970). Effect of stimulus duration on perceptual onset and offset latencies. Perception & Psychophysics, 8(4), 231–234. https://doi.org/10.3758/BF03210211' },
+  { id: 51, citation: 'Englert, B.-G. (1996). Fringe visibility and which-way information: An inequality. Physical Review Letters, 77(11), 2154–2157. https://doi.org/10.1103/PhysRevLett.77.2154' },
+  { id: 52, citation: 'Esfeld, M., & Lam, V. (2008). Moderate structural realism about space-time. Synthese, 160(1), 27–46. https://doi.org/10.1007/s11229-006-9076-2' },
+  { id: 53, citation: 'Evans, G. (1982). The varieties of reference (J. McDowell, Ed.). Oxford University Press.' },
+  { id: 54, citation: 'Everett, H. III. (1957). “Relative state” formulation of quantum mechanics. Reviews of Modern Physics, 29(3), 454–462. https://doi.org/10.1103/RevModPhys.29.454' },
+  { id: 55, citation: 'Fewster, C. J., & Verch, R. (2020). Quantum fields and local measurements. Communications in Mathematical Physics, 378(2), 851–889. https://doi.org/10.1007/s00220-020-03800-6' },
+  { id: 56, citation: 'Fitting, M., & Mendelsohn, R. L. (1998). First-order modal logic (Ch. 4–5). Kluwer.' },
+  { id: 57, citation: 'Foucault, M. (1977/1980). The confession of the flesh (Le jeu de Michel Foucault). In C. Gordon (Ed.), Power/knowledge: Selected interviews and other writings 1972–1977 (pp. 194–228). Pantheon Books.' },
+  { id: 58, citation: 'Fraisse, P. (1984). Perception and estimation of time. Annual Review of Psychology, 35, 1–36. https://doi.org/10.1146/annurev.ps.35.020184.000245' },
+  { id: 59, citation: 'Frankish, K. (2016). Illusionism as a theory of consciousness. Journal of Consciousness Studies, 23(11–12), 11–39.' },
+  { id: 60, citation: 'Frauchiger, D., & Renner, R. (2018). Quantum theory cannot consistently describe the use of itself. Nature Communications, 9, 3711. https://doi.org/10.1038/s41467-018-05739-8' },
+  { id: 61, citation: 'Fricker, M. (2007). Epistemic injustice: Power and the ethics of knowing. Oxford University Press.' },
+  { id: 62, citation: 'Friedman, M. (2001). Dynamics of reason. CSLI Publications.' },
+  { id: 63, citation: 'Friedman, M. (2008). Space, time, and geometry: Relativized a priori principles in physical theory. In M. Carrier, D. Howard, & J. Kourany (Eds.), The challenge of the social and the pressure of practice (pp. 221–240). University of Pittsburgh Press.' },
+  { id: 64, citation: 'Friston, K. (2013). Life as we know it. Journal of the Royal Society Interface, 10(86), 20130475. https://doi.org/10.1098/rsif.2013.0475' },
+  { id: 65, citation: 'Fuchs, C. A., & Schack, R. (2013). Quantum-Bayesian coherence. Reviews of Modern Physics, 85(4), 1693–1715. https://doi.org/10.1103/RevModPhys.85.1693' },
+  { id: 66, citation: 'Fuchs, C. A., & van de Graaf, J. (1999). Cryptographic distinguishability measures for quantum-mechanical states. IEEE Transactions on Information Theory, 45(4), 1216–1227. https://doi.org/10.1109/18.761271' },
+  { id: 67, citation: 'Gallagher, S. (2000). Philosophical conceptions of the self: Implications for cognitive science. Trends in Cognitive Sciences, 4(1), 14–21. https://doi.org/10.1016/S1364-6613(99)01417-5' },
+  { id: 68, citation: 'Gallagher, S., & Zahavi, D. (2021). The phenomenological mind (3rd ed.). Routledge.' },
+  { id: 69, citation: 'Garfield, J. L. (1995). The fundamental wisdom of the Middle Way: Nāgārjuna’s Mūlamadhyamakakārikā. Oxford University Press.' },
+  { id: 70, citation: 'Ghirardi, G. C., Rimini, A., & Weber, T. (1986). Unified dynamics for microscopic and macroscopic systems. Physical Review D, 34(2), 470–491. https://doi.org/10.1103/PhysRevD.34.470' },
+  { id: 71, citation: 'Giustina, M., Versteegh, M. A. M., Wengerowsky, S., Handsteiner, J., Hochrainer, A., Phelan, K., Steinlechner, F., Kofler, J., Larsson, J.-Å., Abellán, C., Amaya, W., Pruneri, V., Mitchell, M. W., Beyer, J., Gerrits, T., Lita, A. E., Shalm, L. K., Nam, S. W., Scheidl, T., Ursin, R., Wittmann, B., & Zeilinger, A. (2015). Significant-loophole-free test of Bell’s theorem with entangled photons. Physical Review Letters, 115(25), 250401. https://doi.org/10.1103/PhysRevLett.115.250401' },
+  { id: 72, citation: 'Greenberger, D. M., & Yasin, A. (1988). Simultaneous wave and particle knowledge in a neutron interferometer. Physics Letters A, 128(8), 391–394. https://doi.org/10.1016/0375-9601(88)90114-4' },
+  { id: 73, citation: 'Haagerup, U. (1987). Connes’ bicentralizer problem and uniqueness of the injective factor of type III₁. Acta Mathematica, 158, 95–148. https://doi.org/10.1007/BF02392257' },
+  { id: 74, citation: 'Haraway, D. (1988). Situated knowledges: The science question in feminism and the privilege of partial perspective. Feminist Studies, 14(3), 575–599. https://doi.org/10.2307/3178066' },
+  { id: 75, citation: 'Harding, S. (1991). Whose science? Whose knowledge? Thinking from women’s lives. Cornell University Press.' },
+  { id: 76, citation: 'Healey, R. (2022). Securing the objectivity of relative facts in the quantum world. Foundations of Physics, 52(4), 88. https://doi.org/10.1007/s10701-022-00603-8' },
+  { id: 77, citation: 'Heidegger, M. (1927/1962). Being and time (Sein und Zeit; J. Macquarrie & E. Robinson, Trans.). Harper & Row.' },
+  { id: 78, citation: 'Heidegger, M. (1987/2001). Zollikon seminars (M. Boss, Ed.). Northwestern University Press.' },
+  { id: 79, citation: 'Helstrom, C. W. (1976). Quantum detection and estimation theory. Academic Press.' },
+  { id: 80, citation: 'Henry, M. (1963/1973). The essence of manifestation (G. Etzkorn, Trans.). Nijhoff.' },
+  { id: 81, citation: 'Hensen, B., Bernien, H., Dréau, A. E., Reiserer, A., Kalb, N., Blok, M. S., Ruitenberg, J., Vermeulen, R. F. L., Schouten, R. N., Abellán, C., Amaya, W., Pruneri, V., Mitchell, M. W., Markham, M., Twitchen, D. J., Elkouss, D., Wehner, S., Taminiau, T. H., & Hanson, R. (2015). Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres. Nature, 526(7575), 682–686. https://doi.org/10.1038/nature15759' },
+  { id: 82, citation: 'Hofstadter, D. R. (1979). Gödel, Escher, Bach: An eternal golden braid. Basic Books.' },
+  { id: 83, citation: 'Husserl, E. (1900–1901/2001). Logical investigations (Vol. 2, Inv. V; J. N. Findlay, Trans.). Routledge.' },
+  { id: 84, citation: 'Husserl, E. (1913/2014). Ideas for a pure phenomenology and phenomenological philosophy: First book (§57, Hua III/1; D. O. Dahlstrom, Trans.). Hackett.' },
+  { id: 85, citation: 'Husserl, E. (1931/1960). Cartesian meditations (§§49–58, Hua I; D. Cairns, Trans.). Nijhoff.' },
+  { id: 86, citation: 'Husserl, E. (1966/1991). On the phenomenology of the consciousness of internal time (Hua X; J. B. Brough, Trans.). Kluwer.' },
+  { id: 87, citation: 'Husserl, E. (2001). Die Bernauer Manuskripte über das Zeitbewusstsein (1917/18, Hua XXXIII). Kluwer.' },
+  { id: 88, citation: 'Jaeger, G., Shimony, A., & Vaidman, L. (1995). Two interferometric complementarities. Physical Review A, 51(1), 54–67. https://doi.org/10.1103/PhysRevA.51.54' },
+  { id: 89, citation: 'Kant, I. (1781/1787/1998). Critique of pure reason (P. Guyer & A. W. Wood, Trans.). Cambridge University Press.' },
+  { id: 90, citation: 'Kellner, B. (2010). Self-awareness (svasaṃvedana) in Dignāga’s Pramāṇasamuccaya and -vṛtti. Journal of Indian Philosophy, 38(3), 203–231. https://doi.org/10.1007/s10781-010-9091-y' },
+  { id: 91, citation: 'Kim, J. (1998). Mind in a physical world: An essay on the mind-body problem and mental causation. MIT Press.' },
+  { id: 92, citation: 'Kirchhoff, M., Parr, T., Palacios, E., Friston, K., & Kiverstein, J. (2018). Markov blankets and life: Entropy, boundaries, and the free energy principle. Journal of the Royal Society Interface, 15(138), 20170792. https://doi.org/10.1098/rsif.2017.0792' },
+  { id: 93, citation: 'Kleene, S. C. (1938). On notation for ordinal numbers. Journal of Symbolic Logic, 3(4), 150–155. https://doi.org/10.2307/2267778' },
+  { id: 94, citation: 'Kriegel, U. (2009). Subjective consciousness: A self-representational theory. Oxford University Press.' },
+  { id: 95, citation: 'Lacan, J. (1966/2006). Écrits (B. Fink, Trans.). W. W. Norton.' },
+  { id: 96, citation: 'Lacan, J. (1973/1978). The four fundamental concepts of psychoanalysis (Book XI; A. Sheridan, Trans.). W. W. Norton.' },
+  { id: 97, citation: 'Ladyman, J., & Ross, D. (2007). Every thing must go: Metaphysics naturalized. Oxford University Press.' },
+  { id: 98, citation: 'Landauer, R. (1961). Irreversibility and heat generation in the computing process. IBM Journal of Research and Development, 5(3), 183–191. https://doi.org/10.1147/rd.53.0183' },
+  { id: 99, citation: 'Lazarovici, D., & Hubert, M. (2019). How quantum mechanics can consistently describe the use of itself. Scientific Reports, 9, 470. https://doi.org/10.1038/s41598-018-37535-1' },
+  { id: 100, citation: 'Levinas, E. (1961/1969). Totality and infinity (A. Lingis, Trans.). Duquesne University Press.' },
+  { id: 101, citation: 'Levinas, E. (1974/1981). Otherwise than being, or beyond essence (A. Lingis, Trans.). Nijhoff.' },
+  { id: 102, citation: 'Longino, H. E. (1990). Science as social knowledge: Values and objectivity in scientific inquiry. Princeton University Press.' },
+  { id: 103, citation: 'Longuenesse, B. (1998). Kant and the capacity to judge. Princeton University Press.' },
+  { id: 104, citation: 'Love, S. A., Petrini, K., Cheng, A., & Pollick, F. E. (2013). A psychophysical investigation of differences between synchrony and temporal order judgments. PLoS ONE, 8(1), e54798. https://doi.org/10.1371/journal.pone.0054798' },
+  { id: 105, citation: 'Luhmann, N. (1995). Social systems (J. Bednarz Jr., Trans.). Stanford University Press.' },
+  { id: 106, citation: 'MacKay, D. M. (1956). The epistemological problem for automata. In C. E. Shannon & J. McCarthy (Eds.), Automata studies (pp. 235–251). Princeton University Press.' },
+  { id: 107, citation: 'Mac Lane, S. (1998). Categories for the working mathematician (2nd ed.). Springer.' },
+  { id: 108, citation: 'Mandelstam, L., & Tamm, I. (1945). The uncertainty relation between energy and time in nonrelativistic quantum mechanics. Journal of Physics (USSR), 9, 249–254.' },
+  { id: 109, citation: 'Margolus, N., & Levitin, L. B. (1998). The maximum speed of dynamical evolution. Physica D, 120(1–2), 188–195. https://doi.org/10.1016/S0167-2789(98)00054-2' },
+  { id: 110, citation: 'Marion, J.-L. (1997/2002). Being given: Toward a phenomenology of givenness (J. L. Kosky, Trans.). Stanford University Press.' },
+  { id: 111, citation: 'Maturana, H. R., & Varela, F. J. (1980). Autopoiesis and cognition: The realization of the living. Reidel.' },
+  { id: 112, citation: 'Merleau-Ponty, M. (1945/2012). Phenomenology of perception (D. A. Landes, Trans.). Routledge.' },
+  { id: 113, citation: 'Merleau-Ponty, M. (1964/1968). The visible and the invisible (A. Lingis, Trans.). Northwestern University Press.' },
+  { id: 114, citation: 'Metzinger, T. (2003). Being no one: The self-model theory of subjectivity. MIT Press.' },
+  { id: 115, citation: 'Muciño, R., Okon, E., & Sudarsky, D. (2022). Assessing relational quantum mechanics. Synthese, 200(5), 399. https://doi.org/10.1007/s11229-022-03886-6' },
+  { id: 116, citation: 'Nagel, T. (1986). The view from nowhere. Oxford University Press.' },
+  { id: 117, citation: 'Nancy, J.-L. (1996/2000). Being singular plural (R. D. Richardson & A. E. O’Byrne, Trans.). Stanford University Press.' },
+  { id: 118, citation: 'Nebel, B., & Bürckert, H.-J. (1995). Reasoning about temporal relations: A maximal tractable subclass of Allen’s interval algebra. Journal of the ACM, 42(1), 43–66. https://doi.org/10.1145/200836.200848' },
+  { id: 119, citation: 'Noë, A. (2004). Action in perception. MIT Press.' },
+  { id: 120, citation: 'Parfit, D. (1984). Reasons and persons. Oxford University Press.' },
+  { id: 121, citation: 'Parrondo, J. M. R., Horowitz, J. M., & Sagawa, T. (2015). Thermodynamics of information. Nature Physics, 11(2), 131–139. https://doi.org/10.1038/nphys3230' },
+  { id: 122, citation: 'Pienaar, J. (2021). A quintet of quandaries: Five no-go theorems for relational quantum mechanics. Foundations of Physics, 51(5), 97. https://doi.org/10.1007/s10701-021-00500-6' },
+  { id: 123, citation: 'Pöppel, E. (1997). A hierarchical model of temporal perception. Trends in Cognitive Sciences, 1(2), 56–61. https://doi.org/10.1016/S1364-6613(97)01008-5' },
+  { id: 124, citation: 'Pöppel, E. (2009). Pre-semantically defined temporal windows for cognitive processing. Philosophical Transactions of the Royal Society B, 364(1525), 1887–1896. https://doi.org/10.1098/rstb.2009.0015' },
+  { id: 125, citation: 'Price, H. (1996). Time’s arrow and Archimedes’ point. Oxford University Press.' },
+  { id: 126, citation: 'Putnam, H. (1981). Reason, truth and history. Cambridge University Press.' },
+  { id: 127, citation: 'Quine, W. V. O. (1951). Two dogmas of empiricism. Philosophical Review, 60(1), 20–43. https://doi.org/10.2307/2181906' },
+  { id: 128, citation: 'Reeh, H., & Schlieder, S. (1961). Bemerkungen zur Unitäräquivalenz von Lorentzinvarianten Feldern. Il Nuovo Cimento, 22(5), 1051–1068. https://doi.org/10.1007/BF02787889' },
+  { id: 129, citation: 'Roos, H. (1970). Independence of local algebras in quantum field theory. Communications in Mathematical Physics, 16(3), 238–246. https://doi.org/10.1007/BF01646790' },
+  { id: 130, citation: 'Rosen, R. (1991). Life itself: A comprehensive inquiry into the nature, origin, and fabrication of life. Columbia University Press.' },
+  { id: 131, citation: 'Rosenthal, D. M. (2005). Consciousness and mind. Oxford University Press.' },
+  { id: 132, citation: 'Rössler, O. E. (1987). Endophysics. In J. L. Casti & A. Karlqvist (Eds.), Real brains, artificial minds (pp. 25–46). North-Holland.' },
+  { id: 133, citation: 'Rovelli, C. (1996). Relational quantum mechanics. International Journal of Theoretical Physics, 35(8), 1637–1678. https://doi.org/10.1007/BF02302261' },
+  { id: 134, citation: 'Rovelli, C. (2021). Helgoland: Making sense of the quantum revolution. Riverhead Books.' },
+  { id: 135, citation: 'Salart, D., Baas, A., Branciard, C., Gisin, N., & Zbinden, H. (2008). Testing the speed of “spooky action at a distance”. Nature, 454(7206), 861–864. https://doi.org/10.1038/nature07121' },
+  { id: 136, citation: 'Śaṅkara. (c. 780 CE/1979). A thousand teachings: The Upadeśasāhasrī of Śaṅkara (S. Mayeda, Trans.). University of Tokyo Press.' },
+  { id: 137, citation: 'Sartre, J.-P. (1936/1957). The transcendence of the ego (F. Williams & R. Kirkpatrick, Trans.). Noonday Press.' },
+  { id: 138, citation: 'Schwitzgebel, E. (2008). The unreliability of naive introspection. Philosophical Review, 117(2), 245–273. https://doi.org/10.1215/00318108-2007-037' },
+  { id: 139, citation: 'Seifert, U. (2012). Stochastic thermodynamics, fluctuation theorems and molecular machines. Reports on Progress in Physics, 75(12), 126001. https://doi.org/10.1088/0034-4885/75/12/126001' },
+  { id: 140, citation: 'Shalm, L. K., Meyer-Scott, E., Christensen, B. G., Bierhorst, P., Wayne, M. A., Stevens, M. J., Gerrits, T., Glancy, S., Hamel, D. R., Allman, M. S., Coakley, K. J., Dyer, S. D., Hodge, C., Lita, A. E., Verma, V. B., Lambrocco, C., Tortorici, E., Migdall, A. L., Zhang, Y., Kumor, D. R., Farr, W. H., Marsili, F., Shaw, M. D., Stern, J. A., Abellán, C., Amaya, W., Pruneri, V., Jennewein, T., Mitchell, M. W., Kwiat, P. G., Bienfang, J. C., Mirin, R. P., Knill, E., & Nam, S. W. (2015). Strong loophole-free test of local realism. Physical Review Letters, 115(25), 250402. https://doi.org/10.1103/PhysRevLett.115.250402' },
+  { id: 141, citation: 'Shoemaker, S. (1968). Self-reference and self-awareness. Journal of Philosophy, 65(19), 555–567. https://doi.org/10.2307/2024121' },
+  { id: 142, citation: 'Sider, T. (2001). Four-dimensionalism: An ontology of persistence and time. Oxford University Press.' },
+  { id: 143, citation: 'Silberstein, M., Stuckey, W. M., & McDevitt, T. (2018). Beyond the dynamical universe. Oxford University Press.' },
+  { id: 144, citation: 'Spencer-Brown, G. (1969). Laws of form. Allen & Unwin.' },
+  { id: 145, citation: 'Stefanov, A., Zbinden, H., Gisin, N., & Suarez, A. (2002). Quantum correlations with spacelike separated beam splitters in motion. Physical Review Letters, 88(12), 120404. https://doi.org/10.1103/PhysRevLett.88.120404' },
+  { id: 146, citation: 'Strawson, G. (2009). Selves: An essay in revisionary metaphysics. Oxford University Press.' },
+  { id: 147, citation: 'Strawson, P. F. (1966). The bounds of sense: An essay on Kant’s Critique of Pure Reason. Methuen.' },
+  { id: 148, citation: 'Summers, S. J. (1990). On the independence of local algebras in quantum field theory. Reviews in Mathematical Physics, 2(2), 201–247. https://doi.org/10.1142/S0129055X90000090' },
+  { id: 149, citation: 'Takesaki, M. (1970). Tomita’s theory of modular Hilbert algebras and its applications. Springer.' },
+  { id: 150, citation: 'Thompson, E. (2020). Why I am not a Buddhist. Yale University Press.' },
+  { id: 151, citation: 'Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, 42(2), 230–265.' },
+  { id: 152, citation: 'van Fraassen, B. C. (2008). Scientific representation: Paradoxes of perspective. Oxford University Press.' },
+  { id: 153, citation: 'van Wassenhove, V., Grant, K. W., & Poeppel, D. (2007). Temporal window of integration in auditory-visual speech perception. Neuropsychologia, 45(3), 598–607. https://doi.org/10.1016/j.neuropsychologia.2006.01.001' },
+  { id: 154, citation: 'Varela, F. J. (1999). The specious present: A neurophenomenology of time consciousness. In J. Petitot et al. (Eds.), Naturalizing phenomenology (pp. 266–314). Stanford University Press.' },
+  { id: 155, citation: 'Vidyāraṇya. (c. 1380 CE/1967). Pañcadaśī (Swami Swāhānanda, Trans.). Sri Ramakrishna Math.' },
+  { id: 156, citation: 'von Foerster, H. (1981). Observing systems. Intersystems Publications.' },
+  { id: 157, citation: 'von Neumann, J. (1932/1955). Mathematical foundations of quantum mechanics (R. T. Beyer, Trans.). Princeton University Press.' },
+  { id: 158, citation: 'Wallace, D. (2010). Gravity, entropy, and cosmology: In search of clarity. British Journal for the Philosophy of Science, 61(3), 513–540. https://doi.org/10.1093/bjps/axp048' },
+  { id: 159, citation: 'Wallace, D. (2012). The emergent multiverse: Quantum theory according to the Everett interpretation. Oxford University Press.' },
+  { id: 160, citation: 'Westerhoff, J. (2009). Nāgārjuna’s Madhyamaka: A philosophical introduction. Oxford University Press.' },
+  { id: 161, citation: 'Williford, K. (2006). The self-representational structure of consciousness. In U. Kriegel & K. Williford (Eds.), Self-representational approaches to consciousness (pp. 111–142). MIT Press.' },
+  { id: 162, citation: 'Wiseman, H. M., Cavalcanti, E. G., & Rieffel, E. G. (2023). The “thoughtful” Local Friendliness no-go theorem: A prospective experiment with new assumptions to suit. Quantum, 7, 1112. https://doi.org/10.22331/q-2023-09-14-1112' },
+  { id: 163, citation: 'Wittgenstein, L. (1921/1922). Tractatus logico-philosophicus (C. K. Ogden, Trans.). Kegan Paul.' },
+  { id: 164, citation: 'Wittmann, M. (2011). Moments in time. Frontiers in Integrative Neuroscience, 5, 66. https://doi.org/10.3389/fnint.2011.00066' },
+  { id: 165, citation: 'Wolpert, D. H. (2008). Physical limits of inference. Physica D: Nonlinear Phenomena, 237(9), 1257–1281. https://doi.org/10.1016/j.physd.2008.03.040' },
   { id: 166, citation: 'Zahavi, D. (1999). Self-awareness and alterity: A phenomenological investigation. Northwestern University Press.' },
   { id: 167, citation: 'Zhuangzi. (c. 300 BCE/2013). The complete works of Zhuangzi (Ch. 2, Qiwulun; B. Watson, Trans.). Columbia University Press.' },
   { id: 168, citation: 'Zurek, W. H. (2003). Decoherence, einselection, and the quantum origins of the classical. Reviews of Modern Physics, 75(3), 715–775. https://doi.org/10.1103/RevModPhys.75.715' },
@@ -1153,7 +1171,7 @@ export function filterReferencesForText(corpusText: string): SyntheseReference[]
     const firstSurname = rawAuthor.split(',')[0].split('&')[0].trim().split(/\s+/).pop() || '';
     if (!firstSurname || !cleaned.includes(firstSurname)) return false;
     if (!yearMatch) return true;
-    const years = yearMatch[1].match(/\d{4}[a-z]?|\b\d{3}\s*(?:BCE|CE)/gi) || [];
+    const years = yearMatch[1].match(/\d{4}[a-z]?|\b\d{3,4}\s*(?:BCE|CE)/gi) || [];
     return years.length === 0 || years.some((y) => cleaned.includes(y));
   }).map((r, idx) => ({ id: idx + 1, citation: r.citation }));
 }

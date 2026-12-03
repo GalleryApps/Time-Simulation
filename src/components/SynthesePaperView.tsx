@@ -53,11 +53,11 @@ import {
   SYNTHESE_SYMBOL_GLOSSARY,
   SYNTHESE_GLOSSARY,
   SYNTHESE_APPENDICES,
-  SYNTHESE_REFERENCES,
   type SyntheseEquation,
   type SyntheseMatrixRow
 } from '../types/synthesePaperData';
 import {
+  getPaperReferences,
   PAPER_15_COMPANION_PAPERS,
   type SynthesePaperId
 } from '../types/syntheseCompanionPapers';
@@ -84,7 +84,7 @@ function parseIllustrationNum(label: string): number {
 }
 
 const PAPER_SWITCHER_TABS: Array<{ id: SynthesePaperId; label: string; scope: string }> = [
-  { id: 'paper-1', label: 'Paper I · Synthese (Philosophy)', scope: 'Chapters 1–6 (§§1–14) · Main Paper' },
+  { id: 'paper-1', label: 'Article 1 · Standalone Synthese Study', scope: 'Chapters 1–6 (§§1–14) · Standalone Article' },
   { id: 'paper-2', label: 'Paper II · Formal & Physical Apparatus', scope: 'S4H-TI, AQFT Collars & Categories' },
   { id: 'paper-3', label: 'Paper III · Experimental-Design Note', scope: 'Prospective Protocols E1–E4' }
 ];
@@ -264,6 +264,10 @@ export const SynthesePaperView: React.FC = () => {
   const activeChapters = activePaperId === 'paper-1' ? SYNTHESE_CHAPTERS : companion!.chapters;
   const activePaperFigs = useMemo(
     () => SYNTHESE_FIGURES.filter((f) => f.paperId === activePaperId),
+    [activePaperId]
+  );
+  const activeReferences = useMemo(
+    () => getPaperReferences(activePaperId),
     [activePaperId]
   );
   const activeWordCount =
@@ -490,7 +494,7 @@ export const SynthesePaperView: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F294A] hover:bg-[#14335A] text-[#F7FAFC] text-xs font-mono tracking-wide border border-[#08182E] transition-colors cursor-pointer disabled:opacity-60"
             >
               <Download className="w-4 h-4" />
-              <span>{pdfModeBusy === 'full' ? 'Compiling A4 PDF...' : `Download Full A4 PDF (${activePaperId.toUpperCase()})`}</span>
+              <span>{pdfModeBusy === 'full' ? 'Compiling A4 PDF...' : `Download Full A4 PDF (${activePaperId === 'paper-1' ? 'SYNTHESE' : activePaperId.toUpperCase()})`}</span>
             </button>
 
             <button
@@ -704,7 +708,7 @@ export const SynthesePaperView: React.FC = () => {
               {workbenchTab === 'axioms' && (
                 <>
                   <p className="mt-4 text-sm font-['Source_Serif_4',Georgia,serif] text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed max-w-[72ch]">
-                    Inspect conditional entailments and countermodels (Paper I §13, Table 10; Paper II §11) across partial-order varying-domain S4 semantics. Note that <strong>A4 ⇒<sub>phys</sub> A3</strong> holds as a physical presupposition whenever persistent dissipative memory is required (so we do not claim 4-axiom logical minimality), while {'{A1, A2, A4}'} remain independent.
+                    Inspect conditional entailments and countermodels (§13, Table 10; §10 / App. A) across partial-order varying-domain S4 semantics. Note that <strong>A4 ⇒<sub>phys</sub> A3</strong> holds as a physical presupposition whenever persistent dissipative memory is required (so we do not claim 4-axiom logical minimality), while {'{A1, A2, A4}'} remain independent.
                   </p>
                   <div className="mt-3 p-3 bg-[#E5EFF5]/70 dark:bg-[#08182E] border border-[#BFD0DA] dark:border-[#51677B]/50 font-mono text-[11px] flex flex-wrap gap-3 text-[#14335A] dark:text-[#87B9B2]">
                     <span>Finite-Witness S4 Frame Check: {String(s4Verification.partialOrderChecksPassed)}</span>
@@ -1070,7 +1074,7 @@ export const SynthesePaperView: React.FC = () => {
               {workbenchTab === 'nogo51' && (
                 <div className="mt-5 space-y-5">
                   <p className="text-sm font-['Source_Serif_4',Georgia,serif] text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed max-w-[72ch]">
-                    Interactive witness evaluator for <strong>Theorem 2 (Helstrom–Englert Which-Way Trade-Off across Split Cut B_o, Paper II §6)</strong>: inspect how optimal Helstrom readout probability <code>P_succ = ½(1 + D)</code> determines distinguishability <code>D = 2P_succ − 1</code> and caps interferometric visibility at <code>V_coh ≤ √(1 − D²) = 2√(P_succ(1 − P_succ))</code>.
+                    Interactive witness evaluator for <strong>Theorem 2 (Helstrom–Englert Which-Way Trade-Off across Split Cut B_o, §10 / App. A)</strong>: inspect how optimal Helstrom readout probability <code>P_succ = ½(1 + D)</code> determines distinguishability <code>D = 2P_succ − 1</code> and caps interferometric visibility at <code>V_coh ≤ √(1 − D²) = 2√(P_succ(1 − P_succ))</code>.
                   </p>
 
                   <div className="flex flex-wrap gap-2">
@@ -1270,7 +1274,7 @@ export const SynthesePaperView: React.FC = () => {
                   {activePaperId === 'paper-1' && ch.number === 1 && (
                     <div id="table-a0" className="mt-10 overflow-x-auto">
                       <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
-                        Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status &amp; Companion Falsifiers (§3)
+                        Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status &amp; Operational Criteria (§3, §11)
                       </h4>
                       <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                         <thead className="bg-[#E5EFF5] dark:bg-[#08182E] text-[#0B203B] dark:text-[#F0F6FA]">
@@ -1279,7 +1283,7 @@ export const SynthesePaperView: React.FC = () => {
                             <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Canonical S4H-TI Formula</th>
                             <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Logical, Constitutive &amp; Empirical Status</th>
                             <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Reductio on Denial</th>
-                            <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Companion Pointer</th>
+                            <th className="p-2.5 text-left border border-[#A6BCC8] dark:border-[#51677B]/50">Operational Criterion</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -2052,7 +2056,7 @@ export const SynthesePaperView: React.FC = () => {
                         <h4 className="font-mono text-xs text-[#14335A] dark:text-[#87B9B2] mb-2">
                           {app.letter === 'A'
                             ? 'Table 11 · Formal & Stratification Summary (Appendix A)'
-                            : 'Table 12 · Cross-Paper Programme Locator (Appendix B)'}
+                            : 'Table 12 · Manuscript Concordance & Honesty Ledger (Appendix B)'}
                         </h4>
                         <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
                           <thead className="bg-[#E5EFF5] dark:bg-[#08182E]">
@@ -2099,7 +2103,7 @@ export const SynthesePaperView: React.FC = () => {
                       <div id="glossary" className="mt-8 pt-6 border-t border-[#BFD0DA] dark:border-[#51677B]/50 space-y-8">
                         <div>
                           <h4 className="font-['Playfair_Display'] font-normal text-lg text-[#0F294A] dark:text-[#F0F6FA] mb-3">
-                            Table 13 · Standardized Notation Index (Paper I)
+                            Table 13 · Standardized Notation Index
                           </h4>
                           <div className="overflow-x-auto">
                             <table className="w-full text-xs border-collapse border border-[#A6BCC8] dark:border-[#51677B]/60">
@@ -2282,10 +2286,10 @@ export const SynthesePaperView: React.FC = () => {
               className="bg-[#F7FAFC] dark:bg-[#0B203B] border border-[#A6BCC8] dark:border-[#51677B]/60 p-6 sm:p-10"
             >
               <h2 className="font-['Playfair_Display'] font-normal text-2xl sm:text-3xl text-[#0B203B] dark:text-[#F0F6FA] pb-4 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
-                References ({SYNTHESE_REFERENCES.length} Citations)
+                References ({activeReferences.length} Citations)
               </h2>
               <ol className="mt-6 space-y-2.5 text-xs sm:text-sm text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed">
-                {SYNTHESE_REFERENCES.map((r) => (
+                {activeReferences.map((r) => (
                   <li key={r.id} className="flex gap-3">
                     <span className="font-mono text-[#28676A] dark:text-[#87B9B2] tabular-nums shrink-0">
                       [{r.id}]
@@ -2376,31 +2380,31 @@ export const SynthesePaperView: React.FC = () => {
                   onClick={() => scrollToSection('references')}
                   className="block w-full text-left py-1 text-[#0B203B] dark:text-[#E5EFF5] hover:text-[#28676A] cursor-pointer"
                 >
-                  References ({SYNTHESE_REFERENCES.length})
+                  References ({activeReferences.length})
                 </button>
               </nav>
             </div>
 
             <div className="bg-[#E5EFF5]/80 dark:bg-[#08182E] border border-[#A6BCC8] dark:border-[#51677B]/60 p-5 space-y-3 text-xs">
               <div className="text-[11px] font-mono text-[#28676A] dark:text-[#87B9B2] pb-2 border-b border-[#BFD0DA] dark:border-[#51677B]/50">
-                Four Foundational Axioms
+                Four Foundational Principles
               </div>
               <div className="space-y-2 text-[#0B203B] dark:text-[#E5EFF5] leading-relaxed">
                 <p>
                   <strong className="text-[#14335A] dark:text-[#87B9B2]">1. Perspectival Immanence (A1):</strong>{' '}
-                  Every observation is locally situated; an unsituated total standpoint triggers infinite regress.
+                  Every observation is locally situated; assuming a self-grounding total standpoint triggers infinite regress and finite-capacity diagonalization.
                 </p>
                 <p>
-                  <strong className="text-[#1B3F6C] dark:text-[#BFD0DA]">2. Relational Parity (A2):</strong>{' '}
-                  Coherent viewpoints map symmetrically without privileging any solitary ego or frame.
+                  <strong className="text-[#1B3F6C] dark:text-[#BFD0DA]">2. Public Relational Parity (A2):</strong>{' '}
+                  Public co-observation across overlapping stations calibrates viewpoints covariantly without privileging any frame (solitary transducers do not require it).
                 </p>
                 <p>
                   <strong className="text-[#28676A] dark:text-[#7DA39D]">3. Operational Cut (A3):</strong>{' '}
-                  Determinate discernment presupposes a finite demarcation separating interior records from exterior horizon.
+                  Localized pointer memory presupposes a finite screening collar separating interior registers from the exterior field.
                 </p>
                 <p>
-                  <strong className="text-[#35485B] dark:text-[#E5EFF5]">4. Asymmetric Self-Relation (A4):</strong>{' '}
-                  Irreversible self-acquaintance grounds mineness and a thick, non-punctual living present.
+                  <strong className="text-[#35485B] dark:text-[#E5EFF5]">4. Dissipative Thick Present (A4):</strong>{' '}
+                  Entropy-exporting state discrimination spans a positive speed-limit interval (&Sigma;<sub>tot</sub> &gt; 0, Dur(I<sub>now</sub>) &gt; 0), without equating KL divergence to phenomenological mineness.
                 </p>
               </div>
             </div>

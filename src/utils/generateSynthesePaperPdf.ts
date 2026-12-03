@@ -35,10 +35,10 @@ import {
   SYNTHESE_SYMBOL_GLOSSARY,
   SYNTHESE_GLOSSARY,
   SYNTHESE_APPENDICES,
-  SYNTHESE_REFERENCES,
   type SyntheseEquation
 } from '../types/synthesePaperData';
 import {
+  getPaperReferences,
   PAPER_15_COMPANION_PAPERS,
   type SynthesePaperId
 } from '../types/syntheseCompanionPapers';
@@ -267,7 +267,7 @@ interface PdfStyledLine {
   isHardEnd: boolean;
 }
 
-async function rasterizeSvgDataUrl(svgMarkup: string): Promise<{ dataUrl: string; aspect: number } | null> {
+async function rasterizeSvgDataUrl(svgMarkup: string, bgHex = '#08182E'): Promise<{ dataUrl: string; aspect: number } | null> {
   if (typeof document === 'undefined') return null;
   return new Promise((resolve) => {
     try {
@@ -298,7 +298,7 @@ async function rasterizeSvgDataUrl(svgMarkup: string): Promise<{ dataUrl: string
             resolve(null);
             return;
           }
-          ctx.fillStyle = '#08182E';
+          ctx.fillStyle = bgHex;
           ctx.fillRect(0, 0, pxW, pxH);
           ctx.drawImage(img, 0, 0, pxW, pxH);
           URL.revokeObjectURL(url);
@@ -390,6 +390,11 @@ function createPdfContext(doc: jsPDF, hasUnicodeFonts: boolean) {
     doc.setFillColor(...NAVY_BG);
     doc.rect(0, 0, 210, 297, 'F');
     illustrationPages.add(doc.getNumberOfPages());
+  };
+
+  const paintWhiteIllustrationBackdrop = () => {
+    doc.setFillColor(255, 255, 255);
+    doc.rect(0, 0, 210, 297, 'F');
   };
 
   const ensureSpace = (neededMm: number) => {
@@ -1024,21 +1029,32 @@ function createPdfContext(doc: jsPDF, hasUnicodeFonts: boolean) {
     caption: string;
     asset: { dataUrl: string; aspect: number };
     format: 'PNG' | 'JPEG';
+    lightScientific?: boolean;
   }) => {
     doc.addPage();
-    paintNavyIllustrationBackdrop();
+    const isLight = Boolean(opts.lightScientific);
+    if (isLight) {
+      paintWhiteIllustrationBackdrop();
+    } else {
+      paintNavyIllustrationBackdrop();
+    }
     y = 26;
 
+    const tagInk: RgbTuple = isLight ? ROYAL_BLUE : SLATE_INK;
+    const ruleInk: RgbTuple = isLight ? [0, 0, 0] : WHITE_INK;
+    const titleInk: RgbTuple = isLight ? [0, 0, 0] : WHITE_INK;
+    const captionInk: RgbTuple = isLight ? [30, 41, 59] : SLATE_INK;
+
     setFontSafe('mono', 'normal', 8.2);
-    doc.setTextColor(...SLATE_INK);
+    doc.setTextColor(...tagInk);
     doc.text(clipMixedLine(safeStr(opts.tag), contentW, false, 8.2, 'mono'), marginX, y);
     y += 3.5;
-    doc.setDrawColor(...WHITE_INK);
+    doc.setDrawColor(...ruleInk);
     doc.setLineWidth(0.28);
     doc.line(marginX, y, marginX + contentW, y);
     y += 6.5;
 
-    drawMathInlineText(opts.title, marginX, contentW, 13.5, 6.2, WHITE_INK, false, false, 'playfair', 'normal');
+    drawMathInlineText(opts.title, marginX, contentW, 13.5, 6.2, titleInk, false, false, 'playfair', 'normal');
     y += 3.2;
 
     const capFontSize = 9.2;
@@ -1059,11 +1075,11 @@ function createPdfContext(doc: jsPDF, hasUnicodeFonts: boolean) {
     doc.addImage(opts.asset.dataUrl, opts.format, drawX, drawY, drawW, drawH);
 
     const capStartY = y + availArtH + 4.5;
-    doc.setDrawColor(...SLATE_INK);
+    doc.setDrawColor(...(isLight ? ROYAL_BLUE : SLATE_INK));
     doc.setLineWidth(0.22);
     doc.line(marginX, capStartY, marginX + contentW, capStartY);
     y = capStartY + 4.8;
-    drawMathInlineText(opts.caption, marginX + 2, contentW - 4, capFontSize, capLineGap, SLATE_INK, false, true);
+    drawMathInlineText(opts.caption, marginX + 2, contentW - 4, capFontSize, capLineGap, captionInk, false, true);
     y = bottomLimit;
   };
 
@@ -1217,7 +1233,7 @@ export async function buildSynthesePdfDocument(
   const svgAssets = await Promise.all(
     paperFigs.map(async (f) => ({
       fig: f,
-      raster: await rasterizeSvgDataUrl(f.svgMarkup),
+      raster: await rasterizeSvgDataUrl(f.svgMarkup, f.theme === 'light-scientific' ? '#FFFFFF' : '#08182E'),
       format: 'PNG' as const
     }))
   );
@@ -1401,8 +1417,8 @@ export async function buildSynthesePdfDocument(
     if (paperId === 'paper-1') {
       if (ch.number === 1) {
         ctx.drawTable(
-          'Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status & Companion Falsifiers (§3)',
-          ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Companion Pointer'],
+          'Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status & Operational Criteria (§3, §11)',
+          ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operational Criterion'],
           [24, 34, 42, 26, 40],
           SYNTHESE_AXIOM_TABLE.map((ax) => [
             `${ax.code} · ${ax.name}`,
@@ -1600,6 +1616,7 @@ export async function buildSynthesePdfDocument(
       caption: string;
       asset: { dataUrl: string; aspect: number };
       format: 'PNG' | 'JPEG';
+      lightScientific?: boolean;
     }> = [];
     for (const { fig, raster, format } of svgAssets.filter((x) => x.fig.anchorChapter === ch.number)) {
       if (!raster) continue;
@@ -1609,7 +1626,8 @@ export async function buildSynthesePdfDocument(
         title: fig.title,
         caption: fig.caption,
         asset: raster,
-        format
+        format,
+        lightScientific: fig.theme === 'light-scientific'
       });
     }
     chapterIllustrations.sort((a, b) => a.figNum - b.figNum);
@@ -1667,7 +1685,7 @@ export async function buildSynthesePdfDocument(
         const ledgerTitle =
           app.letter === 'A'
             ? `Table ${ledgerNum} · Formal & Stratification Summary (Appendix A)`
-            : `Table ${ledgerNum} · Cross-Paper Programme Locator (Appendix B)`;
+            : `Table ${ledgerNum} · Manuscript Concordance & Honesty Ledger (Appendix B)`;
         ctx.drawTable(
           ledgerTitle,
           ['Item', 'Rule / Scope', 'Basis', 'Status'],
@@ -1684,7 +1702,7 @@ export async function buildSynthesePdfDocument(
       }
       if (app.letter === 'B') {
         ctx.drawTable(
-          'Table 13 · Standardized Notation (Paper I)',
+          'Table 13 · Standardized Notation Index',
           ['Symbol', 'Formal Meaning', 'First Defined'],
           [36, 98, 32],
           SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined]),
@@ -1757,7 +1775,8 @@ export async function buildSynthesePdfDocument(
 
   // References
   ctx.drawHeading('References', 1, true, 0, true);
-  for (const ref of SYNTHESE_REFERENCES) {
+  const paperRefs = getPaperReferences(paperId);
+  for (const ref of paperRefs) {
     const refStr = `[${ref.id}] ${ref.citation}`;
     const refLines = ctx.wrapMixedLines(refStr, contentW, false, 9.9, 'serif');
     ctx.ensureSpace(refLines.length * 5.1 + 2);
@@ -1837,7 +1856,7 @@ export async function buildSynthesePdfDocument(
 
   // Stamp Running Headers & Footers
   const totalPages = doc.getNumberOfPages();
-  const shortTag = paperId === 'paper-1' ? 'Synthese (Paper I)' : paperId === 'paper-2' ? 'Paper II · Formal Apparatus' : 'Paper III · Experimental Note';
+  const shortTag = paperId === 'paper-1' ? 'Synthese' : paperId === 'paper-2' ? 'Paper II · Formal Apparatus' : 'Paper III · Experimental Note';
   const runningHeader = ctx.clipMixedLine(
     ctx.safeStr(isBlind ? `${meta.runningTitle} · ${shortTag} (Blind Review)` : `${meta.runningTitle} · ${shortTag}`),
     contentW,
@@ -2060,7 +2079,7 @@ export async function buildSyntheseTitlePagePdfDocument(
 }
 
 function pdfFileStem(paperId: SynthesePaperId): string {
-  if (paperId === 'paper-1') return 'Paper_15_I_Synthese_Where_Is_The_Observer';
+  if (paperId === 'paper-1') return 'Synthese_Where_Is_The_Observer';
   if (paperId === 'paper-2') return 'Paper_15_II_Formal_Logic_AQFT_Apparatus';
   return 'Paper_15_III_Experimental_Design_Note';
 }

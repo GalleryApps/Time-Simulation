@@ -34,11 +34,11 @@ import {
   SYNTHESE_SYMBOL_GLOSSARY,
   SYNTHESE_GLOSSARY,
   SYNTHESE_APPENDICES,
-  SYNTHESE_REFERENCES,
   type SyntheseEquation,
   type SyntheseWorkedExample
 } from '../types/synthesePaperData';
 import {
+  getPaperReferences,
   PAPER_15_COMPANION_PAPERS,
   type CompanionPaperSpec,
   type SynthesePaperId
@@ -160,9 +160,9 @@ function renderHtmlChapterTable(paperId: SynthesePaperId, chapterNum: number, co
   if (paperId === 'paper-1') {
     if (chapterNum === 1) {
       return `
-        <h3>Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status &amp; Companion Falsifiers (§3)</h3>
+        <h3>Table 1 · Canonical Axioms A1–A4, Friedman Tier-(ii) Status &amp; Operational Criteria (§3, §11)</h3>
         <table>
-          <thead><tr><th>Axiom</th><th>Canonical Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Companion Pointer</th></tr></thead>
+          <thead><tr><th>Axiom</th><th>Canonical Formula</th><th>Logical, Constitutive &amp; Empirical Status</th><th>Reductio on Denial</th><th>Operational Criterion</th></tr></thead>
           <tbody>${SYNTHESE_AXIOM_TABLE.map(
             (ax) =>
               `<tr><td>${escapeHtml(ax.code)} · ${escapeHtml(ax.name)}</td><td><code>${formatMathToHtml(ax.canonicalFormula)}</code></td><td><strong>Logical:</strong> ${formatMathToHtml(ax.logicalStatus)}<br/><small><strong>Constitutive:</strong> ${formatMathToHtml(ax.constitutiveStatus)}<br/><strong>Empirical:</strong> ${formatMathToHtml(ax.empiricalStatus)}</small></td><td>${formatMathToHtml(ax.reductioOnDenial)}</td><td>${formatMathToHtml(ax.falsificationTrigger)}<br/><small>${formatMathToHtml(ax.operationalFalsifierSpec)}</small></td></tr>`
@@ -354,7 +354,7 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
         ${figs
           .map(
             (fg) => `
-          <figure>
+          <figure class="${fg.theme === 'light-scientific' ? 'fig-light' : ''}">
             <div class="fig-meta">${escapeHtml(fg.figureNumber)} · ${formatMathToHtml(fg.title)}</div>
             ${formatSvgMathMarkup(fg.svgMarkup)}
             <figcaption>${formatMathToHtml(fg.caption)}</figcaption>
@@ -376,8 +376,13 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
         ${a.equations.map(renderHtmlEquation).join('')}
         ${a.theoremBoxes ? a.theoremBoxes.map((tb) => renderHtmlTheorem(tb)).join('') : ''}
         ${
+          a.fitchProofLines?.length
+            ? `<h4>Fitch-Style Natural-Deduction Proof Outline</h4><pre>${escapeHtml(a.fitchProofLines.join('\n'))}</pre>`
+            : ''
+        }
+        ${
           a.reproducibilityLedger?.length
-            ? `<h4>${a.letter === 'A' ? 'Table 11 · Formal &amp; Stratification Summary (Appendix A)' : 'Table 12 · Cross-Paper Programme Locator (Appendix B)'}</h4>
+            ? `<h4>${a.letter === 'A' ? 'Table 11 · Formal &amp; Stratification Summary (Appendix A)' : 'Table 12 · Manuscript Concordance &amp; Honesty Ledger (Appendix B)'}</h4>
                <table><thead><tr><th>Item</th><th>Rule / Scope</th><th>Basis</th><th>Status</th></tr></thead>
                <tbody>${a.reproducibilityLedger.map((r) => `<tr><td>${formatMathToHtml(r.checkpoint)}</td><td>${formatMathToHtml(r.formula)}</td><td>${formatMathToHtml(r.referenceConstants)}</td><td>${formatMathToHtml(r.computedOutput)}</td></tr>`).join('')}</tbody></table>`
             : ''
@@ -385,7 +390,7 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
         ${
           a.letter === 'B'
             ? `<div id="glossary">
-                 <h4>Table 13 · Standardized Notation (Paper I)</h4>
+                 <h4>Table 13 · Standardized Notation Index</h4>
                  <table><thead><tr><th>Symbol</th><th>Formal Meaning</th><th>First Defined</th></tr></thead>
                  <tbody>${SYNTHESE_NOTATION_TABLE.map((n) => `<tr><td><code>${formatMathToHtml(n.symbol)}</code></td><td>${formatMathToHtml(n.role)}</td><td>${escapeHtml(n.firstDefined)}</td></tr>`).join('')}</tbody></table>
                  <h4>Table 14 · Observer Typology &amp; Sorts</h4>
@@ -446,6 +451,10 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
   figure svg { width: 100%; aspect-ratio: 210 / 297; height: auto; display: block; margin: 0 auto; background: #08182E; }
   .fig-meta { font-family: monospace; font-size: 0.82rem; color: #E5EFF5; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid #51677B; padding-bottom: 0.5rem; margin-bottom: 0.85rem; }
   figcaption { font-size: 0.88rem; color: #BFD0DA; border-top: 1px solid #51677B; padding-top: 0.65rem; margin-top: 0.85rem; }
+  figure.fig-light { background: #FFFFFF; color: #000000; border: 1px solid #14335A; }
+  figure.fig-light svg { background: #FFFFFF; }
+  figure.fig-light .fig-meta { color: #14335A; border-bottom: 1px solid #14335A; font-weight: 600; }
+  figure.fig-light figcaption { color: #1E293B; border-top: 1px solid #CBD5E1; }
 </style>
 </head>
 <body>
@@ -475,7 +484,7 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
       <a href="#overview">Scope &amp; Architecture</a>
       ${chapters.map((c) => `<a href="#${escapeHtml(c.id)}">Ch. ${c.number}: ${formatMathToHtml(c.title)}</a>`).join('')}
       ${paperId !== 'paper-3' ? '<a href="#appendices">Appendices &amp; Formal Aids</a>' : ''}
-      <a href="#declarations">Declarations &amp; References (${SYNTHESE_REFERENCES.length})</a>
+      <a href="#declarations">Declarations &amp; References (${getPaperReferences(paperId).length})</a>
     </div>
   </nav>
   <h2 id="overview">Scope &amp; Architecture</h2>
@@ -493,7 +502,7 @@ export function buildSyntheseSelfContainedHtml(paperId: SynthesePaperId = 'paper
   <p><strong>Acknowledgements:</strong> ${escapeHtml(SYNTHESE_DECLARATIONS.acknowledgements)}</p>
   </section>
   <h2>References</h2>
-  ${SYNTHESE_REFERENCES.map((r) => `<p>[${r.id}] ${escapeHtml(r.citation)}</p>`).join('')}
+  ${getPaperReferences(paperId).map((r) => `<p>[${r.id}] ${escapeHtml(r.citation)}</p>`).join('')}
 </main>
 </body>
 </html>`;
@@ -527,8 +536,9 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
   meta.scopeNotes.forEach((p) => lines.push(p, ''));
 
   lines.push('## Contents');
+  const paperRefs = getPaperReferences(paperId);
   chapters.forEach((ch) => lines.push(`- Chapter ${ch.number}: ${ch.title}`));
-  lines.push(`- Declarations & References (${SYNTHESE_REFERENCES.length})`);
+  lines.push(`- Declarations & References (${paperRefs.length})`);
   lines.push('');
 
   chapters.forEach((ch) => {
@@ -649,13 +659,16 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
         tb.proofSteps.forEach((s, i) => lines.push(`${i + 1}. ${s}`));
         lines.push('');
       });
+      if (a.fitchProofLines?.length) {
+        lines.push('### Fitch-Style Natural-Deduction Proof Outline', '```text', ...a.fitchProofLines, '```', '');
+      }
       if (a.reproducibilityLedger?.length) {
-        lines.push(a.letter === 'A' ? '### Table 11 · Stratification Checkpoints (Appendix A)' : '### Table 12 · Cross-Paper Programme Locator (Appendix B)', '| Item | Rule | Basis | Output |', '|---|---|---|---|');
+        lines.push(a.letter === 'A' ? '### Table 11 · Stratification Checkpoints (Appendix A)' : '### Table 12 · Manuscript Concordance & Honesty Ledger (Appendix B)', '| Item | Rule | Basis | Output |', '|---|---|---|---|');
         a.reproducibilityLedger.forEach((r) => lines.push(`| ${r.checkpoint} | ${r.formula} | ${r.referenceConstants} | ${r.computedOutput} |`));
         lines.push('');
       }
       if (a.letter === 'B') {
-        lines.push('### Table 13 · Standardized Notation (Paper I)');
+        lines.push('### Table 13 · Standardized Notation Index');
         SYNTHESE_NOTATION_TABLE.forEach((n) => lines.push(`- \`${n.symbol}\` — ${n.role} (${n.firstDefined})`));
         lines.push('', '### Table 14 · Observer Typology & Sorts');
         SYNTHESE_SORT_SIGNATURE.forEach((s) => lines.push(`- \`${s.sortSymbol}\` (**${s.sortName}**): ${s.domainAndQuantification} — ${s.axiomaticRole}`));
@@ -679,7 +692,7 @@ export function buildSyntheseMarkdown(paperId: SynthesePaperId = 'paper-1'): str
   lines.push(`- **Author Contributions (CRediT):** ${SYNTHESE_DECLARATIONS.authorContributions}`);
   lines.push(`- **Acknowledgements:** ${SYNTHESE_DECLARATIONS.acknowledgements}`);
   lines.push('', '## References');
-  SYNTHESE_REFERENCES.forEach((r) => lines.push(`${r.id}. ${r.citation}`));
+  paperRefs.forEach((r) => lines.push(`${r.id}. ${r.citation}`));
   return lines.join('\n');
 }
 
@@ -1116,9 +1129,9 @@ function renderTexChapterTables(paperId: SynthesePaperId, chapterNum: number, co
   if (paperId === 'paper-1') {
     if (chapterNum === 1) {
       return makeLongTable(
-        'Table 1: Canonical Axioms A1-A4, Friedman Tier-(ii) Status, and Companion Pointers (Section 3)',
+        'Table 1: Canonical Axioms A1-A4, Friedman Tier-(ii) Status, and Operational Criteria (Sections 3 and 11)',
         'L{0.12} L{0.18} L{0.20} L{0.16} L{0.22}',
-        ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Companion Pointer'],
+        ['Axiom', 'Canonical Formula', 'Logical, Constitutive & Empirical Status', 'Reductio on Denial', 'Operational Criterion'],
         SYNTHESE_AXIOM_TABLE.map((ax) => [
           `${ax.code} ${ax.name}`,
           ax.canonicalFormula,
@@ -1336,11 +1349,20 @@ ${
 }
 
 ${
+  a.fitchProofLines?.length
+    ? `\\subsection*{Fitch-Style Natural-Deduction Proof Outline}
+\\begin{verbatim}
+${toAsciiVerbatimCode(a.fitchProofLines.join('\n'))}
+\\end{verbatim}`
+    : ''
+}
+
+${
   a.reproducibilityLedger?.length
     ? makeLongTable(
         a.letter === 'A'
           ? 'Table 11: Formal and Stratification Summary (Appendix A)'
-          : 'Table 12: Cross-Paper Programme Locator (Appendix B)',
+          : 'Table 12: Manuscript Concordance and Honesty Ledger (Appendix B)',
         'L{0.20} L{0.22} L{0.22} L{0.24}',
         ['Item', 'Rule / Scope', 'Basis', 'Status'],
         a.reproducibilityLedger.map((r) => [r.checkpoint, r.formula, r.referenceConstants, r.computedOutput])
@@ -1350,9 +1372,9 @@ ${
 
 ${
   a.letter === 'B'
-    ? `\\subsection*{Standardized Notation (Paper I)}
+    ? `\\subsection*{Standardized Notation Index}
 ${makeLongTable(
-  'Table 13: Standardized Notation (Paper I)',
+  'Table 13: Standardized Notation Index',
   'L{0.20} L{0.50} L{0.18}',
   ['Symbol', 'Formal Meaning', 'First Defined'],
   SYNTHESE_NOTATION_TABLE.map((n) => [n.symbol, n.role, n.firstDefined])
@@ -1483,7 +1505,7 @@ ${backmatterTex}
 
 \\clearpage
 \\begin{thebibliography}{99}
-${SYNTHESE_REFERENCES.map((r) => `\\bibitem{ref${r.id}} ${texProse(r.citation)}`).join('\n')}
+${getPaperReferences(paperId).map((r) => `\\bibitem{ref${r.id}} ${texProse(r.citation)}`).join('\n')}
 \\end{thebibliography}
 
 \\end{document}
@@ -1492,7 +1514,7 @@ ${SYNTHESE_REFERENCES.map((r) => `\\bibitem{ref${r.id}} ${texProse(r.citation)}`
 }
 
 function filePrefix(paperId: SynthesePaperId): string {
-  if (paperId === 'paper-1') return 'Paper_15_I_Synthese_Where_Is_The_Observer';
+  if (paperId === 'paper-1') return 'Synthese_Where_Is_The_Observer';
   if (paperId === 'paper-2') return 'Paper_15_II_Formal_Logic_And_AQFT_Apparatus';
   return 'Paper_15_III_Experimental_Design_Note';
 }

@@ -146,7 +146,7 @@ const TRADITION_PROFILES: Record<
   }
 > = {
   phenomenology: {
-    label: 'Transcendental Phenomenology & Philosophy of Mind (Paper I)',
+    label: 'Transcendental Phenomenology & Philosophy of Mind (§§4–5, §7)',
     exemplars: 'Kant, Husserl, Sartre, Merleau-Ponty, Shoemaker, Zahavi, Metzinger, Strawson',
     primaryInsight:
       'An observer actively enacting a representational horizon cannot include its own simultaneous enacting state as an ordinary first-order object inside that same simultaneous window.',
@@ -154,7 +154,7 @@ const TRADITION_PROFILES: Record<
       'Horizon H_o (A1), Paarung concordance Equiv_inv (A2), enacted boundary cut B_o (A3), and non-instantaneous retention–protention breadth Dur(I_now) > 0 (A4).'
   },
   deconstruction: {
-    label: 'Post-Structuralism & Limit Critiques (Paper I)',
+    label: 'Post-Structuralism & Limit Critiques (§6)',
     exemplars: 'Derrida, Foucault, Lacan, Deleuze, Nancy, Levinas, Marion',
     primaryInsight:
       'Critiques of pure self-presence expose structural deferral (traces), institutional cut-architectures, and ethical/saturated boundaries that resist reductive flattening.',
@@ -162,7 +162,7 @@ const TRADITION_PROFILES: Record<
       'Trace deferral analogous to non-punctual breadth (A4), structural exterior remainders outside Inside_o (A3), and honest limit-frontiers for Levinas and Marion.'
   },
   'quantum-foundations': {
-    label: 'Quantum Foundations & AQFT Split Cuts (Paper II)',
+    label: 'Quantum Foundations & AQFT Split Cuts (§§10–11)',
     exemplars: 'Bohr, von Neumann, Frauchiger–Renner, Di Biagio–Rovelli, Adlam, Zurek, Doplicher–Longo, Fewster–Verch',
     primaryInsight:
       'Relativistic Type III₁ field algebras forbid sharp localized product registers without a finite split collar B_o, while relational consistency replaces absolute observer-independent facts.',
@@ -170,7 +170,7 @@ const TRADITION_PROFILES: Record<
       'Relinquishing Absoluteness of Observed Events (A1 + A2), nuclearity split inclusions M(O₁) ⊊ N ⊊ M(O₂)′ (A3), and Mandelstam–Tamm relaxation speed limits (A4).'
   },
   'systems-enaction': {
-    label: 'Second-Order Systems, Cybernetics & Enaction (Papers I–II)',
+    label: 'Second-Order Systems, Cybernetics & Enaction (§12)',
     exemplars: 'Von Foerster, Luhmann, Maturana–Varela, Bruineberg et al., Noë, Dennett',
     primaryInsight:
       'Autopoietic systems distinguish themselves dynamically from an environment by expending free energy across a self-maintained boundary whose ongoing enactment stays unthematized inside the simultaneously encoded pattern.',
@@ -234,9 +234,9 @@ export function evaluatePhilosophicalConsistency(
 
   if (!axioms.perspectivalImmanence) {
     paradoxStatus = 'Reductio: Conditional Self-Ground Regress (¬A1)';
-    matchingCountermodel = 'M_~A1 (Externalized Laplacian Toy Frame · Table 7)';
+    matchingCountermodel = 'M_~A1 (Externalized Laplacian Toy Frame · Table 10)';
     formalInferenceChain.push(
-      '1. [Conditional Premise Scope — Paper II Theorem 1] Under S4H-TI with strict partial order Prior(o′, o) (irreflexive, transitive, well-founded) plus the Synthesis Presupposition Rule, assume o₀ ∈ D(w) satisfies GlobalSelfRep(o₀).'
+      '1. [Conditional Premise Scope — §10 / App. A Theorem 1] Under S4H-TI with strict partial order Prior(o′, o) (irreflexive, transitive, well-founded) plus the Synthesis Presupposition Rule, assume o₀ ∈ D(w) satisfies GlobalSelfRep(o₀).'
     );
     formalInferenceChain.push(
       '2. [Regress Step] Synthesis Presupposition generates o₁ with Prior(o₁, o₀) ∧ GlobalSelfRep(o₁); by transitivity and irreflexivity, no cycle is permitted, yielding an infinite descending chain contradicting well-foundedness.'
@@ -249,7 +249,7 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.relationalParity) {
     paradoxStatus = 'Solitary Observer Profile (Def. 1 without Public A2)';
-    matchingCountermodel = 'M_~A2 (Solitary Co-World Bubble W₂={w₀} · Table 7)';
+    matchingCountermodel = 'M_~A2 (Solitary Co-World Bubble W₂={w₀} · Table 10)';
     formalInferenceChain.push(
       '1. [Def. 1 Without Coordination (iii)] Because Definition 1 requires only informational coupling and persistent records, a solitary observer in M_~A2 coherently satisfies Def. 1.'
     );
@@ -264,9 +264,9 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.operationalBoundary) {
     paradoxStatus = 'Reductio: Continuum Register Collapse (¬A3)';
-    matchingCountermodel = 'M_~A3 (Cut-Free Type III₁ Continuum Field · Table 7)';
+    matchingCountermodel = 'M_~A3 (Cut-Free Type III₁ Continuum Field · Table 10)';
     formalInferenceChain.push(
-      '1. [AQFT Mathematical Fact — Paper II Lemma 1] While hyperfinite Type III₁ local algebras M(O) admit diffuse atomless commutative subalgebras (L^∞([0,1])), they lack minimal atomic projections and normal product states across sharp touching regions.'
+      '1. [AQFT Mathematical Fact — §10 Lemma 1] While hyperfinite Type III₁ local algebras M(O) admit diffuse atomless commutative subalgebras (L^∞([0,1])), they lack minimal atomic projections and normal product states across sharp touching regions.'
     );
     formalInferenceChain.push(
       '2. [Interpretive Memory Step] Effective discrete macroscopic pointer registers Σ_o in relativistic fields presuppose an intermediate Type I factor M(O₁) ⊊ N ⊊ M(O₂)′ across a finite nuclearity collar B_o (Doplicher & Longo 1984; Buchholz & Wichmann 1986).'
@@ -279,9 +279,9 @@ export function evaluatePhilosophicalConsistency(
     );
   } else if (!axioms.asymmetricSelfAffection) {
     paradoxStatus = 'Reductio: Punctual Speed-Limit Collapse (¬A4)';
-    matchingCountermodel = 'M_~A4 (Adynamical Blockworld Slice [t, t] · Table 7)';
+    matchingCountermodel = 'M_~A4 (Adynamical Blockworld Slice [t, t] · Table 10)';
     formalInferenceChain.push(
-      '1. [Non-Trivial Physical Premise — Paper II Theorem 3] While Allen Overlaps requiring proper intervals is analytic, physical state-discrimination requires transitioning between orthogonal pointer states.'
+      '1. [Non-Trivial Physical Premise — §10 Theorem 2b] While Allen Overlaps requiring proper intervals is analytic, physical state-discrimination requires transitioning between orthogonal pointer states.'
     );
     formalInferenceChain.push(
       '2. [Mandelstam–Tamm / Margolus–Levitin Speed Limit] Given finite energy spread ΔE or mean excitation E − E₀, reaching an orthogonal outcome requires nonzero evolution time τ_⊥ ≥ max(πħ/(2ΔE), πħ/(2(E−E₀))) > 0.'

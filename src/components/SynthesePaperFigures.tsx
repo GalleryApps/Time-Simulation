@@ -82,6 +82,36 @@ export const SynthesePlateCard: React.FC<{ plate: SynthesePlateSpec }> = ({ plat
 
 export const SyntheseFigureCard: React.FC<{ fig: SyntheseFigureSpec }> = ({ fig }) => {
   const formattedSvg = formatSvgMathMarkup(fig.svgMarkup);
+  const isLightScientific = fig.theme === 'light-scientific';
+
+  if (isLightScientific) {
+    return (
+      <figure className="my-10 bg-[#FFFFFF] text-[#000000] border border-[#14335A]/35 p-5 sm:p-8 shadow-sm">
+        <div className="pb-3 mb-5 border-b border-[#000000]/20 flex items-center justify-between gap-4 text-xs font-mono">
+          <span className="text-[#14335A] font-semibold tracking-widest uppercase tabular-nums">
+            {fig.figureNumber} · {fig.anchorChapter === 0 ? 'Abstract' : `Chapter ${fig.anchorChapter}`}
+          </span>
+          <span className="text-[#0F294A] tracking-wider uppercase">
+            Scientific Vector Schematic
+          </span>
+        </div>
+
+        <div
+          className="w-full aspect-[210/297] bg-[#FFFFFF] overflow-hidden [&>svg]:w-full [&>svg]:h-full [&>svg]:block"
+          dangerouslySetInnerHTML={{ __html: formattedSvg }}
+        />
+
+        <figcaption className="mt-5 pt-4 border-t border-[#14335A]/25 space-y-1.5">
+          <div className="font-['Playfair_Display'] text-lg text-[#000000] font-normal">
+            {fig.title}
+          </div>
+          <p className="text-sm leading-relaxed text-[#1E293B]">
+            {fig.caption}
+          </p>
+        </figcaption>
+      </figure>
+    );
+  }
 
   return (
     <figure className="my-10 bg-[#08182E] text-[#F0F6FA] border border-[#51677B]/60 p-5 sm:p-8 shadow-lg">

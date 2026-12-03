@@ -7,6 +7,20 @@
  * - Paper III: Experimental-Design Note (Proposed Experiments E1–E4 & Dual-Pulse TMS/EEG Protocol)
  */
 
+import {
+  filterReferencesForText,
+  getPaperOneCorpusText,
+  SYNTHESE_INDEPENDENCE_MODELS,
+  TABLE_4_0_CUT_TAXONOMY,
+  TABLE_6_1_RESOLUTION,
+  TABLE_6_2_MODEL_DISCRIMINATION,
+  TABLE_7_1_IDENTITY_SYNTHESIS,
+  TABLE_8_1_TESTABLE_CORRELATION,
+  TABLE_8_4_AUXILIARY_ASSUMPTIONS,
+  type SyntheseReference,
+  type SyntheseWorkedExample
+} from './synthesePaperData';
+
 export type SynthesePaperId = 'paper-1' | 'paper-2' | 'paper-3';
 
 export interface CompanionEquation {
@@ -33,6 +47,7 @@ export interface CompanionSubsection {
   paragraphs: string[];
   equation?: CompanionEquation;
   theoremBox?: CompanionTheoremBox;
+  workedExample?: SyntheseWorkedExample;
 }
 
 export interface CompanionChapter {
@@ -248,7 +263,7 @@ export const PAPER_2_FORMAL_PHYSICS: CompanionPaperSpec = {
           epistemicFocus: 'Muciño–Okon–Sudarsky (2022) non-circular reply via Di Biagio–Rovelli (2021) stable facts; Bohm exclusion vs E1; Everett (Wallace 2012); QBism anti-ontic cut tension; RBW',
           paragraphs: [
             '**Muciño, Okon, and Sudarsky (2022)** charge RQM with vicious circularity: if every interaction fixes a relative fact equally, invoking decoherence to stabilize macroscopic pointers presupposes classical preferred observers. Following **Di Biagio and Rovelli (2021, 2022)** on *stable facts*, we concede that bare micro-interactions (`Obs_rel`: `A1 + A2`) lack stable pointer records; answering **Pienaar (2021)** and **Brukner (2021)** (`"qubits are not observers"`) requires **emergent macroscopic split stabilization (`A3`) and entropy export (`A4`)**, which relinquishes strict micro/macro egalitarianism at the level of memory storage while remaining non-circular whenever environmental interactions dynamically suppress interference.',
-            'Crucially, we reconcile **Bohmian mechanics**, **Everettian branching**, **Decoherence**, and **QBism** without inconsistent scope claims: **(1) Bohmian Mechanics** (**Bohm 1952; Lazarovici & Hubert 2019**; cf. objective collapse **GRW 1986; Bassi & Ghirardi 2000**): because global non-local particle configurations `Q(t)` drop Locality, Bohm reproduces *all* standard Bell/LF laboratory predictions identically; therefore photonic Bell/LF experiments in Companion Paper III **cannot discriminate Bohm from Standard QM**. **(2) Everett**: **Wallace (2012)** recovers emergent observer patterns via branching decoherence without fundamental collapse cuts, implementing effective `A3` dynamically once initial environment factorizations are analyzed. **(3) Quantum Darwinism & Consistent Histories**: following **Bell (1990)** and **d’Espagnat (1976)**—alongside **Brandão, Piani, and Horodecki (2015)**’s rigorous generality bounds and **Dowker & Kent (1996)**’s framework multiplicity critique—decoherence realizes pointer redundancy *given* a subsystem–environment split rather than explaining the partition ab initio; **Cramer’s (1986)** Transactional handshake faces relativistic foliation parity strain (`partial A2`), whereas **QBism** (**Fuchs & Schack 2013**) champions first-person `A1 + A4` while treating `B_o` strictly instrumentally rather than as a third-person ontological boundary. Finally, **Relational Blockworld (`Silberstein, Stuckey & McDevitt 2018`)** rejects fundamental `A4` becoming while explaining emergent statistical IGUS arrows inside a 4D spinfoam.'
+            'Crucially, we reconcile **Bohmian mechanics**, **Everettian branching**, **Decoherence**, and **QBism** without inconsistent scope claims: **(1) Bohmian Mechanics** (**Bohm 1952; Lazarovici & Hubert 2019**; cf. objective collapse **Ghirardi, Rimini, & Weber (GRW, 1986); Bassi & Ghirardi 2000**): because global non-local particle configurations `Q(t)` drop Locality, Bohm reproduces *all* standard Bell/LF laboratory predictions identically; therefore photonic Bell/LF experiments in Companion Paper III **cannot discriminate Bohm from Standard QM**. **(2) Everett**: **Wallace (2012)** recovers emergent observer patterns via branching decoherence without fundamental collapse cuts, implementing effective `A3` dynamically once initial environment factorizations are analyzed. **(3) Quantum Darwinism & Consistent Histories**: following **Bell (1990)** and **d’Espagnat (1976)**—alongside **Brandão, Piani, and Horodecki (2015)**’s rigorous generality bounds and **Dowker & Kent (1996)**’s framework multiplicity critique—decoherence realizes pointer redundancy *given* a subsystem–environment split rather than explaining the partition ab initio; **Cramer’s (1986)** Transactional handshake faces relativistic foliation parity strain (`partial A2`), whereas **QBism** (**Fuchs & Schack 2013**) champions first-person `A1 + A4` while treating `B_o` strictly instrumentally rather than as a third-person ontological boundary. Finally, **Relational Blockworld (`Silberstein, Stuckey & McDevitt 2018`)** rejects fundamental `A4` becoming while explaining emergent statistical IGUS arrows inside a 4D spinfoam.'
           ]
         }
       ]
@@ -327,7 +342,7 @@ export const PAPER_2_FORMAL_PHYSICS: CompanionPaperSpec = {
     { programme: 'RQM + Stable Facts (Di Biagio & Rovelli 2021, 2022; Adlam 2022)', droppedOrModified: 'Relinquishes global AOE; restricts stable facts to decohered correlations', statusOfCutsAndFacts: 'Relative facts across interacting systems; Cross-Perspective Links (A2) synchronize records', openCostOrChallenge: 'Answers Muciño–Okon–Sudarsky only by introducing an emergent macro-stabilization tier (A3+A4)' },
     { programme: 'Local Friendliness Program (Bong et al. 2020; Wiseman et al. 2023; Cavalcanti 2021)', droppedOrModified: 'Tests conjunction of Locality, No-Superdeterminism, and AOE', statusOfCutsAndFacts: 'Experimental violations motivate abandoning observer-independent absolute facts (¬AOE)', openCostOrChallenge: 'Requires clear criterion separating valid "friends" from coherent qubits (Brukner 2021)' },
     { programme: 'Pragmatist / Everettian Emergence (Healey 2022; Wallace 2012)', droppedOrModified: 'Rejects fundamental collapse cuts (Healey: normative prescription; Wallace: decoherent branches)', statusOfCutsAndFacts: 'Effective A3 branching patterns emerge dynamically from environmental monitoring', openCostOrChallenge: 'Environmental split-factorization still rests on tensor-product structure + Brandão–Piani–Horodecki conditions' },
-    { programme: 'Bohmian Non-Local Guiding & GRW Collapse (Bohm 1952; GRW 1986; Lazarovici–Hubert 2019)', droppedOrModified: 'Bohm drops Locality (maintaining global Q(t)); GRW drops universal linearity Q', statusOfCutsAndFacts: 'Observers are derivative macro-patterns inside non-local ontology (excluded by E1)', openCostOrChallenge: 'Photonic Bell/LF setups cannot discriminate Bohmian predictions from standard QM' }
+    { programme: 'Bohmian Non-Local Guiding & GRW Collapse (Bohm 1952; Ghirardi, Rimini & Weber 1986; Lazarovici–Hubert 2019)', droppedOrModified: 'Bohm drops Locality (maintaining global Q(t)); GRW drops universal linearity Q', statusOfCutsAndFacts: 'Observers are derivative macro-patterns inside non-local ontology (excluded by E1)', openCostOrChallenge: 'Photonic Bell/LF setups cannot discriminate Bohmian predictions from standard QM' }
   ],
   fitchProofLines: [
     '=== FITCH-STYLE NATURAL DEDUCTION TREE: CONDITIONAL AXIOM A1 (WELL-FOUNDED REGRESS) ===',
@@ -475,3 +490,49 @@ export const PAPER_15_COMPANION_PAPERS: Record<'paper-2' | 'paper-3', CompanionP
   'paper-2': PAPER_2_FORMAL_PHYSICS,
   'paper-3': PAPER_3_EXPERIMENTAL_NOTE
 };
+
+export function getPaperReferences(paperId: SynthesePaperId): SyntheseReference[] {
+  if (paperId === 'paper-1') {
+    return filterReferencesForText(getPaperOneCorpusText());
+  }
+  const spec = PAPER_15_COMPANION_PAPERS[paperId];
+  const baseChunks = [
+    ...spec.abstract,
+    spec.scopeNote,
+    ...spec.chapters.flatMap((c) => [
+      c.title,
+      c.epigraph,
+      c.leadSummary,
+      ...c.chapterIntro,
+      ...c.subsections.flatMap((s) => [
+        s.title,
+        s.epistemicFocus,
+        ...s.paragraphs,
+        s.theoremBox?.statement ?? '',
+        ...(s.theoremBox?.proofSteps ?? []),
+        s.theoremBox?.sourceNote ?? '',
+        s.workedExample?.setup ?? '',
+        ...(s.workedExample?.steps ?? []),
+        s.workedExample?.takeaway ?? ''
+      ])
+    ]),
+    ...(spec.fitchProofLines ?? []),
+    ...(spec.post2021QuantumTable?.map((r) => `${r.programme} ${r.droppedOrModified} ${r.statusOfCutsAndFacts} ${r.openCostOrChallenge}`) ?? []),
+    ...(spec.experimentSpecs?.map((e) => `${e.title} ${e.platform} ${e.measuredObservables} ${e.quantitativeThreshold} ${e.interpretiveScope} ${e.falsificationOrNull}`) ?? [])
+  ];
+  if (paperId === 'paper-2') {
+    baseChunks.push(
+      ...TABLE_6_1_RESOLUTION.map((r) => `${r.formalObject} ${r.mathematicalRole} ${r.phenomenologicalCorrelate} ${r.obstructionResolved}`),
+      ...TABLE_4_0_CUT_TAXONOMY.map((r) => `${r.cutType} ${r.formalSeat} ${r.mathematicalStatus} ${r.a3Mapping}`),
+      ...TABLE_7_1_IDENTITY_SYNTHESIS.map((r) => `${r.structuralCriterion} ${r.husserlPhenom} ${r.rovelliRqm} ${r.autopoiesisBio}`),
+      ...SYNTHESE_INDEPENDENCE_MODELS.map((m) => `${m.domainAndStructure} ${m.diagnosticProof}`)
+    );
+  } else {
+    baseChunks.push(
+      ...TABLE_6_2_MODEL_DISCRIMINATION.map((r) => `${r.crucible} ${r.standardQmAndRqm} ${r.bohmianMechanics} ${r.everettianBranching} ${r.discriminatingSignal}`),
+      ...TABLE_8_4_AUXILIARY_ASSUMPTIONS.map((r) => `${r.crucible} ${r.isolatedAuxiliaries} ${r.decouplingGuard} ${r.interdependenceNote}`),
+      ...TABLE_8_1_TESTABLE_CORRELATION.map((r) => `${r.channel} ${r.targetObservable} ${r.predictedSignal} ${r.nullConsequence}`)
+    );
+  }
+  return filterReferencesForText(baseChunks.join(' '));
+}

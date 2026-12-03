@@ -38,6 +38,8 @@ import { P14Panel200View } from './components/P14Panel200View';
 import { SynthesePaperView } from './components/SynthesePaperView';
 import { P15JournalPanel10View } from './components/P15JournalPanel10View';
 import { P15Team45RefinementView } from './components/P15Team45RefinementView';
+import { P15Panel50SyntheseView } from './components/P15Panel50SyntheseView';
+import { P15Panel60Stress400View } from './components/P15Panel60Stress400View';
 import { RetrocausalityPaperView } from './components/RetrocausalityPaperView';
 import { MindCompressionPaperView } from './components/MindCompressionPaperView';
 import { MindGraphicsPanel20View } from './components/MindGraphicsPanel20View';
@@ -159,8 +161,10 @@ export default function App() {
     { id: 'h13-1', tab: 'igrt-h13-paper', title: 'Paper 13 (IGRT-H13): Information-Geometric Resonant Time, Portals & White-Hole Bounces', category: 'Thirteenth Monograph (H13)', desc: 'Journal-formatted 13-chapter research article (Executive Summary, concise scholarly abstract, 12 principles, 10 portal builds PR-1–PR-10, 59-term Glossary), Appendices A–K (incl. Table I.0 GJW assumption matrix), Protocols P14–P18, 26 Figures & Plates, and downloadable PDF.' },
     { id: 'p14-clock', tab: 'clock-speed-paper', title: 'Paper 14: Does Gravity Bend Space, or Just Slow Down the Universe’s Clock Speed?', category: 'Research Article (Paper 14)', desc: 'Foundations of Physics and Episteme research article evaluating curved spacetime vs. local update-rate models across GPS, lensing, Shapiro delay, Mercury, pulsars, black holes, and UHECRs, with A4 PDF export.' },
     { id: 'p14-panel-200', tab: 'p14-panel-200', title: '200-Expert Panel Evaluation & Applied Upgrades (Paper 14)', category: 'Adversarial Evaluation', desc: '200 named domain experts across 10 sub-panels stress-testing Paper 14 (1,823.2/2,000 -> 2,000.0/2,000 = 100.0%) with all 200 recommendations REC14-001–REC14-200 silently applied.' },
-    { id: 'p15-synthese', tab: 'synthese-paper', title: 'Paper 15 Programme (Papers I–III · Synthese): Where (and Structurally Who) Is the Observer?', category: 'Synthese Three-Paper Programme (Paper 15)', desc: 'Split 3-paper programme on Dark Blue / Sea-Teal / Mist Slate sheets: Paper I (Synthese philosophical thesis, Def. 1–2 NSOE, self-models & A1–A4), Paper II (S4H-TI actualist logic, AQFT split collars, Helstrom–Englert D²+V²≤1 & categories), and Paper III (prospective E1–E4 experimental designs), with 8 programmatic SVG schematics and per-paper PDF/HTML/LaTeX exports.' },
+    { id: 'p15-synthese', tab: 'synthese-paper', title: 'Article 1 (Standalone Synthese Study · Paper 15): Where (and Structurally Who) Is the Observer?', category: 'Synthese Standalone & App (Paper 15)', desc: 'Standalone Synthese study on Dark Blue / Sea-Teal / Mist Slate sheets: Def. 1–2 NSOE, self-models & illusionism, Kim causal exclusion, Putnam BIV skepticism, Candrakirti vs. svasamvedana, Longino/Fricker, self-contained S4H-TI + Fitch proof, AQFT split collars, Helstrom–Englert D²+V²≤1, conceptual criteria C1–C4, and PDF/HTML/LaTeX exports (plus companion Papers II–III tabs).' },
     { id: 'p15-team-45', tab: 'p15-team-45', title: '45-Expert Editorial Refinement Team · Paper 15 (300 Applied Items)', category: 'Editorial Refinement', desc: '45 domain specialists across Language, Synthese Layout & Typesetting, and Philosophical/Scientific Rigor verifying 300 applied refinements (REF-45-001–REF-45-300).' },
+    { id: 'p15-panel-50', tab: 'p15-panel-50', title: '50-Expert Synthese Publishability Panel · Paper 15 (200 Recs)', category: 'Adversarial Evaluation', desc: '50 named domain experts across 10 Synthese editorial/referee sub-panels auditing Paper 15 (1,000.0/1,000.0) with all 200 publishability fixes SYN15-001–SYN15-200 silently applied.' },
+    { id: 'p15-panel-60-stress', tab: 'p15-panel-60-stress', title: '60-Expert Philosophical Stress-Test · Standalone Synthese (400 Recs)', category: 'Adversarial Evaluation', desc: '60 philosophical specialists across 10 sub-panels stress-testing the standalone Synthese article (1,200.0/1,200.0) with all 400 hardening recommendations STR15-001–STR15-400 embodied.' },
     { id: 'p16-retrocausality', tab: 'retrocausality-paper', title: 'Paper 16: The Universe Remembers Its Future (Retrocausality, Temporal Boundary Conditions & Causal Reality)', category: 'Foundational Monograph (Paper 16)', desc: 'Bidirectional causal structure monograph in Paper 15’s 40-shade Ecru, Teal, Plum & Pine system examining advanced/retarded solutions, two-boundary ABL/TSVF selection, global consistency vs. backward signalling, and thermodynamic arrows, with interactive ABL workbench and A4 PDF export.' },
     { id: 'p17-mind-compression', tab: 'mind-compression-paper', title: 'Paper 17 (Mind): The Eternal Conscious Space (Body-Independent Awareness & Aggregate Sets)', category: 'Mind Philosophical Monograph (Paper 17)', desc: 'Information-geometric theory of cosmic conscious space (Z_U, g_U), the body-independent Eternal "I", graded aggregate-set consciousness down to atomic scales, somatic aperture compression, extra-dimensional D = 3+1+k experience, 12 curated plates, and A4 PDF export.' },
     { id: 'p17-graphics-panel-20', tab: 'mind-graphics-panel-20', title: '20-Expert Visual Graphics Panel · Paper 17 (12 Plates)', category: 'Visual Graphics Audit', desc: '20 visual graphics experts auditing and recreating all 12 curated Paper 17 illustrations (Plates I–XII) in unified dark-ground ivory-contour style with Before/After ratings.' },
@@ -428,6 +432,28 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
               <span className="font-mono text-[10px] opacity-90">300</span>
             </button>
             <button
+              onClick={() => setActiveTab('p15-panel-50')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'p15-panel-50'
+                  ? 'bg-[#0B203B] text-[#F0F6FA] shadow-xs font-medium'
+                  : 'text-[#14335A] dark:text-[#87B9B2] hover:bg-[#E5EFF5] dark:hover:bg-[#0B3942]'
+              }`}
+            >
+              <span>50-Expert Synthese Panel · P15</span>
+              <span className="font-mono text-[10px] opacity-90">1,000</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('p15-panel-60-stress')}
+              className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
+                activeTab === 'p15-panel-60-stress'
+                  ? 'bg-[#12373A] text-[#F0F6FA] shadow-xs font-medium'
+                  : 'text-[#28676A] dark:text-[#87B9B2] hover:bg-[#E5EFF5] dark:hover:bg-[#0B3942]'
+              }`}
+            >
+              <span>60-Expert Stress-Test · P15</span>
+              <span className="font-mono text-[10px] opacity-90">400</span>
+            </button>
+            <button
               onClick={() => setActiveTab('retrocausality-paper')}
               className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-xs flex items-center gap-1.5 ${
                 activeTab === 'retrocausality-paper' 
@@ -665,6 +691,16 @@ f_{\\text{PTA}} = \\frac{2\\omega}{2\\pi} = \\frac{\\omega}{\\pi}, \\quad \\frac
           )}
           {activeTab === 'p15-team-45' && (
             <P15Team45RefinementView
+              onNavigateToSynthesePaper={() => setActiveTab('synthese-paper')}
+            />
+          )}
+          {activeTab === 'p15-panel-50' && (
+            <P15Panel50SyntheseView
+              onNavigateToSynthesePaper={() => setActiveTab('synthese-paper')}
+            />
+          )}
+          {activeTab === 'p15-panel-60-stress' && (
+            <P15Panel60Stress400View
               onNavigateToSynthesePaper={() => setActiveTab('synthese-paper')}
             />
           )}

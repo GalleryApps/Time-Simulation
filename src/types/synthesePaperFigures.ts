@@ -23,6 +23,7 @@ export interface SyntheseFigureSpec {
   anchorChapter: number;
   title: string;
   caption: string;
+  theme?: 'light-scientific' | 'dark-plate';
   svgMarkup: string;
 }
 
@@ -63,222 +64,415 @@ function plateChrome(uid: string, headerTag: string, titleLine: string, subLine:
   `;
 }
 
+function lightScientificDefs(uid: string): string {
+  return `<defs>
+    <pattern id="${uid}-hatch-blue" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0,8 L8,0" stroke="#14335A" stroke-width="0.65" stroke-opacity="0.28"/>
+    </pattern>
+    <pattern id="${uid}-hatch-excl" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0,7 L7,0 M0,0 L7,7" stroke="#000000" stroke-width="0.5" stroke-opacity="0.18"/>
+    </pattern>
+    <pattern id="${uid}-plot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#CBD5E1" stroke-width="0.55" stroke-opacity="0.7"/>
+    </pattern>
+    <marker id="${uid}-arr-blk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1.6 L9,5 L0,8.4 z" fill="#000000"/>
+    </marker>
+    <marker id="${uid}-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1.6 L9,5 L0,8.4 z" fill="#14335A"/>
+    </marker>
+  </defs>`;
+}
+
+function lightScientificChrome(
+  headerTag: string,
+  titleLine: string,
+  subLine: string,
+  footerLeft: string,
+  footerRight: string
+): string {
+  return `
+    <rect x="0" y="0" width="740" height="1046" fill="#FFFFFF"/>
+    <line x1="36" y1="32" x2="704" y2="32" stroke="#000000" stroke-width="2"/>
+    <line x1="36" y1="36" x2="704" y2="36" stroke="#14335A" stroke-width="0.9"/>
+    <text x="38" y="57" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#14335A" letter-spacing="1.4">${headerTag}</text>
+    <text x="38" y="87" font-family="Playfair Display, Georgia, serif" font-size="21.5" fill="#000000">${titleLine}</text>
+    <text x="38" y="109" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#1E293B">${subLine}</text>
+    <line x1="36" y1="124" x2="704" y2="124" stroke="#000000" stroke-width="1.2"/>
+    <line x1="36" y1="992" x2="704" y2="992" stroke="#000000" stroke-width="1"/>
+    <text x="38" y="1012" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#1E293B">${footerLeft}</text>
+    <text x="702" y="1012" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#14335A">${footerRight}</text>
+  `;
+}
+
 // ---------------------------------------------------------------------------
-// FIGURE 1 (Paper I · Ch. 1): NSOE Operational Architecture & Mediated rep(o)
+// FIGURE 1 (Standalone Synthese · Ch. 1): Clean White Scientific Schematic
 // ---------------------------------------------------------------------------
 function svgFigure1(): string {
   const uid = 'fig1';
+  // Left plot: Gaussian densities rho_o(e1) (mu=164, sigma=24) & rho_o(e2) (mu=274, sigma=24)
+  // x in [92, 344], baseline y = 330, peak height = 98
+  const g1Pts: string[] = [];
+  const g2Pts: string[] = [];
+  for (let i = 0; i <= 48; i++) {
+    const x = 94 + (i / 48) * 246;
+    const v1 = Math.exp(-0.5 * Math.pow((x - 164) / 24, 2));
+    const v2 = Math.exp(-0.5 * Math.pow((x - 274) / 24, 2));
+    const y1 = 330 - v1 * 96;
+    const y2 = 330 - v2 * 96;
+    g1Pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y1.toFixed(1)}`);
+    g2Pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y2.toFixed(1)}`);
+  }
+  const g1Area = `${g1Pts.join(' ')} L340,330 L94,330 Z`;
+  const g2Area = `${g2Pts.join(' ')} L340,330 L94,330 Z`;
+
+  // Right plot: Persistent retrieval curves across t1 -> t2 (x in [430, 676], baseline y = 330)
+  const latchPts: string[] = [];
+  const thermPts: string[] = [];
+  for (let i = 0; i <= 36; i++) {
+    const u = i / 36;
+    const x = 432 + u * 240;
+    const yLatch = 330 - 94 * (0.86 + 0.14 * Math.exp(-2.8 * u));
+    const yTherm = 330 - 94 * Math.exp(-4.2 * u);
+    latchPts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${yLatch.toFixed(1)}`);
+    thermPts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${yTherm.toFixed(1)}`);
+  }
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046">
-    ${techDefs(uid)}
-    ${plateChrome(
-      uid,
-      'PAPER I · SYNTHESE · CHAPTER 1 (§1 · DEF. 1–2)',
-      'Non-Simultaneous Operational Exclusion (NSOE)',
-      'Why live transition Trans_o(I_now) cannot co-appear exhaustively inside Σ_o(t₂)',
-      'Symbols: e₁,e₂ = env. states; B_o = screening collar; rep(o) = mediated proxy',
-      'Programmatic Vector Schematic'
+    ${lightScientificDefs(uid)}
+    ${lightScientificChrome(
+      'SYNTHESE · CHAPTER 1 (§1 · DEFINITIONS 1–2)',
+      'Pre-Axiomatic Observer & Non-Simultaneous Exclusion',
+      'Coupling distinguishability, retrievable persistence, and NSOE operational separation across I_now',
+      'Legend: Solid black = physical baseline / exclusion; Dark blue = observer cut B_o, Trans_o & A1–A4 structure',
+      'Vector Schematic · Fig. 1'
     )}
 
-    <!-- Panel A: Pre-Axiomatic Definition 1 (No A2 Built In) -->
-    <rect x="44" y="156" width="652" height="236" rx="4" fill="#0B203B" stroke="#51677B" stroke-width="1.3"/>
-    <text x="62" y="182" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">A. PRE-AXIOMATIC OBSERVER (DEFINITION 1 — NO A2 PARITY BUILT IN)</text>
+    <!-- PANEL A: Pre-Axiomatic Coupling & Persistence (Definition 1) -->
+    <text x="38" y="148" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#14335A">A. PRE-AXIOMATIC OBSERVER CRITERION (DEFINITION 1 — NO A2 PEER PARITY ASSUMED)</text>
 
-    <rect x="64" y="206" width="166" height="128" fill="#14335A" stroke="#629E99" stroke-width="1.2"/>
-    <text x="147" y="232" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#F0F6FA">Environment E</text>
-    <text x="147" y="256" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#BFD0DA">States e₁ ≠ e₂</text>
-    <text x="147" y="280" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#A6BCC8">(World input at t₁)</text>
-    <text x="147" y="314" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">No A2 peer assumption</text>
+    <!-- Sub-plot A1: Coupling Distinguishability -->
+    <rect x="40" y="162" width="322" height="222" fill="#FFFFFF" stroke="#14335A" stroke-width="1"/>
+    <rect x="86" y="196" width="260" height="134" fill="url(#${uid}-plot-grid)"/>
+    <text x="201" y="182" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#000000">1. Coupling Distinguishability (t = t₁)</text>
 
-    <line x1="230" y1="270" x2="294" y2="270" stroke="#87B9B2" stroke-width="1.8" marker-end="url(#${uid}-arrow)"/>
-    <text x="262" y="256" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">Coupling</text>
+    <path d="${g1Area}" fill="#000000" fill-opacity="0.05" stroke="none"/>
+    <path d="${g2Area}" fill="#14335A" fill-opacity="0.09" stroke="none"/>
+    <path d="${g1Pts.join(' ')}" fill="none" stroke="#000000" stroke-width="1.9"/>
+    <path d="${g2Pts.join(' ')}" fill="none" stroke="#14335A" stroke-width="1.9" stroke-dasharray="5 3"/>
 
-    <rect x="298" y="206" width="186" height="128" fill="#12373A" stroke="#87B9B2" stroke-width="1.5"/>
-    <text x="391" y="232" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#F0F6FA">Subsystem o (t₁)</text>
-    <text x="391" y="258" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#F0F6FA">D_TV(ρ(e₁), ρ(e₂)) ≥ δ</text>
-    <text x="391" y="284" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Latching Sensor: PASS</text>
-    <text x="391" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#A6BCC8">Non-Latching Thermostat: FAIL</text>
+    <!-- Plot A1 Axes -->
+    <line x1="86" y1="330" x2="348" y2="330" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <line x1="86" y1="330" x2="86" y2="196" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <text x="60" y="266" text-anchor="middle" transform="rotate(-90 60 266)" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Density p(z)</text>
+    <text x="218" y="348" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Pointer Readout Space Σ_o</text>
 
-    <line x1="484" y1="270" x2="536" y2="270" stroke="#87B9B2" stroke-width="1.8" marker-end="url(#${uid}-arrow)"/>
-    <text x="510" y="256" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">t₂ &gt; t₁</text>
+    <text x="164" y="222" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#000000">ρ_o(e₁, t₁)</text>
+    <text x="274" y="222" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">ρ_o(e₂, t₁)</text>
+    <line x1="164" y1="292" x2="274" y2="292" stroke="#14335A" stroke-width="1.2" marker-start="url(#${uid}-arr-blue)" marker-end="url(#${uid}-arr-blue)"/>
+    <text x="219" y="286" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#14335A">D_TV ≥ δ &gt; 0</text>
+    <text x="201" y="370" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Discriminates env. inputs e₁ ≠ e₂ locally</text>
 
-    <rect x="540" y="206" width="136" height="128" fill="#14335A" stroke="#629E99" stroke-width="1.2"/>
-    <text x="608" y="234" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#F0F6FA">Retrieval M</text>
-    <text x="608" y="260" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#87B9B2">D_TV(M(ρ), ρ₀) ≥ δ/2</text>
-    <text x="608" y="286" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Persistent record</text>
-    <text x="608" y="308" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#A6BCC8">Minimal Obs_phys</text>
+    <!-- Sub-plot A2: Persistent Retrieval Across t1 < t2 -->
+    <rect x="378" y="162" width="324" height="222" fill="#FFFFFF" stroke="#14335A" stroke-width="1"/>
+    <rect x="430" y="196" width="248" height="134" fill="url(#${uid}-plot-grid)"/>
+    <text x="540" y="182" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#000000">2. Persistent Retrieval (t₂ − t₁ ≥ τ_pers)</text>
 
-    <text x="64" y="370" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#BFD0DA">Non-circularity: Definition 1 requires distinguishable transitions + persistence across t₁ &lt; t₂, leaving A2–A4 open.</text>
+    <!-- Threshold delta/2 line -->
+    <line x1="430" y1="282" x2="674" y2="282" stroke="#14335A" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="424" y="285" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#14335A">δ/2</text>
 
-    <!-- Panel B: Active NSOE Mechanism Across I_now = [t₁, t₂] -->
-    <rect x="44" y="416" width="652" height="330" rx="4" fill="#0B203B" stroke="#51677B" stroke-width="1.3"/>
-    <text x="62" y="442" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">B. CONCURRENT MEREOLOGY ACROSS ACTIVE INTERVAL I_now = [t₁, t₂] (DEFINITION 2 · NSOE)</text>
+    <!-- Readout vertical line t2 -->
+    <line x1="636" y1="198" x2="636" y2="330" stroke="#0F294A" stroke-width="0.9" stroke-dasharray="2 2"/>
+    <text x="636" y="344" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#000000">t₂</text>
+    <text x="432" y="344" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">t₁</text>
 
-    <!-- Outer Composite System o -->
-    <rect x="66" y="464" width="608" height="226" rx="4" fill="#0F294A" stroke="#6A8195" stroke-dasharray="6 4" stroke-width="1.4"/>
-    <text x="82" y="486" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#A6BCC8">Composite Observer o = (Inside_o , B_o , Trans_o(I_now))</text>
+    <path d="${latchPts.join(' ')}" fill="none" stroke="#14335A" stroke-width="2.2"/>
+    <path d="${thermPts.join(' ')}" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <circle cx="636" cy="248" r="3.5" fill="#14335A"/>
+    <circle cx="636" cy="327" r="3.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
 
-    <!-- Ext_o and Collar B_o -->
-    <rect x="82" y="508" width="128" height="156" fill="#14335A" stroke="#51677B" stroke-width="1.2"/>
-    <text x="146" y="544" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#F0F6FA">Ext_o</text>
-    <text x="146" y="568" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Target x, mirror,</text>
-    <text x="146" y="586" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">prior trace o(t₀)</text>
+    <!-- Plot A2 Axes -->
+    <line x1="430" y1="330" x2="680" y2="330" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <line x1="430" y1="330" x2="430" y2="196" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <text x="400" y="266" text-anchor="middle" transform="rotate(-90 400 266)" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1E293B">D_TV(M(ρ), ρ₀)</text>
 
-    <rect x="224" y="508" width="54" height="156" fill="url(#${uid}-hatch-fine)" stroke="#87B9B2" stroke-width="1.4"/>
-    <text x="251" y="580" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F0F6FA">B_o</text>
-    <text x="251" y="600" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#87B9B2">Collar</text>
+    <text x="556" y="224" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#14335A">Latching Sensor · PASS (Obs_phys)</text>
+    <text x="556" y="312" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Passive Thermostat · FAIL (τ_pers→0)</text>
+    <text x="540" y="370" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Demarcates minimal memory from inert specks</text>
 
-    <line x1="210" y1="586" x2="224" y2="586" stroke="#F0F6FA" stroke-width="1.5"/>
-    <line x1="278" y1="586" x2="296" y2="586" stroke="#87B9B2" stroke-width="1.6" marker-end="url(#${uid}-arrow)"/>
+    <!-- PANEL B: Composite Topology & Temporal Geometry of NSOE -->
+    <line x1="38" y1="402" x2="702" y2="402" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="38" y="424" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#14335A">B. CONCURRENT TOPOLOGY &amp; TEMPORAL GEOMETRY ACROSS I_now = [t₁, t₂] (DEFINITION 2 · NSOE)</text>
 
-    <!-- Active Transition Trans_o(I_now) Excluded -->
-    <rect x="300" y="508" width="152" height="156" fill="#28676A" fill-opacity="0.35" stroke="#87B9B2" stroke-width="1.8"/>
-    <text x="376" y="538" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F0F6FA">Trans_o(t₁ → t₂)</text>
-    <text x="376" y="562" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#F0F6FA">Active Read / Bind /</text>
-    <text x="376" y="580" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#F0F6FA">Write Execution</text>
-    <rect x="314" y="600" width="124" height="46" fill="#08182E" stroke="#F0F6FA" stroke-width="1"/>
-    <text x="376" y="620" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F0F6FA">EXCLUDED FROM</text>
-    <text x="376" y="636" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">Obj(Inside_o(t₂))</text>
+    <!-- Composite System Perimeter -->
+    <rect x="40" y="438" width="662" height="200" fill="#FFFFFF" stroke="#0F294A" stroke-dasharray="6 3" stroke-width="1.3"/>
+    <text x="54" y="458" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#14335A">Composite Execution o = (Inside_o , B_o , Trans_o(I_now))</text>
 
-    <line x1="452" y1="586" x2="482" y2="586" stroke="#F0F6FA" stroke-width="1.8" marker-end="url(#${uid}-arrow-ice)"/>
-    <text x="467" y="572" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#F0F6FA">writes</text>
+    <!-- Ext_o -->
+    <rect x="54" y="474" width="120" height="142" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+    <text x="114" y="498" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#000000">Ext_o</text>
+    <text x="114" y="524" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#1E293B">World state x,</text>
+    <text x="114" y="542" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#1E293B">mirror reflection,</text>
+    <text x="114" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#1E293B">prior stage o(t₀)</text>
+    <line x1="66" y1="578" x2="162" y2="578" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="114" y="598" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#14335A">Input Horizon H_o</text>
 
-    <!-- Inside_o(t₂) Output Register Σ_o -->
-    <rect x="486" y="508" width="174" height="156" fill="#14335A" stroke="#F0F6FA" stroke-width="1.5"/>
-    <text x="573" y="534" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F0F6FA">Σ_o(t₂) · Inside_o</text>
-    <rect x="502" y="548" width="142" height="30" fill="#0B203B" stroke="#629E99" stroke-width="1"/>
-    <text x="573" y="567" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#BFD0DA">External datum x</text>
-    <rect x="502" y="586" width="142" height="32" fill="#0B203B" stroke="#87B9B2" stroke-width="1"/>
-    <text x="573" y="606" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F0F6FA">rep(o) ≠ o (Allowed)</text>
-    <rect x="502" y="624" width="142" height="28" fill="#08182E" stroke="#6A8195" stroke-dasharray="3 3" stroke-width="1"/>
-    <text x="573" y="642" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#87B9B2">¬(x =_sim Trans_o)</text>
+    <!-- Screening Collar B_o -->
+    <rect x="196" y="474" width="52" height="142" fill="url(#${uid}-hatch-blue)" stroke="#14335A" stroke-width="1.6"/>
+    <text x="222" y="540" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold" fill="#0F294A">B_o</text>
+    <text x="222" y="558" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#14335A">Collar</text>
+    <text x="222" y="604" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#000000">d_B &gt; 0</text>
 
-    <text x="64" y="724" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#BFD0DA">Self-models, quines, mirrors, and Husserlian retentions inhabit Σ_o(t₂) as mediated rep(o), not live execution.</text>
+    <line x1="174" y1="545" x2="195" y2="545" stroke="#000000" stroke-width="1.5"/>
+    <line x1="248" y1="545" x2="270" y2="545" stroke="#14335A" stroke-width="1.6" marker-end="url(#${uid}-arr-blue)"/>
 
-    <!-- Panel C: Three Disambiguated Senses of Absence & Observer Typology -->
-    <rect x="44" y="770" width="652" height="194" rx="4" fill="#0B203B" stroke="#51677B" stroke-width="1.3"/>
-    <text x="62" y="796" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">C. TRIADIC ABSENCE DISTINCTIONS &amp; DISAMBIGUATED OBSERVER KINDS</text>
+    <!-- Active Transition Operator Trans_o -->
+    <rect x="274" y="474" width="166" height="142" fill="#F0F6FA" stroke="#14335A" stroke-width="1.8"/>
+    <text x="357" y="497" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="bold" fill="#0F294A">Trans_o(t₁ → t₂)</text>
+    <text x="357" y="518" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">Active Read / Bind / Write</text>
+    <text x="357" y="542" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#14335A">|States(Σ_o)| &lt; |States(E×o)|</text>
+    <text x="357" y="558" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1E293B">(Breuer Capacity Bound)</text>
 
-    <rect x="64" y="814" width="196" height="130" fill="#14335A" stroke="#629E99" stroke-width="1.1"/>
-    <text x="162" y="838" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#F0F6FA">1. Epistemic (NSOE)</text>
-    <text x="162" y="862" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">No exhaustive concurrent</text>
-    <text x="162" y="880" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">self-decoding inside Σ_o</text>
-    <text x="162" y="914" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">Applies to Obs_phys &amp; Obs_ep</text>
+    <rect x="288" y="572" width="138" height="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <text x="357" y="587" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#000000">EXCLUDED LIVE STEP</text>
+    <text x="357" y="600" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#14335A">¬(x =_sim Trans_o)</text>
 
-    <rect x="272" y="814" width="196" height="130" fill="#14335A" stroke="#629E99" stroke-width="1.1"/>
-    <text x="370" y="838" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#F0F6FA">2. Ontological</text>
-    <text x="370" y="862" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Naturalistic stance: rejects</text>
-    <text x="370" y="880" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">ghostly Cartesian soul</text>
-    <text x="370" y="914" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">Hard Problem left open (§9)</text>
+    <line x1="440" y1="545" x2="480" y2="545" stroke="#000000" stroke-width="1.8" marker-end="url(#${uid}-arr-blk)"/>
+    <text x="460" y="534" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#000000">writes</text>
 
-    <rect x="480" y="814" width="196" height="130" fill="#14335A" stroke="#629E99" stroke-width="1.1"/>
-    <text x="578" y="838" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#F0F6FA">3. Phenomenological</text>
-    <text x="578" y="862" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Non-objectifying pre-reflective</text>
-    <text x="578" y="880" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">awareness (Sartre/Zahavi)</text>
-    <text x="578" y="914" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#87B9B2">Clashes cleanly w/ svasaṃvedana</text>
+    <!-- Inside_o Output Register Σ_o(t2) -->
+    <rect x="484" y="474" width="204" height="142" fill="#FFFFFF" stroke="#0F294A" stroke-width="1.8"/>
+    <text x="586" y="497" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="bold" fill="#0F294A">Register Σ_o(t₂) ⊂ Inside_o</text>
+
+    <rect x="498" y="508" width="176" height="27" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="586" y="526" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#000000">External Datum x  [Allowed]</text>
+
+    <rect x="498" y="542" width="176" height="29" fill="#F0F6FA" stroke="#14335A" stroke-width="1.1"/>
+    <text x="586" y="560" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">Proxy rep(o) ≠ o  [Allowed]</text>
+
+    <rect x="498" y="578" width="176" height="28" fill="url(#${uid}-hatch-excl)" stroke="#000000" stroke-dasharray="3 2" stroke-width="1"/>
+    <text x="586" y="596" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#000000">Live Trans_o  [Excluded]</text>
+
+    <!-- Sub-diagram B2: Allen Interval Retention-Impression-Protention Geometry -->
+    <rect x="40" y="646" width="662" height="114" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="54" y="666" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">ALLEN INTERVAL WINDOWING (WHY STAGE o(t₀) IS RETAINABLE WHILE LIVE Trans_o(I_now) REMAINS VEILED):</text>
+
+    <line x1="68" y1="726" x2="674" y2="726" stroke="#000000" stroke-width="1.2" marker-end="url(#${uid}-arr-blk)"/>
+    <line x1="120" y1="720" x2="120" y2="732" stroke="#000000" stroke-width="1"/>
+    <text x="120" y="745" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">t₀ (retained)</text>
+    <line x1="256" y1="720" x2="256" y2="732" stroke="#14335A" stroke-width="1.2"/>
+    <text x="256" y="745" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#14335A">t₁</text>
+    <line x1="470" y1="720" x2="470" y2="732" stroke="#14335A" stroke-width="1.2"/>
+    <text x="470" y="745" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#14335A">t₂</text>
+    <line x1="620" y1="720" x2="620" y2="732" stroke="#000000" stroke-width="1"/>
+    <text x="620" y="745" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">t₃</text>
+
+    <rect x="120" y="676" width="214" height="20" fill="#FFFFFF" stroke="#14335A" stroke-width="1.1"/>
+    <text x="227" y="690" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#14335A">Ret_o (Just-Past → rep(o))</text>
+
+    <rect x="256" y="700" width="214" height="22" fill="#14335A" stroke="#000000" stroke-width="1"/>
+    <text x="363" y="715" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#FFFFFF">I_now = [t₁, t₂] · Dur &gt; 0</text>
+
+    <rect x="470" y="676" width="150" height="20" fill="#F0F6FA" stroke="#000000" stroke-width="1.1"/>
+    <text x="545" y="690" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">Prot_o (Anticipated)</text>
+
+    <!-- PANEL C: Disambiguated Triadic Absence Matrix -->
+    <line x1="38" y1="774" x2="702" y2="774" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="38" y="796" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#14335A">C. TRIADIC ABSENCE DISAMBIGUATION &amp; SCIENTIFIC ADJUDICATION (§1.2, §9)</text>
+
+    <!-- Crisp 3-column scientific table -->
+    <rect x="40" y="810" width="662" height="30" fill="#F0F6FA" stroke="#000000" stroke-width="1.2"/>
+    <line x1="260" y1="810" x2="260" y2="972" stroke="#14335A" stroke-width="1"/>
+    <line x1="482" y1="810" x2="482" y2="972" stroke="#14335A" stroke-width="1"/>
+    <rect x="40" y="810" width="662" height="162" fill="none" stroke="#000000" stroke-width="1.2"/>
+
+    <text x="150" y="830" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#000000">1. Epistemic / Operational</text>
+    <text x="371" y="830" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#14335A">2. Ontological Status</text>
+    <text x="592" y="830" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#000000">3. Phenomenological Lived</text>
+
+    <text x="52" y="864" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">Concurrent Trans_o(I_now) cannot</text>
+    <text x="52" y="882" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">exhaustively inhabit Σ_o(t₂).</text>
+    <text x="52" y="904" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Quines, mirrors &amp; stages enter</text>
+    <text x="52" y="920" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">cleanly as mediated rep(o).</text>
+
+    <text x="272" y="864" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">Naturalistic physicalism under</text>
+    <text x="272" y="882" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">Kim (1998) supervenience.</text>
+    <text x="272" y="904" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Rejects Cartesian soul substance;</text>
+    <text x="272" y="920" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">leaves Hard Problem open (§9).</text>
+
+    <text x="494" y="864" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">Non-objectifying pre-reflective</text>
+    <text x="494" y="882" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#000000">awareness (Sartre / Zahavi).</text>
+    <text x="494" y="904" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Engages Yogācāra svasaṃvedana</text>
+    <text x="494" y="920" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">&amp; Candrakīrti critique (§7).</text>
+
+    <line x1="40" y1="936" x2="702" y2="936" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="150" y="958" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">Scope: Obs_phys &amp; Obs_ep</text>
+    <text x="371" y="958" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#000000">Zero downward causation</text>
+    <text x="592" y="958" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">Symmetry w/ Frankish (2016)</text>
   </svg>`;
 }
 
 // ---------------------------------------------------------------------------
-// FIGURE 2 (Paper I · Ch. 5): Axiom Stratification Lattice & Exclusions E1–E3
+// FIGURE 2 (Standalone Synthese · Ch. 5): Clean White Stratification Schematic
 // ---------------------------------------------------------------------------
 function svgFigure2(): string {
   const uid = 'fig2';
+  const renderTruthStrip = (x0: number, y0: number, vals: ['T' | 'F', 'T' | 'F', 'T' | 'F', 'T' | 'F']): string => {
+    const labels = ['A1', 'A2', 'A3', 'A4'];
+    return vals
+      .map((v, idx) => {
+        const cx = x0 + idx * 32;
+        const fill = v === 'T' ? '#F0F6FA' : '#FFFFFF';
+        const stroke = v === 'T' ? '#14335A' : '#000000';
+        const txtFill = v === 'T' ? '#14335A' : '#000000';
+        return `
+          <rect x="${cx}" y="${y0}" width="30" height="32" fill="${fill}" stroke="${stroke}" stroke-width="${v === 'F' ? '1.5' : '1'}"/>
+          <text x="${cx + 15}" y="${y0 + 12}" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#1E293B">${labels[idx]}</text>
+          <text x="${cx + 15}" y="${y0 + 26}" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="${txtFill}">${v}</text>
+        `;
+      })
+      .join('');
+  };
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046">
-    ${techDefs(uid)}
-    ${plateChrome(
-      uid,
-      'PAPER I · SYNTHESE · CHAPTER 5 (§13 · TABLE 7)',
-      'Axiom Stratification Lattice & Scope Exclusions',
-      'Independent {A1, A2, A4} vs. physical presupposition A4 ⇒_phys A3 and boundary limits E1–E3',
-      'Four-axiom logical minimality retracted; M_~A2 satisfies Def. 1 without A2',
-      'Programmatic Vector Schematic'
+    ${lightScientificDefs(uid)}
+    ${lightScientificChrome(
+      'SYNTHESE · CHAPTER 5 (§13 · TABLE 10)',
+      'Axiom Stratification Lattice & Scope Boundaries',
+      'Partial-order independence of {A1, A2, A4}, physical presupposition A4 ⇒_phys A3, and limits E1–E3',
+      'Four-axiom logical minimality explicitly retracted (§13); M_~A2 verifies Def. 1 locally without A2 parity',
+      'Vector Schematic · Fig. 2'
     )}
 
-    <!-- Top Node: Full Consistent Theory -->
-    <rect x="200" y="160" width="340" height="74" rx="4" fill="#12373A" stroke="#F0F6FA" stroke-width="1.6"/>
-    <text x="370" y="190" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F6FA">Obs_ep = (A1 ∧ A2 ∧ A4)  [A4 ⇒_phys A3]</text>
-    <text x="370" y="216" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#BFD0DA">Friedman Tier-(ii) Constitutive Observation Framework</text>
+    <!-- PANEL A: Hasse Stratification Lattice -->
+    <text x="38" y="148" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#14335A">A. PARTIAL-ORDER STRATIFICATION LATTICE &amp; SEPARATING COUNTERMODELS (TABLE 10)</text>
 
-    <!-- Arrows down to separating countermodels -->
-    <line x1="250" y1="234" x2="128" y2="306" stroke="#87B9B2" stroke-width="1.5" marker-end="url(#${uid}-arrow)"/>
-    <line x1="330" y1="234" x2="292" y2="306" stroke="#87B9B2" stroke-width="1.5" marker-end="url(#${uid}-arrow)"/>
-    <line x1="410" y1="234" x2="454" y2="306" stroke="#87B9B2" stroke-width="1.5" marker-end="url(#${uid}-arrow)"/>
-    <line x1="490" y1="234" x2="614" y2="306" stroke="#87B9B2" stroke-width="1.5" marker-end="url(#${uid}-arrow)"/>
+    <!-- Apex Consistent Node -->
+    <rect x="176" y="164" width="388" height="64" fill="#F0F6FA" stroke="#0F294A" stroke-width="1.8"/>
+    <rect x="180" y="168" width="380" height="56" fill="none" stroke="#14335A" stroke-width="0.7"/>
+    <text x="370" y="191" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#000000">Obs_ep  ⊨  (A1 ∧ A2 ∧ A4)   [with A4 ⇒_phys A3]</text>
+    <text x="370" y="213" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#14335A">Consistent Tier-(ii) Observation Architecture (S4H-TI Partial Order)</text>
 
-    <!-- 4 Countermodel Columns -->
-    <rect x="44" y="310" width="154" height="224" fill="#0B203B" stroke="#629E99" stroke-width="1.3"/>
-    <text x="121" y="338" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" fill="#F0F6FA">M_~A1</text>
-    <text x="121" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#87B9B2">Laplacian Toy Frame</text>
-    <line x1="56" y1="374" x2="186" y2="374" stroke="#35485B" stroke-width="1"/>
-    <text x="121" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#F0F6FA">A1 = F</text>
-    <text x="121" y="420" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#BFD0DA">A2=T · A3=T · A4=T</text>
-    <text x="121" y="454" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Single-world S4;</text>
-    <text x="121" y="472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">external non-contextual</text>
-    <text x="121" y="490" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">GlobalView(o_G) = T</text>
+    <!-- Directed separation edges -->
+    <line x1="230" y1="228" x2="118" y2="282" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <line x1="322" y1="228" x2="284" y2="282" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <line x1="418" y1="228" x2="454" y2="282" stroke="#14335A" stroke-width="1.8" marker-end="url(#${uid}-arr-blue)"/>
+    <line x1="510" y1="228" x2="622" y2="282" stroke="#000000" stroke-width="1.3" marker-end="url(#${uid}-arr-blk)"/>
+    <text x="158" y="256" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">drops A1</text>
+    <text x="292" y="256" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">drops A2</text>
+    <text x="454" y="256" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#14335A">drops A3 ⇒ ¬A4</text>
+    <text x="580" y="256" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">drops A4</text>
 
-    <rect x="210" y="310" width="154" height="224" fill="#0B203B" stroke="#629E99" stroke-width="1.3"/>
-    <text x="287" y="338" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" fill="#F0F6FA">M_~A2</text>
-    <text x="287" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#87B9B2">Solitary Co-World</text>
-    <line x1="222" y1="374" x2="352" y2="374" stroke="#35485B" stroke-width="1"/>
-    <text x="287" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#F0F6FA">A2 = F</text>
-    <text x="287" y="420" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#BFD0DA">A1=T · A3=T · A4=T</text>
-    <text x="287" y="454" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Satisfies Def. 1 locally!</text>
-    <text x="287" y="472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Shows A2 required only</text>
-    <text x="287" y="490" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">for public parity</text>
+    <!-- Countermodel Cards (4 columns) -->
+    <!-- M_~A1 -->
+    <rect x="40" y="286" width="154" height="222" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <text x="117" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#000000">M_~A1</text>
+    <text x="117" y="328" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#14335A">Laplacian Toy Frame</text>
+    <line x1="52" y1="340" x2="182" y2="340" stroke="#CBD5E1" stroke-width="1"/>
+    ${renderTruthStrip(54, 352, ['F', 'T', 'T', 'T'])}
+    <text x="117" y="410" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Single-world S4;</text>
+    <text x="117" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">non-contextual</text>
+    <text x="117" y="446" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#14335A">GlobalView(o_G) = T</text>
+    <text x="117" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">A1 independent</text>
 
-    <rect x="376" y="310" width="154" height="224" fill="#14335A" stroke="#F0F6FA" stroke-width="1.5"/>
-    <text x="453" y="338" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" fill="#F0F6FA">M_~A3</text>
-    <text x="453" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#87B9B2">Cut-Free Type III₁</text>
-    <line x1="388" y1="374" x2="518" y2="374" stroke="#51677B" stroke-width="1"/>
-    <text x="453" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#F0F6FA">A3 = F  ∧  A4 = F</text>
-    <text x="453" y="420" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#BFD0DA">A1 = T · A2 = T</text>
-    <text x="453" y="454" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#F0F6FA">Partial-order S4;</text>
-    <text x="453" y="472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#BFD0DA">witnesses physical</text>
-    <text x="453" y="490" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#87B9B2">presupposition A4 ⇒_phys A3</text>
+    <!-- M_~A2 -->
+    <rect x="206" y="286" width="154" height="222" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <text x="283" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#000000">M_~A2</text>
+    <text x="283" y="328" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#14335A">Solitary Co-World</text>
+    <line x1="218" y1="340" x2="348" y2="340" stroke="#CBD5E1" stroke-width="1"/>
+    ${renderTruthStrip(220, 352, ['T', 'F', 'T', 'T'])}
+    <text x="283" y="410" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Satisfies Def. 1 locally;</text>
+    <text x="283" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Equiv_inv(o_A, o_B) = F</text>
+    <text x="283" y="446" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">A2 parity non-analytic</text>
+    <text x="283" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">A2 independent</text>
 
-    <rect x="542" y="310" width="154" height="224" fill="#0B203B" stroke="#629E99" stroke-width="1.3"/>
-    <text x="619" y="338" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" fill="#F0F6FA">M_~A4</text>
-    <text x="619" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#87B9B2">RBW Static Cut</text>
-    <line x1="554" y1="374" x2="684" y2="374" stroke="#35485B" stroke-width="1"/>
-    <text x="619" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#F0F6FA">A4 = F</text>
-    <text x="619" y="420" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#BFD0DA">A1=T · A2=T · A3=T</text>
-    <text x="619" y="454" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Adynamical 4D slice</text>
-    <text x="619" y="472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">at [t, t] with Σ_tot ≡ 0;</text>
-    <text x="619" y="490" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">lacks living update span</text>
+    <!-- M_~A3 (Key Physical Stratification Witness) -->
+    <rect x="372" y="286" width="164" height="222" fill="#F0F6FA" stroke="#14335A" stroke-width="2"/>
+    <text x="454" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#0F294A">M_~A3</text>
+    <text x="454" y="328" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#14335A">Cut-Free Type III₁</text>
+    <line x1="386" y1="340" x2="522" y2="340" stroke="#14335A" stroke-width="0.9"/>
+    ${renderTruthStrip(391, 352, ['T', 'T', 'F', 'F'])}
+    <text x="454" y="410" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#000000">Partial-order S4 (w₀Rw₁);</text>
+    <text x="454" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">no Type I split collar</text>
+    <text x="454" y="446" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">disables pointer record</text>
+    <rect x="386" y="468" width="136" height="26" fill="#FFFFFF" stroke="#14335A" stroke-width="1.1"/>
+    <text x="454" y="485" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#14335A">Witness: A4 ⇒_phys A3</text>
 
-    <!-- Friedman Tier-(ii) Overthrow & Genuine Scope Exclusions -->
-    <rect x="44" y="566" width="652" height="172" rx="4" fill="#0B203B" stroke="#51677B" stroke-width="1.3"/>
-    <text x="62" y="592" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">FRIEDMAN TIER-(ii) ARCHITECTURE &amp; FALSIFICATION CRITERIA (§3)</text>
-    <text x="62" y="620" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#F0F6FA">• Tier (i) Formal Tools: S4H-TI partial-order logic, Allen intervals, nuclearity algebras (Paper II).</text>
-    <text x="62" y="646" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#F0F6FA">• Tier (ii) Revisable Constitutive Axioms: A1–A4 frame what counts as public, persistent empirical observation.</text>
-    <text x="62" y="672" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#BFD0DA">• Analogue: Just as Einsteinian relativity replaced Euclidean absolute space, A1–A4 would be overthrown by</text>
-    <text x="74" y="694" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#BFD0DA">closed-loophole non-contextual valuations, preferred-frame skew, or Δt → 0 discrimination.</text>
-    <text x="62" y="720" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#87B9B2">• Tier (iii) Concrete Empirical Tests: Prospective Experiments E1–E4 (Companion Paper III).</text>
+    <!-- M_~A4 -->
+    <rect x="548" y="286" width="154" height="222" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <text x="625" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#000000">M_~A4</text>
+    <text x="625" y="328" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#14335A">RBW Adynamical Cut</text>
+    <line x1="560" y1="340" x2="690" y2="340" stroke="#CBD5E1" stroke-width="1"/>
+    ${renderTruthStrip(562, 352, ['T', 'T', 'T', 'F'])}
+    <text x="625" y="410" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Blockworld 4D slice</text>
+    <text x="625" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">at [t, t], Σ_tot ≡ 0;</text>
+    <text x="625" y="446" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">lacks orthogonal time</text>
+    <text x="625" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#000000">A4 independent</text>
 
-    <!-- Bottom Exclusions & Counter-Positions -->
-    <rect x="44" y="762" width="652" height="202" rx="4" fill="#0F294A" stroke="#6A8195" stroke-width="1.3"/>
-    <text x="62" y="788" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#F0F6FA">EXPLICIT BOUNDARIES: WHAT A1–A4 DO NOT INCLUDE OR SOLVE (§§2, 5–9)</text>
+    <text x="370" y="530" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#14335A">Result: {A1, A2, A4} are mutually independent; 4-axiom minimality is retracted because A4 ⇒_phys A3.</text>
 
-    <rect x="62" y="806" width="194" height="138" fill="#08182E" stroke="#629E99" stroke-width="1.1"/>
-    <text x="159" y="830" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">Exclusion E1 · Ontology</text>
-    <text x="159" y="856" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#F0F6FA">Heidegger (Omitted Score)</text>
-    <text x="159" y="876" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Bohm non-local Q(t)</text>
-    <text x="159" y="896" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Advaita sākṣin witness</text>
-    <text x="159" y="922" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Hard Problem left open</text>
+    <!-- PANEL B: Friedman Three-Tiered Constitutive Stack -->
+    <line x1="38" y1="548" x2="702" y2="548" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="38" y="570" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#14335A">B. FRIEDMAN TIER-(ii) CONSTITUTIVE ARCHITECTURE &amp; OVERTHROW CONDITIONS (§3)</text>
 
-    <rect x="272" y="806" width="194" height="138" fill="#08182E" stroke="#629E99" stroke-width="1.1"/>
-    <text x="369" y="830" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">Exclusion E2 · Alterity</text>
-    <text x="369" y="856" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#F0F6FA">Levinas Ethical Face</text>
-    <text x="369" y="876" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Henry Auto-Affection</text>
-    <text x="369" y="896" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Yogācāra svasaṃvedana</text>
-    <text x="369" y="922" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Genuine counter-positions</text>
+    <line x1="66" y1="596" x2="66" y2="718" stroke="#14335A" stroke-width="1.6" marker-start="url(#${uid}-arr-blue)" marker-end="url(#${uid}-arr-blue)"/>
 
-    <rect x="482" y="806" width="194" height="138" fill="#08182E" stroke="#629E99" stroke-width="1.1"/>
-    <text x="579" y="830" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#87B9B2">Exclusion E3 · Saturation</text>
-    <text x="579" y="856" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#F0F6FA">Marion Saturated Excess</text>
-    <text x="579" y="876" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Overflows finite A3 cuts</text>
-    <text x="579" y="896" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#BFD0DA">Derrida trace = analogy</text>
-    <text x="579" y="922" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#A6BCC8">Marks epistemic perimeter</text>
+    <rect x="88" y="586" width="614" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.1"/>
+    <text x="102" y="610" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#000000">Tier (i)  · Formal Tools:</text>
+    <text x="278" y="610" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1E293B">Varying-domain S4H-TI logic, Allen intervals, nuclear split inclusions (§10, App. A)</text>
+
+    <rect x="88" y="636" width="614" height="44" fill="#F0F6FA" stroke="#14335A" stroke-width="1.6"/>
+    <rect x="88" y="636" width="6" height="44" fill="#14335A"/>
+    <text x="104" y="662" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#0F294A">Tier (ii) · Constitutive:</text>
+    <text x="278" y="655" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#000000">Revisable Axioms A1–A4 defining public persistent observation;</text>
+    <text x="278" y="672" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#14335A">Overthrown by loophole-closed non-contextuality, preferred frame, or Δt → 0</text>
+
+    <rect x="88" y="690" width="614" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.1"/>
+    <text x="102" y="714" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#000000">Tier (iii)· Empirical C1–C4:</text>
+    <text x="278" y="714" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1E293B">CH/CHSH bounds, ΔP_TV ≤ 0.02 parity, collar attenuation, ~100 ms TBW vs. nulls (§11)</text>
+
+    <!-- PANEL C: Domain Perimeter & Scope Exclusions E1–E3 -->
+    <line x1="38" y1="748" x2="702" y2="748" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="38" y="770" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#14335A">C. BOUNDED STRUCTURAL DOMAIN Dom(Σ_Obs) &amp; EXPLICIT EXCLUSIONS E1–E3 (§§2, 5–9)</text>
+
+    <!-- Concentric Geometric Perimeter Diagram -->
+    <rect x="40" y="784" width="256" height="190" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="168" cy="884" r="76" fill="url(#${uid}-hatch-blue)" stroke="#000000" stroke-dasharray="5 3" stroke-width="1.2"/>
+    <circle cx="168" cy="884" r="42" fill="#FFFFFF" stroke="#14335A" stroke-width="2"/>
+    <text x="168" y="881" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#000000">Dom(Σ_Obs)</text>
+    <text x="168" y="897" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#14335A">A1–A4 Scope</text>
+
+    <!-- Sector tags outside boundary -->
+    <text x="168" y="802" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#000000">OUTER LIMIT OF FORMALIZATION</text>
+    <text x="64" y="838" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">E1</text>
+    <text x="260" y="838" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">E2</text>
+    <text x="168" y="970" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#000000">E3 (Overflow)</text>
+
+    <!-- Right-hand Scope Exclusion Specification Table -->
+    <rect x="312" y="784" width="390" height="190" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <rect x="312" y="784" width="390" height="28" fill="#F0F6FA" stroke="#000000" stroke-width="1.2"/>
+    <text x="324" y="803" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#000000">EXCLUSION</text>
+    <text x="444" y="803" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#14335A">POSITIONS &amp; STATUS OUTSIDE Σ_Obs</text>
+
+    <line x1="312" y1="866" x2="702" y2="866" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="312" y1="920" x2="702" y2="920" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="432" y1="784" x2="432" y2="974" stroke="#14335A" stroke-width="1"/>
+
+    <text x="322" y="834" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#14335A">E1 · Ontology</text>
+    <text x="322" y="852" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1E293B">Non-local / Pre-cut</text>
+    <text x="442" y="832" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Heidegger (unscored); Bohm Q(t);</text>
+    <text x="442" y="850" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Advaita sākṣin; Hard Problem open (§9)</text>
+
+    <text x="322" y="888" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#000000">E2 · Alterity</text>
+    <text x="322" y="906" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1E293B">Counter-positions</text>
+    <text x="442" y="886" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Levinas Face (✗ A2/A3); Henry immanence;</text>
+    <text x="442" y="904" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Dignāga svasaṃvedana luminosity (§§6–7)</text>
+
+    <text x="322" y="942" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#14335A">E3 · Saturation</text>
+    <text x="322" y="960" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1E293B">Upper Perimeter</text>
+    <text x="442" y="940" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#000000">Marion saturated excess (✗ A3);</text>
+    <text x="442" y="958" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1E293B">Derrida différance qualified as analogy (§6)</text>
   </svg>`;
 }
 
@@ -854,7 +1048,8 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     anchorChapter: 1,
     title: 'Pre-Axiomatic Observer (Def. 1) & Non-Simultaneous Operational Exclusion (Def. 2)',
     caption:
-      'Panel A separates Definition 1 (D_TV transition distinguishability across t₁ < t₂ without A2 parity built in), illustrating why latching sensor arrays qualify while passive non-retentive thermostats do not. Panel B details NSOE: ongoing execution Trans_o(I_now) cannot co-appear exhaustively inside its concurrent register Σ_o(t₂), while mediated proxies rep(o) (mirrors, quines, retentions) appear legitimately. Panel C contrasts Epistemic, Ontological, and Phenomenological absence.',
+      'Panel A plots Definition 1 (D_TV transition distinguishability across t₁ < t₂ without A2 parity built in), contrasting persistent latching sensors against decaying non-retentive thermostats. Panel B traces the operational collar B_o, Breuer capacity bound, register array Σ_o(t₂), and Allen interval geometry across I_now = [t₁, t₂], explaining why mediated proxies rep(o) enter Σ_o while live Trans_o(I_now) remains concurrently excluded. Panel C distinguishes Epistemic, Ontological, and Phenomenological absence.',
+    theme: 'light-scientific',
     svgMarkup: svgFigure1()
   },
   {
@@ -862,9 +1057,10 @@ export const SYNTHESE_FIGURES: SyntheseFigureSpec[] = [
     paperId: 'paper-1',
     figureNumber: 'Figure 2',
     anchorChapter: 5,
-    title: 'Axiom Stratification Lattice (M_~A1..M_~A4), Friedman Tier-(ii) Scope, and Exclusions E1–E3',
+    title: 'Axiom Stratification Lattice (M_~A1..M_~A4), Friedman Tier-(ii) Stack, and Exclusions E1–E3',
     caption:
-      'Directed stratification showing mutual independence of {A1, A2, A4} across countermodels M_~A1, M_~A2 (solitary Def. 1 system lacking A2 parity), and M_~A4, alongside physical presupposition A4 ⇒_phys A3 witnessed by M_~A3 (retracting four-axiom logical minimality). Bottom panels mark Friedman Tier-(ii) overhaul criteria and explicit exclusions E1 (Heidegger/Bohm/sākṣin), E2 (Levinas/Henry/svasaṃvedana), and E3 (Marion).',
+      'Directed stratification lattice establishing mutual independence of {A1, A2, A4} across separating countermodels M_~A1, M_~A2 (solitary Def. 1 system lacking A2 parity), and M_~A4, alongside physical presupposition A4 ⇒_phys A3 witnessed by M_~A3 (retracting four-axiom logical minimality). Panels B–C display Friedman’s three-tiered architecture and the bounded domain Dom(Σ_Obs) relative to exclusions E1 (Heidegger/Bohm/sākṣin), E2 (Levinas/Henry/svasaṃvedana), and E3 (Marion).',
+    theme: 'light-scientific',
     svgMarkup: svgFigure2()
   },
   {

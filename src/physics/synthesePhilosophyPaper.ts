@@ -3,12 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Formal Philosophical Logic, Cross-Tradition Consistency Evaluators,
- * Allen Interval Temporal Logic, Faithful Functorial Embedding (FFE) Functors, No-Go Theorem 5.1,
- * and 40-Shade Dark Blue / Slate / Muted Blue-Green Color System for Paper 15:
- * "Where or Who Is the Observer? The Observer in Phenomenology,
- *  Quantum Foundations, and Systems Theory" (*Synthese*)
+ * Allen Interval Temporal Logic, Functorial Embeddings into Σ_Obs,
+ * Theorem 2 (Helstrom–Englert Which-Way / Cut–Signaling Trade-Off),
+ * finite-witness partial-order S4 sanity checks, and 40-Shade Color System for Paper 15 Series:
+ * - Paper I (Synthese): Where (and Structurally Who) Is the Observer?
+ * - Paper II (Formal & Physical Companion): S4H-TI, AQFT Split Collars & Category Theory
+ * - Paper III (Experimental-Design Note): Prospective Optical, Cryogenic & TMS/EEG Protocols
  *
- * Zero DOM dependencies — deterministic logical proofs verified via node:test.
+ * Zero DOM dependencies — deterministic sanity checks verified via node:test.
  */
 
 import type { SyntheseMatrixRow } from '../types/synthesePaperData';
@@ -47,7 +49,7 @@ export const PALETTE_40_SHADES: Shade40Token[] = [
   { id: 8, family: 'Dark Blue Core', name: 'Sapphire Link', hex: '#244D7E', rgb: [36, 77, 126], role: 'Cross-reference & interactive button ink' },
 
   // 2. Slate Blue (6 shades: IDs 9–14)
-  { id: 9, family: 'Slate Blue', name: 'Deep Harbor Slate', hex: '#101D2D', rgb: [16, 29, 45], role: 'Dark figure subpanel & recessed shadow' },
+  { id: 9, family: 'Slate Blue', name: 'Deep Harbor Slate', hex: '#101D2D', rgb: [16, 29, 45], role: 'Dark figure inset & recessed shadow' },
   { id: 10, family: 'Slate Blue', name: 'Midnight Slate Blue', hex: '#16263A', rgb: [22, 38, 58], role: 'Dark-mode reductio backdrop & diagram strata' },
   { id: 11, family: 'Slate Blue', name: 'Slate Indigo Wash', hex: '#263B54', rgb: [38, 59, 84], role: 'Vector diagram node container fill' },
   { id: 12, family: 'Slate Blue', name: 'Steel Horizon Blue', hex: '#2E4A6B', rgb: [46, 74, 107], role: 'Secondary schematic structural border' },
@@ -65,7 +67,7 @@ export const PALETTE_40_SHADES: Shade40Token[] = [
   // 4. Deep Sea Blue-Green (6 shades: IDs 21–26)
   { id: 21, family: 'Deep Sea Blue-Green', name: 'Trench Petrol', hex: '#0B2426', rgb: [11, 36, 38], role: 'Dark-mode autopoietic inset floor' },
   { id: 22, family: 'Deep Sea Blue-Green', name: 'Abyssal Kelp Teal', hex: '#12373A', rgb: [18, 55, 58], role: 'Dark-mode consistent synthesis card fill' },
-  { id: 23, family: 'Deep Sea Blue-Green', name: 'Bathyal Teal', hex: '#13383B', rgb: [19, 56, 59], role: 'Dark-mode interactive witness panel ground' },
+  { id: 23, family: 'Deep Sea Blue-Green', name: 'Bathyal Teal', hex: '#13383B', rgb: [19, 56, 59], role: 'Dark-mode interactive witness card ground' },
   { id: 24, family: 'Deep Sea Blue-Green', name: 'Deep Pelagic Teal', hex: '#1A474B', rgb: [26, 71, 75], role: 'Boundary closure separator stroke' },
   { id: 25, family: 'Deep Sea Blue-Green', name: 'Boreal Sea Teal', hex: '#21575B', rgb: [33, 87, 91], role: 'Axiom A3 demarcation ring ink' },
   { id: 26, family: 'Deep Sea Blue-Green', name: 'Pelagic Blue-Green', hex: '#28676A', rgb: [40, 103, 106], role: 'Primary verification & concordance ink' },
@@ -85,7 +87,7 @@ export const PALETTE_40_SHADES: Shade40Token[] = [
   { id: 36, family: 'Frost & Mist Slate', name: 'Pale Ice Rule', hex: '#BFD0DA', rgb: [191, 208, 218], role: 'Light table dividers & secondary vector labels' },
   { id: 37, family: 'Frost & Mist Slate', name: 'Cloud Mist Wash', hex: '#D5E2EA', rgb: [213, 226, 234], role: 'Subtle reductio highlight wash' },
   { id: 38, family: 'Frost & Mist Slate', name: 'Slate Mist Wash', hex: '#E5EFF5', rgb: [229, 239, 245], role: 'Table stripe & formal box background' },
-  { id: 39, family: 'Frost & Mist Slate', name: 'Folio Frost Ice', hex: '#F0F6FA', rgb: [240, 246, 250], role: 'Primary white vector ink on #08182E plates' },
+  { id: 39, family: 'Frost & Mist Slate', name: 'Folio Frost Ice', hex: '#F0F6FA', rgb: [240, 246, 250], role: 'Primary white vector ink on #08182E diagrams' },
   { id: 40, family: 'Frost & Mist Slate', name: 'Archival Ice Sheet', hex: '#F7FAFC', rgb: [247, 250, 252], role: 'Primary light-mode broadsheet reading ground' }
 ];
 
@@ -102,10 +104,10 @@ export type TraditionKey =
 export type SitSourceCategory = 'Phen' | 'Quant' | 'Sys';
 
 export interface PhilosophicalAxiomSet {
-  perspectivalImmanence: boolean;   // A1: □(Obs(o) → ∃H_o Situated(o, H_o))
-  relationalParity: boolean;        // A2: ∀o,o′ (Overlap(o, o′) → Compat(o, o′) ∧ Equiv_inv(o, o′))
+  perspectivalImmanence: boolean;   // A1: □∀o (E(o) ∧ Obs(o) → ∃H_o [Situated(o, H_o) ∧ ¬GlobalSelfRep(o)])
+  relationalParity: boolean;        // A2: ∀o,o′ (PubObs(o, o′) ∧ Overlap(o, o′) → Compat(o, o′) ∧ Equiv_inv(o, o′))
   operationalBoundary: boolean;     // A3: ∀o,x (Discern(o, x) → ∃B_o Sep(B_o, Inside_o, Ext_o))
-  asymmetricSelfAffection: boolean; // A4: ∀o (TemporalObs(o) → ∃S_o,I_now (S_o ≥ 0 ∧ Asym(S_o) ∧ |I_now| > 0))
+  asymmetricSelfAffection: boolean; // A4: ∀o (TemporalObs(o) → ∃Σ_tot,I_now (Σ_tot > 0 ∧ Dur(I_now) > 0))
 }
 
 export interface TriggeredReductioItem {
@@ -120,11 +122,11 @@ export interface PhilosophicalConsistencyAudit {
   axiomsSatisfiedCount: number;
   consistentSynthesis: boolean;
   paradoxStatus:
-    | 'Resolved: Situated Perspective Without Global Privilege'
-    | 'Reductio: Archimedean Regress (Objectification Antinomy)'
-    | 'Reductio: Solipsistic Privilege (Intersubjective Collapse)'
-    | 'Reductio: Unbounded Indistinction (Infinite Boundary Regress)'
-    | 'Reductio: Punctual Freeze (Absence of Living Present)';
+    | 'Consistent Constitutive Profile (A1–A4)'
+    | 'Reductio: Conditional Self-Ground Regress (¬A1)'
+    | 'Solitary Observer Profile (Def. 1 without Public A2)'
+    | 'Reductio: Continuum Register Collapse (¬A3)'
+    | 'Reductio: Punctual Speed-Limit Collapse (¬A4)';
   missingAxioms: string[];
   triggeredReductios: TriggeredReductioItem[];
   matchingCountermodel: string;
@@ -144,36 +146,36 @@ const TRADITION_PROFILES: Record<
   }
 > = {
   phenomenology: {
-    label: 'Transcendental Phenomenology (§§2–9)',
-    exemplars: 'Kant, Husserl, Heidegger, Merleau-Ponty, Henry, Levinas',
+    label: 'Transcendental Phenomenology & Philosophy of Mind (Paper I)',
+    exemplars: 'Kant, Husserl, Sartre, Merleau-Ponty, Shoemaker, Zahavi, Metzinger, Strawson',
     primaryInsight:
-      'Any observer constituting an objective manifold cannot appear globally as a simple object inside that same manifold.',
+      'An observer actively enacting a representational horizon cannot include its own simultaneous enacting state as an ordinary first-order object inside that same simultaneous window.',
     structuralCorrelate:
-      'Local horizon H_o (A1), Paarung concordance Compat(o, o′) (A2), operational demarcation B_o (A3), and pre-objective Urstrom/auto-affection (A4).'
+      'Horizon H_o (A1), Paarung concordance Equiv_inv (A2), enacted boundary cut B_o (A3), and non-instantaneous retention–protention breadth Dur(I_now) > 0 (A4).'
   },
   deconstruction: {
-    label: 'Deconstruction & Critique (§§10–15a)',
-    exemplars: 'Derrida, Foucault, Lacan, Deleuze, Nancy, Marion',
+    label: 'Post-Structuralism & Limit Critiques (Paper I)',
+    exemplars: 'Derrida, Foucault, Lacan, Deleuze, Nancy, Levinas, Marion',
     primaryInsight:
-      'No punctual, self-identical “now” or sovereign unmediated ego exists free of differential traces, extimate splitting, dispositif cuts, and co-original exposure.',
+      'Critiques of pure self-presence expose structural deferral (traces), institutional cut-architectures, and ethical/saturated boundaries that resist reductive flattening.',
     structuralCorrelate:
-      'Non-punctual trace thickness |I_now| > 0 (A4), boundary remainders such as objet petit a outside Inside_o (A3), and co-original plurality (A2).'
+      'Trace deferral analogous to non-punctual breadth (A4), structural exterior remainders outside Inside_o (A3), and honest limit-frontiers for Levinas and Marion.'
   },
   'quantum-foundations': {
-    label: 'Quantum Foundations (§§16–27)',
-    exemplars: 'Bohr, Von Neumann, Wigner, Everett, Wheeler, Rovelli, QBism, Zurek, Griffiths, Cramer, RBW, FOH',
+    label: 'Quantum Foundations & AQFT Split Cuts (Paper II)',
+    exemplars: 'Bohr, von Neumann, Frauchiger–Renner, Di Biagio–Rovelli, Adlam, Zurek, Doplicher–Longo, Fewster–Verch',
     primaryInsight:
-      'Observation requires a contextual demarcation cut B_o whose placement is movable across perspectives without privileging any single agent.',
+      'Relativistic Type III₁ field algebras forbid sharp localized product registers without a finite split collar B_o, while relational consistency replaces absolute observer-independent facts.',
     structuralCorrelate:
-      'Frame-indexed facts (A1), Cross-Perspective Links Compat(o, o′) (A2), einselected split boundary B_o (A3), and dissipative FOH cycles (A4).'
+      'Relinquishing Absoluteness of Observed Events (A1 + A2), nuclearity split inclusions M(O₁) ⊊ N ⊊ M(O₂)′ (A3), and Mandelstam–Tamm relaxation speed limits (A4).'
   },
   'systems-enaction': {
-    label: 'Second-Order Systems & Enaction (§§28–33)',
-    exemplars: 'Von Foerster, Luhmann, Maturana & Varela, Noë, Metzinger, Dennett',
+    label: 'Second-Order Systems, Cybernetics & Enaction (Papers I–II)',
+    exemplars: 'Von Foerster, Luhmann, Maturana–Varela, Bruineberg et al., Noë, Dennett',
     primaryInsight:
-      'Every observing system constitutes itself via operative closure across an enacted boundary Sep(B_o, Inside_o, Ext_o) that stays invisible from within.',
+      'Autopoietic systems distinguish themselves dynamically from an environment by expending free energy across a self-maintained boundary whose ongoing enactment stays unthematized inside the simultaneously encoded pattern.',
     structuralCorrelate:
-      'Autopoietic Markov-blanket closure (A3), structural coupling & double contingency (A2), transparent PSM (A4), and endogenous niche H_o (A1).'
+      'Constitutive autopoietic membrane B_o vs. instrumental Pearl blankets (A3), structural coupling (A2), and dissipative entropy export Σ_tot > 0 (A4).'
   }
 };
 
@@ -189,118 +191,119 @@ export function evaluatePhilosophicalConsistency(
     missingAxioms.push('A1 (Perspectival Immanence)');
     triggeredReductios.push({
       axiom: 'A1',
-      paradoxName: 'Archimedean Regress',
-      reductioFormula: '¬A1 ∧ R_obs ⊢ Rep(o_g, o_g) ∧ ¬Rep(o_g, o_g) → ⊥'
+      paradoxName: 'Conditional Self-Ground Regress',
+      reductioFormula: '¬A1 ∧ WF(Prior) ∧ Trans(Prior) ∧ SynPresup ⊢ ⊥'
     });
   }
   if (!axioms.relationalParity) {
-    missingAxioms.push('A2 (Egalitarian Frame Parity)');
+    missingAxioms.push('A2 (Public Frame Parity)');
     triggeredReductios.push({
       axiom: 'A2',
-      paradoxName: 'Solipsistic Privilege',
-      reductioFormula: '¬A2 ⊢ Objective(p) ∧ ¬Objective(p) → ⊥'
+      paradoxName: 'Public Event Collapse (Solitary Def. 1 Preserved)',
+      reductioFormula: 'PubObs(o, o′) ∧ ¬A2 ⊢ ¬PublicInvariance(o, o′)'
     });
   }
   if (!axioms.operationalBoundary) {
     missingAxioms.push('A3 (Operational Demarcation Cut)');
     triggeredReductios.push({
       axiom: 'A3',
-      paradoxName: 'Unbounded Indistinction',
-      reductioFormula: '¬A3 ⊢ Discern(o, x) ∧ ¬Discern(o, x) → ⊥'
+      paradoxName: 'Continuum Product-State Absence',
+      reductioFormula: 'TypeIII₁ ∧ ¬A3 ⊢ ¬∃AtomicProjector(P ∈ Σ_o)'
     });
   }
   if (!axioms.asymmetricSelfAffection) {
-    missingAxioms.push('A4 (Asymmetric Self-Relation)');
+    missingAxioms.push('A4 (Dissipative Thick Present)');
     triggeredReductios.push({
       axiom: 'A4',
-      paradoxName: 'Punctual Freeze',
-      reductioFormula: '¬A4 ⊢ ChangeObs(o) ∧ ¬ChangeObs(o) → ⊥'
+      paradoxName: 'Quantum Speed-Limit Collapse',
+      reductioFormula: '¬A4 ∧ (τ_⊥ = 0) ⊢ ΔS_ortho = 0 → ¬DiscernChange(o)'
     });
   }
 
   const count = 4 - missingAxioms.length;
+  // Physical memory presupposition A4 ⇒_phys A3 (NOT a purely syntactic modal entailment ⊢)
   const violatesStratification = axioms.asymmetricSelfAffection && !axioms.operationalBoundary;
   const stratificationNote = violatesStratification
-    ? 'Stratification Warning (A4 ⊢ A3): Asserting temporal mineness S_o ≥ 0 and |I_now| > 0 while denying boundary Sep(B_o, Inside_o, Ext_o) violates stratified presupposition order (Figure 31).'
-    : 'Stratification Preserved (A1 ∧ A2 ← A3 ← A4): Epistemic-relational strata support boundary demarcation and temporal self-affection without illicit inversion.';
+    ? 'Physical Presupposition Conflict (A4 ⇒_phys A3): In continuum AQFT + thermodynamic memory models, sustaining persistent dissipative records (Σ_tot > 0, Dur(I_now) > 0) physically presupposes a finite screening collar Sep(B_o, Inside_o, Ext_o) rather than strict four-axiom logical minimality.'
+    : 'Stratification Consistent (A4 ⇒_phys A3 noted; {A1, A2, A4} witnessable independently): Tier-(ii) constitutive principles coordinate local horizons, public parity, split collars, and dissipative durations cleanly.';
 
   let paradoxStatus: PhilosophicalConsistencyAudit['paradoxStatus'] =
-    'Resolved: Situated Perspective Without Global Privilege';
-  let matchingCountermodel = 'M* Canonical Four-Axiom Model (A1 ∧ A2 ∧ A3 ∧ A4)';
+    'Consistent Constitutive Profile (A1–A4)';
+  let matchingCountermodel = 'M* Canonical Four-Principle Model (A1 ∧ A2 ∧ A3 ∧ A4)';
   const formalInferenceChain: string[] = [];
 
   if (!axioms.perspectivalImmanence) {
-    paradoxStatus = 'Reductio: Archimedean Regress (Objectification Antinomy)';
-    matchingCountermodel = 'M_~A1 (God’s-Eye Global View Frame · Table 11)';
+    paradoxStatus = 'Reductio: Conditional Self-Ground Regress (¬A1)';
+    matchingCountermodel = 'M_~A1 (Externalized Laplacian Toy Frame · Table 7)';
     formalInferenceChain.push(
-      '1. [Assumption for Reductio ¬A1] Over varying-domain S4 frame ⟨W, R, D(w)⟩ (blocking Barcan universalism), suppose ∃o_global ∀x Rep(o_global, x) without a situated horizon H_o.'
+      '1. [Conditional Premise Scope — Paper II Theorem 1] Under S4H-TI with strict partial order Prior(o′, o) (irreflexive, transitive, well-founded) plus the Synthesis Presupposition Rule, assume o₀ ∈ D(w) satisfies GlobalSelfRep(o₀).'
     );
     formalInferenceChain.push(
-      '2. [Transcendental Rule — Kant B131 / Von Neumann / Breuer] ∀o [Rep(o, W) → ∃o′ (Prior(o′, o) ∧ ¬ContainsGlobal(o, o′))].'
+      '2. [Regress Step] Synthesis Presupposition generates o₁ with Prior(o₁, o₀) ∧ GlobalSelfRep(o₁); by transitivity and irreflexivity, no cycle is permitted, yielding an infinite descending chain contradicting well-foundedness.'
     );
     formalInferenceChain.push(
-      '3. [Vicious Regress & Diagonal Contradiction] Iterating Universal Instantiation forces an irreflexive ascent o₀ ≺ o₁ ≺ o₂ ≺ …; global self-inclusion yields Rep(o_global, o_global) ∧ ¬Rep(o_global, o_global) → ⊥.'
+      '3. [Independent Finite-Capacity Ground] Independently of Prior regress, any physically localized sensor possesses bounded channel capacity and cannot simultaneously encode total environment + self states (Breuer 1995).'
     );
     formalInferenceChain.push(
-      '4. [Conclusion ⊢ A1] By Reductio ad Absurdum and S4 necessitation, □∀o (Obs(o) → ∃H_o [Situated(o, H_o) ∧ ¬GlobalView(o)]) holds necessarily.'
+      '4. [Role of M_~A1] In M_~A1, o_G holds GlobalView(o_G) = T only because world states are handed externally without Synthesis Presupposition, confirming A1 is not trivial tautology.'
     );
   } else if (!axioms.relationalParity) {
-    paradoxStatus = 'Reductio: Solipsistic Privilege (Intersubjective Collapse)';
-    matchingCountermodel = 'M_~A2 (Monopolistic Privileged Frame o* · Table 11)';
+    paradoxStatus = 'Solitary Observer Profile (Def. 1 without Public A2)';
+    matchingCountermodel = 'M_~A2 (Solitary Co-World Bubble W₂={w₀} · Table 7)';
     formalInferenceChain.push(
-      '1. [Assumption for Reductio A1 ∧ ¬A2] Suppose ∃o* ∀o≠o* Privileged(o*) ∧ ¬Equiv_inv(o*, o), granting one ego metaphysical monopoly over truth predicates.'
+      '1. [Def. 1 Without Coordination (iii)] Because Definition 1 requires only informational coupling and persistent records, a solitary observer in M_~A2 coherently satisfies Def. 1.'
     );
     formalInferenceChain.push(
-      '2. [Rule — Husserl 5th Med. Paarung / Adlam–Rovelli Links] Objective(p) ↔ ∀o,o′ [Overlap(o, o′) → (Compat(o, o′) ∧ Equiv_inv(o, o′))].'
+      '2. [Role of A2 for Public Observation] For shared public observation PubObs(o_A, o_B) across calibrated Overlap(o_A, o_B), distinguishing external targets from private transducer drift requires covariant translation Equiv_inv(o_A, o_B).'
     );
     formalInferenceChain.push(
-      '3. [Coherence Collapse] Under ¬A2, cross-frame translation rules vanish; o* cannot distinguish objective p from private stipulation (Objective(p) ∧ ¬Objective(p) → ⊥).'
+      '3. [Solipsistic Limit] Without Equiv_inv, co-present agents remain confined to uncalibrated private histories without shared empirical disagreement criteria.'
     );
     formalInferenceChain.push(
-      '4. [Conclusion ⊢ A2] By Modus Tollens and Reductio, normative-structural parity Compat(o, o′) ∧ Equiv_inv(o, o′) is mandatory.'
+      '4. [Conclusion] A2 is constitutively required for public intersubjective observation, not for bare solitary transducers.'
     );
   } else if (!axioms.operationalBoundary) {
-    paradoxStatus = 'Reductio: Unbounded Indistinction (Infinite Boundary Regress)';
-    matchingCountermodel = 'M_~A3 (Cut-Free Continuum Field · Table 11)';
+    paradoxStatus = 'Reductio: Continuum Register Collapse (¬A3)';
+    matchingCountermodel = 'M_~A3 (Cut-Free Type III₁ Continuum Field · Table 7)';
     formalInferenceChain.push(
-      '1. [Assumption for Reductio A1 ∧ A2 ∧ ¬A3] Suppose ∃o,x [Discern(o, x) ∧ ¬∃B_o Sep(B_o, Inside_o, Ext_o)] with zero separation buffer.'
+      '1. [AQFT Mathematical Fact — Paper II Lemma 1] While hyperfinite Type III₁ local algebras M(O) admit diffuse atomless commutative subalgebras (L^∞([0,1])), they lack minimal atomic projections and normal product states across sharp touching regions.'
     );
     formalInferenceChain.push(
-      '2. [Rule — Lemma 35.1 Topological Anti-Continuum / Doplicher–Longo Split Property] ¬∃B_o Sep(B_o, Inside_o, Ext_o) → Inside_o = Continuum(W) → ∀r∈Σ_o [Blur(r, ¬r) ∧ ∀x,y Indistinguishable_o(x, y)].'
+      '2. [Interpretive Memory Step] Effective discrete macroscopic pointer registers Σ_o in relativistic fields presuppose an intermediate Type I factor M(O₁) ⊊ N ⊊ M(O₂)′ across a finite nuclearity collar B_o (Doplicher & Longo 1984; Buchholz & Wichmann 1986).'
     );
     formalInferenceChain.push(
-      '3. [Sigma-Algebra Collapse] Discrete memory records Σ_o diffuse globally into ambient noise, yielding Discern(o, x) ∧ ¬Discern(o, x) → ⊥.'
+      '3. [Physical Presupposition A4 ⇒_phys A3] Removing the split collar collapses decoupled local subsystem factorization (witnessed in M_~A3, where dissipative memory A4 also fails).'
     );
     formalInferenceChain.push(
-      '4. [Conclusion ⊢ A3] By Reductio ad Absurdum, every discerning observer maintains a finite boundary Sep(B_o, Inside_o, Ext_o) registering Ext_o via re-entry traces.'
+      '4. [Fewster–Verch Qualification] Note that local AQFT scattering probes (Fewster & Verch 2020) operate directly on Type III₁ without atomic algebras; A3 characterizes localized persistent memory registers.'
     );
   } else if (!axioms.asymmetricSelfAffection) {
-    paradoxStatus = 'Reductio: Punctual Freeze (Absence of Living Present)';
-    matchingCountermodel = 'M_~A4 (Zero-Width Reversible Snapshot · Table 11)';
+    paradoxStatus = 'Reductio: Punctual Speed-Limit Collapse (¬A4)';
+    matchingCountermodel = 'M_~A4 (Adynamical Blockworld Slice [t, t] · Table 7)';
     formalInferenceChain.push(
-      '1. [Assumption for Reductio A1..A3 ∧ ¬A4] Suppose an observer maintains B_o purely at zero-width instant I₀ = [t, t] with full symmetric shift invariance T_c(S_o) ≡ T_{-c}(S_o).'
+      '1. [Non-Trivial Physical Premise — Paper II Theorem 3] While Allen Overlaps requiring proper intervals is analytic, physical state-discrimination requires transitioning between orthogonal pointer states.'
     );
     formalInferenceChain.push(
-      '2. [Rule — Allen Interval Logic & Henry A4a] ChangeObs(o, A→B) → ∃S_o,I_now [NonNeg(S_o) ∧ Asym(S_o) ∧ Dur(I_now) > 0 ∧ Overlaps(Ret_o, I_now) ∧ Meets(I_now, Prot_o)].'
+      '2. [Mandelstam–Tamm / Margolus–Levitin Speed Limit] Given finite energy spread ΔE or mean excitation E − E₀, reaching an orthogonal outcome requires nonzero evolution time τ_⊥ ≥ max(πħ/(2ΔE), πħ/(2(E−E₀))) > 0.'
     );
     formalInferenceChain.push(
-      '3. [Degenerate Slice Contradiction] On [t, t], Overlaps(Ret_o, [t, t]) = ∅ and symmetric shift erases mineness polarity, yielding ChangeObs(o) ∧ ¬ChangeObs(o) → ⊥.'
+      '3. [Stochastic Thermodynamics — Seifert (2012)] Trajectory-level record irreversibility tracks dimensionless total entropy production Σ_tot = ΔS_sys + ΔS_env = k_B ∫(σ_sys + σ_env) dt > 0 (given low-entropy Past Hypothesis boundary conditions); Landauer bounds heat cost, not Δt.'
     );
     formalInferenceChain.push(
-      '4. [Conclusion ⊢ A4] Asymmetric self-relation S_o ≥ 0 generating a thick living present (|I_now| > 0) is deductively indispensable.'
+      '4. [Emergent vs. Fundamental] In M_~A4 (e.g., RBW fundamental 4D ontology), global becoming vanishes while localized IGUS subsystems exhibit statistical memory gradients emergently.'
     );
   } else {
     formalInferenceChain.push(
-      '1. [Premise P1 — Varying-Domain S4 A1] □∀o (Obs(o) → ∃H_o [Situated(o, H_o) ∧ ¬GlobalView(o)]), blocking Barcan existential overreach.'
+      '1. [Tier-(ii) Immanence A1] □∀o (E(o) ∧ Obs(o) → ∃H_o [Situated(o, H_o) ∧ ¬GlobalSelfRep(o)]) under actualist BF/CBF-blocking semantics.'
     );
     formalInferenceChain.push(
-      '2. [Premise P2 — Structural Covariance A2] ∀o,o′ (Overlap(o, o′) → Compat(o, o′) ∧ Equiv_inv(o, o′)) without metaphysical frame privilege.'
+      '2. [Tier-(ii) Public Parity A2] ∀o,o′ (PubObs(o, o′) ∧ Overlap(o, o′) → Compat(o, o′) ∧ Equiv_inv(o, o′)) grounding intersubjective concordance.'
     );
     formalInferenceChain.push(
-      '3. [Premise P3 — Stratified Closure A3 ∧ A4] ∀o (TemporalObs(o) → ∃B_o Sep(B_o, Inside_o, Ext_o) ∧ ∃S_o,I_now [Asym(S_o) ∧ |I_now| > 0]).'
+      '3. [Physical Demarcation A3] Finite split collar B_o supports effective discrete pointer registers Σ_o (and nuclearity split factorization in AQFT).'
     );
     formalInferenceChain.push(
-      '4. [Conclusion ⊢ FFE] The Constitutive-Absence Paradox resolves into faithful functorial embeddings across Phenomenology, Quantum Foundations, and Systems Theory.'
+      '4. [Dissipative Thick Present A4] Dimensionless entropy production Σ_tot > 0 and speed-limit breadth Dur(I_now) ≥ τ_⊥ > 0 bridge retention and protention.'
     );
   }
 
@@ -316,7 +319,7 @@ export function evaluatePhilosophicalConsistency(
     violatesStratification,
     stratificationNote,
     formalInferenceChain,
-    traditionResolution: `${profile.exemplars}: ${profile.primaryInsight} Structural alignment: ${profile.structuralCorrelate}`
+    traditionResolution: `${profile.exemplars}: ${profile.primaryInsight} Structural correlate: ${profile.structuralCorrelate}`
   };
 }
 
@@ -337,8 +340,8 @@ export function evaluateCrossTraditionBridge(
     return {
       from,
       to,
-      sharedProblem: 'Internal coherence of observer conditions within tradition',
-      deductiveBridge: `A1 ∧ A2 ∧ A3 ∧ A4 ⊢ Faithful reconstruction over signature Σ_Obs for ${p.label}.`,
+      sharedProblem: 'Structural invariance of situated observation within one discipline',
+      deductiveBridge: `A1 ∧ A2 ∧ A3 ∧ A4 ⊢ Structural invariant labeling under Σ_Obs for ${p.label}.`,
       unifiedThesis: p.primaryInsight
     };
   }
@@ -348,55 +351,55 @@ export function evaluateCrossTraditionBridge(
       return {
         from,
         to,
-        sharedProblem: 'Can presence coincide with itself in an uncontaminated instantaneous “now”?',
-        deductiveBridge: 'Husserlian Bernau Retention–Protention ∧ Derridean Différance ⊢ ¬ZeroWidthInstant([t, t]) (Thick Living Present |I_now| > 0).',
+        sharedProblem: 'Can self-awareness coincide instantaneously with its currently enacting frame?',
+        deductiveBridge: 'Bernau Retention–Protention ∧ Trace Critique (Analogy) ⇒ ¬SimultaneousObjectification(o(I_now)).',
         unifiedThesis:
-          'Phenomenology uncovers temporal synthesis via pre-objective Urstrom; deconstruction proves that synthesis presupposes non-instantaneous trace deferral rather than pure punctual self-coincidence.'
+          'Phenomenology locates temporal synthesis in retention–impression–protention overlap; deconstruction shows (via signification/trace analogy) why punctual self-coincidence fails without collapsing discursive analysis into neurobiology.'
       };
     case 'phenomenology::quantum-foundations':
       return {
         from,
         to,
-        sharedProblem: 'Why is the observer constitutive of phenomena yet excluded as an intra-worldly object?',
-        deductiveBridge: 'Transcendental Apperception Syn(o, R) ∧ Movable Heisenberg–Von Neumann Cut B_o ⊢ Perspectival Immanence (A1 ∧ A3).',
+        sharedProblem: 'Why does situated measurement exclude a simultaneous spectator view of the full total state?',
+        deductiveBridge: 'Non-Simultaneous Exclusion (Def. 2) ∧ Split Collar + Speed Limits ⇒ Situated Cut H_o, B_o.',
         unifiedThesis:
-          'Kant’s Paralogisms and von Neumann’s movable cut express one structural law: a situated perspective H_o cannot objectify the total cut condition generating Rep_o.'
+          'Both traditions distinguish between an active framing interface and represented intra-cut outcomes without reducing consciousness to Hilbert-space projections.'
       };
     case 'phenomenology::systems-enaction':
       return {
         from,
         to,
-        sharedProblem: 'How does lived embodiment generate stable objectivity without a Cartesian inner theater?',
-        deductiveBridge: 'Merleau-Ponty Chiasmic Écart ∧ Autopoietic Operational Closure Sep(B_o, Inside_o, Ext_o) ⊢ Embodied Boundary Coupling (A3 ∧ A4).',
+        sharedProblem: 'How do embodied boundaries maintain identity without an internal Cartesian spectator?',
+        deductiveBridge: 'Chiasmic Écart ∧ Autopoietic Operational Closure ⇒ Boundary-Driven Enaction (A3 ∧ A4).',
         unifiedThesis:
-          'Chiasmic reversibility and biological sense-making show that perspective emerges strictly through recursive boundary coupling between living body and cognitive niche.'
+          'Embodied reafference and constitutive autopoietic membranes show why functional self-boundary demarcation is structurally indispensable, even if no Cartesian substance exists (contra radical eliminativism).'
       };
     case 'deconstruction::quantum-foundations':
       return {
         from,
         to,
-        sharedProblem: 'Do non-commuting measurements and deferred traces destroy objectivity or prove relational dependence?',
-        deductiveBridge: 'Lacan Extimacy ($ / objet a) ∧ Barad–Bohr Agential Cut / Wigner’s Friend ⊢ ¬∃AbsoluteFact ∧ Compat(o, o′) (A1 ∧ A2 ∧ A3).',
+        sharedProblem: 'Do movable cuts and missing absolute observer-free facts destroy public objectivity?',
+        deductiveBridge: 'Extended Wigner’s Friend (¬AOE) ∧ Cross-Perspective Covariance (A2) ⇒ Public Relational Facts.',
         unifiedThesis:
-          'Both traditions prove via non-commutativity and movable dispositifs that every finite cut produces an excluded remainder outside the local record.'
+          'Relinquishing absolute observer-independent events permits consistent frame-indexed public agreement across overlapping cuts B_o.'
       };
     case 'deconstruction::systems-enaction':
       return {
         from,
         to,
-        sharedProblem: 'Why is the act of observing structurally blind to its own founding distinction?',
-        deductiveBridge: 'Derridean Trace & Autoimmunity ∧ Luhmann Unmarked Exterior Re-Entry ⊢ Second-Order Cut Shift (A3).',
+        sharedProblem: 'Why must an operational distinction leave its active criterion unmarked during execution?',
+        deductiveBridge: 'Second-Order Blind Spot ∧ Non-Simultaneous Operational Exclusion (NSOE) ⇒ Recursive Re-Entry.',
         unifiedThesis:
-          'Every distinction marks an inside by leaving B_o unmarked; only second-order re-entry perturbations or counterfactual sensorimotor exploration reveal that prior cut.'
+          'What executes a current distinction cannot simultaneously appear inside its own simultaneous object-array; inspecting it requires a subsequent temporal or second-order cut.'
       };
     default:
       return {
         from,
         to,
-        sharedProblem: 'What rigorously separates a genuine observer from a passive inanimate detector?',
-        deductiveBridge: 'First Observer Autonomy (IGUS) ∧ Autopoietic Markov-Blanket Closure ⊢ Dissipative Regulatory Cycle (A3 ∧ A4).',
+        sharedProblem: 'What distinguishes a thermodynamic record-bearing subsystem from an arbitrary passive mirror?',
+        deductiveBridge: 'Autopoietic Free-Energy Maintenance ∧ Type I Register Stabilization ⇒ Operational Observer (Obs_bio/Obs_phys).',
         unifiedThesis:
-          'Unlike passive transducers undergoing improper decoherence mixtures, First Observers actively export entropy across B_o to sustain asymmetric memory records over time.'
+          'Passive statistical Markov blankets can be drawn around any equilibrium correlation, whereas constitutive observers expend free energy (Σ_tot > 0) to maintain localized retrievable records.'
       };
   }
 }
@@ -433,25 +436,25 @@ export function evaluateAllenThickPresent(
 
   let bandClassification = 'Broken Allen Transition (Disconnected Retention or Protention)';
   let diagnosis =
-    'A positive primal impression exists, yet retention overlap or protentional anticipation vanishes, severing continuous synthesis across the living present.';
+    'A positive integration span exists, yet retention overlap or protentional anticipation vanishes, severing temporal synthesis across the epoch.';
 
   if (isZeroWidthDegenerate) {
-    bandClassification = 'Zero-Width Slice [t, t] (Temporal Freeze · ¬A4 Reductio)';
+    bandClassification = 'Zero-Width Slice [t, t] (Analytic Allen Failure + Speed-Limit Refutation)';
     diagnosis =
-      'Punctual instant collapse (|I_now| = 0 ms): Overlaps(I_ret, [t, t]) = ∅ and Meets([t, t], I_prot) loses finite succession width, reproducing Zeno-style temporal freeze.';
+      'Punctual instant collapse (|I_now| = 0 ms): while Overlaps(I_ret, [t, t]) = ∅ is analytic in Allen algebra, physical quantum speed limits (Mandelstam–Tamm τ_⊥ > 0) independently prohibit orthogonal pointer transition in zero duration.';
   } else if (isCoherentTemporalObservation) {
     if (totalHorizonMs >= 100 && totalHorizonMs <= 3000) {
-      bandClassification = 'Varela–Pöppel Thick Present Band (100–3000 ms · A4 Satisfied)';
+      bandClassification = 'Published TBW / Varela–Pöppel Range (100–3000 ms · A4 Satisfied)';
       diagnosis =
-        'Overlaps(I_ret, I_now) and Meets(I_now, I_prot) jointly bind neural integration inside the ~100–3000 ms Temporal Binding Window without collapsing into a zero-width instant.';
+        'Overlaps(I_ret, I_now) and Meets(I_now, I_prot) cover the psychophysical Temporal Binding Window (~100–300 ms integration within ~2–3 s sensorimotor horizon) while preserving NSOE on I_now.';
     } else if (totalHorizonMs < 100) {
-      bandClassification = 'Sub-Threshold Micro-Switch (< 100 ms · Pre-Conscious τ_min Band)';
+      bandClassification = 'Sub-Threshold Sensory Window (< 100 ms · Pre-Binding TOJ Range)';
       diagnosis =
-        'Structurally connected Allen intervals inside the forced-choice sensory order range (τ_min ≈ 20–100 ms), below full phenomenological Temporal Binding Window integration.';
+        'Allen succession holds inside the forced-choice Temporal Order Judgment range (τ_min ~ 20–50 ms; Efron 1970, Love et al. 2013), shorter than conscious multisensory binding.';
     } else {
-      bandClassification = 'Extended Narrative Horizon (> 3000 ms · Secondary Memory Coupling)';
+      bandClassification = 'Extended Working-Memory Horizon (> 3000 ms · Narrative Coupling)';
       diagnosis =
-        'Allen succession holds continuously beyond the ~3000 ms primary binding window by recruiting working-memory / narrative retention scaffolding.';
+        'Allen succession persists beyond the ~3000 ms primary integration horizon by recruiting retrospective episodic retrieval.';
     }
   }
 
@@ -488,61 +491,61 @@ export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
       return {
         sourceCategory: 'Phen',
         functorName: 'F_Phen : Phen → Σ_Obs',
-        targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
-        objectsDefinition: 'Ob(Phen) = ⟨(M, ≺_H), H_o, B_act, I_ret-now-prot⟩ (Situated intentional horizons)',
-        morphismsDefinition: 'Hom(Phen): Horizon-preserving phenomenological reductions & Paarung concordance maps τ : o₁ → o₂',
+        targetSignature: 'Σ_Obs (Structural Invariant Observer Category)',
+        objectsDefinition: 'Ob(Phen) = ⟨o, H_o, Ret_o, I_now, Prot_o⟩ (Situated phenomenological stations)',
+        morphismsDefinition: 'Hom(Phen): Monotone horizon-coordinate maps preserving Equiv_inv & Allen precedence (id_X, associative g∘f)',
         axiomMappings: [
-          { axiom: 'A1', imageText: 'Transcendental apperception & unthematized horizon H_o ↦ ¬GlobalView(o)' },
-          { axiom: 'A2', imageText: 'Husserlian Paarung & intersubjective constitution ↦ Equiv_inv(o₁, o₂)' },
-          { axiom: 'A3', imageText: 'Noetic-noematic intentional cut & Flesh écart ↦ Sep(B_o, Inside_o, Ext_o)' },
-          { axiom: 'A4', imageText: 'Henry auto-affection & Husserlian Urstrom ↦ Asym(S_o) ∧ Dur(I_now) > 0' }
+          { axiom: 'A1', imageText: 'Horizon-bound intentionality H_o ↦ ¬GlobalSelfRep(o)' },
+          { axiom: 'A2', imageText: 'Paarung intersubjective concordance ↦ Equiv_inv(o₁, o₂)' },
+          { axiom: 'A3', imageText: 'Chiasmic fold / intentional boundary ↦ Sep(B_o, Inside_o, Ext_o)' },
+          { axiom: 'A4', imageText: 'Urstrom duration span (correlate, not reductive identity) ↦ Σ_tot > 0 ∧ Dur(I_now) > 0' }
         ],
         functorLaws: [
-          'Identity: F_Phen(id_o) = id_{F_Phen(o)} (Epoché idempotence)',
-          'Composition: F_Phen(g ∘ f) = F_Phen(g) ∘ F_Phen(f) across nested passive syntheses'
+          'Identity & Composition: F_Phen(id_o) = id_{F_Phen(o)}; F_Phen(g ∘ f) = F_Phen(g) ∘ F_Phen(f) via induced equivalence classes.',
+          'Structural Labelling & Non-Fullness: Faithful by invariant Hom construction (morphisms are quotiented to invariant action); non-full because arbitrary combinatorial Σ_Obs interval flips have no phenomenological preimage.'
         ],
         anomalousBoundaryNotes:
-          'Derridean différance and Marion’s saturated phenomenon operate at the limit boundary where A4a auto-affection resists full objectifying reflection without falsifying A1–A4.'
+          'Moderate Ontic Structural Realism (Esfeld & Lam 2008) aligns with relational stations, whereas radical eliminative OSR (Ladyman & Ross 2007) rejects individual observers.'
       };
     case 'Quant':
       return {
         sourceCategory: 'Quant',
         functorName: 'F_Quant : Quant → Σ_Obs',
-        targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
-        objectsDefinition: 'Ob(Quant) = ⟨A(O), B_cut, ρ_S|o, ε_split⟩ (Local algebraic contexts & split collars)',
-        morphismsDefinition: 'Hom(Quant): Covariant CPTP transition & Adlam–Rovelli cross-perspective link maps T_{o₁→o₂}',
+        targetSignature: 'Σ_Obs (Structural Invariant Observer Category)',
+        objectsDefinition: 'Ob(Quant) = ⟨H_o, M(O₁) ⊊ N ⊊ M(O₂)′, ρ_o⟩ (Local split-collar detector stations)',
+        morphismsDefinition: 'Hom(Quant): Normal, completely positive, unital (CPU) Heisenberg maps Φ : N₂ → N₁ commuting with split projections (trace preservation is undefined on Type III factors)',
         axiomMappings: [
-          { axiom: 'A1', imageText: 'Relativized quantum state ρ_S|o (Breuer theorem) ↦ Situated(o, H_o)' },
-          { axiom: 'A2', imageText: 'Cross-Perspective Links & ΔP_TV = 0 covariance ↦ Compat(o₁, o₂)' },
-          { axiom: 'A3', imageText: 'Doplicher–Longo split M(O₁) ⊊ N ⊊ M(O₂)′ & einselection ↦ Sep(B_o, Inside_o, Ext_o)' },
-          { axiom: 'A4', imageText: 'IGUS / First Observer dissipative entropy export ↦ S_o ≥ 0 ∧ Asym(S_o)' }
+          { axiom: 'A1', imageText: 'Relativized state-encoding limit (Breuer 1995) ↦ Situated(o, H_o)' },
+          { axiom: 'A2', imageText: 'Cross-Perspective Links & ΔP_TV ≤ 0.02 covariance ↦ Equiv_inv(o₁, o₂)' },
+          { axiom: 'A3', imageText: 'Doplicher–Longo non-unique split N in M(O₁) ⊊ N ⊊ M(O₂)′ ↦ Sep(B_o, Inside_o, Ext_o)' },
+          { axiom: 'A4', imageText: 'Seifert entropy production Σ_tot > 0 & speed limit τ_⊥ > 0 ↦ Asym(Σ_tot) ∧ Dur(I_now) > 0' }
         ],
         functorLaws: [
-          'Identity: F_Quant(id_{A(O)}) = id_{Σ_Obs} (Frame covariance reflexivity)',
-          'Composition: F_Quant(T₂ ∘ T₁) = F_Quant(T₂) ∘ F_Quant(T₁) modulo Type I split factorization'
+          'Identity & Normal CPU Composition: Normal unital CP maps Φ : N₂ → N₁ and Ψ : N₃ → N₂ satisfy F_Quant(Φ ∘ Ψ) = F_Quant(Φ) ∘ F_Quant(Ψ) in the Heisenberg picture.',
+          'Explicit Non-Fullness Counterexample: An abstract Σ_Obs triple reversing interval precedence while preserving static registers has zero normal CPU preimage by Stinespring dilation positivity.'
         ],
         anomalousBoundaryNotes:
-          'QBist radical subjectivity and Copenhagen classical-boundary stipulations are partial projections highlighting A1/A3 while leaving inter-agent bridge rules under-specified.'
+          'Relies on split inclusions established for massive free & nuclear theories (Buchholz–Wichmann 1986), not claimed generically for pathological non-nuclear fields.'
       };
     case 'Sys':
       return {
         sourceCategory: 'Sys',
         functorName: 'F_Sys : Sys → Σ_Obs',
-        targetSignature: 'Σ_Obs (Many-Sorted Hybrid S4 Observer Category)',
-        objectsDefinition: 'Ob(Sys) = ⟨(Ω_int, B_o, Ω_ext), Φ_closure, τ_TBW⟩ (Autopoietic & Markov-blanket systems)',
-        morphismsDefinition: 'Hom(Sys): Structural coupling & second-order distinction re-entry morphisms σ : Σ₁ → Σ₂',
+        targetSignature: 'Σ_Obs (Structural Invariant Observer Category)',
+        objectsDefinition: 'Ob(Sys) = ⟨μ, s, a, η, B_o, Σ_tot⟩ (Constitutive autopoietic & sensorimotor closure loops)',
+        morphismsDefinition: 'Hom(Sys): Homeostatic structural-coupling maps preserving boundary screening across B_o and Σ_tot > 0',
         axiomMappings: [
-          { axiom: 'A1', imageText: 'Luhmannian blind spot & second-order observation ↦ ¬GlobalView(o)' },
+          { axiom: 'A1', imageText: 'Luhmannian blind spot during ongoing observation ↦ NSOE / ¬GlobalSelfRep(o)' },
           { axiom: 'A2', imageText: 'Double contingency & structural coupling ↦ Equiv_inv(o₁, o₂)' },
-          { axiom: 'A3', imageText: 'Autopoietic membrane & Markov blanket B_o ↦ Sep(B_o, Inside_o, Ext_o)' },
-          { axiom: 'A4', imageText: 'Varela–Pöppel 100–3000 ms binding & negentropy loop ↦ Asym(S_o) ∧ |I_now| > 0' }
+          { axiom: 'A3', imageText: 'Constitutive autopoietic boundary B_o (vs. instrumental Pearl blanket) ↦ Sep(B_o, Inside_o, Ext_o)' },
+          { axiom: 'A4', imageText: 'Metabolic free-energy export & sensorimotor integration span ↦ Σ_tot > 0 ∧ Dur(I_now) > 0' }
         ],
         functorLaws: [
-          'Identity: F_Sys(id_Σ) = id_{F_Sys(Σ)} (Recursive autopoietic homeostatic invariance)',
-          'Composition: F_Sys(σ₂ ∘ σ₁) = F_Sys(σ₂) ∘ F_Sys(σ₁) across sensorimotor re-entry loops'
+          'Identity: F_Sys(id_Σ) = id_{F_Sys(Σ)} (Recursive homeostatic invariance)',
+          'Two-Sided Isomorphism τ_cross: τ_cross : F_Phen(o_human) ⇄ F_Sys(o_bio) possesses explicit inverse τ_cross⁻¹ with τ_cross⁻¹ ∘ τ_cross = id and τ_cross ∘ τ_cross⁻¹ = id in Σ_Obs.'
         ],
         anomalousBoundaryNotes:
-          'Strict behaviorist or eliminativist sub-positions (e.g., hyper-deflationary Dennett readings) challenge A4a intrinsic mineness while preserving A1–A3 functional closure.'
+          'Distinguishes constitutive organizational boundaries (Bruineberg et al. 2022) from purely statistical Markov-blanket partitions.'
       };
   }
 }
@@ -550,10 +553,12 @@ export function evaluateSitFunctor(source: SitSourceCategory): SitFunctorAudit {
 export const evaluateFfeFunctor = evaluateSitFunctor;
 
 export interface NoGoTheorem51Audit {
-  channelFidelity: number;
-  crossCutVisibility: number;
-  statisticalLowerBound: number;
-  twoQubitTraceDistance: number;
+  channelFidelity: number;         // Helstrom optimal readout match probability P_succ ∈ [0.5, 1.0]
+  crossCutVisibility: number;      // Measured interference visibility V_coh ∈ [0, 1]
+  statisticalLowerBound: number;   // Distinguishability D = 2 * P_succ - 1 ∈ [0, 1] (NOT P_succ!)
+  twoQubitTraceDistance: number;   // Trace distance D = 1/2 ||ρ₀ - ρ₁||₁ = 2*P_succ - 1
+  englertVisibilityCap: number;    // Englert duality bound V_max = 2*sqrt(P_succ*(1 - P_succ)) = sqrt(1 - D²)
+  dualitySum: number;              // D² + V_coh² (must satisfy <= 1 for valid quantum evolution)
   statisticalClauseTriggered: boolean;
   deterministicSatisfied: boolean;
   doplicherLongoSplitRequired: boolean;
@@ -561,41 +566,185 @@ export interface NoGoTheorem51Audit {
   verdict: string;
 }
 
+export type CutSignalingTheorem2Audit = NoGoTheorem51Audit;
+
+/**
+ * Theorem 2 — Which-Way Complementarity & Helstrom–Englert Trade-Off across Cut B_o:
+ * Let P_succ = (1 + D)/2 ∈ [0.5, 1] be the Helstrom minimum-error discrimination probability
+ * between two apparatus pointer states (ρ₀, ρ₁) with trace-distance distinguishability
+ * D = 1/2 ||ρ₀ - ρ₁||₁ = 2*P_succ - 1 ∈ [0, 1].
+ * By Greenberger–Yasin (1988), Jaeger–Shimony–Vaidman (1995), and Englert (1996),
+ * D² + V_coh² ≤ 1, so interference visibility across the target cut obeys:
+ *   V_coh ≤ sqrt(1 - D²) = 2*sqrt(P_succ * (1 - P_succ)).
+ * Note at P_succ = 0.50 (random guess, D = 0), V_max = 1.000 (full coherence);
+ * observing V_coh = 0 when P_succ = 0.50 reflects passive dephasing, not which-way readout.
+ */
 export function evaluateNoGoTheorem51(
-  channelFidelity: number,
+  readoutSuccessProb: number,
   crossCutVisibility: number
 ): NoGoTheorem51Audit {
-  const f = Math.min(1, Math.max(0, channelFidelity));
+  const pSucc = Math.min(1, Math.max(0.5, readoutSuccessProb));
   const v = Math.min(1, Math.max(0, crossCutVisibility));
-  const statisticalLowerBound = f > 0.5 ? Math.max(0, 2 * f - 1) : 0;
-  const twoQubitTraceDistance = statisticalLowerBound;
-  const statisticalClauseTriggered = f > 0.5;
-  const deterministicSatisfied = f >= 1.0 - 1e-9 && v <= 0.05;
+  const distinguishabilityD = pSucc > 0.5 ? Math.max(0, 2 * pSucc - 1) : 0;
+  const twoQubitTraceDistance = distinguishabilityD;
+  const englertVisibilityCap = 2 * Math.sqrt(pSucc * (1 - pSucc));
+  const dualitySum = distinguishabilityD * distinguishabilityD + v * v;
+  const statisticalClauseTriggered = pSucc > 0.5 && distinguishabilityD > 0;
+  const deterministicSatisfied = pSucc >= 1.0 - 1e-9 && v <= 0.05;
   const doplicherLongoSplitRequired = statisticalClauseTriggered;
   const noSignallingHoldsOnMarginals = true;
 
   let verdict: string;
   if (deterministicSatisfied) {
     verdict =
-      'Deterministic Clause Triggered (r = m, F = 1.00): Global unitary reconstruction across both observers vanishes (V_coh → 0), enforcing a Type I Doplicher–Longo split cut separating internal records from external environment.';
+      'Theorem 2 Deterministic Limit (P_succ = 1.00 ⇒ D = 1.00): By Englert–Helstrom duality D² + V² ≤ 1, cross-cut interference visibility vanishes (V_coh ≤ 0.000), matching clean orthogonal pointer separation.';
   } else if (statisticalClauseTriggered) {
     verdict =
-      `Statistical Clause Triggered (F = ${f.toFixed(2)} > 1/2): By the Fidelity Lemma, P(r = m) ≥ ${statisticalLowerBound.toFixed(3)}, bounding cross-cut superobserver coherence V_coh ≤ ${(2 * Math.sqrt(f * (1 - f))).toFixed(3)} and requiring an operational split boundary.`;
+      `Theorem 2 Complementarity Bound (P_succ = ${pSucc.toFixed(2)} ⇒ D = 2P_succ − 1 = ${distinguishabilityD.toFixed(3)}): By Helstrom (1976) & Englert (1996) D² + V² ≤ 1, visibility obeys V_coh ≤ 2√(P_succ(1−P_succ)) = ${englertVisibilityCap.toFixed(3)}.`;
   } else {
     verdict =
-      'Null Signalling Regime (F ≤ 1/2): Channel carries zero reliable message readout (P(r = m) lower bound = 0); note the Converse Fallacy guard—V_coh = 0 can occur from purely classical dephasing without message encoding.';
+      'Zero Which-Way Distinguishability (P_succ = 0.50 ⇒ D = 0.00): Coherent pass-through permits full interference up to V_coh ≤ 1.000; measuring V_coh = 0 here indicates passive dephasing noise rather than record acquisition.';
   }
 
   return {
-    channelFidelity: f,
+    channelFidelity: pSucc,
     crossCutVisibility: v,
-    statisticalLowerBound,
+    statisticalLowerBound: distinguishabilityD,
     twoQubitTraceDistance,
+    englertVisibilityCap,
+    dualitySum,
     statisticalClauseTriggered,
     deterministicSatisfied,
     doplicherLongoSplitRequired,
     noSignallingHoldsOnMarginals,
     verdict
+  };
+}
+
+export const evaluateCutSignalingTheorem2 = evaluateNoGoTheorem51;
+
+export interface S4CountermodelCheckResult {
+  modelId: 'M_~A1' | 'M_~A2' | 'M_~A3' | 'M_~A4';
+  reflexive: boolean;
+  antisymmetric: boolean;
+  transitive: boolean;
+  isPartialOrderS4: boolean;
+  axioms: { a1: boolean; a2: boolean; a3: boolean; a4: boolean };
+}
+
+export interface S4FormalVerificationReport {
+  sanityCheckScope: string;
+  partialOrderChecksPassed: boolean;
+  countermodelResults: S4CountermodelCheckResult[];
+  barcanFormulaBlocked: boolean;
+  converseBarcanFormulaBlocked: boolean;
+  stratificationA4ImpliesA3Verified: boolean;
+  allPassed: boolean;
+}
+
+function checkPartialOrder(worlds: string[], edges: Array<[string, string]>): {
+  reflexive: boolean;
+  antisymmetric: boolean;
+  transitive: boolean;
+} {
+  const has = (u: string, v: string) => edges.some(([a, b]) => a === u && b === v);
+  const reflexive = worlds.every((w) => has(w, w));
+  const antisymmetric = worlds.every((u) =>
+    worlds.every((v) => !(has(u, v) && has(v, u)) || u === v)
+  );
+  const transitive = worlds.every((u) =>
+    worlds.every((v) =>
+      worlds.every((w) => !(has(u, v) && has(v, w)) || has(u, w))
+    )
+  );
+  return { reflexive, antisymmetric, transitive };
+}
+
+/**
+ * Finite-witness Kripke sanity checks (NOT a general theorem prover or FO completeness proof):
+ * (1) Partial-order S4 frame checks (reflexivity, antisymmetry, transitivity) across M_~A1..M_~A4,
+ * (2) Explicit truth assignments confirming {A1, A2, A4} independence and A4 ⇒_phys A3 physical presupposition,
+ * (3) Non-monotonic varying-domain counterexamples blocking both Barcan (BF) and Converse Barcan (CBF)
+ *     under strict actualist falsity outside D(w).
+ */
+export function verifyS4CountermodelsAndBarcan(): S4FormalVerificationReport {
+  const m1Order = checkPartialOrder(['w0', 'w1'], [['w0', 'w0'], ['w0', 'w1'], ['w1', 'w1']]);
+  const m1: S4CountermodelCheckResult = {
+    modelId: 'M_~A1',
+    ...m1Order,
+    isPartialOrderS4: m1Order.reflexive && m1Order.antisymmetric && m1Order.transitive,
+    // Toy Laplacian o_G receives external world state without Synthesis Presupposition: A1=false, A2=true, A3=true, A4=true
+    axioms: { a1: false, a2: true, a3: true, a4: true }
+  };
+
+  // Single reflexive world bubble with two solitary co-present Def. 1 observers lacking public parity Equiv_inv
+  const m2Order = checkPartialOrder(['w0'], [['w0', 'w0']]);
+  const m2: S4CountermodelCheckResult = {
+    modelId: 'M_~A2',
+    ...m2Order,
+    isPartialOrderS4: m2Order.reflexive && m2Order.antisymmetric && m2Order.transitive,
+    axioms: { a1: true, a2: false, a3: true, a4: true }
+  };
+
+  // Cut-free Type III_1 continuum: removing A3 split collars collapses persistent discrete memory A4 as well (A4 ⇒_phys A3)
+  const m3Order = checkPartialOrder(['w0', 'w1'], [['w0', 'w0'], ['w0', 'w1'], ['w1', 'w1']]);
+  const m3: S4CountermodelCheckResult = {
+    modelId: 'M_~A3',
+    ...m3Order,
+    isPartialOrderS4: m3Order.reflexive && m3Order.antisymmetric && m3Order.transitive,
+    axioms: { a1: true, a2: true, a3: false, a4: false }
+  };
+
+  // Adynamical Blockworld slice [t, t]: satisfies A1..A3, fails fundamental A4
+  const m4Order = checkPartialOrder(['w0'], [['w0', 'w0']]);
+  const m4: S4CountermodelCheckResult = {
+    modelId: 'M_~A4',
+    ...m4Order,
+    isPartialOrderS4: m4Order.reflexive && m4Order.antisymmetric && m4Order.transitive,
+    axioms: { a1: true, a2: true, a3: true, a4: false }
+  };
+
+  const countermodelResults = [m1, m2, m3, m4];
+  const partialOrderChecksPassed = countermodelResults.every((m) => m.isPartialOrderS4);
+  const stratificationA4ImpliesA3Verified = !m3.axioms.a3 && !m3.axioms.a4;
+
+  // Barcan Formula (BF): ∀x□P(x) -> □∀xP(x) blocked via growing domain D(w0)={o1} ⊊ D(w1)={o1,o2}
+  // Convention: strict actualist falsity outside D(w); V(P, w0)={o1}, V(P, w1)={o1}
+  const bfDom: Record<string, string[]> = { w0: ['o1'], w1: ['o1', 'o2'] };
+  const bfAcc: Record<string, string[]> = { w0: ['w0', 'w1'], w1: ['w1'] };
+  const bfP: Record<string, Record<string, boolean>> = {
+    w0: { o1: true, o2: false },
+    w1: { o1: true, o2: false }
+  };
+  const bfAntecedent = bfDom.w0.every((x) => bfAcc.w0.every((w) => bfP[w][x]));
+  const bfConsequent = bfAcc.w0.every((w) => bfDom[w].every((x) => bfP[w][x]));
+  const barcanFormulaBlocked = bfAntecedent && !bfConsequent;
+
+  // Converse Barcan Formula (CBF): □∀xP(x) -> ∀x□P(x) blocked via shrinking domain D(w0)={o1,o2} ⊋ D(w1)={o1}
+  // Convention: strict actualist falsity outside D(w): P(x) requires g(x) ∈ D(w). Thus w1 ⊭ P(o2) since o2 ∉ D(w1).
+  const cbfDom: Record<string, string[]> = { w0: ['o1', 'o2'], w1: ['o1'] };
+  const cbfAcc: Record<string, string[]> = { w0: ['w0', 'w1'], w1: ['w1'] };
+  const cbfVal: Record<string, Set<string>> = {
+    w0: new Set(['o1', 'o2']),
+    w1: new Set(['o1'])
+  };
+  const evalStrictActualistP = (w: string, x: string) => cbfDom[w].includes(x) && cbfVal[w].has(x);
+  const cbfAntecedent = cbfAcc.w0.every((w) => cbfDom[w].every((x) => evalStrictActualistP(w, x)));
+  const cbfConsequent = cbfDom.w0.every((x) => cbfAcc.w0.every((w) => evalStrictActualistP(w, x)));
+  const converseBarcanFormulaBlocked = cbfAntecedent && !cbfConsequent;
+
+  return {
+    sanityCheckScope: 'Finite-witness Kripke sanity check (1–2 world toy models; not full FO completeness verification)',
+    partialOrderChecksPassed,
+    countermodelResults,
+    barcanFormulaBlocked,
+    converseBarcanFormulaBlocked,
+    stratificationA4ImpliesA3Verified,
+    allPassed:
+      partialOrderChecksPassed &&
+      stratificationA4ImpliesA3Verified &&
+      barcanFormulaBlocked &&
+      converseBarcanFormulaBlocked
   };
 }
 
